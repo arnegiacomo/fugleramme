@@ -42,7 +42,14 @@ const keyCap = document.getElementById("key-cap");
 const faceNote = document.getElementById("face-note");
 function syncNames() {
   document.querySelectorAll("#names .sub").forEach((l) => dim(l, showNames.checked));
-  dim(document.getElementById("name-key"), showNames.checked && windowed());  // collage only
+  const keyed = showNames.checked && windowed();
+  dim(document.getElementById("name-key"), keyed);  // collage only
+  form.name_key_first.disabled = !(keyed && nameKey.checked);
+  // The key's two sides, named for the page the preview shows.
+  const portrait = glass() ? form.rotation.value % 180 : form.web_portrait.checked;
+  const [far, near] = form.name_key_first.options;
+  far.textContent = portrait ? "Below" : "Right";
+  near.textContent = portrait ? "Above" : "Left";
   const all = form.limit_mode.value === "all";
   const over = all || Number(form.species_limit.value) > cfg.keyLimit;
   keyCap.hidden = !(nameKey.checked && !nameKey.disabled && over);

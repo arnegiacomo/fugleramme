@@ -153,6 +153,7 @@ input[type=range] { width: 100%; margin: 0; }
 .src > span { position: relative; }  /* a hint's bubble hangs off the label */
 .src input { flex: none; margin: 0; }
 .src .src { margin: 0; }  /* the row holding a radio and its number box */
+.src select { width: auto; }  /* beside its checkbox, not under it */
 
 button { font: inherit; font-size: 0.95rem; padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer;
          color: var(--text); background: var(--inset); border: 1px solid var(--line-strong); }

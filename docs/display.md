@@ -87,7 +87,7 @@ are drawn, is in [Languages](languages.md).
 
 **Typeface** and **size** apply to every label.
 
-**Numbered key** (collage only) gives each bird a number and lists the names to the right in landscape, or below them in portrait, like a poster. (40 birds max, or whatever **Species on the page** is set to)
+**Numbered key** (collage only) gives each bird a number and lists the names to the right in landscape, or below them in portrait, like a poster. (40 birds max, or whatever **Species on the page** is set to.) The menu beside it moves the list to the left in landscape, or above the birds in portrait.
 
 A bird the station has never heard before gets a star (★) after its name for its first 24 hours.
 
