@@ -272,6 +272,16 @@ path.write_text(json.dumps(saved, indent=2) + "\n")
 PY
 }
 
+# This script comes from main, but the checkout is the latest release. A release
+# before demo mode does not know "demo" and would read BirdNET-Go instead.
+require_demo_support() {
+  [[ $DEMO == 1 ]] || return 0
+  [[ -f "$REPO_DIR/src/fugleramme/demo.py" ]] && return 0
+  echo "   $REPO_REF has no demo mode yet. Run the installer again and pick another" >&2
+  echo "   answer, or wait for a release with demo mode." >&2
+  exit 1
+}
+
 need() {
   echo "cannot continue without $1" >&2
   exit 1
@@ -484,6 +494,7 @@ main() {
 
   echo "==> repo"
   ensure_repo
+  require_demo_support
   write_frame_env
   write_demo_settings
   drop_bundled_detector
