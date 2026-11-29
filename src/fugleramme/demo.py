@@ -118,6 +118,25 @@ def _month_weights(cell: dict, names: list[str], month: int) -> Weights:
     return tuple(n for n, _ in picked), tuple(accumulate(s for _, s in picked))
 
 
+def _local_weights(data_dir: Path, lat: float, lon: float) -> list[Weights] | None:
+    """The weights for each month at a place. Return None when the tile is
+    missing or damaged, or has no cell for the place."""
+    path = tile_path(data_dir, lat, lon)
+    # Catch everything: a damaged tile must not stop the frame. A truncated file
+    # raises EOFError, broken data zlib.error, and a malformed tile KeyError,
+    # IndexError or TypeError.
+    try:
+        tile = json.loads(gzip.decompress(path.read_bytes()))
+        cell = _cell(tile, lat, lon)
+        if cell is None:
+            log.warning("No demo cell near %.3f, %.3f in %s: any bird with artwork", lat, lon, path)
+            return None
+        return [_month_weights(cell, tile["names"], month) for month in range(1, 13)]
+    except Exception as error:
+        log.warning("Cannot read the demo tile %s (%s): any bird with artwork", path, error)
+        return None
+
+
 def _anywhere() -> Weights:
     birds = drawable()
     return birds, tuple(float(i + 1) for i in range(len(birds)))
@@ -138,17 +157,9 @@ class DemoSource:
         if lat is None or lon is None:
             return
         self.base_url = self.station = f"demo:{lat:.3f},{lon:.3f}"
-        path = tile_path(data_dir, lat, lon)
-        try:
-            tile = json.loads(gzip.decompress(path.read_bytes()))
-        except (OSError, ValueError) as error:
-            log.warning("No demo tile at %s (%s): any bird with artwork", path, error)
-            return
-        cell = _cell(tile, lat, lon)
-        if cell is None:
-            log.warning("No demo cell near %s in %s: any bird with artwork", self.base_url, path)
-            return
-        self._by_month = [_month_weights(cell, tile["names"], m) for m in range(1, 13)]
+        local = _local_weights(data_dir, lat, lon)
+        if local is not None:
+            self._by_month = local
 
     def _hour(self, start: datetime) -> list[Detection]:
         """One hour's detections, from `start` (UTC, on the hour)."""

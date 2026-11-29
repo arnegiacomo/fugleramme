@@ -81,10 +81,28 @@ def test_the_same_place_and_hour_hear_the_same_birds(tmp_path):
 
 @pytest.mark.parametrize("place", [(None, None), FOOTHILLS])
 def test_without_a_location_or_a_tile_any_bird_with_artwork_turns_up(tmp_path, place):
-    source = DemoSource(*place, tmp_path)
+    _any_bird_turns_up(DemoSource(*place, tmp_path))
+
+
+def _any_bird_turns_up(source: DemoSource) -> None:
     heard = source.recent(500)
     assert heard
     assert {d.scientific_name for d in heard} <= set(demo.drawable())
+
+
+def test_a_truncated_tile_shows_any_bird_with_artwork(tmp_path):
+    _tile(tmp_path, *FOOTHILLS, {"W116N43": _cell(1000, [(0, 500)])})
+    path = tile_path(tmp_path, *FOOTHILLS)
+    path.write_bytes(path.read_bytes()[:-10])
+    _any_bird_turns_up(DemoSource(*FOOTHILLS, tmp_path))
+
+
+def test_a_tile_without_names_shows_any_bird_with_artwork(tmp_path):
+    path = tile_path(tmp_path, *FOOTHILLS)
+    path.parent.mkdir(parents=True)
+    cells = {"W116N43": _cell(1000, [(0, 500)])}
+    path.write_bytes(gzip.compress(json.dumps({"cells": cells}).encode()))
+    _any_bird_turns_up(DemoSource(*FOOTHILLS, tmp_path))
 
 
 def test_the_life_list_dates_each_bird_to_its_first_detection(tmp_path):
