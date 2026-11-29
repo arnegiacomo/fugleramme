@@ -42,7 +42,9 @@ const keyCap = document.getElementById("key-cap");
 const faceNote = document.getElementById("face-note");
 function syncNames() {
   document.querySelectorAll("#names .sub").forEach((l) => dim(l, showNames.checked));
-  dim(document.getElementById("name-key"), showNames.checked && windowed());  // collage only
+  const keyed = showNames.checked && windowed();
+  dim(document.getElementById("name-key"), keyed);  // collage only
+  dim(document.getElementById("name-key-flip"), keyed && nameKey.checked);
   const all = form.limit_mode.value === "all";
   const over = all || Number(form.species_limit.value) > cfg.keyLimit;
   keyCap.hidden = !(nameKey.checked && !nameKey.disabled && over);

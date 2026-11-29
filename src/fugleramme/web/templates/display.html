@@ -39,6 +39,9 @@
   {% endif %}
   <div class="sub" id="name-key">
     {% call checkbox("name_key", settings.name_key, declared=true) %}Numbered key {{ hint("Number the birds and list their names beside or below them, like a poster. Shows at most %d birds, and the list's text shrinks to fit when there are many." % KEY_LIMIT) }}{% endcall %}
+    <div class="sub" id="name-key-flip">
+      {% call checkbox("name_key_flip", settings.name_key_flip, declared=true) %}Key on the other side {{ hint("List the names on the left instead of the right, or at the top on a portrait page.") }}{% endcall %}
+    </div>
   </div>
   <label class="sub"><small>Language</small>
     <select name="primary_language">{{ options(languages, settings.primary_language) }}</select></label>

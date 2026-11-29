@@ -316,6 +316,18 @@ def test_the_numbered_key_moves_only_the_collage(tmp_path, images, source):
             for on in (False, True)
         ]
         assert (keys[0] != keys[1]) is moves
+        flipped = [
+            modes.state_key(
+                _ctx(detections, images, tmp_path, mode, name_key=True, name_key_flip=flip)
+            )
+            for flip in (False, True)
+        ]
+        assert (flipped[0] != flipped[1]) is moves
+    assert modes.state_key(
+        _ctx(detections, images, tmp_path, "collage", name_key=False, name_key_flip=False)
+    ) == modes.state_key(
+        _ctx(detections, images, tmp_path, "collage", name_key=False, name_key_flip=True)
+    )
 
 
 def test_the_spotlight_puts_the_latest_bird_on_a_limited_page(tmp_path, images, source):

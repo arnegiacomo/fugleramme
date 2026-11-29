@@ -615,6 +615,33 @@ def test_the_title_cut_sets_the_title():
     assert fonts._covers(str(fonts.FONTS_DIR / fonts.TITLE_CUT), portal.TITLE)
 
 
+@pytest.mark.parametrize("size", [(700, 500), (500, 700)])
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_flipped_key_sits_on_the_other_side(crowded, size, flip):
+    margin = Edges.even(0.1)
+    page = render_collage(
+        crowded(4),
+        size,
+        show_names=True,
+        textured=False,
+        margin=margin,
+        name_key=True,
+        name_key_flip=flip,
+    )
+    x0, y0, x1, y1 = margin.window(page.size)
+    arr = np.asarray(page)
+    band = arr.copy()
+    band[y0:y1, x0:x1] = PANEL_PAPER
+    assert (band == PANEL_PAPER).all()
+
+    ink = (arr != PANEL_PAPER).any(axis=2)
+    ys, xs = ink.nonzero()
+    if size[0] > size[1]:
+        assert (xs.min() == x0) if flip else (xs.max() == x1 - 1)
+    else:
+        assert (ys.min() == y0) if flip else (ys.max() == y1 - 1)
+
+
 @pytest.mark.parametrize("name", ["Erithacus rubecula", SCRIPTS["zh"]])
 def test_a_mark_is_drawn_in_the_face_its_line_is_set_in(name):
     font = fonts.load(fonts.DEFAULT_FONT, 30)

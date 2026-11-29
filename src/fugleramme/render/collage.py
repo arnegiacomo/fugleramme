@@ -460,6 +460,7 @@ def render_collage(
     name_key: bool = False,
     spotlight: str | None = None,
     glass: int | None = None,
+    name_key_flip: bool = False,
 ) -> Image.Image:
     """Composite the given (name, image) entries into a tightly packed collage.
 
@@ -472,6 +473,7 @@ def render_collage(
     name_key: with names on, number the birds and list the names in a key.
     spotlight: the entry drawn large in the middle, the rest packed round it.
     glass: the short side of the screen the page is for, if not this output's.
+    name_key_flip: put the key on the left (landscape) or top (portrait).
     """
     canvas = blank(resolution, textured)
 
@@ -492,6 +494,7 @@ def render_collage(
             margin,
             glass,
             spotlight,
+            name_key_flip,
         )
         return canvas
 
@@ -649,11 +652,13 @@ def _fit_key(
     px: int,
     box: tuple[int, int, int, int],
     glass: int | None = None,
+    flip: bool = False,
 ) -> tuple[_Key, tuple[int, int, int, int]]:
-    """Lay the key out in pack pixels below a portrait page's birds or beside a
-    landscape one's, shrinking its type until it takes no more than `_KEY_SHARE`
-    of the page. Returns the key and the box left for the birds. With the `glass`
-    the page is for, a second language is set at its share (`second_share`)."""
+    """Lay the key out in pack pixels below (or above, with `flip`) a portrait
+    page's birds, or right (or left) of a landscape one's, shrinking its type
+    until it takes no more than `_KEY_SHARE` of the page. Returns the key and
+    the box left for the birds. With the `glass` the page is for, a second
+    language is set at its share (`second_share`)."""
     x0, y0, x1, y1 = box
     bw, bh = x1 - x0, y1 - y0
     below = bh > bw
@@ -685,7 +690,12 @@ def _fit_key(
             break
         px -= 1
     if below:
-        area, birds = (x0, y1 - kh, x1, y1), (x0, y0, x1, y1 - kh - gutter)
+        if flip:
+            area, birds = (x0, y0, x1, y0 + kh), (x0, y0 + kh + gutter, x1, y1)
+        else:
+            area, birds = (x0, y1 - kh, x1, y1), (x0, y0, x1, y1 - kh - gutter)
+    elif flip:
+        area, birds = (x0, y0, x0 + kw, y1), (x0 + kw + gutter, y0, x1, y1)
     else:
         area, birds = (x1 - kw, y0, x1, y1), (x0, y0, x1 - kw - gutter, y1)
     return _Key(px, rows, line, entry, num_w, space, col_w, below, area), birds
@@ -739,6 +749,7 @@ def _draw_keyed(
     margin: Edges,
     glass: int,
     spotlight: str | None = None,
+    key_flip: bool = False,
 ) -> None:
     """The birds with a number each, and their names in a key. The key is fitted
     in pack pixels like the birds, so every output of one page gets one layout."""
@@ -747,7 +758,7 @@ def _draw_keyed(
     pw, ph = round(w / scale), round(h / scale)
     texts = [label_text(name).split("\n") for name, _ in kept]
     key, (bx0, by0, bx1, by1) = _fit_key(
-        texts, font_key, label_px(pw, ph, label_size), margin.window((pw, ph)), glass
+        texts, font_key, label_px(pw, ph, label_size), margin.window((pw, ph)), glass, key_flip
     )
 
     # Numbering waits on the pack, so every bird reserves room for any number.
@@ -796,11 +807,11 @@ def _draw_keyed(
                 draw_mark(mask, at[0] + face.getlength(line), at[1], face)
     # Anchored by its ink to the page edge: the metrics miss the italic's overhang.
     ink = mask.convert("L").crop(mask.getbbox())
-    _, _, right, bottom = margin.window((w, h))
+    left, top, right, bottom = margin.window((w, h))
     if key.below:
-        at = ((ax0 + ax1 - ink.width) // 2, bottom - ink.height)
+        at = ((ax0 + ax1 - ink.width) // 2, top if key_flip else bottom - ink.height)
     else:
-        at = (right - ink.width, (ay0 + ay1 - ink.height) // 2)
+        at = (left if key_flip else right - ink.width, (ay0 + ay1 - ink.height) // 2)
     stamp(canvas, ink, at, textured)
 
 
