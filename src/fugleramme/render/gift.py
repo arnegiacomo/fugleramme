@@ -67,6 +67,7 @@ def splash(
     textured: bool = True,
     layout: str = packing.DEFAULT_LAYOUT,
     name_key: bool = False,
+    name_key_first: bool = False,
 ) -> Image.Image:
     """`textured`: paper grain and antialiased words for a browser, flat paper and one-bit
     words for the panel, as the collage draws its labels."""
@@ -89,6 +90,7 @@ def splash(
         ),
         layout=layout,
         name_key=name_key,
+        name_key_first=name_key_first,
     )
     x0, y0, x1, y1 = margin.window(resolution)
     middle = (x0 + x1) // 2

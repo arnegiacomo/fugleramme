@@ -61,7 +61,7 @@ class Context:
     resolution: tuple[int, int]
     show_names: bool
     name_key: bool  # only while names are on
-    name_key_flip: bool  # only while name_key is on
+    name_key_first: bool  # only while name_key is on
     lookback_hours: float
     font_key: str
     label_size: str
@@ -107,7 +107,7 @@ def context(
         resolution=resolution,
         show_names=settings.show_names,
         name_key=keyed,
-        name_key_flip=keyed and settings.name_key_flip,
+        name_key_first=keyed and settings.name_key_first,
         lookback_hours=settings.window_hours(),
         font_key=settings.label_font,
         label_size=settings.label_size,
@@ -253,7 +253,7 @@ def _collage(ctx: Context) -> Image.Image:
         ctx.name_key,
         spotlit,
         ctx.glass,
-        ctx.name_key_flip,
+        ctx.name_key_first,
     )
 
 
@@ -366,7 +366,7 @@ def state_key(ctx: Context) -> tuple:
         ctx.font_key,
         ctx.label_size,
         ctx.layout if mode.windowed else None,
-        (ctx.name_key, ctx.name_key_flip) if mode.windowed else None,
+        (ctx.name_key, ctx.name_key_first) if mode.windowed else None,
         # The plate clamps to its own margin, so a nudge under it must not repaint.
         ctx.margin if mode.windowed else effective_margin(ctx.margin),
         ctx.namer.key,

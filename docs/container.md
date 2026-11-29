@@ -78,6 +78,7 @@ Every setting on the admin page can be seeded with `FUGLERAMME_<NAME>`:
       FUGLERAMME_STYLE: classic
       FUGLERAMME_SHOW_NAMES: "true"
       FUGLERAMME_NAME_KEY: "false"                   # numbered key instead of names beside the birds
+      FUGLERAMME_NAME_KEY_FIRST: "false"             # the key left of the birds, or above them in portrait
       FUGLERAMME_PRIMARY_LANGUAGE: nb                # a BirdNET-Go locale, or sci
       FUGLERAMME_SECONDARY_LANGUAGE: ""              # empty for none
       FUGLERAMME_LABEL_FONT: gentium                 # gentium | garamond | cormorant | baskerville | playfair | alegreya | bitter

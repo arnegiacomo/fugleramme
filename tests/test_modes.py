@@ -316,17 +316,17 @@ def test_the_numbered_key_moves_only_the_collage(tmp_path, images, source):
             for on in (False, True)
         ]
         assert (keys[0] != keys[1]) is moves
-        flipped = [
+        sides = [
             modes.state_key(
-                _ctx(detections, images, tmp_path, mode, name_key=True, name_key_flip=flip)
+                _ctx(detections, images, tmp_path, mode, name_key=True, name_key_first=first)
             )
-            for flip in (False, True)
+            for first in (False, True)
         ]
-        assert (flipped[0] != flipped[1]) is moves
+        assert (sides[0] != sides[1]) is moves
     assert modes.state_key(
-        _ctx(detections, images, tmp_path, "collage", name_key=False, name_key_flip=False)
+        _ctx(detections, images, tmp_path, "collage", name_key=False, name_key_first=False)
     ) == modes.state_key(
-        _ctx(detections, images, tmp_path, "collage", name_key=False, name_key_flip=True)
+        _ctx(detections, images, tmp_path, "collage", name_key=False, name_key_first=True)
     )
 
 
