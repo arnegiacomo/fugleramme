@@ -10,7 +10,7 @@ import pytest
 
 from fugleramme import check, demo
 from fugleramme.api import Configured
-from fugleramme.demo import DemoSource, cell_code, tile_name, tile_path
+from fugleramme.demo import DemoSource, cell_code, tile_name, tile_of_cell, tile_path
 from fugleramme.settings import Settings, SettingsStore, merged
 
 FOOTHILLS = (43.665, -116.180)
@@ -47,6 +47,23 @@ def test_the_cell_code_names_the_quadrant_at_each_level():
 def test_the_tile_is_named_by_its_south_west_corner():
     assert tile_name(*FOOTHILLS) == "N40W120"
     assert tile_name(-33.87, 151.21) == "S40E150"
+
+
+@pytest.mark.parametrize(
+    ("lat", "lon", "tile"),
+    [
+        # W120 is 120-121°W, so -120.0 is in the tile to its west.
+        (40, -120, "N40W130"),
+        # S40 is 40-41°S, so -40.0 is in the tile to its south.
+        (-40, 150, "S50E150"),
+        (45, -10, "N40W020"),
+        (-10, -10, "S20W020"),
+    ],
+)
+def test_the_frame_and_the_builder_agree_on_the_tile_at_a_tile_edge(lat, lon, tile):
+    # tools/demo_tiles.py files each cell under tile_of_cell(code).
+    assert tile_name(lat, lon) == tile
+    assert tile_of_cell(cell_code(lat, lon)) == tile
 
 
 def test_birds_come_from_the_longest_code_the_tile_has(tmp_path):

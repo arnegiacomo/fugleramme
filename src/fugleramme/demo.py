@@ -67,11 +67,25 @@ def cell_code(lat: float, lon: float, level: int = DEEPEST) -> str:
     return code
 
 
+def tile_of_cell(code: str) -> str:
+    """The tile a cell is in. A tile is 10° square and is named by its south-west
+    corner: N40W120 is 40-50°N and 110-120°W. Use the south-west corner of the
+    cell's 1° parent to find it, so that a cell is never split between two tiles.
+    The frame and `tools/demo_tiles.py` both use this, so they agree."""
+    lon_whole, lat_whole = int(code[1:4]), int(code[5:7])
+    # W120 is 120-121°W, so its west edge is -121, not -120.
+    west = lon_whole if code[0] == "E" else -lon_whole - 1
+    south = lat_whole if code[4] == "N" else -lat_whole - 1
+    tile_south = south // TILE_DEGREES * TILE_DEGREES
+    tile_west = west // TILE_DEGREES * TILE_DEGREES
+    north_south = "N" if tile_south >= 0 else "S"
+    east_west = "E" if tile_west >= 0 else "W"
+    return f"{north_south}{abs(tile_south):02d}{east_west}{abs(tile_west):03d}"
+
+
 def tile_name(lat: float, lon: float) -> str:
-    """The tile a point is in, by its south-west corner: N40W120 is 40-50°N, 110-120°W."""
-    south = int(lat // TILE_DEGREES) * TILE_DEGREES
-    west = int(lon // TILE_DEGREES) * TILE_DEGREES
-    return f"{'N' if south >= 0 else 'S'}{abs(south):02d}{'E' if west >= 0 else 'W'}{abs(west):03d}"
+    """The tile a point is in: the tile of the 1° cell that holds the point."""
+    return tile_of_cell(cell_code(lat, lon, level=0))
 
 
 def tile_path(data_dir: Path, lat: float, lon: float) -> Path:

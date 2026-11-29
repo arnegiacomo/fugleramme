@@ -24,7 +24,7 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
-from fugleramme.demo import DEEPEST, tile_name
+from fugleramme.demo import DEEPEST, tile_of_cell
 from fugleramme.names import canonical
 from fugleramme.taxa import LABELS, is_bird
 
@@ -68,15 +68,6 @@ def _name(verbatim: str, known: dict[str, str]) -> str | None:
     return known.get(SPLITS.get(binomial, binomial).lower())
 
 
-def _corner(code: str) -> tuple[float, float]:
-    """A point inside a cell's 1° parent, to find its tile by."""
-    lon, lat = int(code[1:4]), int(code[5:7])
-    return (
-        lat + 0.5 if code[4] == "N" else -lat - 0.5,
-        lon + 0.5 if code[0] == "E" else -lon - 0.5,
-    )
-
-
 def build(birds_zip: Path, totals_zip: Path) -> dict[str, dict]:
     known = _labels()
     totals: dict[str, list[int]] = defaultdict(lambda: [0] * 12)
@@ -99,7 +90,7 @@ def build(birds_zip: Path, totals_zip: Path) -> dict[str, dict]:
     for code in sorted(totals):
         if sum(totals[code]) < KEEP:
             continue
-        tile = tile_name(*_corner(code))
+        tile = tile_of_cell(code)
         names, at = tiles[tile]["names"], index[tile]
         kept = []
         for name, months in sorted(birds[code].items()):
