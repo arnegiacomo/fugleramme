@@ -105,17 +105,18 @@ def drawable() -> tuple[str, ...]:
     return tuple(sorted(found))
 
 
-def _cell(tile: dict, lat: float, lon: float) -> dict | None:
+def _find_cell(tile: dict, lat: float, lon: float) -> tuple[str, dict] | None:
+    """The longest cell code the tile has for a place, and its cell."""
     cells = tile.get("cells", {})
     code = cell_code(lat, lon)
     while len(code) >= 7:
         if code in cells:
-            return cells[code]
+            return code, cells[code]
         code = code[:-1]
     return None
 
 
-def _month_weights(cell: dict, names: list[str], month: int) -> Weights:
+def _month_weights(cell: dict, names: list[str], month: int) -> Weights | None:
     """Each bird with artwork against its share of the cell's checklists in a
     month (1-12), strays dropped. A thin month reads the whole year instead."""
     totals = cell["checklists"]
@@ -128,27 +129,33 @@ def _month_weights(cell: dict, names: list[str], month: int) -> Weights:
         if share >= FLOOR and names[index] in art:
             picked.append((names[index], share))
     if not picked:
-        return _anywhere()
+        return None
     return tuple(n for n, _ in picked), tuple(accumulate(s for _, s in picked))
 
 
-def _local_weights(data_dir: Path, lat: float, lon: float) -> list[Weights] | None:
-    """The weights for each month at a place. Return None when the tile is
-    missing or damaged, or has no cell for the place."""
+def _local_weights(data_dir: Path, lat: float, lon: float) -> tuple[str, list[Weights]] | None:
+    """The cell code for a place and its weights for each month. A month with no
+    bird to pick uses any bird with artwork. Return None when the tile is missing
+    or damaged, or has no cell for the place, or no month has a bird to pick."""
     path = tile_path(data_dir, lat, lon)
     # Catch everything: a damaged tile must not stop the frame. A truncated file
     # raises EOFError, broken data zlib.error, and a malformed tile KeyError,
     # IndexError or TypeError.
     try:
         tile = json.loads(gzip.decompress(path.read_bytes()))
-        cell = _cell(tile, lat, lon)
-        if cell is None:
+        found = _find_cell(tile, lat, lon)
+        if found is None:
             log.warning("No demo cell near %.3f, %.3f in %s: any bird with artwork", lat, lon, path)
             return None
-        return [_month_weights(cell, tile["names"], month) for month in range(1, 13)]
+        code, cell = found
+        months = [_month_weights(cell, tile["names"], month) for month in range(1, 13)]
     except Exception as error:
         log.warning("Cannot read the demo tile %s (%s): any bird with artwork", path, error)
         return None
+    if all(weights is None for weights in months):
+        log.warning("No bird in demo cell %s is common enough: any bird with artwork", code)
+        return None
+    return code, [_anywhere() if weights is None else weights for weights in months]
 
 
 def _anywhere() -> Weights:
@@ -168,12 +175,18 @@ class DemoSource:
         self._lock = threading.Lock()
         self._history: tuple[int, list[Detection]] = (-1, [])
         self._by_month = [_anywhere()] * 12
+        self._cell = ""
         if lat is None or lon is None:
             return
         self.base_url = self.station = f"demo:{lat:.3f},{lon:.3f}"
         local = _local_weights(data_dir, lat, lon)
         if local is not None:
-            self._by_month = local
+            self._cell, self._by_month = local
+
+    def demo_cell(self) -> str:
+        """The cell code the birds come from. "" means there is no bird list for
+        the place, so any bird with artwork is used."""
+        return self._cell
 
     def _hour(self, start: datetime) -> list[Detection]:
         """One hour's detections, from `start` (UTC, on the hour)."""

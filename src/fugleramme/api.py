@@ -538,6 +538,11 @@ class Configured:
             raise Unavailable(f"{source.base_url} serves no BirdNET-Go API")
         return source.request(path, method, headers, params)
 
+    def demo_cell(self) -> str:
+        """A demo's `DemoSource.demo_cell`, or "" for any other detector."""
+        source = self.source
+        return source.demo_cell() if isinstance(source, DemoSource) else ""
+
     def common_names(self) -> dict[str, dict[str, str]]:
         """A BirdWeather station's names, or a demo's, which `languages` reads
         instead of asking `request`."""

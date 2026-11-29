@@ -27,10 +27,12 @@
   {% if demo %}
   {# Demo is chosen at install, so there is no form to switch it here. #}
   <div class="card block">
-    {%- if demo_place %}
-    <p>This frame shows a sample of the birds recorded near {{ demo_place }}, weighted by how often GBIF checklists there report each one this month. There is no detector to set up.</p>
+    {%- if demo_cell %}
+    <p>This frame shows birds that birdwatchers have reported near {{ demo_place }}. Birds that are reported more often appear more often. Each month uses the reports from that month when there are enough, and the reports from the whole year when there are not. The data comes from GBIF. There is no detector to set up.</p>
+    {%- elif demo_place %}
+    <p>There is no bird list for {{ demo_place }} yet, so the frame shows any bird it has a picture for. There is no detector to set up.</p>
     {%- else %}
-    <p>This frame has no location, so any bird with artwork turns up. There is no detector to set up.</p>
+    <p>This frame has no location, so it shows any bird it has a picture for. There is no detector to set up.</p>
     {%- endif %}
     <p class="note">To read a BirdNET-Go or a BirdWeather station instead, run the installer again.</p>
   </div>

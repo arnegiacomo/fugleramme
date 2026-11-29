@@ -145,7 +145,22 @@ def test_the_location_is_kept_only_inside_the_globe():
 
 def test_the_check_reads_a_demo_without_reaching_anything(tmp_path, capsys):
     assert check.run_demo(DemoSource(None, None, tmp_path), tmp_path) == 0
-    assert "all good" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "note bird list" in out and "none for this place yet" in out
+    assert "all good" in out
+
+
+def test_the_source_says_which_cell_it_reads(tmp_path):
+    assert DemoSource(*FOOTHILLS, tmp_path).demo_cell() == ""  # no tile
+    _tile(tmp_path, *FOOTHILLS, {"W116N43BD": _cell(1000, [(0, 500)])})
+    assert DemoSource(*FOOTHILLS, tmp_path).demo_cell() == "W116N43BD"
+
+
+def test_a_cell_of_only_strays_is_no_bird_list(tmp_path):
+    _tile(tmp_path, *FOOTHILLS, {"W116N43": _cell(1000, [(2, 5)])})
+    source = DemoSource(*FOOTHILLS, tmp_path)
+    assert source.demo_cell() == ""
+    _any_bird_turns_up(source)
 
 
 def test_configured_builds_the_demo_from_the_settings(tmp_path):

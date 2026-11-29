@@ -4,6 +4,7 @@ and the values the script reads still line up."""
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 from urllib.parse import urljoin, urlsplit
@@ -12,7 +13,7 @@ import pytest
 from markupsafe import escape
 from PIL import features
 
-from fugleramme import fake, languages, modes
+from fugleramme import demo, fake, languages, modes
 from fugleramme.birdweather import BirdWeatherSource
 from fugleramme.config import BIRDNET_PORT, DEFAULT_DETECTOR_URL, REPO_ROOT
 from fugleramme.demo import DemoSource
@@ -825,13 +826,27 @@ def test_birdweather_with_no_station_saved_says_so_without_asking(tmp_path, monk
 def test_a_demo_says_where_its_birds_come_from_and_offers_no_detector(tmp_path, monkeypatch):
     monkeypatch.setattr(admin.hostinfo, "detector", lambda url: pytest.fail("asked a detector"))
     place = {"demo_latitude": 43.665, "demo_longitude": -116.18}
+    tile = demo.tile_path(tmp_path, 43.665, -116.18)
+    tile.parent.mkdir(parents=True)
+    cell = {"checklists": [100] * 12, "birds": [[0, [50] * 12]]}
+    body = {"names": ["Pica hudsonia"], "cells": {"W116N43": cell}}
+    tile.write_bytes(gzip.compress(json.dumps(body).encode()))
     page = _page(tmp_path, DemoSource(43.665, -116.18, tmp_path), detector_kind=DEMO, **place)
 
     assert "$" not in page
-    assert '<span class="ok">a sample of birds near 43.665, -116.180</span>' in page
+    assert '<span class="ok">birds reported near 43.665, -116.180</span>' in page
+    assert "birdwatchers have reported near 43.665, -116.180" in page
     assert 'name="detector_kind"' not in page  # chosen at install, so no form to leave it
     assert 'id="birdnet"' not in page  # nothing to link to
     assert _config(page)["speciesSearch"] is False  # no BirdNET-Go search to link birds into
+
+
+def test_a_demo_without_a_bird_list_says_so(tmp_path):
+    place = {"demo_latitude": 43.665, "demo_longitude": -116.18}
+    page = _page(tmp_path, DemoSource(43.665, -116.18, tmp_path), detector_kind=DEMO, **place)
+    assert '<span class="warn">no bird list for 43.665, -116.180 yet</span>' in page
+    assert "any bird it has a picture for" in page
+    assert "birdwatchers" not in page
 
 
 def test_a_refused_save_says_it_was_not_saved(tmp_path, source):

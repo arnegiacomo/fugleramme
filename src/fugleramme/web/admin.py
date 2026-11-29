@@ -17,7 +17,7 @@ from markupsafe import Markup
 from PIL.ImageFont import FreeTypeFont
 
 from .. import __version__, birdweather, modes, updates
-from ..api import probe
+from ..api import Configured, probe
 from ..config import (
     BIRDNET_PORT,
     DEFAULT_PANEL_SIZE,
@@ -29,6 +29,7 @@ from ..config import (
     WEB_ASPECTS,
     WEB_HEIGHTS,
 )
+from ..demo import DemoSource
 from ..languages import (
     NONE,
     SCIENTIFIC,
@@ -192,6 +193,23 @@ KINDS = {BIRDNET_GO: "BirdNET-Go", BIRDWEATHER: "BirdWeather station(s)"}
 
 def _kind_name(kind: str) -> str:
     return {**KINDS, DEMO: "Demo"}[kind].removesuffix(" station(s)")
+
+
+def _demo_cell(source: object) -> str:
+    """The cell a demo frame reads its birds from, or "" when it has no bird list."""
+    if isinstance(source, Configured | DemoSource):
+        return source.demo_cell()
+    return ""
+
+
+def _demo_row(settings: Settings, cell: str) -> tuple[str, str]:
+    """A demo's Detector row, as a tone and a text."""
+    place = _demo_place(settings)
+    if not place:
+        return "ok", "any bird with a picture"
+    if not cell:
+        return "warn", f"no bird list for {place} yet"
+    return "ok", f"birds reported near {place}"
 
 
 def _demo_place(settings: Settings) -> str:
@@ -441,13 +459,14 @@ def _stations(
 _STATION_LEADS = {"ok": "connected", "partial": "connected", "unreachable": "unreachable"}
 
 
-def _status_row(settings: Settings, reading: bool, names_failure: str) -> tuple[str, Markup]:
+def _status_row(
+    settings: Settings, reading: bool, names_failure: str, demo_cell: str = ""
+) -> tuple[str, Markup]:
     """The saved detector's state and its Detector row. BirdWeather with no
-    station saved has nothing to ask, so it says so. A demo has nothing to ask at all."""
+    station saved has nothing to ask, so it says so. A demo has nothing to ask
+    at all, so its state is always "ok"; the row says which birds it shows."""
     if settings.detector_kind == DEMO:
-        place = _demo_place(settings)
-        said = f"a sample of birds near {place}" if place else "any bird with artwork"
-        return "ok", _ROWS.state("ok", said)
+        return "ok", _ROWS.state(*_demo_row(settings, demo_cell))
     if settings.detector_kind != BIRDWEATHER:
         state, version = hostinfo.detector(settings.detector_url)
         return state, _ROWS.state(*_detector(state, version, reading, names_failure))
@@ -710,6 +729,7 @@ def detector_tab(
     without: list[tuple[str, int]],
     refused: str = "",
     stations: str = "",
+    demo_cell: str = "",
 ) -> Markup:
     """The Detector tab. `row` is `_status_row`'s, `outage` what the page says in
     place of the birds when the detector could not be read, `latest` the last
@@ -729,6 +749,7 @@ def detector_tab(
         issue_url=issue_url(without),
         chosen=chosen,
         demo_place=_demo_place(settings),
+        demo_cell=demo_cell,
         refusal=refusal(refused, stations)[1] if refused in DETECTOR_KINDS else "",
         kinds=list(KINDS.items()),
         station_rows=[_typed(page) for page in station_pages(settings.detector_station)] or [""],
@@ -790,7 +811,8 @@ def page(
         latest, rows, without = ctx.source.latest(), subjects(ctx), missing(ctx)
     except Unavailable:
         latest, rows, without = None, None, []
-    detector_state, detector_row = _status_row(settings, rows is not None, names_failure)
+    demo_cell = _demo_cell(ctx.source)
+    detector_state, detector_row = _status_row(settings, rows is not None, names_failure, demo_cell)
     outage = "" if rows is not None else _outage(detector_state)
     heard = (ctx.namer.inline(latest.scientific_name), latest.detected_at) if latest else None
     birdnet_url, birdnet_port = birdnet_link(
@@ -805,7 +827,9 @@ def page(
         outage=outage,
         display=display_tab(ctx, settings, languages, names_failure, face_notes),
         frame=frame_tab(settings, panel_size, detected),
-        detector=detector_tab(settings, detector_row, outage, heard, without, refused, stations),
+        detector=detector_tab(
+            settings, detector_row, outage, heard, without, refused, stations, demo_cell
+        ),
         security=security_tab(settings),
         system=system_tab(settings, status, panel_size, detected, names_dir),
         config={

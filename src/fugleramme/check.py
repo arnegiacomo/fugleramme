@@ -125,7 +125,10 @@ def run(url: str, username: str, password: str, cache_dir: Path, kind: str = BIR
 def run_demo(source: DemoSource, cache_dir: Path) -> int:
     """A demo has nothing to reach, only its sampled birds to read."""
     languages.use(source)
-    print(f"{source.base_url}\n")
+    cell = source.demo_cell()
+    said = f"cell {cell}" if cell else "none for this place yet, so any bird with a picture"
+    # A note, not a failure: the frame works without a bird list.
+    print(f"{source.base_url}\n\nnote {'bird list':<22} {said}")
     return _reads(source, cache_dir, 0)
 
 
