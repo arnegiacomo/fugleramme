@@ -29,6 +29,9 @@ DETECTOR_URL=""
 DEMO=0
 DEMO_LATITUDE=""
 DEMO_LONGITUDE=""
+# The detector_kind of the answer: birdnet-go, birdweather or demo. Only
+# write_demo_settings reads it, and only this run sets it.
+DETECTOR_KIND=birdnet-go
 
 have() { command -v "$1" >/dev/null 2>&1; }
 
@@ -152,7 +155,7 @@ choose_detector() {
     # shellcheck source=/dev/null
     source "$REPO_DIR/frame.env"
   fi
-  local default=1 choice="" birdweather=0
+  local default=1 choice=""
   [[ $DETECTOR_MODE == external ]] && default=3
   [[ $DEMO == 1 ]] && default=5
   if unattended; then
@@ -168,16 +171,16 @@ choose_detector() {
 EOF
     read -rp "   choice [$default] " choice </dev/tty || choice=$default
   fi
-  DEMO=0
+  DEMO=0 DETECTOR_KIND=birdnet-go
   case "${choice:-$default}" in
     2) DETECTOR_MODE=external
        DETECTOR_URL="$(ask "its address" "${DETECTOR_URL:-http://127.0.0.1:8080}")" ;;
     3) DETECTOR_MODE=external
        DETECTOR_URL="$(ask "its address" "${DETECTOR_URL:-http://birdnet.local:8080}")" ;;
     # The frame still wants an address; it is kept for a switch back to BirdNET-Go.
-    4) DETECTOR_MODE=external birdweather=1
+    4) DETECTOR_MODE=external DETECTOR_KIND=birdweather
        DETECTOR_URL="${DETECTOR_URL:-http://birdnet.local:8080}" ;;
-    5) DETECTOR_MODE=external DEMO=1
+    5) DETECTOR_MODE=external DEMO=1 DETECTOR_KIND=demo
        DETECTOR_URL="${DETECTOR_URL:-http://birdnet.local:8080}"
        ask_location ;;
     *) DETECTOR_MODE=bundled ;;
@@ -191,7 +194,7 @@ EOF
     DETECTOR_URL="${DETECTOR_URL%/}"
     if [[ $DEMO == 1 ]]; then
       :  # nothing to reach
-    elif [[ $birdweather == 1 ]]; then
+    elif [[ $DETECTOR_KIND == birdweather ]]; then
       echo "   pick the station on http://<this pi>:$FRAME_PORT/admin, Detector tab"
     else
       probe_detector "$DETECTOR_URL"
@@ -242,17 +245,23 @@ EOF
 }
 
 # Demo is chosen here only, so settings.json is written here: it wins over every
-# seed. Leaving demo puts the frame back on BirdNET-Go, its type before; any other
-# saved settings are left alone.
+# seed. Leaving demo sets the detector chosen in this run. Other saved settings
+# are kept.
 write_demo_settings() {
   local file="$REPO_DIR/detector/data/settings.json"
+  # Only a demo, or a frame that leaves one, has anything to write. This keeps a
+  # normal re-run from touching settings.json at all.
+  if [[ $DEMO != 1 ]] && ! grep -qs '"detector_kind": *"demo"' "$file"; then
+    return 0
+  fi
   mkdir -p "$(dirname "$file")"
-  python3 - "$file" "$DEMO" "$DEMO_LATITUDE" "$DEMO_LONGITUDE" <<'PY'
-import json, sys
+  python3 - "$file" "$DETECTOR_KIND" "$DEMO_LATITUDE" "$DEMO_LONGITUDE" <<'PY'
+import json
+import os
+import sys
 from pathlib import Path
 
-path, demo, lat, lon = Path(sys.argv[1]), sys.argv[2] == "1", sys.argv[3], sys.argv[4]
-saved = json.loads(path.read_text()) if path.exists() else {}
+path, kind, lat, lon = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
 
 
 def degrees(text):
@@ -262,13 +271,29 @@ def degrees(text):
         return None
 
 
-if demo:
+def saved_settings():
+    """The saved settings, or {} when the file is missing or is not a JSON object."""
+    try:
+        saved = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+    return saved if isinstance(saved, dict) else {}
+
+
+saved = saved_settings()
+if kind == "demo":
     saved.update(detector_kind="demo", demo_latitude=degrees(lat), demo_longitude=degrees(lon))
 elif saved.get("detector_kind") == "demo":
-    saved["detector_kind"] = "birdnet-go"
+    saved["detector_kind"] = kind
 else:
     sys.exit(0)
-path.write_text(json.dumps(saved, indent=2) + "\n")
+# Write a temp file and replace, like SettingsStore._write, so a failed write
+# never leaves half a file. 0600: the file can hold passwords.
+tmp = path.with_name(path.name + ".tmp")
+fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+with os.fdopen(fd, "w") as handle:
+    handle.write(json.dumps(saved, indent=2) + "\n")
+os.replace(tmp, path)
 PY
 }
 
