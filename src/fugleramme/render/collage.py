@@ -827,7 +827,7 @@ def _rank(ranking: str):
     return lambda pair: (pair[1], pair[0])  # both rarest, and last heard
 
 
-def _by_species(counts: Iterable[tuple[str, int]]) -> dict[str, int]:
+def by_species(counts: Iterable[tuple[str, int]]) -> dict[str, int]:
     """Counts under one name per bird. `api` already folds a reclassified
     species' two summary rows together; this is what stops anything else that
     hands the page both spellings from drawing the bird twice."""
@@ -861,13 +861,13 @@ def selected_species(
     """
     if keys is None:
         keys = drawable_keys(images_dir, style)
-    heard = _by_species(source.species_since(hours))
+    heard = by_species(source.species_since(hours))
     counted = [(name, n) for name, n in heard.items() if normalize(name) in keys]
     if limit == NO_LIMIT:
         return sorted(name for name, _n in counted)  # nothing to rank: they all fit
     if ranking == RANK_RAREST_EVER:
         # A resident heard twice today is not a rarity; a first-timer is.
-        ever = _by_species(source.species_since(0))  # 0 hours: the whole record
+        ever = by_species(source.species_since(0))  # 0 hours: the whole record
         counted = [(name, ever.get(name, n)) for name, n in counted]
     if ranking == RANK_LAST_HEARD:
         place = {name: i for i, name in enumerate(source.last_heard(hours))}

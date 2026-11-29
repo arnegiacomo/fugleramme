@@ -125,6 +125,19 @@ def test_the_latest_bird_holds_the_page_while_the_same_bird_calls(tmp_path, imag
     assert modes.state_key(_ctx(detections, images, tmp_path, "latest")) == before
 
 
+def test_the_run_holding_the_page_is_counted_past_a_bird_with_no_artwork(tmp_path, images, source):
+    detections = source(
+        rows=[_row(4, BLACKBIRD, 1), _row(3, ROBIN, 2), _row(2, BLACKBIRD, 3), _row(1, TIT, 4)]
+    )
+    held = modes.holding(_ctx(detections, images, tmp_path, "latest"))
+    assert held is not None and (held[0], held[2]) == (BLACKBIRD, 2)
+
+
+def test_the_newest_arrival_knows_its_place_in_the_life_list(tmp_path, images, source):
+    detections = source(rows=[_row(3, ROBIN, 1), _row(2, TIT, 100), _row(1, BLACKBIRD, 200)])
+    assert modes.arrival_place(_ctx(detections, images, tmp_path, "arrival")) == 2
+
+
 def test_the_latest_bird_changes_the_page_when_the_species_changes(tmp_path, images, detector):
     rows = [_row(1, BLACKBIRD, 2)]
     url, _httpd = detector(rows=rows)

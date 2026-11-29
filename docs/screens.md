@@ -19,6 +19,8 @@ The ways to show them, easiest first.
 
 Open `http://<host>.local:8080/` (or whichever address you have Fugleramme running on) on a phone, tablet or laptop on the same network.
 
+Tap the page or move the mouse and two icons appear. The info icon in the top left lists the birds on the page, how often each was heard and where the artwork came from. The gear in the top right opens the settings.
+
 On a tablet, add the page to the home screen and it opens like an app, with its own icon and no address bar:
 
 - **iPad**: in Safari, tap Share, then **Add to Home Screen**.
