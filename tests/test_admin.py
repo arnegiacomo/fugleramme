@@ -841,6 +841,19 @@ def test_a_demo_says_where_its_birds_come_from_and_offers_no_detector(tmp_path, 
     assert _config(page)["speciesSearch"] is False  # no BirdNET-Go search to link birds into
 
 
+def test_a_post_cannot_turn_a_frame_into_a_demo_or_move_one():
+    posted = {"detector_kind": [DEMO], "demo_latitude": ["1.5"], "demo_longitude": ["2.5"]}
+    assert admin.form_changes(posted) == {}
+    demo_frame = Settings(detector_kind=DEMO, demo_latitude=43.665, demo_longitude=-116.18)
+    assert merged(demo_frame, **admin.form_changes(posted)) == demo_frame
+
+
+def test_a_refusal_for_demo_is_not_a_type_to_show(tmp_path, source):
+    page = _page(tmp_path, source(), refused=DEMO)
+    assert "Not saved." not in page
+    assert f'value="{BIRDNET_GO}" checked' in page
+
+
 def test_a_demo_without_a_bird_list_says_so(tmp_path):
     place = {"demo_latitude": 43.665, "demo_longitude": -116.18}
     page = _page(tmp_path, DemoSource(43.665, -116.18, tmp_path), detector_kind=DEMO, **place)

@@ -65,7 +65,6 @@ from ..source import (
     BIRDWEATHER,
     BIRDWEATHER_SITE,
     DEMO,
-    DETECTOR_KINDS,
     MOST_STATIONS,
     NEEDS_PASSWORD,
     Unavailable,
@@ -179,6 +178,11 @@ def form_changes(form: dict[str, list[str]]) -> dict:
     if changes.pop("limit_mode", None) == "all":
         changes["species_limit"] = NO_LIMIT  # the box is disabled, so it posts nothing
     changes.pop("session_secret", None)  # the cookie key is minted, never posted
+    # Demo is chosen at install only, so a post can never switch to it or move it.
+    if changes.get("detector_kind") == DEMO:
+        del changes["detector_kind"]
+    changes.pop("demo_latitude", None)
+    changes.pop("demo_longitude", None)
     for field in ("detector_password", "admin_password"):
         # Typing on the end of the placeholder would save the bullets, a lockout.
         if str(changes.get(field, "")).startswith(PASSWORD_SET):
@@ -736,7 +740,7 @@ def detector_tab(
     bird heard and when, and `without` `missing`'s. `refused` is the type a save
     was just refused for and `stations` what it held: the form comes back on that
     type, with the note under its address."""
-    chosen = refused if refused in DETECTOR_KINDS else settings.detector_kind
+    chosen = refused if refused in KINDS else settings.detector_kind
     return _render(
         "detector.html",
         settings=settings,
@@ -750,7 +754,7 @@ def detector_tab(
         chosen=chosen,
         demo_place=_demo_place(settings),
         demo_cell=demo_cell,
-        refusal=refusal(refused, stations)[1] if refused in DETECTOR_KINDS else "",
+        refusal=refusal(refused, stations)[1] if refused in KINDS else "",
         kinds=list(KINDS.items()),
         station_rows=[_typed(page) for page in station_pages(settings.detector_station)] or [""],
     )
