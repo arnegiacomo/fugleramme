@@ -8423,6 +8423,18 @@
    1200
   ]
  },
+ "birds/haliastur-sphenurus.webp": {
+  "box": [
+   0.16,
+   0.21,
+   0.79,
+   0.88
+  ],
+  "cut": [
+   800,
+   1200
+  ]
+ },
  "birds/helmitheros-vermivorum.webp": {
   "box": [
    0.01,
@@ -10364,6 +10376,18 @@
   ],
   "cut": [
    666,
+   1200
+  ]
+ },
+ "birds/manorina-flavigula.webp": {
+  "box": [
+   0.12,
+   0.35,
+   0.9,
+   0.59
+  ],
+  "cut": [
+   952,
    1200
   ]
  },
@@ -12971,6 +12995,18 @@
    1200
   ]
  },
+ "birds/phylidonyris-novaehollandiae.webp": {
+  "box": [
+   0.2,
+   0.26,
+   0.59,
+   0.55
+  ],
+  "cut": [
+   837,
+   1200
+  ]
+ },
  "birds/phylloscopus-bonelli.webp": {
   "box": [
    0.019655532536544198,
@@ -14303,6 +14339,18 @@
    1200
   ]
  },
+ "birds/psephotus-haematonotus.webp": {
+  "box": [
+   0.12,
+   0.41,
+   0.88,
+   0.64
+  ],
+  "cut": [
+   812,
+   1200
+  ]
+ },
  "birds/psiloscops-flammeolus.webp": {
   "box": [
    0.0289,
@@ -14396,6 +14444,18 @@
   ],
   "cut": [
    900,
+   1200
+  ]
+ },
+ "birds/ptilotula-penicillata.webp": {
+  "box": [
+   0.3,
+   0.36,
+   0.78,
+   0.52
+  ],
+  "cut": [
+   885,
    1200
   ]
  },
