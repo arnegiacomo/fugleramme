@@ -2699,6 +2699,10 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/roscoes-yellow-throat"
   },
+  "birds/gerygone-fusca.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14778"
+  },
   "birds/gerygone-mouki-2.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14782"
@@ -3475,6 +3479,10 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14644"
   },
+  "birds/malurus-splendens.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14656"
+  },
   "birds/manorina-melanocephala.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48703119"
@@ -4147,6 +4155,10 @@
     "source": "barbiers",
     "url": "https://commons.wikimedia.org/wiki/File:Blauwe_pauw,_RP-T-1905-249.jpg"
   },
+  "birds/pelecanus-conspicillatus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/IT-F10098-TO01379364_Images/page/n305/mode/1up"
+  },
   "birds/pelecanus-crispus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14564052228).jpg"
@@ -4210,6 +4222,10 @@
   "birds/pernis-apivorus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIHoney_Buzzard.jpg"
+  },
+  "birds/petrochelidon-nigricans.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15118"
   },
   "birds/petrochelidon-pyrrhonota-2.webp": {
     "source": "fuertes",
