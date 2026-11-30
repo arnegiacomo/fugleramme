@@ -299,6 +299,10 @@
     "source": "audubon",
     "url": "https://archive.org/details/birdsofamericafr06audu/page/n322/mode/1up"
   },
+  "birds/anas-superciliosa.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13128"
+  },
   "birds/anas-zonorhyncha.webp": {
     "source": "siebold",
     "url": "https://archive.org/details/faunajaponicasi4sieb/page/n362/mode/1up"
@@ -730,6 +734,10 @@
   "birds/baeolophus-inornatus.webp": {
     "source": "fuertes",
     "url": "https://archive.org/details/birdlore17nati/page/n375/mode/1up"
+  },
+  "birds/barnardius-zonarius.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13820"
   },
   "birds/bartramia-longicauda.webp": {
     "source": "gould",
@@ -1406,6 +1414,10 @@
   "birds/chroicocephalus-genei.webp": {
     "source": "bonaparte",
     "url": "https://archive.org/details/Iconografiadellt1c1Bona/page/n367"
+  },
+  "birds/chroicocephalus-novaehollandiae.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13084"
   },
   "birds/chroicocephalus-philadelphia-2.webp": {
     "source": "lilford",
@@ -2646,6 +2658,10 @@
   "birds/gavia-stellata.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVRed-throated_Diver.jpg"
+  },
+  "birds/gavicalis-virescens.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14198"
   },
   "birds/gelochelidon-nilotica.webp": {
     "source": "gould",

@@ -899,6 +899,18 @@
    639
   ]
  },
+ "birds/anas-superciliosa.webp": {
+  "box": [
+   0.12760416666666666,
+   0.02900218499635834,
+   0.790625,
+   0.8779898033503277
+  ],
+  "cut": [
+   1200,
+   686
+  ]
+ },
  "birds/anas-zonorhyncha.webp": {
   "box": [
    0.015,
@@ -2193,6 +2205,18 @@
   "cut": [
    1200,
    1083
+  ]
+ },
+ "birds/barnardius-zonarius.webp": {
+  "box": [
+   0.06377659896022247,
+   0.17795883361921097,
+   0.7873711159472858,
+   0.8674957118353345
+  ],
+  "cut": [
+   946,
+   1200
   ]
  },
  "birds/bartramia-longicauda.webp": {
@@ -4221,6 +4245,18 @@
   "cut": [
    1200,
    726
+  ]
+ },
+ "birds/chroicocephalus-novaehollandiae.webp": {
+  "box": [
+   0.1,
+   0.035,
+   0.64,
+   0.82
+  ],
+  "cut": [
+   1200,
+   646
   ]
  },
  "birds/chroicocephalus-philadelphia-2.webp": {
@@ -7941,6 +7977,18 @@
   "cut": [
    1200,
    867
+  ]
+ },
+ "birds/gavicalis-virescens.webp": {
+  "box": [
+   0.305,
+   0.287,
+   0.865,
+   0.405
+  ],
+  "cut": [
+   746,
+   1200
   ]
  },
  "birds/gelochelidon-nilotica.webp": {
