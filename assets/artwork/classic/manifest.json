@@ -1,4 +1,8 @@
 {
+  "birds/acanthagenys-rufogularis.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n223/mode/1up"
+  },
   "birds/acanthis-cabaret.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIILesser_Redpole.jpg"
@@ -5298,6 +5302,10 @@
   "birds/sitta-pygmaea.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:415_I._Brown_Creeper_-_2._Californian_Nuthatch.jpg"
+  },
+  "birds/smicrornis-brevirostris.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav2Goul/page/n419/mode/1up"
   },
   "birds/somateria-mollissima-2.webp": {
     "source": "vonwright",
