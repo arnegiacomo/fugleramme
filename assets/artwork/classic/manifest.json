@@ -1,4 +1,8 @@
 {
+  "birds/acanthagenys-rufogularis.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n223/mode/1up"
+  },
   "birds/acanthis-cabaret.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIILesser_Redpole.jpg"
@@ -4355,6 +4359,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRedstart.jpg"
   },
+  "birds/phylidonyris-novaehollandiae-2.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n107/mode/1up"
+  },
   "birds/phylloscopus-bonelli.webp": {
     "source": "bree",
     "url": "https://commons.wikimedia.org/wiki/File:A_history_of_the_birds_of_Europe,_not_observed_in_the_British_Isles_(1859)_(14750829562).jpg"
@@ -5317,7 +5325,7 @@
   },
   "birds/smicrornis-brevirostris.webp": {
     "source": "gould",
-    "url": "https://digital.lib.ku.edu/ku-gould/14762"
+    "url": "https://archive.org/details/birdsAustraliav2Goul/page/n419/mode/1up"
   },
   "birds/somateria-mollissima-2.webp": {
     "source": "vonwright",
