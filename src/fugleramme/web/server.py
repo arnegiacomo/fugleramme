@@ -556,6 +556,14 @@ def make_handler(
             token = modes.token(key)
             self._send(200, json.dumps({"token": token}).encode(), JSON)
 
+        def _info(self):
+            # Open like the page it describes. The setup screen has no birds to list.
+            if self._setup_shown() is not None:
+                self._send(200, b"", HTML)
+                return
+            settings = store.get()
+            self._send(200, admin.info(self._context(settings), settings).encode(), HTML)
+
         def _species(self):
             ctx = self._context(self._edited())
             rows = admin.subjects(ctx)
@@ -619,6 +627,7 @@ def make_handler(
             "/frame.png": _frame_png,
             "/preview.png": _preview_png,
             "/state": _state,
+            "/info": _info,
             "/paper.png": _paper,
             "/title.ttf": _title,
             "/species": _species,

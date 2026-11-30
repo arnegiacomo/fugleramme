@@ -24,6 +24,7 @@ from ..config import (
     DOCS_URL,
     NEW_ISSUE_URL,
     PANEL_SIZES,
+    REPO_HTTPS_URL,
     SAME_AS_INKY,
     WEB_ASPECTS,
     WEB_HEIGHTS,
@@ -42,16 +43,18 @@ from ..languages import (
 )
 from ..modes import MODES
 from ..names import available_styles, image_for, normalize, origin_of, source_of
-from ..render.collage import KEY_LIMIT, NO_LIMIT, RANKINGS
+from ..render.collage import KEY_LIMIT, NO_LIMIT, RANKINGS, by_species
 from ..render.fonts import FONTS, LABEL_SIZES, face, load, needs_shaping
 from ..render.packing import LAYOUTS
 from ..settings import (
+    ALL_TIME,
     DEFAULT_LIMIT,
     LIMIT_CEILING,
     LOOKBACK_OPTIONS,
     MARGIN_CEILING,
     REFRESH_OPTIONS,
     ROTATIONS,
+    TODAY,
     Settings,
     lookback_order,
     merged,
@@ -242,6 +245,79 @@ def subjects(ctx: modes.Context) -> list[tuple[str, str | None, str]]:
         # Unlisted (a hand-filled style keeps no manifest): name the style itself.
         rows.append((name, source_of(pick) or ctx.style, origin_of(pick)))
     return rows
+
+
+# What a shipped style is offered under, as the head of its ATTRIBUTION.md says.
+TERMS = {"classic": "CC BY-SA 4.0"}
+
+
+def _window(hours: float) -> str:
+    """The collage's window as a heading ends: "in the last 24 hours"."""
+    if hours == TODAY:
+        return "today"
+    if hours == ALL_TIME:
+        return "so far"
+    return f"in the {dict(LOOKBACK_OPTIONS).get(hours, f'last {hours:g} hours').lower()}"
+
+
+def _ordinal(n: int) -> str:
+    suffix = "th" if 10 < n % 100 < 14 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+def _latest_number(ctx: modes.Context) -> str:
+    held = modes.holding(ctx)
+    if held is None:
+        return ""
+    _name, since, calls = held
+    return f"Heard {'once' if calls == 1 else f'{calls} times'} since {ctx.namer.moment(since)}"
+
+
+def _arrival_number(ctx: modes.Context) -> str:
+    place = modes.arrival_place(ctx)
+    return f"The {_ordinal(place)} species heard here" if place else ""
+
+
+# A single-bird mode in two lines: what it shows, and one number about the bird.
+ABOUT = {
+    "latest": ("The bird heard most recently", _latest_number),
+    "arrival": ("The newest bird at this station", _arrival_number),
+}
+
+
+def info(ctx: modes.Context, settings: Settings) -> str:
+    """The kiosk's info panel: the birds on the page with the artwork each wears,
+    and how the page chose them. It is open to anyone the page is, so it says
+    nothing of the detector."""
+    drawn = [(name, source, url) for name, source, url in subjects(ctx) if source is not None]
+    terms = None
+    if ctx.style in TERMS:
+        terms = (
+            f"{_display_name(ctx.style)} artwork, {TERMS[ctx.style]}",
+            f"{REPO_HTTPS_URL.removesuffix('.git')}/blob/main/assets/artwork/{ctx.style}/ATTRIBUTION.md",
+        )
+    if not modes.mode_of(ctx.mode).windowed:
+        what, number = ABOUT[ctx.mode]
+        if not drawn:
+            return str(_ROWS.info(what, "", [], [], None, terms))
+        name, source, url = drawn[0]
+        label = ctx.namer.parts(name)[0]
+        credit = (_display_name(source), url)
+        return str(_ROWS.info(label, "", [what, number(ctx)], [], credit, terms))
+    heard = by_species(ctx.source.species_since(ctx.lookback_hours))
+    rows = sorted(
+        (
+            (ctx.namer.parts(name)[0], _display_name(source), url, heard.get(name, 0))
+            for name, source, url in drawn
+        ),
+        key=lambda row: (-row[3], row[0]),
+    )
+    count = f"{len(rows)} bird{'' if len(rows) == 1 else 's'}" if rows else "No birds"
+    heading = f"{count} heard {_window(settings.lookback_hours)}"
+    # Only a limit that is reached says anything about the page.
+    full = ctx.species_limit != NO_LIMIT and len(rows) >= ctx.species_limit
+    ranked = RANKINGS[ctx.ranking].lower() if full else ""
+    return str(_ROWS.info(heading, ranked, [], rows, None, terms))
 
 
 def missing(ctx: modes.Context) -> list[tuple[str, int]]:

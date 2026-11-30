@@ -61,6 +61,7 @@ class Context:
     resolution: tuple[int, int]
     show_names: bool
     name_key: bool  # only while names are on
+    name_key_first: bool  # only while name_key is on
     lookback_hours: float
     font_key: str
     label_size: str
@@ -106,6 +107,7 @@ def context(
         resolution=resolution,
         show_names=settings.show_names,
         name_key=keyed,
+        name_key_first=keyed and settings.name_key_first,
         lookback_hours=settings.window_hours(),
         font_key=settings.label_font,
         label_size=settings.label_size,
@@ -251,16 +253,18 @@ def _collage(ctx: Context) -> Image.Image:
         ctx.name_key,
         spotlit,
         ctx.glass,
+        ctx.name_key_first,
     )
 
 
-def _holder(ctx: Context) -> tuple[str, datetime] | None:
-    """The species holding the page, and when it took it - the oldest detection
-    of its unbroken run. A species with no artwork cannot hold the page, so it
-    does not break someone else's run either."""
+def holding(ctx: Context) -> tuple[str, datetime, int] | None:
+    """The species holding the page, when it took it - the oldest detection of
+    its unbroken run - and how many detections that run is. A species with no
+    artwork cannot hold the page, so it does not break someone else's run either."""
     keys = ctx.drawable()
     name: str | None = None
     since: datetime | None = None
+    calls = 0
     for detection in ctx.source.recent(_RECENT_SCAN):  # newest first
         if normalize(detection.scientific_name) not in keys:
             continue
@@ -269,7 +273,13 @@ def _holder(ctx: Context) -> tuple[str, datetime] | None:
         elif detection.scientific_name != name:
             break
         since = detection.detected_at
-    return (name, since) if name and since else None
+        calls += 1
+    return (name, since, calls) if name and since else None
+
+
+def _holder(ctx: Context) -> tuple[str, datetime] | None:
+    held = holding(ctx)
+    return held[:2] if held else None
 
 
 def _latest_key(ctx: Context) -> tuple:
@@ -294,6 +304,14 @@ def _arrival(ctx: Context) -> Species | None:
     return next(
         (s for s in reversed(ctx.source.life_list()) if normalize(s.scientific_name) in keys), None
     )
+
+
+def arrival_place(ctx: Context) -> int | None:
+    """Where the newest arrival stands in the station's life list, counted from 1."""
+    species = _arrival(ctx)
+    if species is None:
+        return None
+    return [s.scientific_name for s in ctx.source.life_list()].index(species.scientific_name) + 1
 
 
 def _arrival_key(ctx: Context) -> tuple:
@@ -363,7 +381,7 @@ def state_key(ctx: Context) -> tuple:
         ctx.font_key,
         ctx.label_size,
         ctx.layout if mode.windowed else None,
-        ctx.name_key if mode.windowed else None,
+        (ctx.name_key, ctx.name_key_first) if mode.windowed else None,
         # The plate clamps to its own margin, so a nudge under it must not repaint.
         ctx.margin if mode.windowed else effective_margin(ctx.margin),
         ctx.namer.key,

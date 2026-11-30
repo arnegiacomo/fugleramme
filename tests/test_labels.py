@@ -443,9 +443,9 @@ def test_the_key_leaves_most_of_the_page_to_the_birds(box):
     texts = [[f"Genus species{n}"] for n in range(collage.KEY_LIMIT)]
     key, (_, _, x1, y1) = collage._fit_key(texts, fonts.DEFAULT_FONT, 60, box)
     kx0, ky0, kx1, ky1 = key.area
-    taken, room = (ky1 - ky0, box[3]) if key.below else (kx1 - kx0, box[2])
+    taken, room = (ky1 - ky0, box[3]) if key.stacked else (kx1 - kx0, box[2])
     assert taken <= room * collage._KEY_SHARE
-    assert (y1 < ky0) if key.below else (x1 < kx0)  # birds and key never share paper
+    assert (y1 < ky0) if key.stacked else (x1 < kx0)  # birds and key never share paper
 
 
 def test_a_second_language_stacks_rather_than_widening_the_key():
@@ -613,6 +613,33 @@ def test_the_title_cut_sets_the_title():
     """A new title needs tools/vendor_fonts.py run again, or a browser sets the
     letters the cut lacks in another face."""
     assert fonts._covers(str(fonts.FONTS_DIR / fonts.TITLE_CUT), portal.TITLE)
+
+
+@pytest.mark.parametrize("size", [(700, 500), (500, 700)])
+@pytest.mark.parametrize("first", [False, True])
+def test_the_key_sits_on_the_side_it_is_given(crowded, size, first):
+    margin = Edges.even(0.1)
+    page = render_collage(
+        crowded(4),
+        size,
+        show_names=True,
+        textured=False,
+        margin=margin,
+        name_key=True,
+        name_key_first=first,
+    )
+    x0, y0, x1, y1 = margin.window(page.size)
+    arr = np.asarray(page)
+    band = arr.copy()
+    band[y0:y1, x0:x1] = PANEL_PAPER
+    assert (band == PANEL_PAPER).all()
+
+    ink = (arr != PANEL_PAPER).any(axis=2)
+    ys, xs = ink.nonzero()
+    if size[0] > size[1]:
+        assert (xs.min() == x0) if first else (xs.max() == x1 - 1)
+    else:
+        assert (ys.min() == y0) if first else (ys.max() == y1 - 1)
 
 
 @pytest.mark.parametrize("name", ["Erithacus rubecula", SCRIPTS["zh"]])

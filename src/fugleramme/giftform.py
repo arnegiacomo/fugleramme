@@ -533,6 +533,7 @@ def _page(frame: Frame, shown: gift.Splash, textured: bool) -> Image.Image:
         textured=textured,
         layout=settings.layout,
         name_key=settings.name_key,
+        name_key_first=settings.name_key_first,
     )
 
 

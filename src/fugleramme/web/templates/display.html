@@ -37,9 +37,12 @@
   {% if names_failure %}
   <p class="note bad">{{ fix("No languages: " ~ names_failure) }}</p>
   {% endif %}
-  <div class="sub" id="name-key">
-    {% call checkbox("name_key", settings.name_key, declared=true) %}Numbered key {{ hint("Number the birds and list their names beside or below them, like a poster. Shows at most %d birds, and the list's text shrinks to fit when there are many." % KEY_LIMIT) }}{% endcall %}
-  </div>
+  {# The side is a bool in the settings: the empty value reads as off.
+     settings.js names the two for a portrait page. #}
+  <div class="sub" id="name-key"><div class="src">
+    {% call checkbox("name_key", settings.name_key, declared=true) %}Numbered key {{ hint("Number the birds and list their names in a key, like a poster. Shows at most %d birds, and the list's text shrinks to fit when there are many." % KEY_LIMIT) }}{% endcall %}
+    <select name="name_key_first" aria-label="Where the key goes">{{ options([("", "Right"), ("on", "Left")], "on" if settings.name_key_first else "") }}</select>
+  </div></div>
   <label class="sub"><small>Language</small>
     <select name="primary_language">{{ options(languages, settings.primary_language) }}</select></label>
   <label class="sub"><small>Second language (optional)</small>

@@ -14,7 +14,7 @@ from PIL import features
 
 from fugleramme import fake, languages, modes
 from fugleramme.birdweather import BirdWeatherSource
-from fugleramme.config import BIRDNET_PORT, DEFAULT_DETECTOR_URL
+from fugleramme.config import BIRDNET_PORT, DEFAULT_DETECTOR_URL, REPO_ROOT
 from fugleramme.languages import namer
 from fugleramme.settings import MARGIN_CEILING, Settings, SettingsStore, merged
 from fugleramme.source import BIRDNET_GO, BIRDWEATHER, NEEDS_PASSWORD
@@ -127,6 +127,20 @@ def test_a_species_with_no_artwork_is_marked_rather_than_dropped(tmp_path):
     assert html.count("<li") == 2
     assert 'class="noart"' in html and "Corvus cornix" in html
     assert admin.species_html([], name_of) == '<li class="empty">none yet</li>'
+
+
+def test_every_single_bird_mode_has_its_lines_for_the_info_panel():
+    assert set(admin.ABOUT) == {key for key, mode in modes.MODES.items() if not mode.windowed}
+
+
+def test_the_info_panel_states_the_terms_each_shipped_style_gives_itself():
+    credited = {
+        path.parent.name: path.read_text()
+        for path in (REPO_ROOT / "assets" / "artwork").glob("*/ATTRIBUTION.md")
+    }
+    assert set(admin.TERMS) == set(credited)
+    for style, terms in admin.TERMS.items():
+        assert f"**{terms}**" in credited[style]
 
 
 def test_a_bird_without_art_is_a_line_the_issue_form_takes():

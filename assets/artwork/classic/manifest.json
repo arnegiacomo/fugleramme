@@ -1,4 +1,8 @@
 {
+  "birds/acanthagenys-rufogularis.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n223/mode/1up"
+  },
   "birds/acanthis-cabaret.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIILesser_Redpole.jpg"
@@ -298,6 +302,10 @@
   "birds/anas-rubripes.webp": {
     "source": "audubon",
     "url": "https://archive.org/details/birdsofamericafr06audu/page/n322/mode/1up"
+  },
+  "birds/anas-superciliosa.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13128"
   },
   "birds/anas-zonorhyncha.webp": {
     "source": "siebold",
@@ -730,6 +738,10 @@
   "birds/baeolophus-inornatus.webp": {
     "source": "fuertes",
     "url": "https://archive.org/details/birdlore17nati/page/n375/mode/1up"
+  },
+  "birds/barnardius-zonarius.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13820"
   },
   "birds/bartramia-longicauda.webp": {
     "source": "gould",
@@ -1406,6 +1418,10 @@
   "birds/chroicocephalus-genei.webp": {
     "source": "bonaparte",
     "url": "https://archive.org/details/Iconografiadellt1c1Bona/page/n367"
+  },
+  "birds/chroicocephalus-novaehollandiae.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13084"
   },
   "birds/chroicocephalus-philadelphia-2.webp": {
     "source": "lilford",
@@ -2647,6 +2663,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVRed-throated_Diver.jpg"
   },
+  "birds/gavicalis-virescens.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14198"
+  },
   "birds/gelochelidon-nilotica.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeV_Gull-billed_Tern.jpg"
@@ -2678,6 +2698,10 @@
   "birds/geothlypis-trichas.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/roscoes-yellow-throat"
+  },
+  "birds/gerygone-fusca.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14778"
   },
   "birds/gerygone-mouki-2.webp": {
     "source": "gould",
@@ -3459,6 +3483,10 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14644"
   },
+  "birds/malurus-splendens.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14656"
+  },
   "birds/manorina-flavigula.webp": {
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav4Goul/page/n327/mode/1up"
@@ -4135,6 +4163,10 @@
     "source": "barbiers",
     "url": "https://commons.wikimedia.org/wiki/File:Blauwe_pauw,_RP-T-1905-249.jpg"
   },
+  "birds/pelecanus-conspicillatus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/IT-F10098-TO01379364_Images/page/n305/mode/1up"
+  },
   "birds/pelecanus-crispus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14564052228).jpg"
@@ -4198,6 +4230,10 @@
   "birds/pernis-apivorus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIHoney_Buzzard.jpg"
+  },
+  "birds/petrochelidon-nigricans.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15118"
   },
   "birds/petrochelidon-pyrrhonota-2.webp": {
     "source": "fuertes",
@@ -4330,6 +4366,10 @@
   "birds/phoenicurus-phoenicurus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRedstart.jpg"
+  },
+  "birds/phylidonyris-novaehollandiae-2.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n107/mode/1up"
   },
   "birds/phylidonyris-novaehollandiae.webp": {
     "source": "gould",
@@ -5302,6 +5342,10 @@
   "birds/sitta-pygmaea.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:415_I._Brown_Creeper_-_2._Californian_Nuthatch.jpg"
+  },
+  "birds/smicrornis-brevirostris.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav2Goul/page/n419/mode/1up"
   },
   "birds/somateria-mollissima-2.webp": {
     "source": "vonwright",

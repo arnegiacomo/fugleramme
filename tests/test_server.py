@@ -15,7 +15,7 @@ import time
 import urllib.parse
 import urllib.request
 from dataclasses import replace
-from datetime import datetime
+from datetime import datetime, timedelta
 from http.server import ThreadingHTTPServer
 from types import SimpleNamespace
 from urllib.parse import urljoin
@@ -570,6 +570,7 @@ def test_every_route_is_either_the_kiosk_or_behind_the_password(tmp_path, source
         "/frame.e6",
         "/frame.png",
         "/state",
+        "/info",
         "/paper.png",
         "/title.ttf",
         "/health",
@@ -596,6 +597,7 @@ def test_a_password_leaves_the_kiosk_open(locked):
         "/plain",
         "/collage.png",
         "/state",
+        "/info",
         "/paper.png",
         "/admin.css",
         "/health",
@@ -604,6 +606,51 @@ def test_a_password_leaves_the_kiosk_open(locked):
         "/favicon.png",
     ):
         assert _fetch(locked + route)[0] == 200
+
+
+def _heard(*names: str) -> list[fake.Detection]:
+    """One detection a minute ago per name, newest first."""
+    now = datetime.now().astimezone()
+    return [
+        fake.Detection(len(names) - i, now - timedelta(minutes=i + 1), name, 0.9, False)
+        for i, name in enumerate(names)
+    ]
+
+
+def test_the_info_panel_lists_the_birds_on_the_page_most_heard_first(tmp_path, source):
+    """Only what the page draws: the crow has no plate here, so it has no row."""
+    rows = _heard("Parus major", "Turdus merula", "Corvus cornix", "Turdus merula")
+    for base in _serve(tmp_path, source(rows=rows)):
+        html = _fetch(base + "/info")[2].decode()
+        assert "<h2>2 birds heard in the last 24 hours</h2>" in html
+        assert re.findall(r"<tr><td>(.+?)</td><td>.+?</td><td>(\d+)</td></tr>", html) == [
+            ("Turdus merula", "2"),
+            ("Parus major", "1"),
+        ]
+        assert "ATTRIBUTION.md" in html and "CC BY-SA 4.0" in html
+
+
+@pytest.mark.parametrize(
+    ("mode", "lines"),
+    [
+        ("latest", ("The bird heard most recently", "<p>Heard ")),
+        ("arrival", ("The newest bird at this station", " species heard here</p>")),
+    ],
+)
+def test_the_info_panel_of_a_single_bird_page_is_about_that_bird(tmp_path, source, mode, lines):
+    store = SettingsStore(tmp_path / SETTINGS, Settings(mode=mode))
+    for base in _serve(tmp_path, source(count=40, seed=0), store=store):
+        html = _fetch(base + "/info")[2].decode()
+        assert re.search(r"<h2>(Parus major|Turdus merula)</h2>", html)
+        assert all(line in html for line in lines)
+        assert "<p>Artwork by Classic</p>" in html and "<table>" not in html
+
+
+def test_the_info_panel_names_the_ranking_once_the_limit_is_reached(tmp_path, source):
+    store = SettingsStore(tmp_path / SETTINGS, Settings(species_limit=1))
+    for base in _serve(tmp_path, source(count=40, seed=0), store=store):
+        html = _fetch(base + "/info")[2].decode()
+        assert "<h2>1 bird heard in the last 24 hours <span>(the most heard)</span></h2>" in html
 
 
 def test_every_icon_in_the_manifest_has_its_declared_size(locked):

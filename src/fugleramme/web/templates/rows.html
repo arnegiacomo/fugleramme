@@ -25,6 +25,35 @@
 {%- endfor %}
 {%- endmacro %}
 
+{# The artist a plate is credited to, linked to the plate where the manifest has a link. #}
+{% macro credit(artist, url) -%}
+{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ artist }}</a>{% else %}{{ artist }}{% endif %}
+{%- endmacro %}
+
+{# The kiosk's info panel (/info). The collage gets a row per bird, most heard
+   first, and names its ranking once the limit is reached; a single-bird page
+   has no table, and its heading is the bird. #}
+{% macro info(heading, ranked, notes, rows, artwork, terms) -%}
+<h2>{{ heading }}{% if ranked %} <span>({{ ranked }})</span>{% endif %}</h2>
+{% for note in notes if note %}
+<p>{{ note }}</p>
+{% endfor %}
+{% if artwork %}
+<p>Artwork by {{ credit(*artwork) }}</p>
+{% endif %}
+{% if rows %}
+<table>
+<tr><th>Bird</th><th>Artwork</th><th>Heard</th></tr>
+{% for label, artist, url, count in rows %}
+<tr><td>{{ label }}</td><td>{{ credit(artist, url) }}</td><td>{{ count }}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+{% if terms %}
+<footer><a href="{{ terms[1] }}" target="_blank" rel="noopener">{{ terms[0] }}</a></footer>
+{% endif %}
+{%- endmacro %}
+
 {# A line per BirdWeather station, worded like BirdNET-Go's row: its logo, name
    and #ID, linked to its page, and when it last heard anything, bird or not.
    A cell each, dots included, so the lines' columns line up; the logo in a cell

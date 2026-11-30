@@ -84,7 +84,7 @@ Any USB mic works, but it's worth spending a little extra on, and it needs a win
 
 ## Where does the artwork come from?
 
-Public-domain natural-history plates, mostly from Wikimedia Commons and rawpixel. Every cut-out records the plate it came from in its style's [manifest.json](https://github.com/arnegiacomo/fugleramme/blob/main/assets/artwork/classic/manifest.json), and the works and their terms are listed in [ATTRIBUTION.md](https://github.com/arnegiacomo/fugleramme/blob/main/assets/artwork/classic/ATTRIBUTION.md).
+Public-domain natural-history plates, mostly from Wikimedia Commons and rawpixel. Every cut-out records the plate it came from in its style's [manifest.json](https://github.com/arnegiacomo/fugleramme/blob/main/assets/artwork/classic/manifest.json), and the works and their terms are listed in [ATTRIBUTION.md](https://github.com/arnegiacomo/fugleramme/blob/main/assets/artwork/classic/ATTRIBUTION.md). On the web page, the info icon in the top left links each bird on the page to the plate it was cut from.
 
 ## Is any of the included art AI-generated?
 
