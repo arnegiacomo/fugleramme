@@ -42,7 +42,7 @@ Covers `install.sh`, `run.sh`, `updates.py` and the `Dockerfile`.
 
 ## Releases
 
-- Cut by hand: `release.yml`'s `workflow_dispatch` runs python-semantic-release on `main` once its ci is green, bumping by the commit types since the last tag (`CONTRIBUTING.md`). Its `force` input bumps when only `chore` is queued.
+- Cut by hand: `release.yml`'s `workflow_dispatch` runs python-semantic-release on `main` once its ci is green, bumping by the commit types since the last tag (`CONTRIBUTING.md`). Its `force` input bumps when only `chore` is queued, and is the only way to a major: on `auto` the run stops if the commits ask for one.
 
 ## The image is the kiosk alone
 
