@@ -1811,6 +1811,18 @@
    894
   ]
  },
+ "birds/artamus-cyanopterus.webp": {
+  "box": [
+   0.5315,
+   0.0167,
+   0.8785,
+   0.3125
+  ],
+  "cut": [
+   922,
+   1200
+  ]
+ },
  "birds/artamus-leucorynchus.webp": {
   "box": [
    0.43754361479413817,
@@ -5324,6 +5336,18 @@
   ],
   "cut": [
    1160,
+   1200
+  ]
+ },
+ "birds/corvus-mellori.webp": {
+  "box": [
+   0.0298,
+   0.0208,
+   0.9476,
+   0.9458
+  ],
+  "cut": [
+   839,
    1200
   ]
  },
@@ -10391,6 +10415,18 @@
    1167
   ]
  },
+ "birds/malurus-assimilis.webp": {
+  "box": [
+   0.3035,
+   0.2958,
+   0.5008,
+   0.5417
+  ],
+  "cut": [
+   659,
+   1200
+  ]
+ },
  "birds/malurus-cyaneus.webp": {
   "box": [
    0.018333,
@@ -12659,6 +12695,18 @@
    825
   ]
  },
+ "birds/petroica-goodenovii.webp": {
+  "box": [
+   0.4148,
+   0.35,
+   0.8131,
+   0.5792
+  ],
+  "cut": [
+   904,
+   1200
+  ]
+ },
  "birds/petroica-rosea.webp": {
   "box": [
    0.038024,
@@ -14049,6 +14097,18 @@
   "cut": [
    1200,
    804
+  ]
+ },
+ "birds/pomatostomus-superciliosus.webp": {
+  "box": [
+   0.33265257985257984,
+   0.21767655913978498,
+   0.8268220147420148,
+   0.8312813620071685
+  ],
+  "cut": [
+   1200,
+   823
   ]
  },
  "birds/poodytes-gramineus.webp": {
