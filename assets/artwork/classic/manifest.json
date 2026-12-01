@@ -19,6 +19,10 @@
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285944"
   },
+  "birds/acanthorhynchus-superciliosus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14082"
+  },
   "birds/acanthorhynchus-tenuirostris.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14086"
@@ -406,6 +410,10 @@
   "birds/anthochaera-chrysoptera.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48703039"
+  },
+  "birds/anthochaera-lunulata.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14102"
   },
   "birds/anthus-campestris-2.webp": {
     "source": "vonwright",
@@ -3479,6 +3487,10 @@
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285751"
   },
+  "birds/malurus-elegans.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14652"
+  },
   "birds/malurus-lamberti.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14644"
@@ -3642,6 +3654,10 @@
   "birds/meliphaga-lewinii.webp": {
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav4Goul/page/n139/mode/1up"
+  },
+  "birds/melithreptus-chloropsis.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14038"
   },
   "birds/melospiza-georgiana-2.webp": {
     "source": "fuertes",
@@ -4866,6 +4882,10 @@
   "birds/puffinus-puffinus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVManks_Shearwater.jpg"
+  },
+  "birds/purpureicephalus-spurius.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13768"
   },
   "birds/pycnonotus-aurigaster-2.webp": {
     "source": "arnoul",
