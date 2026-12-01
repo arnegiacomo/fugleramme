@@ -839,6 +839,18 @@
    752
   ]
  },
+ "birds/anas-gracilis.webp": {
+  "box": [
+   0.09,
+   0.28,
+   0.52,
+   0.87
+  ],
+  "cut": [
+   1200,
+   777
+  ]
+ },
  "birds/anas-platyrhynchos-2.webp": {
   "box": [
    0.038343224525451663,
@@ -1304,6 +1316,18 @@
   ],
   "cut": [
    1080,
+   1200
+  ]
+ },
+ "birds/anthus-novaeseelandiae.webp": {
+  "box": [
+   0.14,
+   0.39,
+   0.89,
+   0.62
+  ],
+  "cut": [
+   921,
    1200
   ]
  },
@@ -6443,6 +6467,18 @@
    778
   ]
  },
+ "birds/egretta-novaehollandiae.webp": {
+  "box": [
+   0.14,
+   0.19,
+   0.78,
+   0.94
+  ],
+  "cut": [
+   992,
+   1200
+  ]
+ },
  "birds/egretta-thula.webp": {
   "box": [
    0.02707252574964168,
@@ -7137,6 +7173,18 @@
   "cut": [
    869,
    1200
+  ]
+ },
+ "birds/falco-berigora.webp": {
+  "box": [
+   0.06,
+   0.05,
+   0.96,
+   0.73
+  ],
+  "cut": [
+   1200,
+   807
   ]
  },
  "birds/falco-biarmicus.webp": {
@@ -17109,6 +17157,18 @@
   "cut": [
    752,
    1200
+  ]
+ },
+ "birds/tachybaptus-novaehollandiae.webp": {
+  "box": [
+   0.15491024899431177,
+   0.4502817893620411,
+   0.6102864152698592,
+   0.7680188375104487
+  ],
+  "cut": [
+   1198,
+   693
   ]
  },
  "birds/tachybaptus-ruficollis.webp": {

@@ -279,6 +279,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVCommon_Teal.jpg"
   },
+  "birds/anas-gracilis.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia4math/page/n144/mode/1up"
+  },
   "birds/anas-platyrhynchos-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00029.jpg"
@@ -434,6 +438,10 @@
   "birds/anthus-hodgsoni.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoIVGoul_0268.jpg"
+  },
+  "birds/anthus-novaeseelandiae.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav3Goul/page/n299/mode/1up"
   },
   "birds/anthus-petrosus-2.webp": {
     "source": "vonwright",
@@ -2147,6 +2155,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLittle_Egret.jpg"
   },
+  "birds/egretta-novaehollandiae.webp": {
+    "source": "keulemans",
+    "url": "https://archive.org/details/birdsaustralia3math/page/n588/mode/1up"
+  },
   "birds/egretta-thula.webp": {
     "source": "dekay",
     "url": "https://digitalcollections.nypl.org/items/dad79380-c60d-012f-1be4-58d385a7bc34"
@@ -2378,6 +2390,10 @@
   "birds/eurystomus-orientalis.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15106"
+  },
+  "birds/falco-berigora.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia5math/page/n322/mode/1up"
   },
   "birds/falco-biarmicus.webp": {
     "source": "gould",
@@ -5702,6 +5718,10 @@
   "birds/symposiachrus-trivirgatus.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14790"
+  },
+  "birds/tachybaptus-novaehollandiae.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav7Goul/page/n331/mode/1up"
   },
   "birds/tachybaptus-ruficollis.webp": {
     "source": "gould",
