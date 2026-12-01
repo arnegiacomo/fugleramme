@@ -29,7 +29,6 @@ INK = 5.0
 SHARED = {
     frozenset({"birds/alectoris-barbara.webp", "birds/alectoris-graeca-2.webp"}),
     frozenset({"birds/larus-californicus.webp", "birds/larus-occidentalis.webp"}),
-    frozenset({"birds/malurus-assimilis.webp", "birds/malurus-lamberti.webp"}),
 }
 
 
