@@ -22,7 +22,7 @@ same machine or elsewhere. No mic? It can use a public
 > around the world in the [Showcase](showcase.md).
 
 The birds are cut-outs from historic, public-domain natural-history drawings,
-hand-curated for this project - nearly 1200 of them across over 650 species.
+hand-curated for this project - over 1500 of them across over 900 species.
 Each detected species is matched to its illustration and packed onto a textured paper page - larger birds toward the centre, sized by real body mass.
 
 For more display options see [Display](display.md) and [Frame](frame.md), and for TVs, HDMI and desktops [Screens](screens.md).
