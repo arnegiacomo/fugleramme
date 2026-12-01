@@ -59,6 +59,18 @@
    760
   ]
  },
+ "birds/acanthorhynchus-superciliosus.webp": {
+  "box": [
+   0.3453,
+   0.4393,
+   0.7424,
+   0.6097
+  ],
+  "cut": [
+   803,
+   1200
+  ]
+ },
  "birds/acanthorhynchus-tenuirostris.webp": {
   "box": [
    0.3899,
@@ -1221,6 +1233,18 @@
   "cut": [
    1200,
    849
+  ]
+ },
+ "birds/anthochaera-lunulata.webp": {
+  "box": [
+   0.338,
+   0.0835,
+   0.796,
+   0.465
+  ],
+  "cut": [
+   890,
+   1200
   ]
  },
  "birds/anthus-campestris-2.webp": {
@@ -10439,6 +10463,18 @@
    684
   ]
  },
+ "birds/malurus-elegans.webp": {
+  "box": [
+   0.119,
+   0.0837,
+   0.4384,
+   0.2897
+  ],
+  "cut": [
+   662,
+   1200
+  ]
+ },
  "birds/malurus-lamberti.webp": {
   "box": [
    0.3023,
@@ -10929,6 +10965,18 @@
   "cut": [
    1200,
    914
+  ]
+ },
+ "birds/melithreptus-chloropsis.webp": {
+  "box": [
+   0.3462,
+   0.35,
+   0.9204,
+   0.5078
+  ],
+  "cut": [
+   660,
+   1200
   ]
  },
  "birds/melospiza-georgiana-2.webp": {
@@ -14601,6 +14649,18 @@
   "cut": [
    1200,
    545
+  ]
+ },
+ "birds/purpureicephalus-spurius.webp": {
+  "box": [
+   0.249,
+   0.411,
+   0.8496,
+   0.8107
+  ],
+  "cut": [
+   966,
+   1200
   ]
  },
  "birds/pycnonotus-aurigaster-2.webp": {
