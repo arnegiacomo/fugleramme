@@ -2,6 +2,98 @@
 
 <!-- version list -->
 
+## v0.34.0 (2026-12-01)
+
+### Chores
+
+- **assets**: #406 add Acanthorhynchus tenuirostris, Aegotheles cristatus, Leucosarcia melanoleuca,
+  Menura novaehollandiae and Zosterops lateralis
+  ([#410](https://github.com/arnegiacomo/fugleramme/pull/410),
+  [`64705d0`](https://github.com/arnegiacomo/fugleramme/commit/64705d01a907a36a5c3b87e0a22f9bdc278a71d9))
+
+- **assets**: #406 add Callocephalon fimbriatum, Dicrurus bracteatus, Geopelia placida, Malurus
+  lamberti and Sericornis frontalis ([#416](https://github.com/arnegiacomo/fugleramme/pull/416),
+  [`fa2f6bf`](https://github.com/arnegiacomo/fugleramme/commit/fa2f6bf5c6307276d63cae8fdee6a100518dcce9))
+
+- **assets**: #406 add Eurystomus orientalis, Pardalotus striatus, Poodytes gramineus, Rhipidura
+  rufifrons and Tachyspiza cirrocephala ([#412](https://github.com/arnegiacomo/fugleramme/pull/412),
+  [`a7848e0`](https://github.com/arnegiacomo/fugleramme/commit/a7848e0d9e673a06c4465ec304b7ee3e5147281e))
+
+- **assets**: #406 add five Australian birds
+  ([#407](https://github.com/arnegiacomo/fugleramme/pull/407),
+  [`105adfc`](https://github.com/arnegiacomo/fugleramme/commit/105adfcf6532da4ebfaab338f2b6cfe0f1b863c0))
+
+- **assets**: #418 add four Australian birds
+  ([#421](https://github.com/arnegiacomo/fugleramme/pull/421),
+  [`48e4cb3`](https://github.com/arnegiacomo/fugleramme/commit/48e4cb3ccc469835cee9d85ad21d329b872889cc))
+
+- **assets**: #423 add four Australian birds
+  ([#424](https://github.com/arnegiacomo/fugleramme/pull/424),
+  [`215fb57`](https://github.com/arnegiacomo/fugleramme/commit/215fb5746314b54e628aadb5302d020f932a3d49))
+
+- **assets**: #427 add five Australian birds
+  ([#428](https://github.com/arnegiacomo/fugleramme/pull/428),
+  [`d91ad0c`](https://github.com/arnegiacomo/fugleramme/commit/d91ad0c9225c863418692494909c68c391ee1838))
+
+- **assets**: Add a second New Holland Honeyeater
+  ([#422](https://github.com/arnegiacomo/fugleramme/pull/422),
+  [`4a24d55`](https://github.com/arnegiacomo/fugleramme/commit/4a24d55dd5ea30842422d85e9b5d94a0bbd240de))
+
+- **assets**: Add five Australian birds ([#430](https://github.com/arnegiacomo/fugleramme/pull/430),
+  [`caf2c36`](https://github.com/arnegiacomo/fugleramme/commit/caf2c362ac7138ff7ef73febdd8453289fb772ac))
+
+- **assets**: Add five South Australian birds
+  ([#419](https://github.com/arnegiacomo/fugleramme/pull/419),
+  [`697fbc9`](https://github.com/arnegiacomo/fugleramme/commit/697fbc941ea536de6632c5e62c154261e1bfb09a))
+
+- **assets**: Add two South Australian bird plates
+  ([#425](https://github.com/arnegiacomo/fugleramme/pull/425),
+  [`fe9457f`](https://github.com/arnegiacomo/fugleramme/commit/fe9457f2d67323ad0eabc77e8a2596d7456e897b))
+
+- **deps-dev**: Bump ruff from 0.17.4 to 0.17.5 in the python group
+  ([#408](https://github.com/arnegiacomo/fugleramme/pull/408),
+  [`0e24acc`](https://github.com/arnegiacomo/fugleramme/commit/0e24acc5032e47283e238c665121cdf8e9099a1f))
+
+- **deps-dev**: Bump the python group with 2 updates
+  ([#417](https://github.com/arnegiacomo/fugleramme/pull/417),
+  [`a47dd23`](https://github.com/arnegiacomo/fugleramme/commit/a47dd232c2e29d0608ceeaf7366825a7bcb167be))
+
+- **detector**: Let BirdNET-Go resolve .local names for RTSP sources
+  ([#409](https://github.com/arnegiacomo/fugleramme/pull/409),
+  [`a373966`](https://github.com/arnegiacomo/fugleramme/commit/a3739660e7d8a7f812583df1cabbcdc5f63c3fb1))
+
+- **detector**: Pin BirdNET-Go 20261122
+  ([`8231e70`](https://github.com/arnegiacomo/fugleramme/commit/8231e70ca2e0e244af3f52b3b424078b026d6bd0))
+
+### Continuous Integration
+
+- Allow a major release, chosen by hand
+  ([`e86c078`](https://github.com/arnegiacomo/fugleramme/commit/e86c07831d0be6ddceef8422e88814c7df7a8e08))
+
+### Features
+
+- #399 send the frame's local time to external panel clients
+  ([`dc0d79d`](https://github.com/arnegiacomo/fugleramme/commit/dc0d79d83e913bac82daf8d1f55187e3de1dddad))
+
+- #399 send the rotation to external panel clients
+  ([`2072771`](https://github.com/arnegiacomo/fugleramme/commit/207277150713ecb2837fedde288e24ae61643112))
+
+- #411 set a second language smaller than the name
+  ([#413](https://github.com/arnegiacomo/fugleramme/pull/413),
+  [`affa183`](https://github.com/arnegiacomo/fugleramme/commit/affa183b1fa229fd0f1cd56dd7c1b599e2f4eab9))
+
+- Add an info panel to the web page
+  ([`2dfdb70`](https://github.com/arnegiacomo/fugleramme/commit/2dfdb705924e01079a8e7081d299eb28f7de6588))
+
+- Allow placing the numbered key on the other side
+  ([#420](https://github.com/arnegiacomo/fugleramme/pull/420),
+  [`461d777`](https://github.com/arnegiacomo/fugleramme/commit/461d777d1e55be4af0f23c8f5313d87d848601e4))
+
+- Support BigMe F7 Pro 7,5" external panels
+  ([#415](https://github.com/arnegiacomo/fugleramme/pull/415),
+  [`3c1e76c`](https://github.com/arnegiacomo/fugleramme/commit/3c1e76cf2adac6158ee053b6b6244190086f74eb))
+
+
 ## v0.33.0 (2026-11-21)
 
 ### Bug Fixes
