@@ -42,7 +42,16 @@ from ..languages import (
     station_locale,
 )
 from ..modes import MODES
-from ..names import available_styles, image_for, normalize, origin_of, source_of
+from ..names import (
+    ANY_REGION,
+    PERCH_REGIONS,
+    available_styles,
+    image_for,
+    normalize,
+    origin_of,
+    perches_for,
+    source_of,
+)
 from ..render.collage import KEY_LIMIT, NO_LIMIT, RANKINGS, by_species
 from ..render.fonts import FONTS, LABEL_SIZES, face, load, needs_shaping
 from ..render.packing import LAYOUTS
@@ -168,9 +177,13 @@ def form_changes(form: dict[str, list[str]]) -> dict:
     and everything else missing keeps its saved value. Without that declaration
     the System form, which has no `show_names`, would read as switching names
     off. settings._coerce validates the rest."""
-    changes: dict[str, str | bool | int] = {k: v[0] for k, v in form.items() if k != CHECKBOXES}
+    changes: dict[str, str | bool | int | list[str]] = {
+        k: v[0] for k, v in form.items() if k != CHECKBOXES
+    }
     if "detector_station" in form:  # a row per station
         changes["detector_station"] = ", ".join(form["detector_station"])
+    if form.pop("perch_extras_declared", None) is not None or "perch_extras" in form:
+        changes["perch_extras"] = [v for v in form.get("perch_extras", []) if v]
     for field in " ".join(form.get(CHECKBOXES, [])).split():
         changes[field] = field in form
     if changes.pop("limit_mode", None) == "all":
@@ -655,6 +668,11 @@ def display_tab(
         label_sizes=[(key, size[0]) for key, size in LABEL_SIZES.items()],
         styles=[(style, _display_name(style)) for style in available_styles(ctx.images_dir)],
         style=ctx.style,
+        perch_regions=[(ANY_REGION, "All regions"), *PERCH_REGIONS.items()],
+        perch_options=[
+            (p.stem, p.stem.replace("-", " ").capitalize())
+            for p in perches_for(ctx.images_dir, ctx.style)
+        ],
     )
 
 

@@ -34,14 +34,26 @@ import hashlib
 import json
 import re
 import time
+from collections.abc import Collection
 from pathlib import Path
 
 from .config import REPO_ROOT
 
 BIRDS = "birds"
 PERCHES = "perches"
-MANIFEST = "manifest.json"  # a style's record: "<file>.webp" -> {"source", "url"}
+MANIFEST = "manifest.json"  # a style's record: "<file>.webp" -> {"source", "url", ...}
 ALIASES = REPO_ROOT / "assets" / "birdnet_aliases.json"
+
+ANY_REGION = ""
+PERCH_REGIONS: dict[str, str] = {
+    "europe": "Europe",
+    "asia": "Asia",
+    "north-america": "North America",
+    "central-south-america": "Central & South America",
+    "africa": "Africa",
+    "australasia": "Australasia",
+    "oceania": "Oceania",
+}
 
 # Preference order. Anything added must be a format PIL opens and `dither` can quantize.
 SUFFIXES = (".webp", ".png")
@@ -219,17 +231,28 @@ def image_for(scientific_name: str, images_dir: Path, style: str, day: int) -> P
     return variants[int.from_bytes(seed) % len(variants)]
 
 
-def perches_for(images_dir: Path, style: str) -> list[Path]:
+def perches_for(
+    images_dir: Path, style: str, region: str = ANY_REGION, extras: Collection[str] = ()
+) -> list[Path]:
     """The style's bare branches, drawn when nothing has been heard. Style-scoped
     like the birds: a perch is drawn in the same hand as the birds it stands in
-    for, so a style without any draws none rather than borrowing another's."""
-    return artwork_in(images_dir / style / PERCHES) if style else []
+    for, so a style without any draws none rather than borrowing another's.
+
+    When `region` is set, prefers perches tagged with that region in the style
+    manifest plus any stems listed in `extras`, falling back to the full style
+    list if none match."""
+    all_perches = artwork_in(images_dir / style / PERCHES) if style else []
+    if not region or not all_perches:
+        return all_perches
+    extra_set = set(extras)
+    selected = [p for p in all_perches if region in regions_of(p) or p.stem in extra_set]
+    return selected or all_perches
 
 
-_manifests: dict[Path, tuple[float, dict[str, dict[str, str]]]] = {}
+_manifests: dict[Path, tuple[float, dict[str, dict[str, object]]]] = {}
 
 
-def manifest(folder: Path) -> dict[str, dict[str, str]]:
+def manifest(folder: Path) -> dict[str, dict[str, object]]:
     """A style folder's provenance record, or {} if it keeps none.
 
     Cached on the file's mtime: the admin page asks for one line of it per
@@ -250,7 +273,7 @@ def manifest(folder: Path) -> dict[str, dict[str, str]]:
     if not isinstance(loaded, dict):
         return {}
     record = {
-        str(key): {str(field): str(text) for field, text in value.items()}
+        str(key): {str(field): val for field, val in value.items()}
         for key, value in loaded.items()
         if isinstance(value, dict)
     }
@@ -258,7 +281,7 @@ def manifest(folder: Path) -> dict[str, dict[str, str]]:
     return record
 
 
-def record_of(path: Path) -> dict[str, str]:
+def record_of(path: Path) -> dict[str, object]:
     """An image's manifest entry, from the nearest record at or above it.
 
     A style keeps one manifest, so a file in a subfolder - a perch - is keyed by
@@ -274,11 +297,21 @@ def record_of(path: Path) -> dict[str, str]:
 def source_of(path: Path) -> str:
     """The work an image was cut from ("gould"), or "" if it is unlisted. This is
     the key ATTRIBUTION.md maps to terms, so it is what the admin page shows."""
-    return record_of(path).get("source", "")
+    val = record_of(path).get("source")
+    return val if isinstance(val, str) else ""
 
 
 def origin_of(path: Path) -> str:
     """Where the plate an image was cut from can be seen - a citation URL, or ""
     when the manifest has none. Not every plate has one: a scan with no page to
     point at, or a file added by hand, keeps its work without a link."""
-    return record_of(path).get("url", "")
+    val = record_of(path).get("url")
+    return val if isinstance(val, str) else ""
+
+
+def regions_of(path: Path) -> tuple[str, ...]:
+    """The regions a perch is native to, or () when unlisted."""
+    raw = record_of(path).get("regions")
+    if not isinstance(raw, list):
+        return ()
+    return tuple(r for r in raw if isinstance(r, str))

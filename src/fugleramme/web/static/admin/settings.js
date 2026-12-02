@@ -103,6 +103,9 @@ function syncMargin() {
   });
 }
 
+const perchExtras = document.getElementById("perch-extras");
+const syncPerches = () => perchExtras && dim(perchExtras, Boolean(form.perch_region.value));
+
 function sync() {
   syncMode();
   syncPanel();
@@ -110,6 +113,7 @@ function sync() {
   syncNames();
   syncSizes();
   syncMargin();
+  syncPerches();
 }
 
 // A slider renders on release, or a keyboard step. A changed margin also shows

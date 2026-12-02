@@ -6325,38 +6325,47 @@
   },
   "perches/birch-twig.webp": {
     "source": "michaux",
-    "url": "https://commons.wikimedia.org/wiki/File:NAS-070_Betula_pendula.png"
+    "url": "https://commons.wikimedia.org/wiki/File:NAS-070_Betula_pendula.png",
+    "regions": ["europe", "asia"]
   },
   "perches/blackthorn-branch.webp": {
     "source": "palmstruch",
-    "url": "https://archive.org/details/svenskbotanik03palm/page/n32"
+    "url": "https://archive.org/details/svenskbotanik03palm/page/n32",
+    "regions": ["europe", "asia", "africa"]
   },
   "perches/cherry-branch.webp": {
     "source": "koehler",
-    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_36)_BHL303634.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_36)_BHL303634.jpg",
+    "regions": ["europe", "asia"]
   },
   "perches/hawthorn-branch.webp": {
     "source": "palmstruch",
-    "url": "https://archive.org/details/svenskbotanik03palm/page/n56"
+    "url": "https://archive.org/details/svenskbotanik03palm/page/n56",
+    "regions": ["europe", "asia", "africa"]
   },
   "perches/jack-pine-bough.webp": {
     "source": "michaux",
-    "url": "https://commons.wikimedia.org/wiki/File:NAS-136_Pinus_banksiana.png"
+    "url": "https://commons.wikimedia.org/wiki/File:NAS-136_Pinus_banksiana.png",
+    "regions": ["north-america"]
   },
   "perches/juniper-sprig.webp": {
     "source": "koehler",
-    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_53)_BHL303668.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_53)_BHL303668.jpg",
+    "regions": ["europe", "asia", "north-america"]
   },
   "perches/oak-shoot.webp": {
     "source": "palmstruch",
-    "url": "https://archive.org/details/svenskbotanik02palm/page/n8"
+    "url": "https://archive.org/details/svenskbotanik02palm/page/n8",
+    "regions": ["europe", "asia"]
   },
   "perches/pine-bough.webp": {
     "source": "koehler",
-    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_7)_BHL303574.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_7)_BHL303574.jpg",
+    "regions": ["europe", "asia"]
   },
   "perches/spruce-bough.webp": {
     "source": "koehler",
-    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_8)_BHL303576.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_8)_BHL303576.jpg",
+    "regions": ["europe"]
   }
 }

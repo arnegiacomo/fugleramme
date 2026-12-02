@@ -16,6 +16,7 @@ from fugleramme.names import (
     image_for,
     origin_of,
     perches_for,
+    regions_of,
     resolve,
     source_of,
     variants_for,
@@ -275,3 +276,35 @@ def test_a_broken_manifest_is_not_fatal(tmp_path):
     _make(tmp_path, "classic", "turdus-merula")
     (tmp_path / "classic" / MANIFEST).write_text("{ not json")
     assert source_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == ""
+
+
+def test_perches_filter_by_region_with_fallback(tmp_path):
+    _make(tmp_path, "classic", "turdus-merula")
+    perches = tmp_path / "classic" / PERCHES
+    perches.mkdir()
+    (perches / "birch.png").write_bytes(b"x")
+    (perches / "banksia.png").write_bytes(b"x")
+    _manifest(
+        tmp_path,
+        "classic",
+        {
+            "perches/birch.png": {"source": "michaux", "regions": ["europe", "asia"]},
+            "perches/banksia.png": {"source": "curtis", "regions": ["australasia"]},
+        },
+    )
+    assert regions_of(perches / "birch.png") == ("europe", "asia")
+    assert [p.name for p in perches_for(tmp_path, "classic")] == ["banksia.png", "birch.png"]
+    assert [p.name for p in perches_for(tmp_path, "classic", "australasia")] == ["banksia.png"]
+    # Unmatched region falls back to the full style list.
+    assert [p.name for p in perches_for(tmp_path, "classic", "oceania")] == [
+        "banksia.png",
+        "birch.png",
+    ]
+    # Extras are unioned with the selected region, and ignored when region is empty.
+    assert [p.name for p in perches_for(tmp_path, "classic", "australasia", ("birch",))] == [
+        "banksia.png",
+        "birch.png",
+    ]
+    assert [p.name for p in perches_for(tmp_path, "classic", "oceania", ("birch",))] == [
+        "birch.png"
+    ]

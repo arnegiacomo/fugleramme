@@ -62,5 +62,16 @@
 <div class="card">
   <h2>Artwork</h2>
   {{ radios("style", styles, style) }}
+  <label class="sub"><small>Idle perch region {{ hint("Prefer native perches when no birds are on the page; falls back to all perches if none match.") }}</small>
+    <select name="perch_region">{{ options(perch_regions, settings.perch_region) }}</select></label>
+  {% if perch_options %}
+  <details class="sub{% if not settings.perch_region %} off{% endif %}" id="perch-extras">
+    <summary><small>Extra perches (optional)</small></summary>
+    <input type="hidden" name="perch_extras_declared" value="1"{{ flags(disabled=not settings.perch_region) }}>
+    {% for stem, label in perch_options %}
+    <label class="src"><input type="checkbox" name="perch_extras" value="{{ stem }}"{{ flags(checked=stem in settings.perch_extras, disabled=not settings.perch_region) }}> {{ label }}</label>
+    {% endfor %}
+  </details>
+  {% endif %}
 </div>
 </div>

@@ -28,7 +28,7 @@ from PIL import Image, ImageOps
 
 from . import wifi
 from .languages import STATION, Drawable, Namer, english_name, station_locale
-from .names import drawable_keys, image_for, normalize, perches_for, resolve
+from .names import ANY_REGION, drawable_keys, image_for, normalize, perches_for, resolve
 from .render import fonts
 from .render.collage import KEY_LIMIT, NO_LIMIT, gather_entries, render_collage, selected_species
 from .render.page import NEW, Edges, day_ordinal
@@ -74,9 +74,11 @@ class Context:
     # The short side of the screen the page is for, when it is drawn at another
     # size (a kiosk locked to the panel): how small a second language may get.
     glass: int | None = None
+    perch_region: str = ANY_REGION
+    perch_extras: tuple[str, ...] = ()
 
     def perches(self):
-        return perches_for(self.images_dir, self.style)
+        return perches_for(self.images_dir, self.style, self.perch_region, self.perch_extras)
 
     def drawable(self):
         """Species keys this style can draw. One listing, not a search per name:
@@ -118,6 +120,8 @@ def context(
         margin=Edges(*(m / 100 for m in settings.margins(panel))),
         textured=textured,
         glass=glass,
+        perch_region=settings.perch_region,
+        perch_extras=settings.perch_extras,
     )
 
 
@@ -375,6 +379,8 @@ def state_key(ctx: Context) -> tuple:
     return (
         ctx.mode,
         ctx.style,
+        ctx.perch_region,
+        ctx.perch_extras,
         ctx.resolution,
         ctx.glass,
         ctx.show_names,

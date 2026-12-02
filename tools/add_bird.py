@@ -305,11 +305,13 @@ def preview(img: Image.Image, out: Path, size: int = PREVIEW) -> None:
     canvas.save(out, format="PNG")
 
 
-def known_sources(listed: dict[str, dict[str, str]]) -> list[str]:
-    return sorted({entry["source"] for entry in listed.values() if entry.get("source")})
+def known_sources(listed: dict[str, dict[str, object]]) -> list[str]:
+    return sorted(
+        {src for entry in listed.values() if isinstance(src := entry.get("source"), str) and src}
+    )
 
 
-def choose_source(listed: dict[str, dict[str, str]]) -> dict[str, str]:
+def choose_source(listed: dict[str, dict[str, object]]) -> dict[str, str]:
     """Ask for the required manifest entry for the new file."""
     selected = _select("artist/source", [*known_sources(listed), _NEW_SOURCE])
     if not selected:
