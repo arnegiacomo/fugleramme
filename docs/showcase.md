@@ -114,6 +114,12 @@ Frames people have running around the world. Click one to open it.
       <figcaption>Swanton, Ohio, USA <small>benfieldwines.com/birds.html</small></figcaption>
     </a>
   </figure>
+  <figure>
+    <a href="https://fugleramme.hamishwest.xyz/collage.png">
+      <img src="https://fugleramme.hamishwest.xyz/collage.png" alt="The frame in Port Pirie, South Australia" loading="lazy" referrerpolicy="no-referrer">
+      <figcaption>Port Pirie, SA, Australia <small>https://fugleramme.hamishwest.xyz/collage.png</small></figcaption>
+    </a>
+  </figure>
 </div>
 
 Running one yourself and want to share with others? Post the link in
