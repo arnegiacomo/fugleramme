@@ -57,8 +57,6 @@ commit_message = "chore: release v{version}"
 # by the next `uv sync`, leaving a dirty file where the self-update checks out a tag.
 build_command = "uv lock"
 assets = ["uv.lock"]
-allow_zero_version = true
-major_on_zero = false  # a feat on 0.x bumps the minor, not to 1.0
 
 [tool.semantic_release.branches.main]
 match = "main"
