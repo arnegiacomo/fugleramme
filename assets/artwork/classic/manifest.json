@@ -2719,6 +2719,10 @@
     "source": "wilson",
     "url": "https://archive.org/details/Wilson5896-v2"
   },
+  "birds/geothlypis-tolmiei.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:Macgillivray%27s_Ground-Warbler._1._Male._2._Female_(NYPL_b13559627-108358).tiff"
+  },
   "birds/geothlypis-trichas.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/roscoes-yellow-throat"
@@ -5239,6 +5243,14 @@
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/Category:Birds_of_New_York_(1912)#/media/File:Annual_report_(1912)_(17808820723).jpg"
   },
+  "birds/setophaga-nigrescens.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:The_warblers_of_North_America_(6308739441).jpg"
+  },
+  "birds/setophaga-occidentalis.webp": {
+    "source": "fuertes",
+    "url": "https://www.biodiversitylibrary.org/page/9165834"
+  },
   "birds/setophaga-palmarum.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:The_warblers_of_North_America_(6309260554).jpg"
@@ -5894,6 +5906,10 @@
   "birds/toxostoma-curvirostre.webp": {
     "source": "temminck",
     "url": "https://archive.org/details/Nouveaurecueild4Temm/page/n251/mode/1up"
+  },
+  "birds/toxostoma-redivivum.webp": {
+    "source": "cassin",
+    "url": "https://commons.wikimedia.org/wiki/File:Illustrations_of_the_birds_of_California,_Texas,_Oregon,_British_and_Russian_America_(Plate_42)_(6306540778).jpg"
   },
   "birds/toxostoma-rufum-2.webp": {
     "source": "fuertes",

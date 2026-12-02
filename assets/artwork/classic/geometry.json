@@ -8159,6 +8159,18 @@
    690
   ]
  },
+ "birds/geothlypis-tolmiei.webp": {
+  "box": [
+   0.2716,
+   0.1795,
+   0.9842,
+   0.3982
+  ],
+  "cut": [
+   836,
+   1200
+  ]
+ },
  "birds/geothlypis-trichas.webp": {
   "box": [
    0.013049283623695375,
@@ -15719,6 +15731,30 @@
    786
   ]
  },
+ "birds/setophaga-nigrescens.webp": {
+  "box": [
+   0.12,
+   0.433,
+   0.89,
+   0.775
+  ],
+  "cut": [
+   1064,
+   972
+  ]
+ },
+ "birds/setophaga-occidentalis.webp": {
+  "box": [
+   0.468,
+   0.0703,
+   0.915,
+   0.3621
+  ],
+  "cut": [
+   1200,
+   1192
+  ]
+ },
  "birds/setophaga-palmarum.webp": {
   "box": [
    0.39934464414914445,
@@ -17684,6 +17720,18 @@
   ],
   "cut": [
    1040,
+   1200
+  ]
+ },
+ "birds/toxostoma-redivivum.webp": {
+  "box": [
+   0.17,
+   0.2,
+   0.78,
+   0.61
+  ],
+  "cut": [
+   805,
    1200
   ]
  },
