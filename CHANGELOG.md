@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.0.0 (2026-12-02)
+
+### Documentation
+
+- Update the plate counts and where coverage is best
+  ([`0224c69`](https://github.com/arnegiacomo/fugleramme/commit/0224c69398602196c72f1d10ba4d8c92f68c1cf4))
+
+
 ## v0.34.0 (2026-12-01)
 
 ### Chores
