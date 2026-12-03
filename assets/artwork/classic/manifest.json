@@ -623,6 +623,14 @@
     "source": "lawrence",
     "url": "https://archive.org/details/annalsoflyceumof51852lyce/page/n604/mode/1up"
   },
+  "birds/artamus-cyanopterus-2.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav2Goul/page/n115/mode/1up"
+  },
+  "birds/artamus-cyanopterus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav2Goul/page/n115/mode/1up"
+  },
   "birds/artamus-leucorynchus.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15042"
@@ -1794,6 +1802,10 @@
   "birds/corvus-macrorhynchos.webp": {
     "source": "siebold",
     "url": "https://archive.org/details/faunajaponicasi4sieb/page/n264"
+  },
+  "birds/corvus-mellori.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustraliaxiimath/page/n510/mode/1up"
   },
   "birds/corvus-orru.webp": {
     "source": "gronvold",
@@ -3499,9 +3511,21 @@
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48401230"
   },
+  "birds/malurus-assimilis.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia10math/page/n185/mode/1up"
+  },
   "birds/malurus-cyaneus.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285751"
+  },
+  "birds/malurus-elegans-2.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia10math/page/n185/mode/1up"
+  },
+  "birds/malurus-elegans-3.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia10math/page/n185/mode/1up"
   },
   "birds/malurus-elegans.webp": {
     "source": "gould",
@@ -4279,6 +4303,10 @@
     "source": "wolf",
     "url": "https://commons.wikimedia.org/wiki/File:Petrochelidon_spilodera_1868.jpg"
   },
+  "birds/petroica-goodenovii.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav3Goul/page/n27/mode/1up"
+  },
   "birds/petroica-rosea.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285795"
@@ -4750,6 +4778,10 @@
   "birds/polysticta-stelleri.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14563982960).jpg"
+  },
+  "birds/pomatostomus-superciliosus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n99/mode/1up"
   },
   "birds/poodytes-gramineus.webp": {
     "source": "gould",
