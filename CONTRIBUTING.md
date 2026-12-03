@@ -72,6 +72,8 @@ The type decides what the next release bumps:
 | `fix`, `perf` | patch |
 | anything else (e.g. `docs`) | none |
 
+A major is never bumped by a commit. I cut those by hand.
+
 PRs are squashed, so the title is the message that counts.
 
 **Artwork is `chore`, not `fix`** - `chore(assets): add Sturnus unicolor`. A new

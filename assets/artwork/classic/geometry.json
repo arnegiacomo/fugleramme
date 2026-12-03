@@ -1,4 +1,16 @@
 {
+ "birds/acanthagenys-rufogularis.webp": {
+  "box": [
+   0.06180156657963446,
+   0.23,
+   0.48411227154046993,
+   0.62
+  ],
+  "cut": [
+   766,
+   1200
+  ]
+ },
  "birds/acanthis-cabaret.webp": {
   "box": [
    0.16130812465460062,
@@ -45,6 +57,18 @@
   "cut": [
    1057,
    760
+  ]
+ },
+ "birds/acanthorhynchus-superciliosus.webp": {
+  "box": [
+   0.3453,
+   0.4393,
+   0.7424,
+   0.6097
+  ],
+  "cut": [
+   803,
+   1200
   ]
  },
  "birds/acanthorhynchus-tenuirostris.webp": {
@@ -815,6 +839,18 @@
    752
   ]
  },
+ "birds/anas-gracilis.webp": {
+  "box": [
+   0.09,
+   0.28,
+   0.52,
+   0.87
+  ],
+  "cut": [
+   1200,
+   777
+  ]
+ },
  "birds/anas-platyrhynchos-2.webp": {
   "box": [
    0.038343224525451663,
@@ -1211,6 +1247,18 @@
    849
   ]
  },
+ "birds/anthochaera-lunulata.webp": {
+  "box": [
+   0.338,
+   0.0835,
+   0.796,
+   0.465
+  ],
+  "cut": [
+   890,
+   1200
+  ]
+ },
  "birds/anthus-campestris-2.webp": {
   "box": [
    0.10380959373176736,
@@ -1268,6 +1316,18 @@
   ],
   "cut": [
    1080,
+   1200
+  ]
+ },
+ "birds/anthus-novaeseelandiae.webp": {
+  "box": [
+   0.14,
+   0.39,
+   0.89,
+   0.62
+  ],
+  "cut": [
+   921,
    1200
   ]
  },
@@ -6443,6 +6503,18 @@
    778
   ]
  },
+ "birds/egretta-novaehollandiae.webp": {
+  "box": [
+   0.14,
+   0.19,
+   0.78,
+   0.94
+  ],
+  "cut": [
+   992,
+   1200
+  ]
+ },
  "birds/egretta-thula.webp": {
   "box": [
    0.02707252574964168,
@@ -7137,6 +7209,18 @@
   "cut": [
    869,
    1200
+  ]
+ },
+ "birds/falco-berigora.webp": {
+  "box": [
+   0.06,
+   0.05,
+   0.96,
+   0.73
+  ],
+  "cut": [
+   1200,
+   807
   ]
  },
  "birds/falco-biarmicus.webp": {
@@ -8123,6 +8207,18 @@
    926
   ]
  },
+ "birds/gerygone-fusca.webp": {
+  "box": [
+   0.2754075917859365,
+   0.25383080260303686,
+   0.6024704418170503,
+   0.4108459869848156
+  ],
+  "cut": [
+   837,
+   1200
+  ]
+ },
  "birds/gerygone-mouki-2.webp": {
   "box": [
    0.023011455499696097,
@@ -8504,6 +8600,18 @@
   ],
   "cut": [
    903,
+   1200
+  ]
+ },
+ "birds/haliastur-sphenurus.webp": {
+  "box": [
+   0.15534281046365325,
+   0.21,
+   0.767005126664288,
+   0.88
+  ],
+  "cut": [
+   824,
    1200
   ]
  },
@@ -10475,6 +10583,18 @@
    1200
   ]
  },
+ "birds/malurus-elegans.webp": {
+  "box": [
+   0.119,
+   0.0837,
+   0.4384,
+   0.2897
+  ],
+  "cut": [
+   662,
+   1200
+  ]
+ },
  "birds/malurus-lamberti.webp": {
   "box": [
    0.3023,
@@ -10484,6 +10604,30 @@
   ],
   "cut": [
    666,
+   1200
+  ]
+ },
+ "birds/malurus-splendens.webp": {
+  "box": [
+   0.30811074380165293,
+   0.5756097560975609,
+   0.8078421487603306,
+   0.6783055198973043
+  ],
+  "cut": [
+   621,
+   1200
+  ]
+ },
+ "birds/manorina-flavigula.webp": {
+  "box": [
+   0.11847207672947417,
+   0.35,
+   0.8885405754710564,
+   0.59
+  ],
+  "cut": [
+   964,
    1200
   ]
  },
@@ -10941,6 +11085,18 @@
   "cut": [
    1200,
    914
+  ]
+ },
+ "birds/melithreptus-chloropsis.webp": {
+  "box": [
+   0.3462,
+   0.35,
+   0.9204,
+   0.5078
+  ],
+  "cut": [
+   660,
+   1200
   ]
  },
  "birds/melospiza-georgiana-2.webp": {
@@ -12503,6 +12659,18 @@
    562
   ]
  },
+ "birds/pelecanus-conspicillatus.webp": {
+  "box": [
+   0.1660958904109589,
+   0.022280742250786294,
+   0.8184931506849313,
+   0.9018545895298513
+  ],
+  "cut": [
+   1200,
+   828
+  ]
+ },
  "birds/pelecanus-crispus.webp": {
   "box": [
    0.01737540364265442,
@@ -12692,6 +12860,18 @@
   ],
   "cut": [
    920,
+   1200
+  ]
+ },
+ "birds/petrochelidon-nigricans.webp": {
+  "box": [
+   0.1891696750902527,
+   0.15200342465753428,
+   0.5011552346570397,
+   0.31124999999999997
+  ],
+  "cut": [
+   711,
    1200
   ]
  },
@@ -13100,6 +13280,30 @@
   ],
   "cut": [
    806,
+   1200
+  ]
+ },
+ "birds/phylidonyris-novaehollandiae-2.webp": {
+  "box": [
+   0.10933864614820922,
+   0.32917928837129,
+   0.5629217263834483,
+   0.4627862445654733
+  ],
+  "cut": [
+   1003,
+   1200
+  ]
+ },
+ "birds/phylidonyris-novaehollandiae.webp": {
+  "box": [
+   0.2,
+   0.26,
+   0.59,
+   0.55
+  ],
+  "cut": [
+   837,
    1200
   ]
  },
@@ -14447,6 +14651,18 @@
    1200
   ]
  },
+ "birds/psephotus-haematonotus.webp": {
+  "box": [
+   0.13938206556940277,
+   0.5146443514644351,
+   0.846395497328807,
+   0.803347280334728
+  ],
+  "cut": [
+   1096,
+   1200
+  ]
+ },
  "birds/psiloscops-flammeolus.webp": {
   "box": [
    0.0289,
@@ -14543,6 +14759,18 @@
    1200
   ]
  },
+ "birds/ptilotula-penicillata.webp": {
+  "box": [
+   0.2839572192513369,
+   0.36,
+   0.738288770053476,
+   0.52
+  ],
+  "cut": [
+   935,
+   1200
+  ]
+ },
  "birds/ptyonoprogne-rupestris.webp": {
   "box": [
    0.26519914863867455,
@@ -14565,6 +14793,18 @@
   "cut": [
    1200,
    545
+  ]
+ },
+ "birds/purpureicephalus-spurius.webp": {
+  "box": [
+   0.249,
+   0.411,
+   0.8496,
+   0.8107
+  ],
+  "cut": [
+   966,
+   1200
   ]
  },
  "birds/pycnonotus-aurigaster-2.webp": {
@@ -15995,6 +16235,18 @@
    1200
   ]
  },
+ "birds/smicrornis-brevirostris.webp": {
+  "box": [
+   0.13021416803953872,
+   0.18287763334827434,
+   0.5609225700164745,
+   0.3549977588525325
+  ],
+  "cut": [
+   653,
+   1200
+  ]
+ },
  "birds/somateria-mollissima-2.webp": {
   "box": [
    0.0,
@@ -17001,6 +17253,18 @@
   "cut": [
    752,
    1200
+  ]
+ },
+ "birds/tachybaptus-novaehollandiae.webp": {
+  "box": [
+   0.15491024899431177,
+   0.4502817893620411,
+   0.6102864152698592,
+   0.7680188375104487
+  ],
+  "cut": [
+   1198,
+   693
   ]
  },
  "birds/tachybaptus-ruficollis.webp": {

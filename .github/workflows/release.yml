@@ -8,7 +8,7 @@ on:
         description: Bump regardless of the commits (auto reads them)
         type: choice
         default: auto
-        options: [auto, patch, minor]
+        options: [auto, patch, minor, major]
 
 permissions:
   contents: write
@@ -44,6 +44,19 @@ jobs:
         run: echo "tag=$(git describe --tags --abbrev=0 || true)" >> "$GITHUB_OUTPUT"
       - uses: astral-sh/setup-uv@v7
       - run: uv sync
+      # A major is chosen above, never read off a commit: one `feat!:` title would
+      # cut it on `auto`, and a tag the frames have updated to cannot be taken back.
+      - name: Refuse a major nobody chose
+        if: inputs.force == 'auto'
+        env:
+          BEFORE: ${{ steps.before.outputs.tag }}
+        run: |
+          next=$(uv run --with "python-semantic-release>=10,<11" semantic-release version --print)
+          before=${BEFORE#v}
+          if [ "${next%%.*}" != "${before%%.*}" ]; then
+            echo "The commits ask for v$next. Dispatch with force set to major to cut it." >&2
+            exit 1
+          fi
       # Run through uv, not the official action: that one is a Docker action whose
       # image has no uv, and `build_command = "uv lock"` needs it. `version` commits,
       # tags, pushes and cuts the GitHub release on its own.

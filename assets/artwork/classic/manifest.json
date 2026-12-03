@@ -1,4 +1,8 @@
 {
+  "birds/acanthagenys-rufogularis.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n223/mode/1up"
+  },
   "birds/acanthis-cabaret.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIILesser_Redpole.jpg"
@@ -14,6 +18,10 @@
   "birds/acanthiza-pusilla.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285944"
+  },
+  "birds/acanthorhynchus-superciliosus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14082"
   },
   "birds/acanthorhynchus-tenuirostris.webp": {
     "source": "gould",
@@ -271,6 +279,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVCommon_Teal.jpg"
   },
+  "birds/anas-gracilis.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia4math/page/n144/mode/1up"
+  },
   "birds/anas-platyrhynchos-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00029.jpg"
@@ -403,6 +415,10 @@
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48703039"
   },
+  "birds/anthochaera-lunulata.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14102"
+  },
   "birds/anthus-campestris-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00219.jpg"
@@ -422,6 +438,10 @@
   "birds/anthus-hodgsoni.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoIVGoul_0268.jpg"
+  },
+  "birds/anthus-novaeseelandiae.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav3Goul/page/n299/mode/1up"
   },
   "birds/anthus-petrosus-2.webp": {
     "source": "vonwright",
@@ -2147,6 +2167,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLittle_Egret.jpg"
   },
+  "birds/egretta-novaehollandiae.webp": {
+    "source": "keulemans",
+    "url": "https://archive.org/details/birdsaustralia3math/page/n588/mode/1up"
+  },
   "birds/egretta-thula.webp": {
     "source": "dekay",
     "url": "https://digitalcollections.nypl.org/items/dad79380-c60d-012f-1be4-58d385a7bc34"
@@ -2378,6 +2402,10 @@
   "birds/eurystomus-orientalis.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15106"
+  },
+  "birds/falco-berigora.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia5math/page/n322/mode/1up"
   },
   "birds/falco-biarmicus.webp": {
     "source": "gould",
@@ -2707,6 +2735,10 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/roscoes-yellow-throat"
   },
+  "birds/gerygone-fusca.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14778"
+  },
   "birds/gerygone-mouki-2.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14782"
@@ -2834,6 +2866,10 @@
   "birds/haliaeetus-leucocephalus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIWhite-headed_Eagle.jpg"
+  },
+  "birds/haliastur-sphenurus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav1Goul/page/n155/mode/1up"
   },
   "birds/helmitheros-vermivorum.webp": {
     "source": "audubon",
@@ -3491,9 +3527,21 @@
     "source": "gronvold",
     "url": "https://archive.org/details/birdsaustralia10math/page/n185/mode/1up"
   },
+  "birds/malurus-elegans.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14652"
+  },
   "birds/malurus-lamberti.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14644"
+  },
+  "birds/malurus-splendens.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14656"
+  },
+  "birds/manorina-flavigula.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n327/mode/1up"
   },
   "birds/manorina-melanocephala.webp": {
     "source": "gould",
@@ -3646,6 +3694,10 @@
   "birds/meliphaga-lewinii.webp": {
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav4Goul/page/n139/mode/1up"
+  },
+  "birds/melithreptus-chloropsis.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14038"
   },
   "birds/melospiza-georgiana-2.webp": {
     "source": "fuertes",
@@ -4167,6 +4219,10 @@
     "source": "barbiers",
     "url": "https://commons.wikimedia.org/wiki/File:Blauwe_pauw,_RP-T-1905-249.jpg"
   },
+  "birds/pelecanus-conspicillatus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/IT-F10098-TO01379364_Images/page/n305/mode/1up"
+  },
   "birds/pelecanus-crispus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14564052228).jpg"
@@ -4230,6 +4286,10 @@
   "birds/pernis-apivorus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIHoney_Buzzard.jpg"
+  },
+  "birds/petrochelidon-nigricans.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15118"
   },
   "birds/petrochelidon-pyrrhonota-2.webp": {
     "source": "fuertes",
@@ -4366,6 +4426,14 @@
   "birds/phoenicurus-phoenicurus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRedstart.jpg"
+  },
+  "birds/phylidonyris-novaehollandiae-2.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n107/mode/1up"
+  },
+  "birds/phylidonyris-novaehollandiae.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n103/mode/1up"
   },
   "birds/phylloscopus-bonelli.webp": {
     "source": "bree",
@@ -4815,6 +4883,10 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/chesnut-backed-titmouse-black-capt-titmouse-and-chesnut-crowned-titmouse"
   },
+  "birds/psephotus-haematonotus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav5Goul/page/n151/mode/1up"
+  },
   "birds/psiloscops-flammeolus.webp": {
     "source": "sclater",
     "url": "https://archive.org/download/Exoticornitholo00Scla/page/n208.jpg"
@@ -4847,6 +4919,10 @@
     "source": "cassin",
     "url": "https://wellcomecollection.org/works/p4az8g6p"
   },
+  "birds/ptilotula-penicillata.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n183/mode/1up"
+  },
   "birds/ptyonoprogne-rupestris.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRock_Martin.jpg"
@@ -4854,6 +4930,10 @@
   "birds/puffinus-puffinus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVManks_Shearwater.jpg"
+  },
+  "birds/purpureicephalus-spurius.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13768"
   },
   "birds/pycnonotus-aurigaster-2.webp": {
     "source": "arnoul",
@@ -5331,6 +5411,10 @@
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:415_I._Brown_Creeper_-_2._Californian_Nuthatch.jpg"
   },
+  "birds/smicrornis-brevirostris.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav2Goul/page/n419/mode/1up"
+  },
   "birds/somateria-mollissima-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00173.jpg"
@@ -5666,6 +5750,10 @@
   "birds/symposiachrus-trivirgatus.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14790"
+  },
+  "birds/tachybaptus-novaehollandiae.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav7Goul/page/n331/mode/1up"
   },
   "birds/tachybaptus-ruficollis.webp": {
     "source": "gould",
