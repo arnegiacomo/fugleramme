@@ -449,7 +449,7 @@ class SettingsStore:
         self._lock = threading.Lock()
         self._defaults = defaults or _DEFAULTS
         self._settings = self._defaults
-        self._mtime: float | None = None
+        self._seen: tuple[int, int, int] | None = None
         self._load()
 
     def get(self) -> Settings:
@@ -465,18 +465,25 @@ class SettingsStore:
             self._settings = new
             return new
 
+    def _stamp(self) -> tuple[int, int, int]:
+        """What tells one version of the file from the next. The mtime alone does
+        not: two writes inside one tick of the filesystem's clock (4 ms on ext4)
+        share it, and an edit landing that soon after a save was never read."""
+        stat = self.path.stat()
+        return stat.st_mtime_ns, stat.st_size, stat.st_ino
+
     def _reload_if_changed(self) -> None:
         try:
-            mtime = self.path.stat().st_mtime
+            stamp = self._stamp()
         except OSError:
             return  # missing: keep current in-memory settings
-        if mtime != self._mtime:
+        if stamp != self._seen:
             self._load()
 
     def _load(self) -> None:
         try:
             text = self.path.read_text()
-            self._mtime = self.path.stat().st_mtime  # recorded first, so a bad file warns once
+            self._seen = self._stamp()  # recorded first, so a bad file warns once
         except OSError:
             return  # missing: a fresh frame, or one whose file went away
         try:
@@ -500,4 +507,4 @@ class SettingsStore:
             os.fchmod(fd, 0o600)  # O_CREAT leaves a leftover temp file its old mode
             handle.write(json.dumps(asdict(settings), indent=2) + "\n")
         os.replace(tmp, self.path)
-        self._mtime = self.path.stat().st_mtime
+        self._seen = self._stamp()
