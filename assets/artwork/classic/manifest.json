@@ -1363,6 +1363,10 @@
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:158_American_Swift.jpg"
   },
+  "birds/chamaea-fasciata.webp": {
+    "source": "cassin",
+    "url": "https://commons.wikimedia.org/wiki/File:Illustrations_of_the_birds_of_California,_Texas,_Oregon,_British_and_Russian_America_(Plate_7)_(6306007047).jpg"
+  },
   "birds/charadrius-hiaticula.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVRingDottrell.jpg"
@@ -3911,6 +3915,10 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/little-tawny-thrush-ptiliogonys-townsendi-canada-jay"
   },
+  "birds/myiarchus-cinerascens.webp": {
+    "source": "prr",
+    "url": "https://archive.org/details/cu31924090190855/page/n142/mode/1up"
+  },
   "birds/myiarchus-crinitus-2.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18431073241).jpg"
@@ -4050,6 +4058,10 @@
   "birds/onychognathus-morio.webp": {
     "source": "levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Juida_morio_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15800153.tif"
+  },
+  "birds/oreortyx-pictus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/monographodonto00goul/page/n87/mode/1up"
   },
   "birds/oriolus-oriolus-2.webp": {
     "source": "vonwright",
@@ -4199,6 +4211,18 @@
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._188)_(8571225681).jpg"
   },
+  "birds/passerina-amoena-2.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcaliforni01daws/page/n602/mode/1up"
+  },
+  "birds/passerina-amoena-3.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr03audu/page/n168/mode/1up"
+  },
+  "birds/passerina-amoena.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:398_I._Lazuli_Finch_-_2._Clay-coloured_Finch_-_3._Oregon_Snow_Finch.jpg"
+  },
   "birds/passerina-caerulea.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:Blue_Song_Grosbeak._1._Male._2._Female._3._Young_(NYPL_b13559627-108463).tiff"
@@ -4214,6 +4238,22 @@
   "birds/pastor-roseus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIRose-coloured_Pastor.jpg"
+  },
+  "birds/patagioenas-fasciata-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:367_Band-tailed_Pigeon.jpg"
+  },
+  "birds/patagioenas-fasciata-3.webp": {
+    "source": "mershon",
+    "url": "https://commons.wikimedia.org/wiki/File:Mershon%27s_The_Passenger_Pigeon_(Band-tailed_Dove_illustration).jpg"
+  },
+  "birds/patagioenas-fasciata-4.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr04audu/page/n454/mode/1up"
+  },
+  "birds/patagioenas-fasciata.webp": {
+    "source": "bonaparte",
+    "url": "https://archive.org/details/americanornitho1bona/page/n103/mode/1up"
   },
   "birds/pavo-cristatus-2.webp": {
     "source": "elliot",
