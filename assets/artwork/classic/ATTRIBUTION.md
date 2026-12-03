@@ -277,3 +277,5 @@ CC BY 2.0. Manifest key: `jardine`.
 **Sydney Bird Painter** - bird watercolours of 1791-1792 by the anonymous artist known as the **Sydney Bird Painter**, from an album held by the **State Library of New South Wales**, scans in the Commons category [Collection 27: Drawings of birds chiefly from Australia, 1791-1792](https://commons.wikimedia.org/wiki/Category:Collection_27:_Drawings_of_birds_chiefly_from_Australia,_1791-1792). Public domain. Manifest key: `sydneybirdpainter`.
 
 **Gosse** - *Illustrations of the Birds of Jamaica* by **Philip Henry Gosse** (London: John Van Voorst, 1849), plates drawn and lithographed by Gosse. Smithsonian Libraries scan via the [Internet Archive](https://archive.org/details/Illustrationsbi00Goss). Public domain. Manifest key: `gosse`.
+
+**Curtis** - *The Botanical Magazine* (later *Curtis's Botanical Magazine*), founded by **William Curtis** (1787-), hand-coloured engravings from scans on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Curtis%27s_Botanical_Magazine). Public domain (PD-old-100). Manifest key: `curtis`.

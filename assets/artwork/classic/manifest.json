@@ -6323,6 +6323,11 @@
     "source": "levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Zosterops_capensis_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ19200081.tif"
   },
+  "perches/banksia-ericifolia.webp": {
+    "source": "curtis",
+    "url": "https://commons.wikimedia.org/wiki/File:Banksia_ericifolia_(Edwards).jpg",
+    "regions": ["australasia"]
+  },
   "perches/birch-twig.webp": {
     "source": "michaux",
     "url": "https://commons.wikimedia.org/wiki/File:NAS-070_Betula_pendula.png",
@@ -6348,6 +6353,11 @@
     "url": "https://commons.wikimedia.org/wiki/File:NAS-136_Pinus_banksiana.png",
     "regions": ["north-america"]
   },
+  "perches/jacaranda-mimosifolia.webp": {
+    "source": "curtis",
+    "url": "https://commons.wikimedia.org/wiki/File:Jacaranda_mimosifolia_Bot._Mag._49._t._2327_(1822).jpg",
+    "regions": ["central-south-america"]
+  },
   "perches/juniper-sprig.webp": {
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_53)_BHL303668.jpg",
@@ -6362,6 +6372,11 @@
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_7)_BHL303574.jpg",
     "regions": ["europe", "asia"]
+  },
+  "perches/sophora-tetraptera.webp": {
+    "source": "curtis",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine,_Plate_167_(Volume_5,_1792).png",
+    "regions": ["australasia", "oceania"]
   },
   "perches/spruce-bough.webp": {
     "source": "koehler",
