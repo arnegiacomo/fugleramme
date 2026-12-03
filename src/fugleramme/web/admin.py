@@ -17,7 +17,7 @@ from markupsafe import Markup
 from PIL.ImageFont import FreeTypeFont
 
 from .. import __version__, birdweather, modes, updates
-from ..api import probe
+from ..api import Configured, probe
 from ..config import (
     BIRDNET_PORT,
     DEFAULT_PANEL_SIZE,
@@ -29,6 +29,7 @@ from ..config import (
     WEB_ASPECTS,
     WEB_HEIGHTS,
 )
+from ..demo import DemoSource
 from ..languages import (
     NONE,
     SCIENTIFIC,
@@ -63,7 +64,7 @@ from ..source import (
     BIRDNET_GO,
     BIRDWEATHER,
     BIRDWEATHER_SITE,
-    DETECTOR_KINDS,
+    DEMO,
     MOST_STATIONS,
     NEEDS_PASSWORD,
     Unavailable,
@@ -138,6 +139,7 @@ _ENV.globals.update(
     BIRDNET_GO=BIRDNET_GO,
     BIRDWEATHER=BIRDWEATHER,
     BIRDWEATHER_SITE=BIRDWEATHER_SITE,
+    DEMO=DEMO,
     CHECKBOXES=CHECKBOXES,
     CONTAINER_COMMAND=updates.CONTAINER_COMMAND,
     DEFAULT_LIMIT=DEFAULT_LIMIT,
@@ -176,6 +178,11 @@ def form_changes(form: dict[str, list[str]]) -> dict:
     if changes.pop("limit_mode", None) == "all":
         changes["species_limit"] = NO_LIMIT  # the box is disabled, so it posts nothing
     changes.pop("session_secret", None)  # the cookie key is minted, never posted
+    # Demo is chosen at install only, so a post can never switch to it or move it.
+    if changes.get("detector_kind") == DEMO:
+        del changes["detector_kind"]
+    changes.pop("demo_latitude", None)
+    changes.pop("demo_longitude", None)
     for field in ("detector_password", "admin_password"):
         # Typing on the end of the placeholder would save the bullets, a lockout.
         if str(changes.get(field, "")).startswith(PASSWORD_SET):
@@ -183,12 +190,37 @@ def form_changes(form: dict[str, list[str]]) -> dict:
     return changes
 
 
-# The Detector form's type, as the reader knows each one.
+# The Detector form's type, as the reader knows each one. Demo is chosen at
+# install only, so the form never offers it.
 KINDS = {BIRDNET_GO: "BirdNET-Go", BIRDWEATHER: "BirdWeather station(s)"}
 
 
 def _kind_name(kind: str) -> str:
-    return KINDS[kind].removesuffix(" station(s)")
+    return {**KINDS, DEMO: "Demo"}[kind].removesuffix(" station(s)")
+
+
+def _demo_cell(source: object) -> str:
+    """The cell a demo frame reads its birds from, or "" when it has no bird list."""
+    if isinstance(source, Configured | DemoSource):
+        return source.demo_cell()
+    return ""
+
+
+def _demo_row(settings: Settings, cell: str) -> tuple[str, str]:
+    """A demo's Detector row, as a tone and a text."""
+    place = _demo_place(settings)
+    if not place:
+        return "ok", "any bird with a picture"
+    if not cell:
+        return "warn", f"no bird list for {place} yet"
+    return "ok", f"birds reported near {place}"
+
+
+def _demo_place(settings: Settings) -> str:
+    """Where a demo's birds are sampled near, or "" for anywhere."""
+    if settings.demo_latitude is None or settings.demo_longitude is None:
+        return ""
+    return f"{settings.demo_latitude:.3f}, {settings.demo_longitude:.3f}"
 
 
 NO_STATION = "no station saved"
@@ -431,9 +463,14 @@ def _stations(
 _STATION_LEADS = {"ok": "connected", "partial": "connected", "unreachable": "unreachable"}
 
 
-def _status_row(settings: Settings, reading: bool, names_failure: str) -> tuple[str, Markup]:
+def _status_row(
+    settings: Settings, reading: bool, names_failure: str, demo_cell: str = ""
+) -> tuple[str, Markup]:
     """The saved detector's state and its Detector row. BirdWeather with no
-    station saved has nothing to ask, so it says so."""
+    station saved has nothing to ask, so it says so. A demo has nothing to ask
+    at all, so its state is always "ok"; the row says which birds it shows."""
+    if settings.detector_kind == DEMO:
+        return "ok", _ROWS.state(*_demo_row(settings, demo_cell))
     if settings.detector_kind != BIRDWEATHER:
         state, version = hostinfo.detector(settings.detector_url)
         return state, _ROWS.state(*_detector(state, version, reading, names_failure))
@@ -696,13 +733,14 @@ def detector_tab(
     without: list[tuple[str, int]],
     refused: str = "",
     stations: str = "",
+    demo_cell: str = "",
 ) -> Markup:
     """The Detector tab. `row` is `_status_row`'s, `outage` what the page says in
     place of the birds when the detector could not be read, `latest` the last
     bird heard and when, and `without` `missing`'s. `refused` is the type a save
     was just refused for and `stations` what it held: the form comes back on that
     type, with the note under its address."""
-    chosen = refused if refused in DETECTOR_KINDS else settings.detector_kind
+    chosen = refused if refused in KINDS else settings.detector_kind
     return _render(
         "detector.html",
         settings=settings,
@@ -714,7 +752,9 @@ def detector_tab(
         missing_text=missing_text(without),
         issue_url=issue_url(without),
         chosen=chosen,
-        refusal=refusal(refused, stations)[1] if refused in DETECTOR_KINDS else "",
+        demo_place=_demo_place(settings),
+        demo_cell=demo_cell,
+        refusal=refusal(refused, stations)[1] if refused in KINDS else "",
         kinds=list(KINDS.items()),
         station_rows=[_typed(page) for page in station_pages(settings.detector_station)] or [""],
     )
@@ -775,7 +815,8 @@ def page(
         latest, rows, without = ctx.source.latest(), subjects(ctx), missing(ctx)
     except Unavailable:
         latest, rows, without = None, None, []
-    detector_state, detector_row = _status_row(settings, rows is not None, names_failure)
+    demo_cell = _demo_cell(ctx.source)
+    detector_state, detector_row = _status_row(settings, rows is not None, names_failure, demo_cell)
     outage = "" if rows is not None else _outage(detector_state)
     heard = (ctx.namer.inline(latest.scientific_name), latest.detected_at) if latest else None
     birdnet_url, birdnet_port = birdnet_link(
@@ -790,13 +831,16 @@ def page(
         outage=outage,
         display=display_tab(ctx, settings, languages, names_failure, face_notes),
         frame=frame_tab(settings, panel_size, detected),
-        detector=detector_tab(settings, detector_row, outage, heard, without, refused, stations),
+        detector=detector_tab(
+            settings, detector_row, outage, heard, without, refused, stations, demo_cell
+        ),
         security=security_tab(settings),
         system=system_tab(settings, status, panel_size, detected, names_dir),
         config={
             "birdnetUrl": birdnet_url,
             "birdnetPort": birdnet_port,
-            "kind": settings.detector_kind,
+            # Only BirdNET-Go has a detections search for the species list to link into.
+            "speciesSearch": settings.detector_kind == BIRDNET_GO,
             "version": __version__,
             "passwordSet": PASSWORD_SET,
             "windowedModes": [k for k, m in MODES.items() if m.windowed],

@@ -4,6 +4,7 @@ and the values the script reads still line up."""
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 from urllib.parse import urljoin, urlsplit
@@ -12,12 +13,13 @@ import pytest
 from markupsafe import escape
 from PIL import features
 
-from fugleramme import fake, languages, modes
+from fugleramme import demo, fake, languages, modes
 from fugleramme.birdweather import BirdWeatherSource
 from fugleramme.config import BIRDNET_PORT, DEFAULT_DETECTOR_URL, REPO_ROOT
+from fugleramme.demo import DemoSource
 from fugleramme.languages import namer
 from fugleramme.settings import MARGIN_CEILING, Settings, SettingsStore, merged
-from fugleramme.source import BIRDNET_GO, BIRDWEATHER, NEEDS_PASSWORD
+from fugleramme.source import BIRDNET_GO, BIRDWEATHER, DEMO, NEEDS_PASSWORD
 from fugleramme.status import Status
 from fugleramme.web import LOGIN, STATIC_DIR, admin, server
 
@@ -477,6 +479,7 @@ def test_the_page_carries_the_link_for_a_detector_on_another_machine(tmp_path, s
     blob = _config(_page(tmp_path, source(), detector_url="http://birdnet.local:8080"))
     assert blob["birdnetUrl"] == "http://birdnet.local:8080"
     assert blob["birdnetPort"] is None
+    assert blob["speciesSearch"] is True  # its species link into BirdNET-Go's search
 
 
 def test_the_connection_test_tells_the_three_answers_apart(detector):
@@ -753,7 +756,7 @@ def test_the_detector_tab_names_the_station_and_what_it_last_heard(tmp_path, sta
     assert 'title="detection &amp; stats">BirdWeather</a>' in page  # the link carries no logo
     assert "<dt>Detector(s)</dt><dd><span id=" in page  # each station's line has its own
     blob = _config(page)
-    assert (blob["birdnetUrl"], blob["birdnetPort"], blob["kind"]) == (url, None, BIRDWEATHER)
+    assert (blob["birdnetUrl"], blob["birdnetPort"], blob["speciesSearch"]) == (url, None, False)
 
 
 def _detector_form(page: str) -> str:
@@ -818,6 +821,45 @@ def test_birdweather_with_no_station_saved_says_so_without_asking(tmp_path, monk
     assert "$" not in page
     assert '<span id="detector-state"><span class="bad">no station saved</span></span>' in page
     assert "<dd>no station saved</dd>" in page  # the last detection, beside the row
+
+
+def test_a_demo_says_where_its_birds_come_from_and_offers_no_detector(tmp_path, monkeypatch):
+    monkeypatch.setattr(admin.hostinfo, "detector", lambda url: pytest.fail("asked a detector"))
+    place = {"demo_latitude": 43.665, "demo_longitude": -116.18}
+    tile = demo.tile_path(tmp_path, 43.665, -116.18)
+    tile.parent.mkdir(parents=True)
+    cell = {"checklists": [100] * 12, "birds": [[0, [50] * 12]]}
+    body = {"names": ["Pica hudsonia"], "cells": {"W116N43": cell}}
+    tile.write_bytes(gzip.compress(json.dumps(body).encode()))
+    page = _page(tmp_path, DemoSource(43.665, -116.18, tmp_path), detector_kind=DEMO, **place)
+
+    assert "$" not in page
+    assert '<span class="ok">birds reported near 43.665, -116.180</span>' in page
+    assert "birdwatchers have reported near 43.665, -116.180" in page
+    assert 'name="detector_kind"' not in page  # chosen at install, so no form to leave it
+    assert 'id="birdnet"' not in page  # nothing to link to
+    assert _config(page)["speciesSearch"] is False  # no BirdNET-Go search to link birds into
+
+
+def test_a_post_cannot_turn_a_frame_into_a_demo_or_move_one():
+    posted = {"detector_kind": [DEMO], "demo_latitude": ["1.5"], "demo_longitude": ["2.5"]}
+    assert admin.form_changes(posted) == {}
+    demo_frame = Settings(detector_kind=DEMO, demo_latitude=43.665, demo_longitude=-116.18)
+    assert merged(demo_frame, **admin.form_changes(posted)) == demo_frame
+
+
+def test_a_refusal_for_demo_is_not_a_type_to_show(tmp_path, source):
+    page = _page(tmp_path, source(), refused=DEMO)
+    assert "Not saved." not in page
+    assert f'value="{BIRDNET_GO}" checked' in page
+
+
+def test_a_demo_without_a_bird_list_says_so(tmp_path):
+    place = {"demo_latitude": 43.665, "demo_longitude": -116.18}
+    page = _page(tmp_path, DemoSource(43.665, -116.18, tmp_path), detector_kind=DEMO, **place)
+    assert '<span class="warn">no bird list for 43.665, -116.180 yet</span>' in page
+    assert "any bird it has a picture for" in page
+    assert "birdwatchers" not in page
 
 
 def test_a_refused_save_says_it_was_not_saved(tmp_path, source):
