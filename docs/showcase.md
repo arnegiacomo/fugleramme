@@ -115,9 +115,9 @@ Frames people have running around the world. Click one to open it.
     </a>
   </figure>
   <figure>
-    <a href="https://fugleramme.hamishwest.xyz/collage.png">
-      <img src="https://fugleramme.hamishwest.xyz/collage.png" alt="The frame in Port Pirie, South Australia" loading="lazy" referrerpolicy="no-referrer">
-      <figcaption>Port Pirie, SA, Australia <small>https://fugleramme.hamishwest.xyz/collage.png</small></figcaption>
+    <a href="https://fugleramme.hamishwest.xyz/">
+      <img src="https://fugleramme.hamishwest.xyz/" alt="The frame in Port Pirie, South Australia" loading="lazy" referrerpolicy="no-referrer">
+      <figcaption>Port Pirie, SA, Australia <small>https://fugleramme.hamishwest.xyz/</small></figcaption>
     </a>
   </figure>
 </div>
