@@ -50,6 +50,7 @@ from ..names import (
     normalize,
     origin_of,
     perches_for,
+    regions_of,
     source_of,
 )
 from ..render.collage import KEY_LIMIT, NO_LIMIT, RANKINGS, by_species
@@ -647,6 +648,10 @@ def display_tab(
     limited = settings.species_limit != NO_LIMIT
     count = settings.species_limit if limited else DEFAULT_LIMIT
     said = face_notes.get(settings.label_font, {})
+    all_perches = perches_for(ctx.images_dir, ctx.style)
+    region_counts = {
+        key: sum(1 for p in all_perches if key in regions_of(p)) for key in PERCH_REGIONS
+    }
     return _render(
         "display.html",
         settings=settings,
@@ -668,11 +673,35 @@ def display_tab(
         label_sizes=[(key, size[0]) for key, size in LABEL_SIZES.items()],
         styles=[(style, _display_name(style)) for style in available_styles(ctx.images_dir)],
         style=ctx.style,
-        perch_regions=[(ANY_REGION, "All regions"), *PERCH_REGIONS.items()],
-        perch_options=[
-            (p.stem, p.stem.replace("-", " ").capitalize())
-            for p in perches_for(ctx.images_dir, ctx.style)
+        perch_regions=[
+            (
+                ANY_REGION,
+                f"Worldwide (all {len(all_perches)} perches)"
+                if all_perches
+                else "Worldwide (all perches)",
+            ),
+            *((key, f"{label} ({region_counts[key]})") for key, label in PERCH_REGIONS.items()),
         ],
+        perch_options=[
+            (
+                p.stem,
+                p.stem.replace("-", " ").capitalize(),
+                ", ".join(PERCH_REGIONS.get(r, r) for r in regions_of(p)),
+                ",".join(regions_of(p)),
+            )
+            for p in all_perches
+        ],
+        perch_summary=(
+            f"{PERCH_REGIONS.get(settings.perch_region, settings.perch_region)}"
+            + (
+                f" + {len(settings.perch_extras)} extra"
+                + ("s" if len(settings.perch_extras) != 1 else "")
+                if settings.perch_extras
+                else ""
+            )
+            if settings.perch_region
+            else "Worldwide (all perches)"
+        ),
     )
 
 

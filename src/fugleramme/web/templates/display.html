@@ -62,16 +62,32 @@
 <div class="card">
   <h2>Artwork</h2>
   {{ radios("style", styles, style) }}
-  <label class="sub"><small>Idle perch region {{ hint("Prefer native perches when no birds are on the page; falls back to all perches if none match.") }}</small>
-    <select name="perch_region">{{ options(perch_regions, settings.perch_region) }}</select></label>
-  {% if perch_options %}
-  <details class="sub{% if not settings.perch_region %} off{% endif %}" id="perch-extras">
-    <summary><small>Extra perches (optional)</small></summary>
-    <input type="hidden" name="perch_extras_declared" value="1"{{ flags(disabled=not settings.perch_region) }}>
-    {% for stem, label in perch_options %}
-    <label class="src"><input type="checkbox" name="perch_extras" value="{{ stem }}"{{ flags(checked=stem in settings.perch_extras, disabled=not settings.perch_region) }}> {{ label }}</label>
-    {% endfor %}
-  </details>
-  {% endif %}
+  <div class="field perch-picker">
+    <span>Idle perches {{ hint("Shown when no birds have been heard in the window.") }}</span>
+    <div class="src">
+      <span id="perch-summary">{{ perch_summary }}</span>
+      <button type="button" id="perch-open">Choose perches…</button>
+    </div>
+    <dialog class="perches" id="perch-dialog" aria-label="Idle perches">
+      <header><strong>Idle perches</strong><button type="button" class="close" aria-label="Close">×</button></header>
+      <p class="note">When no birds have been heard in the window, the frame shows one plant a day. Pick a region to show native flora, or keep <strong>Worldwide</strong> for the full rotation.</p>
+      <label><span>Region</span>
+        <select name="perch_region">{{ options(perch_regions, settings.perch_region) }}</select></label>
+      <p class="note warn" id="perch-empty" hidden>No perches are tagged for this region yet, so all perches will be shown.</p>
+      {% if perch_options %}
+      <div class="sub{% if not settings.perch_region %} off{% endif %}" id="perch-extras">
+        <small>Extra perches (optional)</small>
+        <p class="note">Include specific plants from other regions alongside your local flora.</p>
+        <input type="hidden" name="perch_extras_declared" value="1"{{ flags(disabled=not settings.perch_region) }}>
+        <div class="perch-list">
+          {% for stem, label, region_names, region_keys in perch_options %}
+          <label class="src" data-regions="{{ region_keys }}"><input type="checkbox" name="perch_extras" value="{{ stem }}"{{ flags(checked=stem in settings.perch_extras, disabled=not settings.perch_region) }}> <span>{{ label }}{% if region_names %} <small>({{ region_names }})</small>{% endif %} <em class="in-region" hidden>included in region</em></span></label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      <footer><button type="button" class="done">Done</button></footer>
+    </dialog>
+  </div>
 </div>
 </div>
