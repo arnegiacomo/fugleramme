@@ -603,6 +603,10 @@
     "source": "lawrence",
     "url": "https://archive.org/details/annalsoflyceumof51852lyce/page/n604/mode/1up"
   },
+  "birds/artamus-cyanopterus-2.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav2Goul/page/n115/mode/1up"
+  },
   "birds/artamus-cyanopterus.webp": {
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav2Goul/page/n115/mode/1up"
@@ -3478,6 +3482,14 @@
   "birds/malurus-cyaneus.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285751"
+  },
+  "birds/malurus-elegans-2.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia10math/page/n185/mode/1up"
+  },
+  "birds/malurus-elegans-3.webp": {
+    "source": "gronvold",
+    "url": "https://archive.org/details/birdsaustralia10math/page/n185/mode/1up"
   },
   "birds/malurus-lamberti.webp": {
     "source": "gould",
