@@ -466,9 +466,7 @@ class SettingsStore:
             return new
 
     def _stamp(self) -> tuple[int, int, int]:
-        """What tells one version of the file from the next. The mtime alone does
-        not: two writes inside one tick of the filesystem's clock (4 ms on ext4)
-        share it, and an edit landing that soon after a save was never read."""
+        """Mtime alone misses an edit made within one kernel tick of a save."""
         stat = self.path.stat()
         return stat.st_mtime_ns, stat.st_size, stat.st_ino
 
