@@ -31,9 +31,9 @@ It reuses the checkout and skips setup that is already complete (idempotent).
 
 ## SSH over USB
 
-**computer sees no USB device.** Check you're in the Pi's USB-C port, not USB-A,
-and not through a hub. Confirm the cable carries data by plugging a phone into
-it. Then on the Pi, over the network:
+**computer sees no USB device.** Check you're in the Pi's data port (see
+[Install](install.md#4-usb-gadget-mode-optional)), and not through a hub.
+Confirm the cable carries data by plugging a phone into it. Then on the Pi, over the network:
 
 ```bash
 cat /sys/class/udc/*/state

@@ -74,7 +74,7 @@ To change them later, see [Changing the ports](operations.md#changing-the-ports)
 
 ## 4. USB gadget mode (optional)
 
-Lets you SSH in over a USB-C cable from your computer (**recommended**). It lets you interface with the frame without Wi-Fi or Ethernet (e.g. when installing in a new location or when changing Wi-Fi).
+Lets you SSH in over a USB cable from your computer (**recommended**). It lets you interface with the frame without Wi-Fi or Ethernet (e.g. when installing in a new location or when changing Wi-Fi).
 
 The installer turns it on if you accepted it in step 3.
 
@@ -94,9 +94,15 @@ the same cable.
 > [!WARNING]
 > Tradeoff: it will now brown out on a weak charger instead of warning you.
 
-Now plug the USB-C on the pi into your computer and approve the device prompt if
-your computer shows one. For the pi to reach the internet through the cable,
-enable Internet Sharing over the gadget interface on your computer.
+Now plug the pi into your computer and approve the device prompt if your
+computer shows one. Use the port that carries data:
+
+- Pi 4, 5 or 500: the USB-C port
+- Zero: the micro-USB port marked USB, not the one marked PWR
+- 3A+: the USB-A port, with a USB-A to USB-A cable that has its 5V wire cut
+
+For the pi to reach the internet through the cable, enable Internet Sharing
+over the gadget interface on your computer.
 
 ---
 Congrats, you've now successfully set up your frame; happy birding! 🦤 🎶

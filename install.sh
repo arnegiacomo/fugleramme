@@ -221,7 +221,7 @@ require_pi() {
 require_network() {
   getent hosts deb.debian.org >/dev/null 2>&1 && return 0
   echo "no route out - apt, docker and the BirdNET-Go image all need one." >&2
-  echo "Over USB-C, share your computer's connection with the gadget interface." >&2
+  echo "Over USB, share your computer's connection with the gadget interface." >&2
   exit 1
 }
 
@@ -353,12 +353,27 @@ ensure_gadget() {
     echo "   already on"
     return 0
   fi
-  confirm "enable USB gadget mode (SSH over the USB-C cable)?" || { echo "   skipped"; return 0; }
+  local model force=()
+  model=$(tr -d '\0' </proc/device-tree/model 2>/dev/null || true)
+  # rpi-usb-gadget lists this board as "Model A+", but it calls itself "Model A Plus", so the exact match
+  # misses it and the board is asked about as if unsupported.
+  if [[ $model == "Raspberry Pi 3 Model A Plus"* ]]; then
+    echo "   the 3A+ has no USB-C port: gadget mode needs a USB-A to USB-A cable with its 5V wire cut"
+    force=(--force)
+  fi
+  confirm "enable USB gadget mode (SSH over a USB cable)?" || { echo "   skipped"; return 0; }
   if ! have rpi-usb-gadget; then
     apt_update
     sudo apt-get install -y rpi-usb-gadget
   fi
-  sudo rpi-usb-gadget on
+  # On a board it does not know, `on` asks whether to go ahead on stdin, which under curl|bash is this
+  # script, and asks again forever once that runs out. Give it the terminal, or a no when there is none.
+  if has_tty; then
+    # shellcheck disable=SC2024 # the user's own terminal, opened as the user on purpose
+    sudo rpi-usb-gadget on "${force[@]}" </dev/tty || { echo "   not turned on"; return 0; }
+  else
+    sudo rpi-usb-gadget on "${force[@]}" <<<n || { echo "   not turned on: rpi-usb-gadget does not know this board"; return 0; }
+  fi
   NEEDS_REBOOT=1
   cat <<'EOF'
    Two things gadget mode needs that this script will not do for you:
