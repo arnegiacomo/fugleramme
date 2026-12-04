@@ -38,86 +38,86 @@ Frames people have running around the world. Click one to open it.
 <div class="frames">
   <figure>
     <a href="https://fugleramme.arnegiacomo.dev">
-      <img src="https://fugleramme.arnegiacomo.dev/collage.png" alt="The frame in Bergen, Norway" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://fugleramme.arnegiacomo.dev/collage.png" alt="The frame in Bergen, Norway" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Bergen, Norway <small>fugleramme.arnegiacomo.dev</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://fugleramme-bergen.arnegiacomo.dev">
-      <img src="https://fugleramme-bergen.arnegiacomo.dev/collage.png" alt="The frame reading five BirdWeather stations around Bergen, Norway" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://fugleramme-bergen.arnegiacomo.dev/collage.png" alt="The frame reading five BirdWeather stations around Bergen, Norway" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Bergen, Norway, five BirdWeather stations <small>fugleramme-bergen.arnegiacomo.dev</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://birdies.semmel.org">
-      <img src="https://birdies.semmel.org/collage.png" alt="The frame in Möhlin, Switzerland" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://birdies.semmel.org/collage.png" alt="The frame in Möhlin, Switzerland" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Möhlin, Switzerland <small>birdies.semmel.org</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://fugleramme.does-it.net/">
-      <img src="https://fugleramme.does-it.net/collage.png" alt="The frame at Lake Wohlen, Switzerland" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://fugleramme.does-it.net/collage.png" alt="The frame at Lake Wohlen, Switzerland" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Lake Wohlen, Switzerland <small>fugleramme.does-it.net</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://hagegjester.oyvij.dev/">
-      <img src="https://hagegjester.oyvij.dev/collage.png" alt="The frame in Os, Norway" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://hagegjester.oyvij.dev/collage.png" alt="The frame in Os, Norway" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Os, Norway <small>hagegjester.oyvij.dev</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://fugleramme.gabi.is/">
-      <img src="https://fugleramme.gabi.is/collage.png" alt="The frame in Sevilla, Spain" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://fugleramme.gabi.is/collage.png" alt="The frame in Sevilla, Spain" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Sevilla, Spain <small>fugleramme.gabi.is</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://feathers.daphnetowers.com/">
-      <img src="https://feathers.daphnetowers.com/collage.png" alt="The frame in London, UK" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://feathers.daphnetowers.com/collage.png" alt="The frame in London, UK" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>London, UK <small>feathers.daphnetowers.com</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://fugleramme.flerp.xyz/">
-      <img src="https://fugleramme.flerp.xyz/collage.png" alt="The frame in Mississippi, USA" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://fugleramme.flerp.xyz/collage.png" alt="The frame in Mississippi, USA" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Mississippi, USA <small>fugleramme.flerp.xyz</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://fugleramme.jstaff.trade/">
-      <img src="https://fugleramme.jstaff.trade/collage.png" alt="The frame in Vienna, Virginia, USA" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://fugleramme.jstaff.trade/collage.png" alt="The frame in Vienna, Virginia, USA" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Vienna, Virginia, USA <small>fugleramme.jstaff.trade</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://fugleramme.tawnyswallow.com/">
-      <img src="https://fugleramme.tawnyswallow.com/collage.png" alt="The frame in Portland, Oregon, USA" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://fugleramme.tawnyswallow.com/collage.png" alt="The frame in Portland, Oregon, USA" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Portland, Oregon, USA <small>fugleramme.tawnyswallow.com</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://fugleramme.seanjones.dev/">
-      <img src="https://fugleramme.seanjones.dev/collage.png" alt="The frame in Victoria, British Columbia, Canada" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://fugleramme.seanjones.dev/collage.png" alt="The frame in Victoria, British Columbia, Canada" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Victoria, British Columbia, Canada <small>fugleramme.seanjones.dev</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://birds.familleseux.net">
-      <img src="https://birds.familleseux.net/collage.png" alt="The frame in Sarthe, France" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://birds.familleseux.net/collage.png" alt="The frame in Sarthe, France" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Sarthe, France <small>birds.familleseux.net</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://www.benfieldwines.com/birds.html">
-      <img src="https://www.benfieldwines.com/birds/birds.png" alt="The frame in Swanton, Ohio, USA" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://www.benfieldwines.com/birds/birds.png" alt="The frame in Swanton, Ohio, USA" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Swanton, Ohio, USA <small>benfieldwines.com/birds.html</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://fugleramme.hamishwest.xyz/">
-      <img src="https://fugleramme.hamishwest.xyz/" alt="The frame in Port Pirie, South Australia" loading="lazy" referrerpolicy="no-referrer">
-      <figcaption>Port Pirie, SA, Australia <small>https://fugleramme.hamishwest.xyz/</small></figcaption>
+      <img src="https://fugleramme.hamishwest.xyz/collage.png" alt="The frame in Port Pirie, South Australia" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
+      <figcaption>Port Pirie, SA, Australia <small>fugleramme.hamishwest.xyz</small></figcaption>
     </a>
   </figure>
 </div>
