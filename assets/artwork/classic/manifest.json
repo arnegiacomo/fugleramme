@@ -1723,6 +1723,14 @@
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:434_I._Little_Tyrant_Fly-catcher_-_2._Small-headed_Fly-catcher_-_3._Blue_Mountain_Warbler_-_4._Bartran%27s_Vireo_-_5._Short-legged_Pewee_-_6._Rocky_Mountain_Fly-catcher.jpg"
   },
+  "birds/contopus-virens-2.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18243188319).jpg"
+  },
+  "birds/contopus-virens-3.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18243188319).jpg"
+  },
   "birds/contopus-virens.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/wood-pewee"
@@ -2319,17 +2327,57 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIReed_Bunting.jpg"
   },
+  "birds/empidonax-alnorum-2.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore101908nati/page/n155/mode/1up"
+  },
+  "birds/empidonax-alnorum.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18243188319).jpg"
+  },
   "birds/empidonax-difficilis.webp": {
     "source": "baird",
     "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n326/mode/1up"
+  },
+  "birds/empidonax-flaviventris-2.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18243188319).jpg"
+  },
+  "birds/empidonax-flaviventris-3.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore101908nati/page/n155/mode/1up"
+  },
+  "birds/empidonax-flaviventris.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:Yellow-bellied_Flycatcher._Male_(NYPL_b13559627-108754).tiff"
   },
   "birds/empidonax-hammondii.webp": {
     "source": "baird",
     "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n326/mode/1up"
   },
+  "birds/empidonax-minimus-2.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18243188319).jpg"
+  },
+  "birds/empidonax-minimus-3.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore101908nati/page/n155/mode/1up"
+  },
   "birds/empidonax-minimus.webp": {
     "source": "swainson",
     "url": "https://archive.org/details/faunaborealiamer02rich_0/page/n242/mode/1up"
+  },
+  "birds/empidonax-traillii.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:45_Traill%27s_Flycatcher.jpg"
+  },
+  "birds/empidonax-virescens-2.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18243188319).jpg"
+  },
+  "birds/empidonax-virescens-3.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore101908nati/page/n155/mode/1up"
   },
   "birds/empidonax-virescens.webp": {
     "source": "audubon",
@@ -4586,6 +4634,14 @@
   "birds/pica-serica.webp": {
     "source": "npm",
     "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/12253?dep=P"
+  },
+  "birds/picoides-arcticus-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:Arctic_three-toed_Woodpecker._1._2._Males._3._Female_(NYPL_b13559627-108529).tiff"
+  },
+  "birds/picoides-arcticus.webp": {
+    "source": "audubon",
+    "url": "https://www.audubon.org/art/birds-of-america/three-toed-woodpecker"
   },
   "birds/picoides-tridactylus-2.webp": {
     "source": "vonwright",
