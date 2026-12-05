@@ -4043,6 +4043,10 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15208"
   },
+  "birds/ninox-novaeseelandiae.webp": {
+    "source": "pretre",
+    "url": "https://commons.wikimedia.org/wiki/File:Oiseaux-_1._Chev%C3%A8che_de_la_nouvelle_Z%C3%A9lande._(Nouv_Z%C3%A9lande.)%3B_2._Scops_de_Manado._(C%C3%A9l%C3%A8bes.)_(NYPL_b13624459-1267038).jpg"
+  },
   "birds/nucifraga-caryocatactes-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00013.jpg"
@@ -4162,6 +4166,10 @@
   "birds/orthotomus-sutorius.webp": {
     "source": "gould",
     "url": "https://archive.org/details/BirdsAsiaJohnGoIVGoul/page/n35"
+  },
+  "birds/otus-manadensis.webp": {
+    "source": "pretre",
+    "url": "https://commons.wikimedia.org/wiki/File:Oiseaux-_1._Chev%C3%A8che_de_la_nouvelle_Z%C3%A9lande._(Nouv_Z%C3%A9lande.)%3B_2._Scops_de_Manado._(C%C3%A9l%C3%A8bes.)_(NYPL_b13624459-1267038).jpg"
   },
   "birds/otus-scops.webp": {
     "source": "gould",
@@ -4435,6 +4443,10 @@
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav3Goul/page/n27/mode/1up"
   },
+  "birds/petroica-macrocephala.webp": {
+    "source": "gray",
+    "url": "https://commons.wikimedia.org/wiki/File:Petroica_dieffenbachii_-_1845-1848_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16200368.tif"
+  },
   "birds/petroica-rosea.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285795"
@@ -4522,6 +4534,10 @@
   "birds/philemon-corniculatus.webp": {
     "source": "sydneybirdpainter",
     "url": "https://commons.wikimedia.org/wiki/File:SLNSW_823106_f55_Noisy_Friarbird_Philemon_corniculatus.jpg"
+  },
+  "birds/philentoma-velata.webp": {
+    "source": "brodtmann",
+    "url": "https://archive.org/details/naturgeschichte2schia/page/n82"
   },
   "birds/phoenicopterus-roseus.webp": {
     "source": "gould",
@@ -5210,6 +5226,18 @@
   "birds/rhipidura-albiscapa.webp": {
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav2Goul/page/n339/mode/1up"
+  },
+  "birds/rhipidura-fuliginosa-2.webp": {
+    "source": "latham",
+    "url": "https://archive.org/details/generalhistoryo06lath/page/n206"
+  },
+  "birds/rhipidura-fuliginosa-3.webp": {
+    "source": "brodtmann",
+    "url": "https://archive.org/details/naturgeschichte2schia/page/n82"
+  },
+  "birds/rhipidura-fuliginosa.webp": {
+    "source": "latham",
+    "url": "https://collections.tepapa.govt.nz/object/668030"
   },
   "birds/rhipidura-leucophrys.webp": {
     "source": "gould",
