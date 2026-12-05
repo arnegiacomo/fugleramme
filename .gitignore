@@ -1,6 +1,9 @@
 # macOS
 .DS_Store
 
+.local-env/
+.idea/
+
 # Python
 __pycache__/
 *.py[cod]
