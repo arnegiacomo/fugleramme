@@ -31,6 +31,7 @@ from .config import (
 )
 from .languages import NONE, SCIENTIFIC, STATION
 from .modes import DEFAULT_MODE, MODES
+from .names import PERCH_REGIONS
 from .render.collage import DEFAULT_MARGIN, DEFAULT_RANKING, NO_LIMIT, RANKINGS
 from .render.fonts import DEFAULT_FONT, DEFAULT_LABEL_SIZE, FONTS, LABEL_SIZES
 from .render.packing import DEFAULT_LAYOUT, LAYOUTS
@@ -134,6 +135,8 @@ class Settings:
     # Active artwork style folder; empty means "whichever is present" (resolved
     # against the filesystem at render time, so it survives a renamed style).
     style: str = ""
+    # Where the perches drawn on an empty page are native (#433); empty is all of them.
+    perch_region: str = ""
     # How the collage packs its birds; a plate has one bird and ignores it.
     layout: str = DEFAULT_LAYOUT
     # The collage with the latest bird drawn large in the middle (#185).
@@ -384,6 +387,11 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
         species_limit=_as_int(raw.get("species_limit"), d.species_limit, NO_LIMIT, LIMIT_CEILING),
         ranking=_one_of(str(raw.get("ranking", d.ranking)), RANKINGS, d.ranking),
         style=_style(raw, d.style),
+        perch_region=_one_of(
+            str(raw.get("perch_region", d.perch_region)),
+            ("", *PERCH_REGIONS),
+            d.perch_region,
+        ),
         layout=_one_of(str(raw.get("layout", d.layout)), LAYOUTS, d.layout),
         spotlight=_as_bool(raw.get("spotlight"), d.spotlight),
         auto_update=_as_bool(raw.get("auto_update"), d.auto_update),

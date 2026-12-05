@@ -62,5 +62,9 @@
 <div class="card">
   <h2>Artwork</h2>
   {{ radios("style", styles, style) }}
+  {% if perch_regions %}
+  <label><span>Perches {{ hint("Plants drawn when no birds have been heard. Pick a region to show only plants native to it.") }}</span>
+    <select name="perch_region">{{ options(perch_regions, settings.perch_region) }}</select></label>
+  {% endif %}
 </div>
 </div>

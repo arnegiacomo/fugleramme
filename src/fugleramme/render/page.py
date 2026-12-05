@@ -279,13 +279,19 @@ def day_ordinal() -> int:
     return date.today().toordinal()
 
 
+def perch_of(perches: Sequence[Path], day: int) -> Path | None:
+    """The perch an empty page draws on `day`, or None when the style has none."""
+    return perches[day % len(perches)] if perches else None
+
+
 def draw_perch(
     canvas: Image.Image, perches: Sequence[Path], day: int, textured: bool = True
 ) -> None:
     """Nothing to show: a single empty perch, centered on the paper page."""
-    if not perches:
+    path = perch_of(perches, day)
+    if path is None:
         return
-    perch = trim(perches[day % len(perches)])
+    perch = trim(path)
     if (day // len(perches)) % 2:  # mirrored on the second lap, so it cycles twice as far
         perch = perch.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     target = int(min(canvas.width, canvas.height) * _PERCH_FILL)

@@ -44,7 +44,7 @@
     <div class="card info">
       <h2>On the page (<span id="count">{{ species|length if species is not none else 0 }}</span>)</h2>
       <ul class="species" id="species">
-        {%- if species is none %}<li class="problem">{{ fix(outage) }}</li>{% else %}{{ rows.species(species) }}{% endif -%}
+        {%- if species is none %}<li class="problem">{{ fix(outage) }}</li>{% else %}{{ rows.species(species, perch) }}{% endif -%}
       </ul>
     </div>
     <button type="button" class="thumb" id="thumb" aria-label="Show the preview" hidden><img alt=""></button>

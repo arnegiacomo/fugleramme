@@ -76,6 +76,7 @@ Every setting on the admin page can be seeded with `FUGLERAMME_<NAME>`:
       FUGLERAMME_RANKING: heard                      # heard | rarest | rarest_ever
       FUGLERAMME_SPOTLIGHT: "false"                  # spotlight the latest heard bird
       FUGLERAMME_STYLE: classic
+      FUGLERAMME_PERCH_REGION: ""                    # empty for worldwide, or europe | asia | north-america | central-south-america | africa | oceania
       FUGLERAMME_SHOW_NAMES: "true"
       FUGLERAMME_NAME_KEY: "false"                   # numbered key instead of names beside the birds
       FUGLERAMME_NAME_KEY_FIRST: "false"             # the key left of the birds, or above them in portrait

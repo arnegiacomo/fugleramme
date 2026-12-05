@@ -9,8 +9,8 @@
 
 {# A line per species. The script adds the href: only the browser knows
    BirdNET-Go's address. One with no artwork is marked (#9); the rest name
-   their plate. #}
-{% macro species(rows) -%}
+   their plate. A page with no bird names its perch's plate instead. #}
+{% macro species(rows, perch) -%}
 {% for scientific, label, plate, url in rows %}
 {% set name %}<a data-species="{{ scientific }}" target="_blank" rel="noopener">{{ label }}</a>{% endset %}
 {% if plate is none %}
@@ -21,7 +21,11 @@
 <li>{{ name }} <small>{{ plate }}</small></li>
 {% endif %}
 {% else %}
+{% if perch %}
+<li class="empty">A bare perch <small>{{ credit(*perch) }}</small></li>
+{%- else %}
 <li class="empty">none yet</li>
+{%- endif %}
 {%- endfor %}
 {%- endmacro %}
 

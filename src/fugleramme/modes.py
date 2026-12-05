@@ -31,7 +31,7 @@ from .languages import STATION, Drawable, Namer, english_name, station_locale
 from .names import drawable_keys, image_for, normalize, perches_for, resolve
 from .render import fonts
 from .render.collage import KEY_LIMIT, NO_LIMIT, gather_entries, render_collage, selected_species
-from .render.page import NEW, Edges, day_ordinal
+from .render.page import NEW, Edges, day_ordinal, perch_of
 from .render.plate import effective_margin, render_plate
 from .render.setup import setup_page
 from .source import Source, Species
@@ -56,6 +56,7 @@ class Context:
     source: Source
     images_dir: Path
     style: str
+    perch_region: str  # "" for every perch
     day: int  # which variant each bird wears (`image_for`)
     namer: Namer
     resolution: tuple[int, int]
@@ -76,7 +77,7 @@ class Context:
     glass: int | None = None
 
     def perches(self):
-        return perches_for(self.images_dir, self.style)
+        return perches_for(self.images_dir, self.style, self.perch_region)
 
     def drawable(self):
         """Species keys this style can draw. One listing, not a search per name:
@@ -118,6 +119,7 @@ def context(
         margin=Edges(*(m / 100 for m in settings.margins(panel))),
         textured=textured,
         glass=glass,
+        perch_region=settings.perch_region,
     )
 
 
@@ -372,9 +374,12 @@ def state_key(ctx: Context) -> tuple:
     """Everything the page is a function of: the render cache key, and what the
     kiosk polls to know the picture changed."""
     mode = mode_of(ctx.mode)
+    page = mode.key(ctx)
     return (
         ctx.mode,
         ctx.style,
+        # The region only picks the perch, and an empty page is the only one drawing it.
+        None if any(page) else ctx.perch_region,
         ctx.resolution,
         ctx.glass,
         ctx.show_names,
@@ -388,7 +393,7 @@ def state_key(ctx: Context) -> tuple:
         # Each bird's plate is picked again overnight, so the page redraws then.
         ctx.day,
         _marked(ctx),
-        mode.key(ctx),
+        page,
     )
 
 
@@ -415,6 +420,13 @@ def render(ctx: Context) -> Image.Image:
 def subjects(ctx: Context) -> list[str]:
     """The species the current page is about."""
     return mode_of(ctx.mode).subjects(ctx)
+
+
+def perch(ctx: Context) -> Path | None:
+    """The perch the page draws, or None while it draws birds."""
+    if any(mode_of(ctx.mode).key(ctx)):
+        return None
+    return perch_of(ctx.perches(), ctx.day)
 
 
 def setup_screen(

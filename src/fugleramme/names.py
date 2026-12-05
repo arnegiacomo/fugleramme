@@ -40,8 +40,19 @@ from .config import REPO_ROOT
 
 BIRDS = "birds"
 PERCHES = "perches"
-MANIFEST = "manifest.json"  # a style's record: "<file>.webp" -> {"source", "url"}
+MANIFEST = "manifest.json"  # a style's record: "<file>.webp" -> {"source", "url", "region"}
 ALIASES = REPO_ROOT / "assets" / "birdnet_aliases.json"
+
+# Where a perch's plant is native, as its manifest "region" names it (#433), in
+# the order the admin lists them.
+PERCH_REGIONS: dict[str, str] = {
+    "europe": "Europe",
+    "asia": "Asia",
+    "north-america": "North America",
+    "central-south-america": "Central & South America",
+    "africa": "Africa",
+    "oceania": "Oceania",
+}
 
 # Preference order. Anything added must be a format PIL opens and `dither` can quantize.
 SUFFIXES = (".webp", ".png")
@@ -219,11 +230,22 @@ def image_for(scientific_name: str, images_dir: Path, style: str, day: int) -> P
     return variants[int.from_bytes(seed) % len(variants)]
 
 
-def perches_for(images_dir: Path, style: str) -> list[Path]:
+def perches_for(images_dir: Path, style: str, region: str = "") -> list[Path]:
     """The style's bare branches, drawn when nothing has been heard. Style-scoped
     like the birds: a perch is drawn in the same hand as the birds it stands in
-    for, so a style without any draws none rather than borrowing another's."""
-    return artwork_in(images_dir / style / PERCHES) if style else []
+    for, so a style without any draws none rather than borrowing another's.
+
+    A region keeps the perches native to it. No region, or one with no perch in
+    this style, draws them all rather than nothing."""
+    perches = artwork_in(images_dir / style / PERCHES) if style else []
+    native = [p for p in perches if region_of(p) == region] if region else []
+    return native or perches
+
+
+def perch_regions(images_dir: Path, style: str) -> list[tuple[str, str]]:
+    """The regions with at least one perch in the style, with their labels."""
+    tagged = {region_of(p) for p in perches_for(images_dir, style)}
+    return [(r, label) for r, label in PERCH_REGIONS.items() if r in tagged]
 
 
 _manifests: dict[Path, tuple[float, dict[str, dict[str, str]]]] = {}
@@ -282,3 +304,8 @@ def origin_of(path: Path) -> str:
     when the manifest has none. Not every plate has one: a scan with no page to
     point at, or a file added by hand, keeps its work without a link."""
     return record_of(path).get("url", "")
+
+
+def region_of(path: Path) -> str:
+    """The region a perch is native to, or "" when it names none."""
+    return record_of(path).get("region", "")
