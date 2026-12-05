@@ -298,6 +298,12 @@ def test_the_key_carries_what_the_page_is_drawn_from(tmp_path, images, source):
         assert modes.state_key(
             _ctx(detections, images, tmp_path, "latest", **change)
         ) != modes.state_key(base)
+    # The region picks the perch only, so it repaints an empty page and no other.
+    oceania = _ctx(detections, images, tmp_path, "latest", perch_region="oceania")
+    assert modes.state_key(oceania) == modes.state_key(base)
+    empty = _ctx(source(rows=[]), images, tmp_path, "latest")
+    empty_oceania = _ctx(source(rows=[]), images, tmp_path, "latest", perch_region="oceania")
+    assert modes.state_key(empty_oceania) != modes.state_key(empty)
 
 
 def test_switching_mode_changes_the_page(tmp_path, images, source):

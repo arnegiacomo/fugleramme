@@ -420,6 +420,21 @@ def test_following_the_inky_is_offered_only_while_there_is_one(tmp_path, source)
     assert '<option value="13.3" selected>' in page  # nothing picked, no Inky: the 13.3"
 
 
+def test_the_perch_regions_offered_are_the_ones_the_style_has_a_perch_for(tmp_path, source):
+    style = tmp_path / "classic"
+    (style / "birds").mkdir(parents=True)
+    (style / "birds" / "turdus-merula.png").write_bytes(b"x")
+    (style / "perches").mkdir()
+    (style / "perches" / "oak.png").write_bytes(b"x")
+    assert 'name="perch_region"' not in _page(tmp_path, source(), style="classic")
+    (style / "manifest.json").write_text(json.dumps({"perches/oak.png": {"regions": "europe"}}))
+    page = _page(tmp_path, source(), style="classic")
+    menu = page.split('name="perch_region">')[1].split("</select>")[0]
+    assert (
+        menu == '<option value="" selected>Worldwide</option><option value="europe">Europe</option>'
+    )
+
+
 def test_every_tab_has_the_pane_it_shows(tmp_path, source):
     page = _page(tmp_path, source())
     for tab in re.findall(r'data-tab="([^"]+)"', page):

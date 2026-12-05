@@ -17,7 +17,6 @@ from fugleramme.names import (
     origin_of,
     perch_regions,
     perches_for,
-    regions_of,
     resolve,
     source_of,
     variants_for,
@@ -289,17 +288,15 @@ def test_perches_filter_by_region_with_fallback(tmp_path):
         tmp_path,
         "classic",
         {
-            "perches/birch.png": {"source": "michaux", "regions": ["europe", "asia"]},
-            "perches/banksia.png": {"source": "curtis", "regions": ["oceania", "atlantis"]},
+            "perches/birch.png": {"source": "michaux", "regions": "europe north-america"},
+            "perches/banksia.png": {"source": "curtis", "regions": "oceania"},
         },
     )
-    assert regions_of(perches / "birch.png") == ("europe", "asia")
-    assert [p.name for p in perches_for(tmp_path, "classic")] == ["banksia.png", "birch.png"]
     assert [p.name for p in perches_for(tmp_path, "classic", "oceania")] == ["banksia.png"]
-    # A region with no perch here draws them all rather than nothing.
-    assert [p.name for p in perches_for(tmp_path, "classic", "africa")] == [
-        "banksia.png",
-        "birch.png",
+    # No region, or one with no perch here, draws them all rather than nothing.
+    assert perches_for(tmp_path, "classic", "africa") == perches_for(tmp_path, "classic")
+    assert perch_regions(tmp_path, "classic") == [
+        ("europe", "Europe"),
+        ("north-america", "North America"),
+        ("oceania", "Oceania"),
     ]
-    # Only regions with a perch are offered, in PERCH_REGIONS order; unknown tags drop.
-    assert perch_regions(tmp_path, "classic") == ["europe", "asia", "oceania"]

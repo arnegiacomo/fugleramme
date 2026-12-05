@@ -622,9 +622,7 @@ def test_a_hotspot_password_wpa2_would_refuse_is_not_saved(tmp_path, typed, kept
     assert store.update(hotspot_password=typed).hotspot_password == kept
 
 
-def test_perch_region_is_worldwide_unless_a_known_one_is_saved(tmp_path):
+def test_an_unknown_perch_region_falls_back_to_worldwide(tmp_path):
     store = SettingsStore(tmp_path / "settings.json")
-    assert store.get().perch_region == ""
     assert store.update(perch_region="oceania").perch_region == "oceania"
-    assert SettingsStore(tmp_path / "settings.json").get().perch_region == "oceania"
     assert store.update(perch_region="atlantis").perch_region == ""

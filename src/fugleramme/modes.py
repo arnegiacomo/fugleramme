@@ -28,7 +28,7 @@ from PIL import Image, ImageOps
 
 from . import wifi
 from .languages import STATION, Drawable, Namer, english_name, station_locale
-from .names import ANY_REGION, drawable_keys, image_for, normalize, perches_for, resolve
+from .names import drawable_keys, image_for, normalize, perches_for, resolve
 from .render import fonts
 from .render.collage import KEY_LIMIT, NO_LIMIT, gather_entries, render_collage, selected_species
 from .render.page import NEW, Edges, day_ordinal
@@ -56,6 +56,7 @@ class Context:
     source: Source
     images_dir: Path
     style: str
+    perch_region: str  # "" for every perch
     day: int  # which variant each bird wears (`image_for`)
     namer: Namer
     resolution: tuple[int, int]
@@ -74,7 +75,6 @@ class Context:
     # The short side of the screen the page is for, when it is drawn at another
     # size (a kiosk locked to the panel): how small a second language may get.
     glass: int | None = None
-    perch_region: str = ANY_REGION
 
     def perches(self):
         return perches_for(self.images_dir, self.style, self.perch_region)
@@ -374,10 +374,12 @@ def state_key(ctx: Context) -> tuple:
     """Everything the page is a function of: the render cache key, and what the
     kiosk polls to know the picture changed."""
     mode = mode_of(ctx.mode)
+    page = mode.key(ctx)
     return (
         ctx.mode,
         ctx.style,
-        ctx.perch_region,
+        # The region only picks the perch, and an empty page is the only one drawing it.
+        None if any(page) else ctx.perch_region,
         ctx.resolution,
         ctx.glass,
         ctx.show_names,
@@ -391,7 +393,7 @@ def state_key(ctx: Context) -> tuple:
         # Each bird's plate is picked again overnight, so the page redraws then.
         ctx.day,
         _marked(ctx),
-        mode.key(ctx),
+        page,
     )
 
 

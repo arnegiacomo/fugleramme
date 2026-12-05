@@ -40,12 +40,11 @@ from .config import REPO_ROOT
 
 BIRDS = "birds"
 PERCHES = "perches"
-MANIFEST = "manifest.json"  # a style's record: "<file>.webp" -> {"source", "url", ...}
+MANIFEST = "manifest.json"  # a style's record: "<file>.webp" -> {"source", "url", "regions"}
 ALIASES = REPO_ROOT / "assets" / "birdnet_aliases.json"
 
 # Where a perch's plant is native, as a manifest's "regions" tags it (#433), in
-# the order the admin lists them. A tag outside this list is ignored.
-ANY_REGION = ""
+# the order the admin lists them.
 PERCH_REGIONS: dict[str, str] = {
     "europe": "Europe",
     "asia": "Asia",
@@ -231,28 +230,28 @@ def image_for(scientific_name: str, images_dir: Path, style: str, day: int) -> P
     return variants[int.from_bytes(seed) % len(variants)]
 
 
-def perches_for(images_dir: Path, style: str, region: str = ANY_REGION) -> list[Path]:
+def perches_for(images_dir: Path, style: str, region: str = "") -> list[Path]:
     """The style's bare branches, drawn when nothing has been heard. Style-scoped
     like the birds: a perch is drawn in the same hand as the birds it stands in
     for, so a style without any draws none rather than borrowing another's.
 
-    A region keeps the perches native to it. One with none in this style - a
-    region saved before the style changed - draws them all rather than nothing."""
+    A region keeps the perches native to it. No region, or one with no perch in
+    this style, draws them all rather than nothing."""
     perches = artwork_in(images_dir / style / PERCHES) if style else []
     native = [p for p in perches if region in regions_of(p)]
     return native or perches
 
 
-def perch_regions(images_dir: Path, style: str) -> list[str]:
-    """The regions with at least one perch in the style, in PERCH_REGIONS order."""
+def perch_regions(images_dir: Path, style: str) -> list[tuple[str, str]]:
+    """The regions with at least one perch in the style, with their labels."""
     tagged = {r for p in perches_for(images_dir, style) for r in regions_of(p)}
-    return [r for r in PERCH_REGIONS if r in tagged]
+    return [(r, label) for r, label in PERCH_REGIONS.items() if r in tagged]
 
 
-_manifests: dict[Path, tuple[float, dict[str, dict[str, object]]]] = {}
+_manifests: dict[Path, tuple[float, dict[str, dict[str, str]]]] = {}
 
 
-def manifest(folder: Path) -> dict[str, dict[str, object]]:
+def manifest(folder: Path) -> dict[str, dict[str, str]]:
     """A style folder's provenance record, or {} if it keeps none.
 
     Cached on the file's mtime: the admin page asks for one line of it per
@@ -273,7 +272,7 @@ def manifest(folder: Path) -> dict[str, dict[str, object]]:
     if not isinstance(loaded, dict):
         return {}
     record = {
-        str(key): {str(field): val for field, val in value.items()}
+        str(key): {str(field): str(text) for field, text in value.items()}
         for key, value in loaded.items()
         if isinstance(value, dict)
     }
@@ -281,7 +280,7 @@ def manifest(folder: Path) -> dict[str, dict[str, object]]:
     return record
 
 
-def record_of(path: Path) -> dict[str, object]:
+def record_of(path: Path) -> dict[str, str]:
     """An image's manifest entry, from the nearest record at or above it.
 
     A style keeps one manifest, so a file in a subfolder - a perch - is keyed by
@@ -297,21 +296,16 @@ def record_of(path: Path) -> dict[str, object]:
 def source_of(path: Path) -> str:
     """The work an image was cut from ("gould"), or "" if it is unlisted. This is
     the key ATTRIBUTION.md maps to terms, so it is what the admin page shows."""
-    val = record_of(path).get("source")
-    return val if isinstance(val, str) else ""
+    return record_of(path).get("source", "")
 
 
 def origin_of(path: Path) -> str:
     """Where the plate an image was cut from can be seen - a citation URL, or ""
     when the manifest has none. Not every plate has one: a scan with no page to
     point at, or a file added by hand, keeps its work without a link."""
-    val = record_of(path).get("url")
-    return val if isinstance(val, str) else ""
+    return record_of(path).get("url", "")
 
 
 def regions_of(path: Path) -> tuple[str, ...]:
-    """The regions a perch is native to, or () when unlisted."""
-    raw = record_of(path).get("regions")
-    if not isinstance(raw, list):
-        return ()
-    return tuple(r for r in raw if isinstance(r, str))
+    """The regions a perch is native to, space-separated in the manifest."""
+    return tuple(record_of(path).get("regions", "").split())

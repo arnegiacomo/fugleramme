@@ -42,15 +42,7 @@ from ..languages import (
     station_locale,
 )
 from ..modes import MODES
-from ..names import (
-    PERCH_REGIONS,
-    available_styles,
-    image_for,
-    normalize,
-    origin_of,
-    perch_regions,
-    source_of,
-)
+from ..names import available_styles, image_for, normalize, origin_of, perch_regions, source_of
 from ..render.collage import KEY_LIMIT, NO_LIMIT, RANKINGS, by_species
 from ..render.fonts import FONTS, LABEL_SIZES, face, load, needs_shaping
 from ..render.packing import LAYOUTS
@@ -664,10 +656,7 @@ def display_tab(
         label_sizes=[(key, size[0]) for key, size in LABEL_SIZES.items()],
         styles=[(style, _display_name(style)) for style in available_styles(ctx.images_dir)],
         style=ctx.style,
-        # Only regions this style has a perch for; none at all hides the menu.
-        perch_regions=[("", "Worldwide"), *((r, PERCH_REGIONS[r]) for r in regions)]
-        if regions
-        else [],
+        perch_regions=[("", "Worldwide"), *regions] if regions else [],
     )
 
 
