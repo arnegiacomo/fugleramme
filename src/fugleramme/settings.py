@@ -135,10 +135,8 @@ class Settings:
     # Active artwork style folder; empty means "whichever is present" (resolved
     # against the filesystem at render time, so it survives a renamed style).
     style: str = ""
-    # Preferred native region for idle perches (#433); empty means all perches.
+    # Where the perches drawn on an empty page are native (#433); empty is all of them.
     perch_region: str = ANY_REGION
-    # Extra perch stems included alongside the selected region (#433).
-    perch_extras: tuple[str, ...] = ()
     # How the collage packs its birds; a plate has one bird and ignores it.
     layout: str = DEFAULT_LAYOUT
     # The collage with the latest bird drawn large in the middle (#185).
@@ -285,16 +283,6 @@ def _one_of(value, options, default):
     return value if value in options else default
 
 
-def _perch_extras(value, default: tuple[str, ...]) -> tuple[str, ...]:
-    """Perch stems as a deduplicated tuple, from a JSON list or comma-separated text."""
-    if isinstance(value, str):
-        items = (part.strip() for part in value.split(","))
-        return tuple(dict.fromkeys(item for item in items if item))
-    if isinstance(value, (list, tuple)):
-        return tuple(dict.fromkeys(s for x in value if isinstance(x, str) and (s := x.strip())))
-    return default
-
-
 def _style(raw: dict, default: str) -> str:
     """The active style name. Falls back to the first entry of the older
     multi-source `sources` list, so an existing settings.json migrates in place;
@@ -404,7 +392,6 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
             (ANY_REGION, *PERCH_REGIONS),
             d.perch_region,
         ),
-        perch_extras=_perch_extras(raw.get("perch_extras"), d.perch_extras),
         layout=_one_of(str(raw.get("layout", d.layout)), LAYOUTS, d.layout),
         spotlight=_as_bool(raw.get("spotlight"), d.spotlight),
         auto_update=_as_bool(raw.get("auto_update"), d.auto_update),

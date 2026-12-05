@@ -34,7 +34,6 @@ import hashlib
 import json
 import re
 import time
-from collections.abc import Collection
 from pathlib import Path
 
 from .config import REPO_ROOT
@@ -44,6 +43,8 @@ PERCHES = "perches"
 MANIFEST = "manifest.json"  # a style's record: "<file>.webp" -> {"source", "url", ...}
 ALIASES = REPO_ROOT / "assets" / "birdnet_aliases.json"
 
+# Where a perch's plant is native, as a manifest's "regions" tags it (#433), in
+# the order the admin lists them. A tag outside this list is ignored.
 ANY_REGION = ""
 PERCH_REGIONS: dict[str, str] = {
     "europe": "Europe",
@@ -51,7 +52,6 @@ PERCH_REGIONS: dict[str, str] = {
     "north-america": "North America",
     "central-south-america": "Central & South America",
     "africa": "Africa",
-    "australasia": "Australasia",
     "oceania": "Oceania",
 }
 
@@ -231,22 +231,22 @@ def image_for(scientific_name: str, images_dir: Path, style: str, day: int) -> P
     return variants[int.from_bytes(seed) % len(variants)]
 
 
-def perches_for(
-    images_dir: Path, style: str, region: str = ANY_REGION, extras: Collection[str] = ()
-) -> list[Path]:
+def perches_for(images_dir: Path, style: str, region: str = ANY_REGION) -> list[Path]:
     """The style's bare branches, drawn when nothing has been heard. Style-scoped
     like the birds: a perch is drawn in the same hand as the birds it stands in
     for, so a style without any draws none rather than borrowing another's.
 
-    When `region` is set, prefers perches tagged with that region in the style
-    manifest plus any stems listed in `extras`, falling back to the full style
-    list if none match."""
-    all_perches = artwork_in(images_dir / style / PERCHES) if style else []
-    if not region or not all_perches:
-        return all_perches
-    extra_set = set(extras)
-    selected = [p for p in all_perches if region in regions_of(p) or p.stem in extra_set]
-    return selected or all_perches
+    A region keeps the perches native to it. One with none in this style - a
+    region saved before the style changed - draws them all rather than nothing."""
+    perches = artwork_in(images_dir / style / PERCHES) if style else []
+    native = [p for p in perches if region in regions_of(p)]
+    return native or perches
+
+
+def perch_regions(images_dir: Path, style: str) -> list[str]:
+    """The regions with at least one perch in the style, in PERCH_REGIONS order."""
+    tagged = {r for p in perches_for(images_dir, style) for r in regions_of(p)}
+    return [r for r in PERCH_REGIONS if r in tagged]
 
 
 _manifests: dict[Path, tuple[float, dict[str, dict[str, object]]]] = {}

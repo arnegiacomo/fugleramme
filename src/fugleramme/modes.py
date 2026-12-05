@@ -75,10 +75,9 @@ class Context:
     # size (a kiosk locked to the panel): how small a second language may get.
     glass: int | None = None
     perch_region: str = ANY_REGION
-    perch_extras: tuple[str, ...] = ()
 
     def perches(self):
-        return perches_for(self.images_dir, self.style, self.perch_region, self.perch_extras)
+        return perches_for(self.images_dir, self.style, self.perch_region)
 
     def drawable(self):
         """Species keys this style can draw. One listing, not a search per name:
@@ -121,7 +120,6 @@ def context(
         textured=textured,
         glass=glass,
         perch_region=settings.perch_region,
-        perch_extras=settings.perch_extras,
     )
 
 
@@ -380,7 +378,6 @@ def state_key(ctx: Context) -> tuple:
         ctx.mode,
         ctx.style,
         ctx.perch_region,
-        ctx.perch_extras,
         ctx.resolution,
         ctx.glass,
         ctx.show_names,

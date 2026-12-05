@@ -103,41 +103,6 @@ function syncMargin() {
   });
 }
 
-const perchExtras = document.getElementById("perch-extras");
-const perchDialog = document.getElementById("perch-dialog");
-const perchSummary = document.getElementById("perch-summary");
-const perchOpen = document.getElementById("perch-open");
-const perchEmpty = document.getElementById("perch-empty");
-if (perchOpen && perchDialog) {
-  perchOpen.addEventListener("click", () => perchDialog.showModal());
-  perchDialog.querySelector("button.close").addEventListener("click", () => perchDialog.close());
-  perchDialog.querySelector("button.done").addEventListener("click", () => perchDialog.close());
-}
-function syncPerches() {
-  const region = form.perch_region.value;
-  if (perchExtras) dim(perchExtras, Boolean(region));
-  let regionalCount = 0;
-  if (perchExtras) {
-    for (const label of perchExtras.querySelectorAll(".perch-list label.src")) {
-      const regions = (label.dataset.regions || "").split(",").filter(Boolean);
-      const included = Boolean(region) && regions.includes(region);
-      if (included) regionalCount += 1;
-      label.classList.toggle("included", included);
-      label.querySelector(".in-region").hidden = !included;
-      if (included) label.querySelector("input").disabled = true;
-    }
-  }
-  if (perchEmpty) perchEmpty.hidden = !region || regionalCount > 0;
-  if (!perchSummary) return;
-  if (!region) {
-    perchSummary.textContent = "Worldwide (all perches)";
-    return;
-  }
-  const regionLabel = form.perch_region.options[form.perch_region.selectedIndex].text.replace(/ \(\d+\)$/, "");
-  const count = [...form.querySelectorAll('input[name="perch_extras"]:checked:not(:disabled)')].length;
-  perchSummary.textContent = count ? `${regionLabel} + ${count} extra${count === 1 ? "" : "s"}` : regionLabel;
-}
-
 function sync() {
   syncMode();
   syncPanel();
@@ -145,7 +110,6 @@ function sync() {
   syncNames();
   syncSizes();
   syncMargin();
-  syncPerches();
 }
 
 // A slider renders on release, or a keyboard step. A changed margin also shows

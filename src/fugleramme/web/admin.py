@@ -43,14 +43,12 @@ from ..languages import (
 )
 from ..modes import MODES
 from ..names import (
-    ANY_REGION,
     PERCH_REGIONS,
     available_styles,
     image_for,
     normalize,
     origin_of,
-    perches_for,
-    regions_of,
+    perch_regions,
     source_of,
 )
 from ..render.collage import KEY_LIMIT, NO_LIMIT, RANKINGS, by_species
@@ -178,13 +176,9 @@ def form_changes(form: dict[str, list[str]]) -> dict:
     and everything else missing keeps its saved value. Without that declaration
     the System form, which has no `show_names`, would read as switching names
     off. settings._coerce validates the rest."""
-    changes: dict[str, str | bool | int | list[str]] = {
-        k: v[0] for k, v in form.items() if k != CHECKBOXES
-    }
+    changes: dict[str, str | bool | int] = {k: v[0] for k, v in form.items() if k != CHECKBOXES}
     if "detector_station" in form:  # a row per station
         changes["detector_station"] = ", ".join(form["detector_station"])
-    if form.pop("perch_extras_declared", None) is not None or "perch_extras" in form:
-        changes["perch_extras"] = [v for v in form.get("perch_extras", []) if v]
     for field in " ".join(form.get(CHECKBOXES, [])).split():
         changes[field] = field in form
     if changes.pop("limit_mode", None) == "all":
@@ -648,10 +642,7 @@ def display_tab(
     limited = settings.species_limit != NO_LIMIT
     count = settings.species_limit if limited else DEFAULT_LIMIT
     said = face_notes.get(settings.label_font, {})
-    all_perches = perches_for(ctx.images_dir, ctx.style)
-    region_counts = {
-        key: sum(1 for p in all_perches if key in regions_of(p)) for key in PERCH_REGIONS
-    }
+    regions = perch_regions(ctx.images_dir, ctx.style)
     return _render(
         "display.html",
         settings=settings,
@@ -673,35 +664,10 @@ def display_tab(
         label_sizes=[(key, size[0]) for key, size in LABEL_SIZES.items()],
         styles=[(style, _display_name(style)) for style in available_styles(ctx.images_dir)],
         style=ctx.style,
-        perch_regions=[
-            (
-                ANY_REGION,
-                f"Worldwide (all {len(all_perches)} perches)"
-                if all_perches
-                else "Worldwide (all perches)",
-            ),
-            *((key, f"{label} ({region_counts[key]})") for key, label in PERCH_REGIONS.items()),
-        ],
-        perch_options=[
-            (
-                p.stem,
-                p.stem.replace("-", " ").capitalize(),
-                ", ".join(PERCH_REGIONS.get(r, r) for r in regions_of(p)),
-                ",".join(regions_of(p)),
-            )
-            for p in all_perches
-        ],
-        perch_summary=(
-            f"{PERCH_REGIONS.get(settings.perch_region, settings.perch_region)}"
-            + (
-                f" + {len(settings.perch_extras)} extra"
-                + ("s" if len(settings.perch_extras) != 1 else "")
-                if settings.perch_extras
-                else ""
-            )
-            if settings.perch_region
-            else "Worldwide (all perches)"
-        ),
+        # Only regions this style has a perch for; none at all hides the menu.
+        perch_regions=[("", "Worldwide"), *((r, PERCH_REGIONS[r]) for r in regions)]
+        if regions
+        else [],
     )
 
 

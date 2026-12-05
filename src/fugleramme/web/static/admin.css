@@ -290,29 +290,19 @@ form.detector > button { margin-right: 0.5rem; }
 /* A row per BirdWeather station: its input and its ×, quiet beside the form's own buttons. */
 .stations .station { display: flex; align-items: center; gap: 0.5rem; max-width: 26rem; margin-bottom: 0.5rem; }
 .stations .station input { min-width: 0; }
-.stations > button, .station button, dialog.near button.close, dialog.perches button.close {
+.stations > button, .station button, dialog.near button.close {
   margin: 0; padding: 0 0.25rem; color: var(--accent); background: none; border: 0;
 }
-.station button.remove, dialog.near button.close, dialog.perches button.close { color: var(--muted); font-size: 1.25rem; line-height: 1; }
-.station button.remove:hover, dialog.near button.close:hover, dialog.perches button.close:hover { color: var(--text); }
+.station button.remove, dialog.near button.close { color: var(--muted); font-size: 1.25rem; line-height: 1; }
+.station button.remove:hover, dialog.near button.close:hover { color: var(--text); }
 .stations button.find { margin-left: 1rem; }
 .stations button.add[hidden] + button.find { margin-left: 0; }
-/* Find stations & idle perches: modal dialogs over the card. */
-dialog.near, dialog.perches { width: min(34rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 1rem 1.25rem;
+/* Find stations: a field, the places it suggests, then the stations nearest the one picked. */
+dialog.near { width: min(34rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 1rem 1.25rem;
               color: var(--text); background: var(--card);
               border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
-dialog.near::backdrop, dialog.perches::backdrop { background: rgb(0 0 0 / 0.3); }
-dialog.near header, dialog.perches header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; padding: 0; }
-.perch-picker button#perch-open { margin: 0 0 0 0.75rem; padding: 0.2rem 0.6rem; color: var(--accent); background: var(--card); border: 1px solid var(--line-strong); border-radius: 4px; font-size: 0.85rem; }
-dialog.perches .note { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.75rem; }
-dialog.perches .perch-list { max-height: 14rem; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.75rem; margin-top: 0.35rem; }
-dialog.perches .perch-list label.src { margin-bottom: 0.35rem; }
-dialog.perches .perch-list label.src small { color: var(--muted); }
-dialog.perches .perch-list label.src.included { opacity: 0.65; }
-dialog.perches .perch-list .in-region { font-style: normal; font-size: 0.8rem; color: var(--ok); }
-dialog.perches .note.warn { color: var(--warn); }
-dialog.perches footer { display: flex; justify-content: flex-end; margin-top: 1rem; }
-dialog.perches footer button.done { padding: 0.35rem 0.9rem; color: #fff; background: var(--accent); border: 0; border-radius: 4px; }
+dialog.near::backdrop { background: rgb(0 0 0 / 0.3); }
+dialog.near header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; padding: 0; }
 dialog.near ul { list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.9rem; }
 dialog.near .places button { display: block; width: 100%; text-align: left; padding: 0.35rem 0.5rem;
                              color: var(--text); background: none; border: 0; border-radius: 4px; }

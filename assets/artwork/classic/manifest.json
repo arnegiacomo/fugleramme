@@ -6558,7 +6558,7 @@
   "perches/banksia-ericifolia.webp": {
     "source": "curtis",
     "url": "https://commons.wikimedia.org/wiki/File:Banksia_ericifolia_(Edwards).jpg",
-    "regions": ["australasia"]
+    "regions": ["oceania"]
   },
   "perches/birch-twig.webp": {
     "source": "michaux",
@@ -6608,7 +6608,7 @@
   "perches/sophora-tetraptera.webp": {
     "source": "curtis",
     "url": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine,_Plate_167_(Volume_5,_1792).png",
-    "regions": ["australasia", "oceania"]
+    "regions": ["oceania"]
   },
   "perches/spruce-bough.webp": {
     "source": "koehler",

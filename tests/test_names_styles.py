@@ -15,6 +15,7 @@ from fugleramme.names import (
     drawable_keys,
     image_for,
     origin_of,
+    perch_regions,
     perches_for,
     regions_of,
     resolve,
@@ -289,22 +290,16 @@ def test_perches_filter_by_region_with_fallback(tmp_path):
         "classic",
         {
             "perches/birch.png": {"source": "michaux", "regions": ["europe", "asia"]},
-            "perches/banksia.png": {"source": "curtis", "regions": ["australasia"]},
+            "perches/banksia.png": {"source": "curtis", "regions": ["oceania", "atlantis"]},
         },
     )
     assert regions_of(perches / "birch.png") == ("europe", "asia")
     assert [p.name for p in perches_for(tmp_path, "classic")] == ["banksia.png", "birch.png"]
-    assert [p.name for p in perches_for(tmp_path, "classic", "australasia")] == ["banksia.png"]
-    # Unmatched region falls back to the full style list.
-    assert [p.name for p in perches_for(tmp_path, "classic", "oceania")] == [
+    assert [p.name for p in perches_for(tmp_path, "classic", "oceania")] == ["banksia.png"]
+    # A region with no perch here draws them all rather than nothing.
+    assert [p.name for p in perches_for(tmp_path, "classic", "africa")] == [
         "banksia.png",
         "birch.png",
     ]
-    # Extras are unioned with the selected region, and ignored when region is empty.
-    assert [p.name for p in perches_for(tmp_path, "classic", "australasia", ("birch",))] == [
-        "banksia.png",
-        "birch.png",
-    ]
-    assert [p.name for p in perches_for(tmp_path, "classic", "oceania", ("birch",))] == [
-        "birch.png"
-    ]
+    # Only regions with a perch are offered, in PERCH_REGIONS order; unknown tags drop.
+    assert perch_regions(tmp_path, "classic") == ["europe", "asia", "oceania"]
