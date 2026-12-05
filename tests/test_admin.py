@@ -433,7 +433,7 @@ def test_the_perch_regions_offered_are_the_ones_the_style_has_a_perch_for(tmp_pa
     (style / "perches").mkdir()
     (style / "perches" / "oak.png").write_bytes(b"x")
     assert 'name="perch_region"' not in _page(tmp_path, source(), style="classic")
-    (style / "manifest.json").write_text(json.dumps({"perches/oak.png": {"regions": "europe"}}))
+    (style / "manifest.json").write_text(json.dumps({"perches/oak.png": {"region": "europe"}}))
     page = _page(tmp_path, source(), style="classic")
     menu = page.split('name="perch_region">')[1].split("</select>")[0]
     assert (

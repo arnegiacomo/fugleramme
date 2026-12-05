@@ -229,8 +229,8 @@ def test_every_artwork_image_has_attribution():
     assert not missing, "artwork images without attribution:\n" + "\n".join(missing)
 
 
-def test_every_shipped_perch_is_tagged_with_known_regions():
-    """An untagged perch, or a misspelt tag, drops out of every region quietly."""
+def test_every_shipped_perch_names_a_known_region():
+    """An untagged perch, or a misspelt region, drops out of every region quietly."""
     wrong = []
     for style in sorted(path for path in IMAGES.iterdir() if path.is_dir()):
         path = style / MANIFEST
@@ -239,10 +239,10 @@ def test_every_shipped_perch_is_tagged_with_known_regions():
             key = plate.relative_to(style).as_posix()
             if not key.startswith(f"{PERCHES}/"):
                 continue
-            tags = listed.get(key, {}).get("regions", "").split()
-            if not tags or not set(tags) <= set(PERCH_REGIONS):
-                wrong.append(f"{style.name}/{key}: {tags}")
-    assert not wrong, "perches without known regions:\n" + "\n".join(wrong)
+            region = listed.get(key, {}).get("region", "")
+            if region not in PERCH_REGIONS:
+                wrong.append(f"{style.name}/{key}: {region!r}")
+    assert not wrong, "perches without a known region:\n" + "\n".join(wrong)
 
 
 def test_every_manifest_source_is_named_in_attribution():

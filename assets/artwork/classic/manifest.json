@@ -6556,62 +6556,62 @@
     "url": "https://commons.wikimedia.org/wiki/File:Zosterops_capensis_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ19200081.tif"
   },
   "perches/banksia-branch.webp": {
-    "regions": "oceania",
+    "region": "oceania",
     "source": "curtis",
     "url": "https://commons.wikimedia.org/wiki/File:Banksia_ericifolia_(Edwards).jpg"
   },
   "perches/birch-twig.webp": {
-    "regions": "europe",
+    "region": "europe",
     "source": "michaux",
     "url": "https://commons.wikimedia.org/wiki/File:NAS-070_Betula_pendula.png"
   },
   "perches/blackthorn-branch.webp": {
-    "regions": "europe",
+    "region": "europe",
     "source": "palmstruch",
     "url": "https://archive.org/details/svenskbotanik03palm/page/n32"
   },
   "perches/cherry-branch.webp": {
-    "regions": "europe",
+    "region": "europe",
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_36)_BHL303634.jpg"
   },
   "perches/hawthorn-branch.webp": {
-    "regions": "europe",
+    "region": "europe",
     "source": "palmstruch",
     "url": "https://archive.org/details/svenskbotanik03palm/page/n56"
   },
   "perches/jacaranda-spray.webp": {
-    "regions": "central-south-america",
+    "region": "central-south-america",
     "source": "curtis",
     "url": "https://commons.wikimedia.org/wiki/File:Jacaranda_mimosifolia_Bot._Mag._49._t._2327_(1822).jpg"
   },
   "perches/jack-pine-bough.webp": {
-    "regions": "north-america",
+    "region": "north-america",
     "source": "michaux",
     "url": "https://commons.wikimedia.org/wiki/File:NAS-136_Pinus_banksiana.png"
   },
   "perches/juniper-sprig.webp": {
-    "regions": "europe north-america",
+    "region": "europe",
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_53)_BHL303668.jpg"
   },
   "perches/kowhai-branch.webp": {
-    "regions": "oceania",
+    "region": "oceania",
     "source": "curtis",
     "url": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine,_Plate_167_(Volume_5,_1792).png"
   },
   "perches/oak-shoot.webp": {
-    "regions": "europe",
+    "region": "europe",
     "source": "palmstruch",
     "url": "https://archive.org/details/svenskbotanik02palm/page/n8"
   },
   "perches/pine-bough.webp": {
-    "regions": "europe",
+    "region": "europe",
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_7)_BHL303574.jpg"
   },
   "perches/spruce-bough.webp": {
-    "regions": "europe",
+    "region": "europe",
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_8)_BHL303576.jpg"
   }

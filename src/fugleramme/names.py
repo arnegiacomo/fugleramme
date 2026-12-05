@@ -40,10 +40,10 @@ from .config import REPO_ROOT
 
 BIRDS = "birds"
 PERCHES = "perches"
-MANIFEST = "manifest.json"  # a style's record: "<file>.webp" -> {"source", "url", "regions"}
+MANIFEST = "manifest.json"  # a style's record: "<file>.webp" -> {"source", "url", "region"}
 ALIASES = REPO_ROOT / "assets" / "birdnet_aliases.json"
 
-# Where a perch's plant is native, as a manifest's "regions" tags it (#433), in
+# Where a perch's plant is native, as its manifest "region" names it (#433), in
 # the order the admin lists them.
 PERCH_REGIONS: dict[str, str] = {
     "europe": "Europe",
@@ -238,13 +238,13 @@ def perches_for(images_dir: Path, style: str, region: str = "") -> list[Path]:
     A region keeps the perches native to it. No region, or one with no perch in
     this style, draws them all rather than nothing."""
     perches = artwork_in(images_dir / style / PERCHES) if style else []
-    native = [p for p in perches if region in regions_of(p)]
+    native = [p for p in perches if region_of(p) == region] if region else []
     return native or perches
 
 
 def perch_regions(images_dir: Path, style: str) -> list[tuple[str, str]]:
     """The regions with at least one perch in the style, with their labels."""
-    tagged = {r for p in perches_for(images_dir, style) for r in regions_of(p)}
+    tagged = {region_of(p) for p in perches_for(images_dir, style)}
     return [(r, label) for r, label in PERCH_REGIONS.items() if r in tagged]
 
 
@@ -306,6 +306,6 @@ def origin_of(path: Path) -> str:
     return record_of(path).get("url", "")
 
 
-def regions_of(path: Path) -> tuple[str, ...]:
-    """The regions a perch is native to, space-separated in the manifest."""
-    return tuple(record_of(path).get("regions", "").split())
+def region_of(path: Path) -> str:
+    """The region a perch is native to, or "" when it names none."""
+    return record_of(path).get("region", "")
