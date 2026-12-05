@@ -6568,7 +6568,7 @@
   "perches/blackthorn-branch.webp": {
     "source": "palmstruch",
     "url": "https://archive.org/details/svenskbotanik03palm/page/n32",
-    "regions": ["europe", "asia", "africa"]
+    "regions": ["europe", "asia"]
   },
   "perches/cherry-branch.webp": {
     "source": "koehler",
@@ -6578,7 +6578,7 @@
   "perches/hawthorn-branch.webp": {
     "source": "palmstruch",
     "url": "https://archive.org/details/svenskbotanik03palm/page/n56",
-    "regions": ["europe", "asia", "africa"]
+    "regions": ["europe", "asia"]
   },
   "perches/jack-pine-bough.webp": {
     "source": "michaux",
