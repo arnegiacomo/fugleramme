@@ -41,7 +41,7 @@ scan tagged CC BY-NC-ND 4.0 by the library), and rawpixel's scan of the 1972 fac
 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bird_illustration_by_Elizabeth_Gould_for_Birds_of_Australia,_digitally_enhanced_from_rawpixel%27s_own_facsimile_book327.jpg) (CC BY-SA 4.0); *A Century of Birds from the Himalaya Mountains* (1831-1832), drawn on stone
 by **Elizabeth Gould**, via the [Internet Archive](https://archive.org/details/centurybirdsfro00Goul); and *The Birds of Great Britain* (1862-1873), with **Henry Constantine Richter**,
 scans via the [Internet Archive](https://archive.org/details/birdsgreatbrita3goul),
-public domain. Manifest key: `gould`.
+public domain; and *A Monograph of the Odontophorinae, or Partridges of America* (1844-1850), with **Henry Constantine Richter**, via the [Internet Archive](https://archive.org/details/monographodonto00goul), public domain. Manifest key: `gould`.
 
 **Dresser** - *A History of the Birds of Europe* by **H. E. Dresser**
 (1871-1881, supplement 1895-1896), plates by **J. G. Keulemans**, **Edward Neale**, **Archibald
@@ -66,7 +66,10 @@ by **Henry Seebohm**, edited by **R. B. Sharpe** (1898-1902);
 (1893-1900), Smithsonian Libraries scan via the
 [Internet Archive](https://archive.org/details/avifaunaLaysannplatRoth); and *The Birds of Australia* by **Gregory M. Mathews**, vol. 3
 (1913-1914), Smithsonian Libraries scans via the
-[Internet Archive](https://archive.org/details/birdsaustralia3math).
+[Internet Archive](https://archive.org/details/birdsaustralia3math); and *A History of the Birds of New Zealand* by **Walter Buller**
+(1873, 2nd edition 1888), from the rare-book copy of the 1873 edition at the
+[Museum of New Zealand Te Papa Tongarewa](https://collections.tepapa.govt.nz/) (no known copyright restrictions) and the Naturalis scan of the
+1888 edition via the [Internet Archive](https://archive.org/details/historybirdsnew1bull).
 Public domain (PD-old-70-expired; Keulemans died 1912); the *Onze vogels* scans held
 by the Biodiversity Heritage Library are additionally offered under CC BY 2.0.
 Manifest key: `keulemans`.
@@ -115,7 +118,7 @@ Also plates in *Bird-Lore* (1915), published by the **National Association of Au
 Also chromolithographs after his watercolours in the *Harriman Alaska series*
 (1904), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Harriman_Alaska_Expedition).
 Public domain (PD-US / PD-Art).
-And colour plates after his paintings in *Bird-Lore* (1913-1921), Internet Archive scans,
+And colour plates after his paintings in *Bird-Lore* (1908-1921), Internet Archive scans,
 some from the Commons categories [Bird Lore (1916)](https://commons.wikimedia.org/wiki/Category:Bird_Lore_(1916)) and [Bird Lore (1917)](https://commons.wikimedia.org/wiki/Category:Bird_Lore_(1917)),
 public domain (no known copyright restrictions).
 And plates after his paintings in *The Warblers of North America* by **Frank M. Chapman**
@@ -165,7 +168,7 @@ Public domain. Manifest key: `legge`.
 
 **Elliot** - *The New and Heretofore Unfigured Species of the Birds of North America* by **Daniel Giraud Elliot** (1869), plates drawn by **Joseph Wolf** and others, lithographed by **C. P. Tholey**, printed by **Bowen & Co.**, Biodiversity Heritage Library scan on the [Internet Archive](https://archive.org/details/newheretoforeun1elli); and *A Monograph of the Phasianidae* (1870-1872), plates after **Joseph Wolf** lithographed by **Joseph Smit**, from the Commons category [A monograph of the Phasianidae - Elliot](https://commons.wikimedia.org/wiki/Category:A_monograph_of_the_Phasianidae_-_Elliot). Public domain (PD-old-70-expired; Wolf died 1899). Manifest key: `elliot`.
 
-**Dawson** - *The Birds of California* by **William Leon Dawson** (San Diego: South Moulton Company, 1923), color plates by **Allan Brooks**, Biodiversity Heritage Library scan on the [Internet Archive](https://archive.org/details/birdsofcaliforni02daws). Public domain (published in the US before 1929; Brooks died 1946). Manifest key: `dawson`.
+**Dawson** - *The Birds of California* by **William Leon Dawson** (San Diego: South Moulton Company, 1923), color plates by **Allan Brooks**, Biodiversity Heritage Library scans on the Internet Archive ([vol. 1](https://archive.org/details/birdsofcaliforni01daws), [vol. 2](https://archive.org/details/birdsofcaliforni02daws)). Public domain (published in the US before 1929; Brooks died 1946). Manifest key: `dawson`.
 
 **Malherbe** - *Monographie des picidées* by **Alfred Malherbe** (Metz, 1859-1862), hand-coloured lithographs by **Mesnel**. Harvard Museum of Comparative Zoology, Ernst Mayr Library scan via the Biodiversity Heritage Library on the [Internet Archive](https://archive.org/details/Monographiedespt418Malh). Public domain. Manifest key: `malherbe`.
 
@@ -190,7 +193,7 @@ CC BY 2.0. Manifest key: `jardine`.
 
 **Gordon** - bird studies from the **Gordon Atlas**, drawn at the Cape by **Robert Jacob Gordon** (1743-1795). Scans from the **Rijksmuseum**, Amsterdam (the `RP-T-1914-17` album, acquired 1914), via the Commons category [The Gordon African Collection Birds](https://commons.wikimedia.org/wiki/Category:The_Gordon_African_Collection_Birds). CC0 / public domain. Manifest key: `gordon`.
 
-**Lesson** - *Histoire naturelle des oiseaux-mouches* (1829) and its supplement in *Histoire naturelle des colibris* (1830) by **René Primevère Lesson**, plates drawn by **Antoine Germain Bévalet**, printed by **Rémond** and engraved by **Coutant**. Scans from the Ernst Mayr Library, Museum of Comparative Zoology, Harvard University, and Smithsonian Libraries via the [Internet Archive](https://archive.org/details/Histoirenaturel00Less); the plates are also in the Commons category [Calypte anna (illustrations)](https://commons.wikimedia.org/wiki/Category:Calypte_anna_(illustrations)). Public domain (PD-Art / PD-old-70). Manifest key: `lesson`.
+**Lesson** - *Histoire naturelle des oiseaux-mouches* (1829) and its supplement in *Histoire naturelle des colibris* (1830) by **René Primevère Lesson**, plates drawn by **Antoine Germain Bévalet**, printed by **Rémond** and engraved by **Coutant**. Scans from the Ernst Mayr Library, Museum of Comparative Zoology, Harvard University, and Smithsonian Libraries via the [Internet Archive](https://archive.org/details/Histoirenaturel00Less); the plates are also in the Commons category [Calypte anna (illustrations)](https://commons.wikimedia.org/wiki/Category:Calypte_anna_(illustrations)); and hand-coloured drawings for the birds of the *Voyage autour du monde sur la corvette La Coquille* (1826-1830), zoology by Lesson, from the **Iconographia Zoologica** collection of the **University of Amsterdam** Special Collections (Artis Library), via the Commons category [Iconographia Zoologica](https://commons.wikimedia.org/wiki/Category:Iconographia_Zoologica). Public domain (PD-Art / PD-old-70). Manifest key: `lesson`.
 
 **Gwillim** - bird watercolours painted in Madras around 1800 by **Elizabeth Gwillim** (1763-1807), held by the **McGill University Library** (Blacker-Wood collection), from [McGill's digital archives](https://archivalcollections.library.mcgill.ca/) and Wikimedia Commons. Public domain. Manifest key: `gwillim`.
 
@@ -224,13 +227,13 @@ CC BY 2.0. Manifest key: `jardine`.
 
 **Ridgway** - plates after watercolours by **Robert Ridgway** in *Our Native Birds of Song and Beauty* by **Henry Nehrling**, Volume I (Milwaukee: George Brumder, 1893), whose colour plates are after paintings by Ridgway, **A. Goering** and **Gustav Muetzel**. Cornell University Library scan via the [Internet Archive](https://archive.org/details/cu31924084820350). Public domain (published in the US before 1929). Manifest key: `ridgway`.
 
-**Bonaparte** - *Iconografia della fauna italica per le quattro classi degli animali vertebrati* by **Charles Lucien Bonaparte** (1832-1841), hand-coloured lithographs, via the [Internet Archive](https://archive.org/details/Iconografiadellt1c1Bona); and his *American Ornithology; or, The Natural History of Birds Inhabiting the United States, not given by Wilson* (1825-1833), plates after **Titian Ramsay Peale** engraved by **Alexander Lawson**, National Gallery of Art scans (CC0) via [Wikimedia Commons](https://commons.wikimedia.org/). Public domain. Manifest key: `bonaparte`.
+**Bonaparte** - *Iconografia della fauna italica per le quattro classi degli animali vertebrati* by **Charles Lucien Bonaparte** (1832-1841), hand-coloured lithographs, via the [Internet Archive](https://archive.org/details/Iconografiadellt1c1Bona); and his *American Ornithology; or, The Natural History of Birds Inhabiting the United States, not given by Wilson* (1825-1833), plates after **Titian Ramsay Peale** engraved by **Alexander Lawson**, National Gallery of Art scans (CC0) via [Wikimedia Commons](https://commons.wikimedia.org/) and a scan via the [Internet Archive](https://archive.org/details/americanornitho1bona). Public domain. Manifest key: `bonaparte`.
 
 **Smit** - plates by **Joseph Smit** from *The Ibis* (1894), printed by **Mintern Bros.**, via the [Internet Archive](https://archive.org/details/ibis661894188994brit), and from the *Proceedings of the Zoological Society of London* (1883), via the [Internet Archive](https://archive.org/details/proceedingsofgen83zool). Public domain (Smit died 1929). Manifest key: `smit`.
 
 **Emory** - *Report on the United States and Mexican boundary survey* (1857-1859), directed by **William H. Emory**, with ornithology by **Spencer Fullerton Baird**. Missouri Botanical Garden Library scan via [Internet Archive / BHL](https://archive.org/details/mobot31753002023650). Public domain. Manifest key: `emory`.
 
-**Pacific Railroad Reports** - bird plates in the *Reports of Explorations and Surveys, to Ascertain the Most Practicable and Economical Route for a Railroad from the Mississippi River to the Pacific Ocean*, vols. 6 and 10, with ornithology by **Spencer Fullerton Baird**, hand-coloured lithographs, via the Internet Archive ([vol. 6](https://archive.org/details/reportsofexplora61857unit), [vol. 10](https://archive.org/details/reportsofexplora10unit)). Public domain. Manifest key: `prr`.
+**Pacific Railroad Reports** - bird plates in the *Reports of Explorations and Surveys, to Ascertain the Most Practicable and Economical Route for a Railroad from the Mississippi River to the Pacific Ocean*, vols. 6 and 10, with ornithology by **Spencer Fullerton Baird**, hand-coloured lithographs, via the Internet Archive ([vol. 6](https://archive.org/details/reportsofexplora61857unit), [vol. 10](https://archive.org/details/reportsofexplora10unit), and Cornell University Library's [copy of the vol. 10 birds](https://archive.org/details/cu31924090190855)). Public domain. Manifest key: `prr`.
 
 **Sagra** - the birds (*Oiseaux*, by **Alcide d'Orbigny**) of *Histoire physique, politique et naturelle de l'île de Cuba* by **Ramón de la Sagra**, hand-coloured plates, via the [Internet Archive](https://archive.org/details/histoirephysiqu3sagr). Public domain. Manifest key: `sagra`.
 
@@ -279,3 +282,13 @@ CC BY 2.0. Manifest key: `jardine`.
 **Gosse** - *Illustrations of the Birds of Jamaica* by **Philip Henry Gosse** (London: John Van Voorst, 1849), plates drawn and lithographed by Gosse. Smithsonian Libraries scan via the [Internet Archive](https://archive.org/details/Illustrationsbi00Goss). Public domain. Manifest key: `gosse`.
 
 **Curtis** - *The Botanical Magazine* (later *Curtis's Botanical Magazine*), founded by **William Curtis** (1787-), hand-coloured engravings from scans on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Curtis%27s_Botanical_Magazine). Public domain (PD-old-100). Manifest key: `curtis`.
+
+**Mershon** - *The Passenger Pigeon*, edited by **W. B. Mershon** (1907), with a colour plate of the Band-tailed Pigeon by **Allan Brooks**, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mershon%27s_The_Passenger_Pigeon_(Band-tailed_Dove_illustration).jpg). Public domain (published in the US before 1929; Brooks died 1946). Manifest key: `mershon`.
+
+**Prêtre** - plates drawn by **Jean-Gabriel Prêtre** for the birds of the *Voyage de la corvette l'Astrolabe* (1830-1833), zoology by **Jean René Constant Quoy** and **Joseph Paul Gaimard** under **Jules Dumont d'Urville**, engraved by **Adèle Massard** and others. New York Public Library scans on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oiseaux-_1._1%27._Gobe-mouche_platyrhunque_m%C3%A2le._(Nouvelle-Hollande.);_2._Fauvette_igata._(Nouvelle-Z%C3%A9lande.);_3._M%C3%A9sange_de_la_Nouvelle-Z%C3%A9lande;_4._Pit_-_Pit_de_western._(Nouvelle-Hollande.)_(NYPL_b13624459-1267047).jpg). Public domain. Manifest key: `pretre`.
+
+**Gray** - the bird plates of *The Zoology of the Voyage of H.M.S. Erebus & Terror* (1844-1875), birds by **George Robert Gray**, hand-coloured lithotints printed by **Charles Hullmandel**, from the **Iconographia Zoologica** collection of the **University of Amsterdam** Special Collections (Artis Library), via the Commons category [Iconographia Zoologica](https://commons.wikimedia.org/wiki/Category:Iconographia_Zoologica); and *The Genera of Birds* by Gray (1844-1849), plates by **David William Mitchell**, Biodiversity Heritage Library scan via the [Internet Archive](https://archive.org/details/generaofbirdscom03gray). Public domain. Manifest key: `gray`.
+
+**Latham** - *A General Synopsis of Birds* (1781-1785) and *A General History of Birds* (1821-1828) by **John Latham**, hand-coloured etchings by Latham. The Synopsis print from the collection of the **Museum of New Zealand Te Papa Tongarewa** ([Te Papa Collections Online](https://collections.tepapa.govt.nz/object/668030), no known copyright restrictions); the General History from Smithsonian Libraries via the [Internet Archive](https://archive.org/details/generalhistoryo06lath). Public domain. Manifest key: `latham`.
+
+**Brodtmann** - *Naturgeschichte und Abbildungen der Vögel* by **Heinrich Rudolf Schinz** (Leipzig, 1836), hand-coloured lithographs by **Karl Joseph Brodtmann**. Naturalis Biodiversity Center scan via the [Internet Archive](https://archive.org/details/naturgeschichte2schia). Public domain. Manifest key: `brodtmann`.

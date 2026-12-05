@@ -54,7 +54,7 @@ Untick **Start Wi-Fi setup when the frame is offline** on the System tab. Holdin
 - Only on a Pi, not in the container.
 - The frame needs permission to change the network. If the System tab says it isn't allowed, run the command it shows on the Pi. That is the [install command](install.md#3-install-the-frame), which is safe to rerun.
 
-## Over USB-C (gadget mode)
+## Over USB (gadget mode)
 
 The other way to move the frame to a new network, or onto one you can't reach it over yet.
 

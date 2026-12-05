@@ -111,6 +111,19 @@ def test_reload_picks_up_external_edit(tmp_path):
     assert store.get().lookback_hours == 48
 
 
+def test_reload_picks_up_an_edit_inside_the_same_clock_tick(tmp_path):
+    """Two writes inside one tick of the filesystem's clock share an mtime, so the
+    mtime alone cannot tell the edit from the save before it."""
+    path = tmp_path / "settings.json"
+    store = SettingsStore(path)
+    store.update(lookback_hours=12)
+    saved = path.stat()
+
+    path.write_text(json.dumps({"lookback_hours": 48}))
+    os.utime(path, ns=(saved.st_atime_ns, saved.st_mtime_ns))
+    assert store.get().lookback_hours == 48
+
+
 def test_style_default_empty_means_whichever_is_present(tmp_path):
     # Empty is the "unset" sentinel; names.resolve settles it at render time.
     assert SettingsStore(tmp_path / "s.json").get().style == ""
