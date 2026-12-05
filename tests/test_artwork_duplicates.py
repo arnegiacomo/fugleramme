@@ -27,7 +27,6 @@ INK = 5.0
 
 # Temporary exceptions until we find better alternatives. Two species on one plate
 SHARED = {
-    frozenset({"birds/alectoris-barbara.webp", "birds/alectoris-graeca-2.webp"}),
     frozenset({"birds/larus-californicus.webp", "birds/larus-occidentalis.webp"}),
 }
 

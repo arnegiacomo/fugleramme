@@ -196,10 +196,6 @@
     "url": "https://archive.org/details/centurybirdsfro00Goul/page/n288/mode/1up"
   },
   "birds/alectoris-graeca-2.webp": {
-    "source": "gould",
-    "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVBarbary_Partridge_Greek_Partridge.jpg"
-  },
-  "birds/alectoris-graeca-3.webp": {
     "source": "bree",
     "url": "https://commons.wikimedia.org/wiki/File:A_history_of_the_birds_of_Europe,_not_observed_in_the_British_Isles_(1875)_(14772150143).jpg"
   },
@@ -4506,6 +4502,10 @@
   "birds/phylloscopus-inornatus.webp": {
     "source": "dresser",
     "url": "https://commons.wikimedia.org/wiki/File:Phylloscopus_inornatus._Dresser.jpg"
+  },
+  "birds/phylloscopus-nitidus.webp": {
+    "source": "dresser",
+    "url": "https://archive.org/details/historyofbirdsof19dres/page/n151/mode/1up"
   },
   "birds/phylloscopus-proregulus.webp": {
     "source": "gould",
