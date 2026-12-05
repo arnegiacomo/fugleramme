@@ -259,6 +259,8 @@ CC BY 2.0. Manifest key: `jardine`.
 
 **Michaux** - *The North American Sylva* by **François André Michaux** (1819 English edition), plates after **Pancrace Bessa**. Biodiversity Heritage Library scans via Wikimedia Commons. Public domain (PD-old-100). Manifest key: `michaux`.
 
+**Curtis** - *The Botanical Magazine* (later *Curtis's Botanical Magazine*), founded by **William Curtis** in 1787, hand-coloured engravings from scans on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Curtis%27s_Botanical_Magazine). Public domain (PD-old-100). Manifest key: `curtis`.
+
 **Wilson** - *American Ornithology; or, the Natural History of the Birds of the United States* by **Alexander Wilson** (1808-1814), hand-coloured engravings by **Alexander Lawson** after Wilson's drawings. Oak Spring Garden Library scan of the first edition via the [Internet Archive](https://archive.org/details/Wilson5896-v5), public domain; and [National Gallery of Art](https://www.nga.gov/) open-access scans via Wikimedia Commons (CC0). Manifest key: `wilson`.
 
 **DeKay** - *Zoology of New-York, or the New-York Fauna*, Part 2: Birds, by **James E. DeKay** (Albany, 1844), hand-coloured lithographs by **J. W. Hill**, printed by **Endicott**. New York Public Library scans via Wikimedia Commons. Public domain. Manifest key: `dekay`.
@@ -280,8 +282,6 @@ CC BY 2.0. Manifest key: `jardine`.
 **Sydney Bird Painter** - bird watercolours of 1791-1792 by the anonymous artist known as the **Sydney Bird Painter**, from an album held by the **State Library of New South Wales**, scans in the Commons category [Collection 27: Drawings of birds chiefly from Australia, 1791-1792](https://commons.wikimedia.org/wiki/Category:Collection_27:_Drawings_of_birds_chiefly_from_Australia,_1791-1792). Public domain. Manifest key: `sydneybirdpainter`.
 
 **Gosse** - *Illustrations of the Birds of Jamaica* by **Philip Henry Gosse** (London: John Van Voorst, 1849), plates drawn and lithographed by Gosse. Smithsonian Libraries scan via the [Internet Archive](https://archive.org/details/Illustrationsbi00Goss). Public domain. Manifest key: `gosse`.
-
-**Curtis** - *The Botanical Magazine* (later *Curtis's Botanical Magazine*), founded by **William Curtis** (1787-), hand-coloured engravings from scans on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Curtis%27s_Botanical_Magazine). Public domain (PD-old-100). Manifest key: `curtis`.
 
 **Mershon** - *The Passenger Pigeon*, edited by **W. B. Mershon** (1907), with a colour plate of the Band-tailed Pigeon by **Allan Brooks**, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mershon%27s_The_Passenger_Pigeon_(Band-tailed_Dove_illustration).jpg). Public domain (published in the US before 1929; Brooks died 1946). Manifest key: `mershon`.
 
