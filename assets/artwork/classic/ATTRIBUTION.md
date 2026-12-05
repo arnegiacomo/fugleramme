@@ -66,7 +66,10 @@ by **Henry Seebohm**, edited by **R. B. Sharpe** (1898-1902);
 (1893-1900), Smithsonian Libraries scan via the
 [Internet Archive](https://archive.org/details/avifaunaLaysannplatRoth); and *The Birds of Australia* by **Gregory M. Mathews**, vol. 3
 (1913-1914), Smithsonian Libraries scans via the
-[Internet Archive](https://archive.org/details/birdsaustralia3math).
+[Internet Archive](https://archive.org/details/birdsaustralia3math); and *A History of the Birds of New Zealand* by **Walter Buller**
+(1873, 2nd edition 1888), from the rare-book copy of the 1873 edition at the
+[Museum of New Zealand Te Papa Tongarewa](https://collections.tepapa.govt.nz/) (no known copyright restrictions) and the Naturalis scan of the
+1888 edition via the [Internet Archive](https://archive.org/details/historybirdsnew1bull).
 Public domain (PD-old-70-expired; Keulemans died 1912); the *Onze vogels* scans held
 by the Biodiversity Heritage Library are additionally offered under CC BY 2.0.
 Manifest key: `keulemans`.
@@ -190,7 +193,7 @@ CC BY 2.0. Manifest key: `jardine`.
 
 **Gordon** - bird studies from the **Gordon Atlas**, drawn at the Cape by **Robert Jacob Gordon** (1743-1795). Scans from the **Rijksmuseum**, Amsterdam (the `RP-T-1914-17` album, acquired 1914), via the Commons category [The Gordon African Collection Birds](https://commons.wikimedia.org/wiki/Category:The_Gordon_African_Collection_Birds). CC0 / public domain. Manifest key: `gordon`.
 
-**Lesson** - *Histoire naturelle des oiseaux-mouches* (1829) and its supplement in *Histoire naturelle des colibris* (1830) by **René Primevère Lesson**, plates drawn by **Antoine Germain Bévalet**, printed by **Rémond** and engraved by **Coutant**. Scans from the Ernst Mayr Library, Museum of Comparative Zoology, Harvard University, and Smithsonian Libraries via the [Internet Archive](https://archive.org/details/Histoirenaturel00Less); the plates are also in the Commons category [Calypte anna (illustrations)](https://commons.wikimedia.org/wiki/Category:Calypte_anna_(illustrations)). Public domain (PD-Art / PD-old-70). Manifest key: `lesson`.
+**Lesson** - *Histoire naturelle des oiseaux-mouches* (1829) and its supplement in *Histoire naturelle des colibris* (1830) by **René Primevère Lesson**, plates drawn by **Antoine Germain Bévalet**, printed by **Rémond** and engraved by **Coutant**. Scans from the Ernst Mayr Library, Museum of Comparative Zoology, Harvard University, and Smithsonian Libraries via the [Internet Archive](https://archive.org/details/Histoirenaturel00Less); the plates are also in the Commons category [Calypte anna (illustrations)](https://commons.wikimedia.org/wiki/Category:Calypte_anna_(illustrations)); and hand-coloured drawings for the birds of the *Voyage autour du monde sur la corvette La Coquille* (1826-1830), zoology by Lesson, from the **Iconographia Zoologica** collection of the **University of Amsterdam** Special Collections (Artis Library), via the Commons category [Iconographia Zoologica](https://commons.wikimedia.org/wiki/Category:Iconographia_Zoologica). Public domain (PD-Art / PD-old-70). Manifest key: `lesson`.
 
 **Gwillim** - bird watercolours painted in Madras around 1800 by **Elizabeth Gwillim** (1763-1807), held by the **McGill University Library** (Blacker-Wood collection), from [McGill's digital archives](https://archivalcollections.library.mcgill.ca/) and Wikimedia Commons. Public domain. Manifest key: `gwillim`.
 
@@ -279,3 +282,7 @@ CC BY 2.0. Manifest key: `jardine`.
 **Gosse** - *Illustrations of the Birds of Jamaica* by **Philip Henry Gosse** (London: John Van Voorst, 1849), plates drawn and lithographed by Gosse. Smithsonian Libraries scan via the [Internet Archive](https://archive.org/details/Illustrationsbi00Goss). Public domain. Manifest key: `gosse`.
 
 **Mershon** - *The Passenger Pigeon*, edited by **W. B. Mershon** (1907), with a colour plate of the Band-tailed Pigeon by **Allan Brooks**, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mershon%27s_The_Passenger_Pigeon_(Band-tailed_Dove_illustration).jpg). Public domain (published in the US before 1929; Brooks died 1946). Manifest key: `mershon`.
+
+**Prêtre** - plates drawn by **Jean-Gabriel Prêtre** for the birds of the *Voyage de la corvette l'Astrolabe* (1830-1833), zoology by **Jean René Constant Quoy** and **Joseph Paul Gaimard** under **Jules Dumont d'Urville**, engraved by **Adèle Massard** and others. New York Public Library scans on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oiseaux-_1._1%27._Gobe-mouche_platyrhunque_m%C3%A2le._(Nouvelle-Hollande.);_2._Fauvette_igata._(Nouvelle-Z%C3%A9lande.);_3._M%C3%A9sange_de_la_Nouvelle-Z%C3%A9lande;_4._Pit_-_Pit_de_western._(Nouvelle-Hollande.)_(NYPL_b13624459-1267047).jpg). Public domain. Manifest key: `pretre`.
+
+**Gray** - the bird plates of *The Zoology of the Voyage of H.M.S. Erebus & Terror* (1844-1875), birds by **George Robert Gray**, hand-coloured lithotints printed by **Charles Hullmandel**, from the **Iconographia Zoologica** collection of the **University of Amsterdam** Special Collections (Artis Library), via the Commons category [Iconographia Zoologica](https://commons.wikimedia.org/wiki/Category:Iconographia_Zoologica); and *The Genera of Birds* by Gray (1844-1849), plates by **David William Mitchell**, Biodiversity Heritage Library scan via the [Internet Archive](https://archive.org/details/generaofbirdscom03gray). Public domain. Manifest key: `gray`.
