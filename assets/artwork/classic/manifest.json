@@ -1711,6 +1711,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVWood_Pigeon.jpg"
   },
+  "birds/columbina-inca.webp": {
+    "source": "elliot",
+    "url": "https://archive.org/details/newheretoforeun2elli/page/n40/mode/1up"
+  },
   "birds/contopus-cooperi.webp": {
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18431073241).jpg"
@@ -5431,6 +5435,10 @@
     "source": "fuertes",
     "url": "https://archive.org/details/birdsofnewyork02eat/page/n756/mode/1up"
   },
+  "birds/setophaga-discolor-3.webp": {
+    "source": "dekay",
+    "url": "https://archive.org/details/10051118bsb/page/n492/mode/1up"
+  },
   "birds/setophaga-discolor.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:14_Prairie_Warbler.jpg"
@@ -5714,6 +5722,18 @@
   "birds/spinus-tristis.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:Robert_Havell_after_John_James_Audubon,_Yellow_Bird_or_American_Goldfinch,_1828,_NGA_32174.jpg"
+  },
+  "birds/spiza-americana-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr03audu/page/n96/mode/1up"
+  },
+  "birds/spiza-americana-3.webp": {
+    "source": "dekay",
+    "url": "https://archive.org/details/10051118bsb/page/n492/mode/1up"
+  },
+  "birds/spiza-americana.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr03audu/page/n96/mode/1up"
   },
   "birds/spizella-passerina-2.webp": {
     "source": "prang",
