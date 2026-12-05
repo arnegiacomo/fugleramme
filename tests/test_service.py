@@ -496,3 +496,93 @@ def test_a_margin_test_paints_the_glass_and_goes_past_the_floor_both_ways(
     assert page.getpixel((400, 10)) != black and back.getpixel((400, 10)) != black
     assert framed[1] is framed[0]  # the test was not handed to /frame.e6
     assert status.mat_test is None
+
+
+def test_the_detector_is_asked_as_often_as_set_and_not_while_the_floor_holds(
+    tmp_path, images, detector, monkeypatch
+):
+    """Every ask crosses the network, maybe a garden link on mobile data: ticks
+    in between only push, and a held page needs no answers at all."""
+    url, _httpd = detector(count=4, seed=0)
+    config = Config(
+        images_dir=images,
+        detector_url=url,
+        output_path=tmp_path / "frame.png",
+        host="127.0.0.1",
+        port=0,
+        config_path=tmp_path / "settings.json",
+    )
+    store = SettingsStore(config.config_path, Settings(detector_url=url))
+    store.update(refresh_minutes=10, poll_seconds=60)
+    clock = 1000.0
+    monkeypatch.setattr(service.time, "monotonic", lambda: clock)
+    asks = 0
+    real_context = modes.context
+
+    def context(*args, **kwargs):
+        nonlocal asks
+        asks += 1
+        return real_context(*args, **kwargs)
+
+    ticks = 0
+
+    def sleep(seconds):
+        nonlocal ticks, clock
+        ticks += 1
+        clock += seconds
+        if ticks == 2:
+            store.update(show_names=True)  # a saved setting goes straight through
+        if ticks == 12 * 25:  # 25 minutes of 5 s ticks
+            raise _Stop
+
+    with (
+        patch.object(service.updates, "available", return_value=None),
+        patch.object(service.modes, "context", context),
+        patch.object(service.time, "sleep", sleep),
+        pytest.raises(_Stop),
+    ):
+        service.run(config)
+    # The first page, the saved setting, then minutes 10-25 once a minute.
+    assert 15 <= asks <= 18  # every tick would have been 300
+
+
+def test_the_shipped_poll_asks_every_tick_once_the_floor_lets_go(
+    tmp_path, images, detector, monkeypatch
+):
+    """Without a floor and at the default 5 s, a frame that updates into this asks
+    exactly as often as it did before."""
+    url, _httpd = detector(count=4, seed=0)
+    config = Config(
+        images_dir=images,
+        detector_url=url,
+        output_path=tmp_path / "frame.png",
+        host="127.0.0.1",
+        port=0,
+        config_path=tmp_path / "settings.json",
+    )
+    asks = 0
+    real_context = modes.context
+
+    def context(*args, **kwargs):
+        nonlocal asks
+        asks += 1
+        return real_context(*args, **kwargs)
+
+    ticks = 0
+
+    def sleep(_seconds):
+        nonlocal ticks
+        ticks += 1
+        if ticks == 6:
+            raise _Stop
+
+    with (
+        patch.object(service.updates, "available", return_value=None),
+        patch.object(service.modes, "context", context),
+        patch.object(service.time, "sleep", sleep),
+        pytest.raises(_Stop),
+    ):
+        service.run(config)
+
+    assert SettingsStore(config.config_path).get().poll_seconds == 5
+    assert asks == 6

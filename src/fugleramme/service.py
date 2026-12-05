@@ -37,6 +37,10 @@ from .web.server import serve
 log = logging.getLogger(__name__)
 
 _POLL_SECONDS = 5  # one query per tick; re-renders only on change, so e-ink stays the bottleneck
+# The detector is asked at most every `poll_seconds` (Frame → Check for birds), and
+# not at all while the refresh floor holds the page: every ask crosses the network,
+# and an answer the floor would ignore is wasted. A saved setting still goes
+# straight through on the next tick.
 
 # glibc's mallopt parameter, and the size it starts out at.
 _M_MMAP_THRESHOLD = -3
@@ -229,6 +233,8 @@ def run(config: Config) -> None:
     last_settings: tuple[Settings, MatTest | None] | None = None
     last_render: float | None = None
     last_artless: list[str] | None = None
+    last_query: float | None = None
+    asked_with: tuple | None = None  # the paced settings of the last ask
     pending = None  # rendered but not yet on the glass; survives a failed push
     unreachable = False
     render_error: str | None = None
@@ -246,10 +252,29 @@ def run(config: Config) -> None:
                 log.info("Showing the Wi-Fi setup screen at %dx%d", *size)
                 pending = _setup_screen(hotspot, settings, size)
                 last_key, last_render = key, None
+                last_query = None  # the birds come back the moment the hotspot goes
             if pending is not None and _push(panel, pending, status):
                 pending = None
             time.sleep(_POLL_SECONDS)
             continue
+        test = status.testing() if panel is not None else None  # the kiosk shows its own
+        paced = (_paced(settings), test)
+        if (
+            paced == asked_with
+            and last_query is not None
+            and (
+                (
+                    settings.poll_seconds > _POLL_SECONDS
+                    and time.monotonic() - last_query < settings.poll_seconds
+                )
+                or not _due(settings.refresh_minutes, last_render)
+            )
+        ):
+            if panel is not None and pending is not None and _push(panel, pending, status):
+                pending = None
+            time.sleep(_POLL_SECONDS)
+            continue
+        last_query, asked_with = time.monotonic(), paced
         # The external panel's own page, rendered apart only when this frame's Inky
         # is another size.
         outside = (
@@ -257,7 +282,6 @@ def run(config: Config) -> None:
             if settings.external_panel
             else size
         )
-        test = status.testing() if panel is not None else None  # the kiosk shows its own
         name_of = namer(
             settings.primary_language, settings.secondary_language, config.config_path.parent
         )
@@ -275,7 +299,6 @@ def run(config: Config) -> None:
             key = (modes.state_key(ctx), outside, settings.rotation, test is not None)
             # The floor paces the birds alone; a saved setting, or a test starting or
             # ending, goes straight through.
-            paced = (_paced(settings), test)
             due = key != last_key and (
                 paced != last_settings or _due(settings.refresh_minutes, last_render)
             )
@@ -305,6 +328,7 @@ def run(config: Config) -> None:
         except Unavailable as exc:
             # last_key is left alone, so the page stays on the glass: a detector
             # slow to return after its own update must never blank the frame.
+            last_query = None  # retried next tick: a failed ask costs next to nothing
             if not unreachable:
                 log.warning("Detector unavailable, holding the current page (%s)", exc)
                 unreachable = True
@@ -313,6 +337,7 @@ def run(config: Config) -> None:
             # restart it into the same error every 5s. Same hold as above, retried each
             # tick and logged again only when the cause changes.
             cause = f"{type(exc).__name__}: {exc}"
+            last_query = None
             if cause != render_error:
                 log.exception(
                     "Render failed for %s at %dx%d, holding the current page (%s)",

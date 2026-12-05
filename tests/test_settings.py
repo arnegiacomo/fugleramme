@@ -356,6 +356,9 @@ def test_the_refresh_floor_clamps_to_a_day(tmp_path):
     assert store.update(refresh_minutes="10").refresh_minutes == 10
     assert store.update(refresh_minutes="100000").refresh_minutes == 24 * 60
     assert store.update(refresh_minutes="-5").refresh_minutes == 0
+    assert store.update(poll_seconds="60").poll_seconds == 60
+    assert store.update(poll_seconds="1").poll_seconds == 5
+    assert store.update(poll_seconds="100000").poll_seconds == 3600
 
 
 def test_a_negative_lookback_clamps_to_all_time(tmp_path):
