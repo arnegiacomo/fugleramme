@@ -31,7 +31,7 @@ from .languages import STATION, Drawable, Namer, english_name, station_locale
 from .names import drawable_keys, image_for, normalize, perches_for, resolve
 from .render import fonts
 from .render.collage import KEY_LIMIT, NO_LIMIT, gather_entries, render_collage, selected_species
-from .render.page import NEW, Edges, day_ordinal
+from .render.page import NEW, Edges, day_ordinal, perch_of
 from .render.plate import effective_margin, render_plate
 from .render.setup import setup_page
 from .source import Source, Species
@@ -420,6 +420,13 @@ def render(ctx: Context) -> Image.Image:
 def subjects(ctx: Context) -> list[str]:
     """The species the current page is about."""
     return mode_of(ctx.mode).subjects(ctx)
+
+
+def perch(ctx: Context) -> Path | None:
+    """The perch the page draws, or None while it draws birds."""
+    if any(mode_of(ctx.mode).key(ctx)):
+        return None
+    return perch_of(ctx.perches(), ctx.day)
 
 
 def setup_screen(

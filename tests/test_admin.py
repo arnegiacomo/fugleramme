@@ -123,10 +123,14 @@ def test_the_config_blob_carries_everything_the_script_reads(tmp_path, source):
 
 def test_a_species_with_no_artwork_is_marked_rather_than_dropped(tmp_path):
     name_of = namer("sci", "", tmp_path)
-    html = admin.species_html([("Pica pica", "gould", ""), ("Corvus cornix", None, "")], name_of)
+    html = admin.species_html(
+        [("Pica pica", "gould", ""), ("Corvus cornix", None, "")], name_of, None
+    )
     assert html.count("<li") == 2
     assert 'class="noart"' in html and "Corvus cornix" in html
-    assert admin.species_html([], name_of) == '<li class="empty">none yet</li>'
+    assert admin.species_html([], name_of, None) == '<li class="empty">none yet</li>'
+    perch = admin.species_html([], name_of, ("Palmstruch", ""))
+    assert perch == '<li class="empty">A bare perch <small>Palmstruch</small></li>'
 
 
 def test_every_single_bird_mode_has_its_lines_for_the_info_panel():
@@ -175,14 +179,16 @@ def _detector_tab(without: list[tuple[str, int]]) -> str:
 
 def test_a_plate_with_a_citation_links_to_it(tmp_path):
     name_of = namer("sci", "", tmp_path)
-    linked = admin.species_html([("Pica pica", "gould", "https://example.org/a")], name_of)
+    linked = admin.species_html([("Pica pica", "gould", "https://example.org/a")], name_of, None)
     assert '<a href="https://example.org/a" target="_blank" rel="noopener">Gould</a>' in linked
-    assert "href" not in admin.species_html([("Pica pica", "gould", "")], name_of)
+    assert "href" not in admin.species_html([("Pica pica", "gould", "")], name_of, None)
 
 
 def test_every_species_name_carries_its_scientific_name_for_the_birdnet_link(tmp_path):
     name_of = namer("sci", "", tmp_path)
-    html = admin.species_html([("Pica pica", "gould", ""), ("Corvus cornix", None, "")], name_of)
+    html = admin.species_html(
+        [("Pica pica", "gould", ""), ("Corvus cornix", None, "")], name_of, None
+    )
     assert html.count('data-species="') == 2
     assert 'data-species="Corvus cornix"' in html
 

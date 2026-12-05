@@ -247,6 +247,15 @@ def subjects(ctx: modes.Context) -> list[tuple[str, str | None, str]]:
     return rows
 
 
+def perch_credit(ctx: modes.Context) -> tuple[str, str] | None:
+    """The artist and plate link of the perch the page draws, or None while it
+    draws birds. The perch is artwork like a bird, so it is credited like one."""
+    perch = modes.perch(ctx)
+    if perch is None:
+        return None
+    return _display_name(source_of(perch) or ctx.style), origin_of(perch)
+
+
 # What a shipped style is offered under, as the head of its ATTRIBUTION.md says.
 TERMS = {"classic": "CC BY-SA 4.0"}
 
@@ -299,7 +308,7 @@ def info(ctx: modes.Context, settings: Settings) -> str:
     if not modes.mode_of(ctx.mode).windowed:
         what, number = ABOUT[ctx.mode]
         if not drawn:
-            return str(_ROWS.info(what, "", [], [], None, terms))
+            return str(_ROWS.info(what, "", [], [], perch_credit(ctx), terms))
         name, source, url = drawn[0]
         label = ctx.namer.parts(name)[0]
         credit = (_display_name(source), url)
@@ -317,7 +326,7 @@ def info(ctx: modes.Context, settings: Settings) -> str:
     # Only a limit that is reached says anything about the page.
     full = ctx.species_limit != NO_LIMIT and len(rows) >= ctx.species_limit
     ranked = RANKINGS[ctx.ranking].lower() if full else ""
-    return str(_ROWS.info(heading, ranked, [], rows, None, terms))
+    return str(_ROWS.info(heading, ranked, [], rows, None if rows else perch_credit(ctx), terms))
 
 
 def missing(ctx: modes.Context) -> list[tuple[str, int]]:
@@ -454,8 +463,10 @@ def _species_rows(
     ]
 
 
-def species_html(species: list[tuple[str, str | None, str]], name_of: Namer) -> str:
-    return str(_ROWS.species(_species_rows(species, name_of)))
+def species_html(
+    species: list[tuple[str, str | None, str]], name_of: Namer, perch: tuple[str, str] | None
+) -> str:
+    return str(_ROWS.species(_species_rows(species, name_of), perch))
 
 
 def _language_options(
@@ -775,8 +786,9 @@ def page(
     names_failure = catalog_failure()
     try:
         latest, rows, without = ctx.source.latest(), subjects(ctx), missing(ctx)
+        perch = perch_credit(ctx)
     except Unavailable:
-        latest, rows, without = None, None, []
+        latest, rows, without, perch = None, None, [], None
     detector_state, detector_row = _status_row(settings, rows is not None, names_failure)
     outage = "" if rows is not None else _outage(detector_state)
     heard = (ctx.namer.inline(latest.scientific_name), latest.detected_at) if latest else None
@@ -789,6 +801,7 @@ def page(
         detector_name=_kind_name(settings.detector_kind),
         nav_stations=_nav_stations(settings),
         species=None if rows is None else _species_rows(rows, ctx.namer),
+        perch=perch,
         outage=outage,
         display=display_tab(ctx, settings, languages, names_failure, face_notes),
         frame=frame_tab(settings, panel_size, detected),
