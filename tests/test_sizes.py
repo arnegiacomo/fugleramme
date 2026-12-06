@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from fugleramme.render.sizes import GEOMETRY, geometry_of, span_ratio
+from fugleramme.render.sizes import DEFAULT_POSE, GEOMETRY, geometry_of, pose_of, span_ratio
 
 WIDE = (1000, 400)
 
@@ -89,3 +89,21 @@ def test_a_box_drawn_on_a_crop_that_has_moved_is_ignored(tmp_path: Path) -> None
     plate = _style(tmp_path, {"birds/bird.webp": _entry([0.25, 0.0, 0.75, 1.0], WIDE)})
     assert span_ratio(plate, WIDE) == 2.0
     assert span_ratio(plate, (1200, 400)) == 1.0, "a box from another crop was trusted"
+
+
+def test_pose_defaults_to_branch_and_ignores_unknown_values(tmp_path: Path) -> None:
+    """An omitted or unrecognized pose falls back to branch without costing the box."""
+    plate = _style(
+        tmp_path,
+        {
+            "birds/bird.webp": _entry([0.25, 0.0, 0.75, 1.0]),
+            "birds/ground.webp": {**_entry([0.25, 0.0, 0.75, 1.0]), "pose": "ground"},
+            "birds/flight.webp": {**_entry([0.25, 0.0, 0.75, 1.0]), "pose": "flight"},
+            "birds/typo.webp": {**_entry([0.25, 0.0, 0.75, 1.0]), "pose": "swimming"},
+        },
+    )
+    assert pose_of(plate) == DEFAULT_POSE
+    assert pose_of(plate.with_name("ground.webp")) == "ground"
+    assert pose_of(plate.with_name("flight.webp")) == "flight"
+    assert pose_of(plate.with_name("typo.webp")) == DEFAULT_POSE
+    assert span_ratio(plate.with_name("typo.webp"), WIDE) == 2.0

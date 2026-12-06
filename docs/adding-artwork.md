@@ -138,6 +138,16 @@ Named plates and `--only` both take filenames or paths, so anything that prints 
 Finding the bird runs an object detector on your own machine. The first run downloads PyTorch and the model's weights (~2 GB). You will be prompted before download.
 `--no-detect` skips it and just selects the whole plate, `--no-box` skips the editor. A plate nobody boxes falls back to the whole image.
 
+### Set the bird's pose
+
+In the same `geometry.json` entry, set `"pose"` to describe what the plate depicts:
+
+- `"ground"` - standing, walking, wading, or swimming on ground or water
+- `"branch"` - perched on a branch, twig, trunk, reed, or nest
+- `"flight"` - airborne in mid-flight with wings spread
+
+The frame can use `"pose"` to place ground, perched, and flying birds in natural regions of the page. Set `"pose"` for every new plate you add.
+
 ## Preview renders
 
 To preview your assets in a collage, on the web and dithered on the panel:
@@ -163,4 +173,4 @@ Happy with the bird and want to share it with others? Open a PR. See [Contributi
 - No need to trim the empty space around the bird. The tool crops to the cut-out.
 - Always look at `--preview` before you commit. It puts the bird on the frame's own paper with the frame's own halo, which is the only honest check of whether it blends.
 - Nothing that separates the bird from the page: no drop shadows, no glows
-- A second (or more) plate of the same bird is worth adding - the frame picks one per bird per day, so variants show up over days rather than all at once. (e.g. variation for male/females, or different coats or scenery)
+- A second (or more) plate of the same bird is worth adding - the frame picks one per bird per day, so variants show up over days rather than all at once (e.g. variation for male/females, different poses like `"ground"` or `"flight"`, or different coats or scenery).

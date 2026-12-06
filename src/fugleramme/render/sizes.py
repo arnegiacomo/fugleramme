@@ -48,12 +48,14 @@ def mass_of(scientific_name: str) -> float:
     return _MASS.get(normalize(scientific_name), _MEDIAN)
 
 
-# "birds/<file>.webp" -> {"box": [x0, y0, x1, y1], "cut": [w, h]}.
+# "birds/<file>.webp" -> {"box": [x0, y0, x1, y1], "cut": [w, h], "pose": "ground"|"branch"|"flight"}.
 GEOMETRY = "geometry.json"
+POSES = ("ground", "branch", "flight")
+DEFAULT_POSE = "branch"
 
 
 class Geometry(NamedTuple):
-    """A bird box, and the trimmed cut-out somebody drew it on.
+    """A bird box, the trimmed cut-out somebody drew it on, and an optional pose.
 
     The box is fractions, which mean nothing without the crop they were measured
     against - so the crop is recorded beside them and checked before use.
@@ -61,6 +63,7 @@ class Geometry(NamedTuple):
 
     box: tuple[float, float, float, float]
     cut: tuple[int, int]
+    pose: str | None = None
 
 
 _boxes: dict[Path, tuple[float, dict[str, Geometry]]] = {}
@@ -87,7 +90,9 @@ def _entry(value: object) -> Geometry | None:
     if width <= 0 or height <= 0:
         return None
     if 0.0 <= x0 < x1 <= 1.0 and 0.0 <= y0 < y1 <= 1.0:
-        return Geometry((x0, y0, x1, y1), (width, height))
+        raw_pose = value.get("pose")
+        pose = raw_pose if isinstance(raw_pose, str) and raw_pose in POSES else None
+        return Geometry((x0, y0, x1, y1), (width, height), pose)
     return None
 
 
@@ -157,3 +162,9 @@ def bird_centre(path: Path, size: tuple[int, int]) -> tuple[float, float]:
     if box is None:
         return 0.5, 0.5
     return (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+
+
+def pose_of(path: Path) -> str:
+    """How the bird is posed on its plate, or 'branch' when untagged."""
+    found = geometry_of(path)
+    return found.pose if found is not None and found.pose is not None else DEFAULT_POSE
