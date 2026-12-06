@@ -255,7 +255,11 @@ class BirdWeatherSource:
 
     kind = BIRDWEATHER
 
-    def __init__(self, base_url: str, timeout: float = _TIMEOUT):
+    def __init__(
+        self, base_url: str, timeout: float = _TIMEOUT, hold: Callable[[], float] = lambda: 0
+    ):
+        """`hold` is the least time an answer is kept, in seconds
+        (`Settings.poll_seconds`)."""
         # The stations' pages separated by commas, as `Settings.detector_station` holds them.
         self.base_url = base_url.rstrip("/")
         self.station = f"{self.base_url}#{next(_stations)}"
@@ -264,6 +268,7 @@ class BirdWeatherSource:
         parts = urlsplit(pages[0] if pages else "")
         self._endpoint = f"{parts.scheme}://{parts.netloc}/graphql"
         self._timeout = timeout
+        self._hold = hold
         self._lock = threading.RLock()
         self._cache: dict[tuple, tuple[float, Any]] = {}
         self._not_birds: set[str] = set()
@@ -290,7 +295,7 @@ class BirdWeatherSource:
         return _post(self._endpoint, query, self._timeout, **variables)
 
     def _cached(self, key: tuple, ttl: float, fetch: Callable[[], Any]) -> Any:
-        """Held for `ttl`, a failure for `_RETRY`. An answer in a shape the fetch
+        """Held for `ttl` or `hold`, whichever is longer, a failure for `_RETRY`. An answer in a shape the fetch
         cannot read is a failure too, never an empty one."""
         with self._lock:
             entry = self._cache.get(key)
@@ -310,7 +315,7 @@ class BirdWeatherSource:
             except Unavailable as error:
                 self._cache[key] = (time.monotonic() + _RETRY, error)
                 raise
-            self._cache[key] = (time.monotonic() + ttl, value)
+            self._cache[key] = (time.monotonic() + max(ttl, self._hold()), value)
             return value
 
     def _detections(self, ids: list[str], most: float, **filters: Any) -> list[dict]:

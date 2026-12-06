@@ -690,7 +690,6 @@ def frame_tab(settings: Settings, panel_size: tuple[int, int], detected: bool) -
         panel_size=picked,
         rotations=[(r, f"{r}° {_ASPECT[r % 180]}") for r in ROTATIONS],
         refreshes=_refreshes(settings),
-        polls=_polls(settings),
         resolutions=resolutions,
         aspects=[(aspect, aspect) for aspect in WEB_ASPECTS],
     )
@@ -725,6 +724,7 @@ def detector_tab(
         refusal=refusal(refused, stations)[1] if refused in DETECTOR_KINDS else "",
         kinds=list(KINDS.items()),
         station_rows=[_typed(page) for page in station_pages(settings.detector_station)] or [""],
+        polls=_polls(settings),
     )
 
 

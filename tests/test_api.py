@@ -197,10 +197,116 @@ def test_an_answer_past_its_time_is_forgotten(monkeypatch):
     now = [0.0]
     monkeypatch.setattr(api, "time", SimpleNamespace(monotonic=lambda: now[0]))
     detections = ApiSource("http://detector.invalid")
-    detections._cached(("summary", "2026-10-18", "2026-10-19"), list)
+    detections._cached(("summary", "2026-10-18", "2026-10-19"), list, probed=False)
     now[0] += 3600
-    detections._cached(("summary", "2026-10-19", "2026-10-20"), list)
+    detections._cached(("summary", "2026-10-19", "2026-10-20"), list, probed=False)
     assert list(detections._cache) == [("summary", "2026-10-19", "2026-10-20")]
+
+
+def _clock(monkeypatch) -> list[float]:
+    now = [0.0]
+    monkeypatch.setattr(api, "time", SimpleNamespace(monotonic=lambda: now[0]))
+    return now
+
+
+def _counted(monkeypatch, detections: ApiSource) -> list[tuple[str, int | None]]:
+    """Every request the source sends from here on, as (path, limit)."""
+    asked: list[tuple[str, int | None]] = []
+    get = detections._get
+
+    def counted(path, **params):
+        asked.append((path, params.get("limit")))
+        return get(path, **params)
+
+    monkeypatch.setattr(detections, "_get", counted)
+    return asked
+
+
+_PROBE = ("/detections/recent", 1)
+
+
+def test_an_answer_past_its_hold_stands_while_nothing_new_is_heard(detector, monkeypatch):
+    """One row instead of the feed and the summary: tens of KB saved per tick."""
+    url, _httpd = detector()
+    now = _clock(monkeypatch)
+    detections = ApiSource(url)
+    first = detections.species_since(WINDOW)
+    asked = _counted(monkeypatch, detections)
+
+    now[0] += api._TTL + 1
+    assert detections.species_since(WINDOW) == first
+    assert asked == [_PROBE]
+
+
+def test_a_new_detection_is_asked_for(detector, monkeypatch):
+    rows = fake.generate(40, 1)
+    url, _httpd = detector(rows)
+    now = _clock(monkeypatch)
+    detections = ApiSource(url)
+    before = dict(detections.species_since(WINDOW)).get(TIT, 0)
+
+    rows.insert(0, _row(rows[0].id + 1, datetime.now().astimezone(), TIT))
+    now[0] += api._TTL + 1
+    assert dict(detections.species_since(WINDOW))[TIT] == before + 1
+
+
+def test_an_unchanged_answer_is_asked_for_again_after_a_while(detector, monkeypatch):
+    """Marking a detection a false positive, or deleting one, leaves the newest
+    alone: without a limit the page would hold it until the next bird."""
+    url, _httpd = detector()
+    now = _clock(monkeypatch)
+    detections = ApiSource(url)
+    detections.species_since(WINDOW)
+    asked = _counted(monkeypatch, detections)
+
+    now[0] += api._UNCHANGED_FOR
+    detections.species_since(WINDOW)
+    assert ("/detections/recent", api._WINDOW_SCAN) in asked
+
+
+def test_the_hold_keeps_answers_without_asking(detector, monkeypatch):
+    """`Settings.poll_seconds`: a detector on mobile data is asked nothing at all
+    until it runs out, the probe included."""
+    url, _httpd = detector()
+    now = _clock(monkeypatch)
+    detections = ApiSource(url, hold=lambda: 60)
+    first = detections.species_since(WINDOW)
+    asked = _counted(monkeypatch, detections)
+
+    now[0] += 59
+    assert detections.species_since(WINDOW) == first
+    assert asked == []
+
+    now[0] += 2
+    assert detections.species_since(WINDOW) == first
+    assert asked == [_PROBE]
+
+
+def test_a_hold_past_the_probes_limit_never_probes(detector, monkeypatch):
+    url, _httpd = detector()
+    now = _clock(monkeypatch)
+    detections = ApiSource(url, hold=lambda: api._UNCHANGED_FOR)
+    detections.species_since(WINDOW)
+    asked = _counted(monkeypatch, detections)
+
+    now[0] += api._UNCHANGED_FOR
+    detections.species_since(WINDOW)
+    assert asked and _PROBE not in asked
+
+
+def test_a_failure_is_asked_again_soon_whatever_the_hold(detector, monkeypatch):
+    """A detector back from its own update must not wait out the hold."""
+    url, _httpd = detector(down=True)
+    now = _clock(monkeypatch)
+    detections = ApiSource(url, hold=lambda: 900)
+    with pytest.raises(Unavailable):
+        detections.species_since(WINDOW)
+    asked = _counted(monkeypatch, detections)
+
+    now[0] += api._TTL
+    with pytest.raises(Unavailable):
+        detections.species_since(WINDOW)
+    assert asked
 
 
 def test_a_station_slow_to_answer_is_not_called_unreachable():

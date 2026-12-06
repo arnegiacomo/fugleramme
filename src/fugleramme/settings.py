@@ -90,9 +90,9 @@ REFRESH_OPTIONS = (
     (60, "At most every hour"),
 )
 
-# How often the frame asks the detector for new birds, as (seconds, label). Every
-# ask crosses the network, so a detector behind a metered link (mobile data, say)
-# wants a longer gap. The loop's own tick is the floor.
+# How long the frame keeps the detector's answers before asking again, as
+# (seconds, label), for a detector behind a slow or metered connection. 5 is
+# the loop's and the kiosk's own pace.
 POLL_OPTIONS = (
     (5, "Every 5 seconds"),
     (30, "Every 30 seconds"),

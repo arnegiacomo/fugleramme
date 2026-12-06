@@ -43,8 +43,6 @@
     <select name="rotation">{{ options(rotations, settings.rotation) }}</select></label>
   <label><span>Refresh {{ hint("How long the panel holds a page before new birds may change it") }}</span>
     <select name="refresh_minutes">{{ options(refreshes, settings.refresh_minutes) }}</select></label>
-  <label><span>Check for birds {{ hint("How often the frame asks the detector for new birds. Every ask goes over the network: on mobile data, ask less often") }}</span>
-    <select name="poll_seconds">{{ options(polls, settings.poll_seconds) }}</select></label>
 </div>
 
 <div class="card">

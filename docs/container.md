@@ -72,7 +72,7 @@ Every setting on the admin page can be seeded with `FUGLERAMME_<NAME>`:
       FUGLERAMME_EXTERNAL_PANEL_SIZE: "13.3"         # 4 | 5.7 | 7.3 | 7.5 | 13.3 inches
       FUGLERAMME_LOOKBACK_HOURS: 24                  # 0.25 … 720, -1 since midnight, or 0 for all time
       FUGLERAMME_REFRESH_MINUTES: 0                  # 0 | 5 | 10 | 15 | 30 | 60
-      FUGLERAMME_POLL_SECONDS: 5                     # 5 | 30 | 60 | 300 | 900, how often to ask the detector
+      FUGLERAMME_POLL_SECONDS: 5                     # 5 | 30 | 60 | 300 | 900
       FUGLERAMME_SPECIES_LIMIT: 40                   # 0 for no limit
       FUGLERAMME_RANKING: heard                      # heard | rarest | rarest_ever
       FUGLERAMME_SPOTLIGHT: "false"                  # spotlight the latest heard bird

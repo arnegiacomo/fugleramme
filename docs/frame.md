@@ -17,10 +17,6 @@ How the frame hangs: 0° or 180° for landscape, 90° or 270° for portrait. Def
 
 The shortest time the panel holds a render before newly heard birds may change it. Default is **As soon as it changes**. This is a floor and not a timer, and affects all modes. If you have a busy station, you can use this to avoid constant redraws.
 
-### Check for birds
-
-How often the frame asks the detector for newly heard birds. Default is **Every 5 seconds**. While **Panel refresh** holds a render, the frame doesn't ask at all. Every ask goes over the network, so if the detector is behind a metered connection such as mobile data, pick a longer time. New birds then show up a little later.
-
 ### Resolution (web only)
 
 The resolution of the web renders. Default is **1080p**. Independent from the e-ink panel's own size (automatically identified).
