@@ -10331,6 +10331,18 @@
    717
   ]
  },
+ "birds/limnodromus-scolopaceus.webp": {
+  "box": [
+   0.0883,
+   0.3266,
+   0.5617,
+   0.8885
+  ],
+  "cut": [
+   1200,
+   646
+  ]
+ },
  "birds/limosa-lapponica-2.webp": {
   "box": [
    0.011028088331222534,
