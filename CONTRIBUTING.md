@@ -142,6 +142,9 @@ Then, for the style folder it lands in:
 - **The folder's `manifest.json` names each file's source and links its
   plate** (`"bird.webp": {"source": "gould", "url": ...}`). A new file means a
   new entry.
+- **The folder's `geometry.json` records each plate's bird box and `pose`**
+  (`"ground"`, `"branch"`, or `"flight"`, with swimming and wading birds grouped
+  under `"ground"`). Include `"pose"` on every new bird.
 - **`ATTRIBUTION.md` gives each person one entry and one manifest key**
   (``Manifest key: `gould`.``), naming their works and each work's terms. A new
   person means a new entry - the test suite fails a manifest key no entry names.

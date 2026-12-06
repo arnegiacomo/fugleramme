@@ -19,7 +19,7 @@ from pathlib import Path
 
 from fugleramme import taxa
 from fugleramme.names import BIRDS, MANIFEST, PERCH_REGIONS, PERCHES, SUFFIXES, normalize
-from fugleramme.render.sizes import GEOMETRY, SIZES
+from fugleramme.render.sizes import GEOMETRY, POSES, SIZES
 
 REPO = Path(__file__).resolve().parents[1]
 IMAGES = REPO / "assets" / "artwork"
@@ -177,6 +177,9 @@ def test_every_bird_box_is_well_formed():
         x0, y0, x1, y1 = box
         if not all(0.0 <= value <= 1.0 for value in box) or x0 >= x1 or y0 >= y1:
             malformed.append(f"{style.name}/{key}: {entry}")
+        pose = entry.get("pose")
+        if pose is not None and pose not in POSES:
+            malformed.append(f"{style.name}/{key}: unknown pose {pose!r}")
     assert not malformed, (
         "bird boxes that are not four ordered coordinates plus a cut:\n" + "\n".join(malformed)
     )
