@@ -48,8 +48,10 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
     tmp_path, images, detector, monkeypatch, caplog
 ):
     url, httpd = detector(count=40, seed=0)
-    monkeypatch.setattr(api, "_TTL", 0)  # no cached answers to hide the outage behind
     monkeypatch.setattr(api, "_HOLD", 0)
+    # The cache's clock runs with the ticks, so each one asks the detector anew.
+    now = [0.0]
+    monkeypatch.setattr(api, "time", SimpleNamespace(monotonic=lambda: now[0]))
     config = Config(
         images_dir=images,
         detector_url=url,
@@ -60,7 +62,8 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
     )
     ticks: list[bytes] = []
 
-    def sleep(_seconds):
+    def sleep(seconds):
+        now[0] += seconds
         ticks.append(config.output_path.read_bytes())
         if len(ticks) == 1:
             httpd.shutdown()  # BirdNET-Go goes down between two ticks

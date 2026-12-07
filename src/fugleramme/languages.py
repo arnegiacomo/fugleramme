@@ -69,8 +69,13 @@ _PREFERRED = (SCIENTIFIC, STATION, "en", "nb")
 
 _CATALOG_TTL = 24 * 3600
 _DICT_TTL = 3600
-# No ETag to revalidate by, and a changed birdnet.locale should show within minutes.
+# /species/all has no ETag to revalidate by and is over 100 KB gzipped, so every
+# _STATION_TTL only birdnet.locale is asked: a changed one should show within
+# minutes, and the names are downloaded again when it has. Otherwise they stand
+# for a day, or an hour where the locale is refused and a change cannot be seen.
 _STATION_TTL = 300
+_STATION_NAMES_TTL = 24 * 3600
+_STATION_BLIND_TTL = 3600
 _RETRY_TTL = 120  # BirdNET-Go down or still starting: retry soon, not tomorrow
 # Free unless the station heard a new species, whose name should follow it soon.
 _TRANSLATIONS_TTL = 60
@@ -89,6 +94,8 @@ _catalog: _Catalog | None = None
 _dicts: dict[str, _Dictionary] = {}
 # (station, birdnet.locale) of the STATION names; "" when the locale is unknown.
 _station_locale: tuple[str, str] | None = None
+# (station, when its STATION names were last downloaded)
+_station_asked: tuple[str, float] | None = None
 # A BirdWeather station's names, every language at once:
 # (deadline, station, {language: {scientific name: common name}}, version, why there are none)
 _Translations = tuple[float, str, dict[str, dict[str, str]], str, str]
@@ -279,9 +286,9 @@ def _birdnet_locale() -> str:
     return locale.strip().lower() if isinstance(locale, str) else ""
 
 
-def _station_names() -> tuple[dict[str, str], str, str] | None:
-    """(names, locale, version) of BirdNET-Go's species language, or None when
-    the station does not answer.
+def _station_names(locale: str) -> tuple[dict[str, str], str] | None:
+    """(names, version) of BirdNET-Go's species language, which `locale` names,
+    or None when the station does not answer.
 
     Names are keyed under both BirdNET-Go's scientific name and its `canonical`
     one. A common name equal to the scientific one is left out, so the label
@@ -312,9 +319,19 @@ def _station_names() -> tuple[dict[str, str], str, str] | None:
             continue
         names.setdefault(sci, common)
         names.setdefault(canonical(sci), common)
-    locale = _birdnet_locale()
     version = hashlib.sha256(answer[2] + locale.encode()).hexdigest()[:12]
-    return names, locale, version
+    return names, version
+
+
+def _station_names_stand(station: str, locale: str) -> bool:
+    """Whether the STATION names held are still the ones `locale` would get.
+    Called with `_lock` held."""
+    if _station_asked is None or _station_asked[0] != station:
+        return False
+    if _station_locale != (station, locale):
+        return False
+    stands = _STATION_NAMES_TTL if locale else _STATION_BLIND_TTL
+    return time.monotonic() - _station_asked[1] < stands
 
 
 def catalog_failure() -> str:
@@ -340,7 +357,7 @@ def dictionary(code: str, cache_dir: Path) -> tuple[dict[str, str], str]:
     when BirdNET-Go has never been reachable for it."""
     if code in (SCIENTIFIC, NONE):
         return {}, ""
-    global _station_locale
+    global _station_locale, _station_asked
     with _lock:
         if _kind() == BIRDWEATHER:
             _deadline, _held, table, version, _why = _birdweather(cache_dir)
@@ -355,11 +372,14 @@ def dictionary(code: str, cache_dir: Path) -> tuple[dict[str, str], str]:
         deadline, _held, etag, names = _dicts[code]
         if time.monotonic() >= deadline:
             if code == STATION:
-                answer = _station_names()
-                ttl = _STATION_TTL if answer is not None else _RETRY_TTL
+                locale = _birdnet_locale()
+                stand = _station_names_stand(station, locale)
+                answer = None if stand else _station_names(locale)
+                ttl = _STATION_TTL if stand or answer is not None else _RETRY_TTL
                 if answer is not None:
-                    names, locale, fresh = answer
+                    names, fresh = answer
                     _station_locale = (station, locale)
+                    _station_asked = (station, time.monotonic())
                     # A few hundred KB that rarely changes: spare the Pi's SD card.
                     if fresh != etag:
                         _write(path, {"etag": fresh, "names": names, "locale": locale})

@@ -91,6 +91,17 @@ REFRESH_OPTIONS = (
     (60, "At most every hour"),
 )
 
+# How long the frame keeps the detector's answers before asking again, as
+# (seconds, label), for a detector behind a slow or metered connection. 5 is
+# the loop's and the kiosk's own pace.
+POLL_OPTIONS = (
+    (5, "Every 5 seconds"),
+    (30, "Every 30 seconds"),
+    (60, "Every minute"),
+    (300, "Every 5 minutes"),
+    (900, "Every 15 minutes"),
+)
+
 
 # A quarter off each edge already leaves half the page, so margin stops here.
 MARGIN_CEILING = 25
@@ -121,6 +132,7 @@ class Settings:
     external_panel_size: str = SAME_AS_INKY
     lookback_hours: float = 24
     refresh_minutes: int = 0
+    poll_seconds: int = 5
     # The collage's own default, as a percent.
     margin: int = round(DEFAULT_MARGIN * 100)
     # The panel's edges while unlocked, on the glass unrotated. None follows `margin`.
@@ -386,6 +398,7 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
         ),
         lookback_hours=_as_hours(raw.get("lookback_hours"), d.lookback_hours),
         refresh_minutes=_as_int(raw.get("refresh_minutes"), d.refresh_minutes, 0, 24 * 60),
+        poll_seconds=_as_int(raw.get("poll_seconds"), d.poll_seconds, 5, 3600),
         margin=_as_int(raw.get("margin"), d.margin, 0, MARGIN_CEILING),
         margin_lock=_as_bool(raw.get("margin_lock"), d.margin_lock),
         margin_top=_as_edge(raw.get("margin_top"), d.margin_top),

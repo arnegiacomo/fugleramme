@@ -26,7 +26,7 @@ from collections.abc import Callable, Iterable
 from datetime import UTC, datetime, timedelta, tzinfo
 from http.cookiejar import CookieJar
 from itertools import count
-from typing import Any
+from typing import Any, NamedTuple
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin
 from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, Request, build_opener
@@ -66,6 +66,15 @@ _TTL = 3  # seconds: the loop and the server share one page's worth of answers
 # A slow answer is held this many times as long as it took, so it is not asked
 # for again on every tick of the render loop.
 _HOLD = 10
+# An answer past its hold is served again while the newest detection stays the
+# same: asking for one row costs a few hundred bytes where the feed and the
+# summary cost tens of KB. Only for this long, though: marking a detection a false
+# positive, or deleting one, leaves the newest alone.
+_UNCHANGED_FOR = 300  # seconds
+# The feed is asked for at several lengths (`_WINDOW_SCAN`, `_LATEST_SCAN`, a
+# mode's own), and a shorter one is the head of a longer. So only the longest
+# asked for within this many seconds is fetched, and the rest are cut from it.
+_SCANS_FOR = 60
 _DAY = "%Y-%m-%d"
 
 # /detections/recent carries false positives, so the newest row is not always
@@ -210,8 +219,16 @@ def _merged(rows: Any) -> Any:
     return ordered + passed
 
 
+class _Answer(NamedTuple):
+    until: float  # served without asking again until then
+    value: Any  # the answer, or the `Unavailable` it raised
+    newest: list  # `_newest` when it was asked for
+    asked: float
+
+
 class ApiSource:
-    """A `source.Source` over one BirdNET-Go instance."""
+    """A `source.Source` over one BirdNET-Go instance. `hold` is the least time
+    an answer is kept, in seconds (`Settings.poll_seconds`)."""
 
     kind = BIRDNET_GO
 
@@ -221,15 +238,18 @@ class ApiSource:
         username: str = "",
         password: str = "",
         timeout: float = _TIMEOUT,
+        hold: Callable[[], float] = lambda: 0,
     ):
         self.base_url = base_url.rstrip("/")
         self.station = f"{self.base_url}#{next(_stations)}"
         self._api = self.base_url + API
+        self._hold = hold
         self._username, self._password = username, password
         self._timeout = timeout
         self._opener = build_opener(_NoRedirect, HTTPCookieProcessor(CookieJar()))
         self._lock = threading.RLock()
-        self._cache: dict[tuple, tuple[float, Any]] = {}
+        self._cache: dict[tuple, _Answer] = {}
+        self._scans: dict[int, float] = {}  # feed length -> when it was last asked for
         self._not_birds: set[str] = set()
         self._bare_clock = False
 
@@ -328,28 +348,59 @@ class ApiSource:
             raise Unavailable(f"GET {path} answered {status}")
         return _loads(body, f"GET {path}")
 
-    def _cached(self, key: tuple, fetch: Callable[[], Any]) -> Any:
+    def _cached(self, key: tuple, fetch: Callable[[], Any], probed: bool = True) -> Any:
         """A few seconds of memory: one page render costs one round trip per
         endpoint rather than one per caller. Failures are cached too - a name
         that will not resolve costs a DNS timeout per call, and one admin page
-        makes five."""
+        makes five. Past its hold a `probed` answer is kept while `_newest` is
+        unchanged."""
         with self._lock:
+            now = time.monotonic()
             entry = self._cache.get(key)
-            if entry is not None and time.monotonic() < entry[0]:
-                if isinstance(entry[1], Unavailable):
-                    raise entry[1]
-                return entry[1]
-            started = time.monotonic()
+            if entry is not None and now < entry.until:
+                if isinstance(entry.value, Unavailable):
+                    raise entry.value
+                return entry.value
+            hold = max(_TTL, self._hold())
+            # A hold that long runs past `_UNCHANGED_FOR` anyway, so a probe saves nothing.
+            probed = probed and hold < _UNCHANGED_FOR
+            newest = self._newest() if probed else []
+            if (
+                probed
+                and entry is not None
+                and not isinstance(entry.value, Unavailable)
+                and entry.newest == newest
+                and now - entry.asked < _UNCHANGED_FOR
+            ):
+                self._cache[key] = entry._replace(until=now + hold)
+                return entry.value
             # A window's dates roll daily, so its old keys are never asked again.
-            self._cache = {k: v for k, v in self._cache.items() if v[0] > started}
+            self._cache = {
+                k: v
+                for k, v in self._cache.items()
+                if v.until > now or now - v.asked < _UNCHANGED_FOR
+            }
+            started = time.monotonic()
             try:
                 value: Any = fetch()
             except Unavailable as error:
-                self._cache[key] = (time.monotonic() + _TTL, error)
+                self._cache[key] = _Answer(time.monotonic() + _TTL, error, newest, now)
                 raise
             took = time.monotonic() - started
-            self._cache[key] = (time.monotonic() + max(_TTL, _HOLD * took), value)
+            self._cache[key] = _Answer(
+                time.monotonic() + max(hold, _HOLD * took), value, newest, now
+            )
             return value
+
+    def _newest(self) -> list:
+        """The newest row of the feed, or none: what `_cached` compares to tell
+        whether anything was heard since. The whole row rather than its id, so a
+        detector that sends no id is never read as unchanged, and an answer that
+        is not a list never matches."""
+        rows = self._cached(
+            ("newest",), lambda: self._get("/detections/recent", limit=1), probed=False
+        )
+        return rows[:1] if isinstance(rows, list) else [object()]
 
     def _summary(self, start: str = "", end: str = "") -> list[dict]:
         def fetch() -> list[dict]:
@@ -375,7 +426,23 @@ class ApiSource:
         return self._cached(("summary", start, end), fetch)
 
     def _feed(self, limit: int) -> list[dict]:
-        return self._cached(("recent", limit), lambda: self._get("/detections/recent", limit=limit))
+        with self._lock:
+            now = time.monotonic()
+            self._scans = {
+                length: at for length, at in self._scans.items() if now - at < _SCANS_FOR
+            } | {limit: now}
+            most = max(self._scans)
+            # A feed of another length was fetched before this one: served once
+            # `most` changes, it would take the page back to an older bird.
+            self._cache = {
+                key: answer
+                for key, answer in self._cache.items()
+                if key[0] != "recent" or key[1] == most
+            }
+            rows = self._cached(
+                ("recent", most), lambda: self._get("/detections/recent", limit=most)
+            )
+        return rows[:limit]
 
     # -- source ------------------------------------------------------------
 
@@ -491,9 +558,14 @@ class Configured:
     def _build(
         self, kind: str, url: str, username: str, password: str
     ) -> ApiSource | BirdWeatherSource:
+        # Read on every expiry rather than bound here: the setting is not part of
+        # the key, since a new source is a new `station` and drops the names' cache.
+        def hold() -> float:
+            return self._store.get().poll_seconds
+
         if kind == BIRDWEATHER:
-            return BirdWeatherSource(url, timeout=self._timeout)
-        return ApiSource(url, username, password, timeout=self._timeout)
+            return BirdWeatherSource(url, timeout=self._timeout, hold=hold)
+        return ApiSource(url, username, password, timeout=self._timeout, hold=hold)
 
     def latest(self) -> Detection | None:
         return self.source.latest()

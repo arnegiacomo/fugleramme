@@ -102,6 +102,10 @@ Yes. It can be on the same machine or anywhere on your network, so the frame can
 
 Already using `:8080` for BirdNET-Go? The installer lets you put the frame on [another port](install.md#ports).
 
+## Can the detector be on mobile data?
+
+Yes. Its recommended to set **Detector polling** to a longer time so the frame asks less often, see [A detector on a slow or metered connection](operations.md#a-detector-on-a-slow-or-metered-connection).
+
 ## Where are the settings?
 
 On `http://<host>.local:8080/admin`. The root path is the kiosk, which is deliberately just the picture. Tap it or move the mouse, and the gear icon in the top right corner opens the settings.

@@ -1,5 +1,5 @@
 {# The Detector tab: the saved detector's state, and the form choosing it. #}
-{% from "macros.html" import text_field, hint, logo, stamp %}
+{% from "macros.html" import text_field, hint, logo, stamp, options %}
 {% from "rows.html" import state %}
 {% set birdweather = settings.detector_kind == BIRDWEATHER %}
 <section id="tab-detector" role="tabpanel" aria-labelledby="detector-tab" hidden>
@@ -52,6 +52,8 @@
        id (api.CLIENT_ID). An install that changed security.basicauth.clientid
        sets detector_username in settings.json instead. #}
     {% call text_field("detector_password", PASSWORD_SET if settings.detector_password else "", type="password", hint="(basic authentication)", kind=BIRDNET_GO, shown=birdnet) %}Password{% endcall %}
+    <label class="polling"><span>Detector polling {{ hint("How often the frame asks the detector for new birds. Poll less often on a slow or metered connection") }}</span>
+      <select name="poll_seconds">{{ options(polls, settings.poll_seconds) }}</select></label>
     <button type="button" id="test">Test connection</button>
     <span id="test-result"></span>
   </form>

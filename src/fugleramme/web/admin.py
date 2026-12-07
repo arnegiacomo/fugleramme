@@ -60,6 +60,7 @@ from ..settings import (
     LIMIT_CEILING,
     LOOKBACK_OPTIONS,
     MARGIN_CEILING,
+    POLL_OPTIONS,
     REFRESH_OPTIONS,
     ROTATIONS,
     TODAY,
@@ -641,6 +642,12 @@ def _refreshes(settings: Settings) -> list[tuple[int, str]]:
     return sorted(labels.items())
 
 
+def _polls(settings: Settings) -> list[tuple[int, str]]:
+    labels = dict(POLL_OPTIONS)
+    labels.setdefault(settings.poll_seconds, f"Every {settings.poll_seconds} seconds")
+    return sorted(labels.items())
+
+
 def _attached(
     settings: Settings, panel_size: tuple[int, int], detected: bool
 ) -> tuple[int, int] | None:
@@ -747,6 +754,7 @@ def detector_tab(
         refusal=refusal(refused, stations)[1] if refused in DETECTOR_KINDS else "",
         kinds=list(KINDS.items()),
         station_rows=[_typed(page) for page in station_pages(settings.detector_station)] or [""],
+        polls=_polls(settings),
     )
 
 

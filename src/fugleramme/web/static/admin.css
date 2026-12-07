@@ -287,6 +287,7 @@ body:has(.savebar:not([hidden])) aside.side { max-height: calc(100vh - 6rem); }
 
 form.detector input[type=text], form.detector input[type=password], form.access input[type=password] { max-width: 26rem; }
 form.detector > button { margin-right: 0.5rem; }
+form.detector .polling select { width: auto; }
 /* A row per BirdWeather station: its input and its ×, quiet beside the form's own buttons. */
 .stations .station { display: flex; align-items: center; gap: 0.5rem; max-width: 26rem; margin-bottom: 0.5rem; }
 .stations .station input { min-width: 0; }

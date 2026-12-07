@@ -309,7 +309,45 @@ def test_the_whole_record_is_asked_for_rarely_and_its_last_two_days_often(statio
     assert asked[3:] == [asked[0], yesterday]
 
 
+def test_the_hold_keeps_answers_past_their_own_time(detector, monkeypatch):
+    """`Settings.poll_seconds` reaches a station as much as a BirdNET-Go."""
+    asked: list[str] = []
+    answer = fake.graphql
+
+    def record(rows, query, variables):
+        asked.append(query)
+        return answer(rows, query, variables)
+
+    monkeypatch.setattr(fake, "graphql", record)
+    now = [0.0]
+    monkeypatch.setattr(birdweather, "time", SimpleNamespace(monotonic=lambda: now[0]))
+    url, _httpd = detector(rows=fake.generate(40, 1, fake.BIRDWEATHER_HEARD), birdweather=True)
+    source = BirdWeatherSource(_page(url), hold=lambda: 900)
+    first = source.species_since(0)
+    asked.clear()
+
+    now[0] += birdweather._TTL + 1
+    assert source.species_since(0) == first
+    assert asked == []
+
+    now[0] += 900
+    source.species_since(0)
+    assert asked
+
+
 # -- the wrapper --------------------------------------------------------------
+
+
+def test_the_hold_follows_the_setting_on_the_same_source(tmp_path, detector):
+    """A new source is a new `station`, which would drop the names' cache too."""
+    url, _httpd = detector()
+    store = SettingsStore(tmp_path / "s.json", Settings(detector_url=url))
+    source = Configured(store)
+    before = source.source
+
+    store.update(poll_seconds=300)
+    assert source.source is before
+    assert before._hold() == 300
 
 
 def test_the_configured_detector_follows_its_kind(tmp_path, detector):
