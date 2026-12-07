@@ -91,6 +91,7 @@ Retouching uses conventional tools - masking, levels, cloning the plate's own st
 | Rebuilding a twig hidden behind a foot from the plate's own strokes | Filling in behind a removed bird |
 | A mask from SAM or rembg | Upscaling with Topaz or Real-ESRGAN |
 | A masked generative fill over a small hole, disclosed | Redrawing texture or feathers |
+| Removing background, plants or another species | Adding anything the plate didn't have |
 
 **A bird missing from `classic`** is the usual one - [Species coverage](https://arnegiacomo.dev/fugleramme/species/) shows the current coverage. Check the [open PRs](https://github.com/arnegiacomo/fugleramme/pulls) first, in case someone is already cutting it. Then cut it and open a PR. If
 you'd rather point at a plate than cut it yourself, open a

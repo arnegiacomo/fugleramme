@@ -29,7 +29,14 @@ the background.
 
 Where a branch or stem (or other object) runs out of the cut, either fade it into the paper or cut it round so that it looks natural. A flat cut can be jarring.
 
-You don't have to cut a single bird free. A pair on one branch, or the whole plate with its plants and ground, is welcome - the [bird box](#box-the-bird) keeps the bird itself at the right size.
+### One species per image
+
+Each image shows only its own species. Remove any other species, background or plants you don't want or that don't fit.
+
+- If the bird in question can't be separated without cutting through it, keep the whole plate and add it under each species' name, with each copy's [bird box](#box-the-bird) round its own bird.
+- If the birds interact in a meaningful way, like a cuckoo fed by its host, keep the whole plate under the species it's about (in this case the cuckoo).
+- Several birds of the same species can stay together.
+- Remove, don't add: nothing the plate didn't have, and it should still look like the original plate.
 
 ### Match the colour
 
