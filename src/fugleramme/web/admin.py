@@ -42,7 +42,15 @@ from ..languages import (
     station_locale,
 )
 from ..modes import MODES
-from ..names import available_styles, image_for, normalize, origin_of, perch_regions, source_of
+from ..names import (
+    available_styles,
+    image_for,
+    normalize,
+    origin_of,
+    perch_regions,
+    perches_for,
+    source_of,
+)
 from ..render.collage import KEY_LIMIT, NO_LIMIT, RANKINGS, by_species
 from ..render.fonts import FONTS, LABEL_SIZES, face, load, needs_shaping
 from ..render.packing import LAYOUTS
@@ -171,6 +179,13 @@ def form_changes(form: dict[str, list[str]]) -> dict:
     changes: dict[str, str | bool | int] = {k: v[0] for k, v in form.items() if k != CHECKBOXES}
     if "detector_station" in form:  # a row per station
         changes["detector_station"] = ", ".join(form["detector_station"])
+    if "perch_regions_offered" in form:  # a box per region the style has a perch for
+        ticked = form.get("perch_regions", [])
+        offered = form["perch_regions_offered"][0].split(", ")
+        # Every box ticked is every region, ones a later release adds included.
+        everything = set(offered) <= set(ticked)
+        changes["perch_regions"] = "" if everything else ", ".join(ticked)
+        changes.pop("perch_regions_offered")
     for field in " ".join(form.get(CHECKBOXES, [])).split():
         changes[field] = field in form
     if changes.pop("limit_mode", None) == "all":
@@ -667,7 +682,9 @@ def display_tab(
         label_sizes=[(key, size[0]) for key, size in LABEL_SIZES.items()],
         styles=[(style, _display_name(style)) for style in available_styles(ctx.images_dir)],
         style=ctx.style,
-        perch_regions=[("", "Worldwide"), *regions] if regions else [],
+        perch_regions=regions,
+        picked_regions=settings.perch_regions.split(", ") if settings.perch_regions else [],
+        perch_total=len(perches_for(ctx.images_dir, ctx.style)),
     )
 
 

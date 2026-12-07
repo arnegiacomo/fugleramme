@@ -299,10 +299,10 @@ def test_the_key_carries_what_the_page_is_drawn_from(tmp_path, images, source):
             _ctx(detections, images, tmp_path, "latest", **change)
         ) != modes.state_key(base)
     # The region picks the perch only, so it repaints an empty page and no other.
-    oceania = _ctx(detections, images, tmp_path, "latest", perch_region="oceania")
+    oceania = _ctx(detections, images, tmp_path, "latest", perch_regions="oceania")
     assert modes.state_key(oceania) == modes.state_key(base)
     empty = _ctx(source(rows=[]), images, tmp_path, "latest")
-    empty_oceania = _ctx(source(rows=[]), images, tmp_path, "latest", perch_region="oceania")
+    empty_oceania = _ctx(source(rows=[]), images, tmp_path, "latest", perch_regions="oceania")
     assert modes.state_key(empty_oceania) != modes.state_key(empty)
 
 

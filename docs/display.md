@@ -24,7 +24,7 @@ sit on the same bird for weeks, but will update whenever a new species is observ
 calling again all afternoon leaves the page alone. (Like "Newest arrival" but with repeats.)
 
 Heard nothing at all in the lookback window? The page draws a bare perch.
-Pick your region under **Perches** in the Artwork card to only get plants native to where you live. Default is **Worldwide**.
+Every region under **Perches** in the Artwork card starts selected. Untick the ones you don't want, to only get plants native to where you live.
 
 ![An empty page showing a bare perch](assets/frame-empty.jpg)
 

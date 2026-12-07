@@ -292,7 +292,12 @@ def test_perches_filter_by_region_with_fallback(tmp_path):
             "perches/banksia.png": {"source": "curtis", "region": "oceania"},
         },
     )
-    assert [p.name for p in perches_for(tmp_path, "classic", "oceania")] == ["banksia.png"]
-    # No region, or one with no perch here, draws them all rather than nothing.
-    assert perches_for(tmp_path, "classic", "africa") == perches_for(tmp_path, "classic")
-    assert perch_regions(tmp_path, "classic") == [("europe", "Europe"), ("oceania", "Oceania")]
+    assert [p.name for p in perches_for(tmp_path, "classic", ["oceania"])] == ["banksia.png"]
+    both = perches_for(tmp_path, "classic", ["europe", "oceania"])
+    assert both == perches_for(tmp_path, "classic")
+    # Regions with no perch here draw them all rather than nothing.
+    assert perches_for(tmp_path, "classic", ["africa"]) == perches_for(tmp_path, "classic")
+    assert perch_regions(tmp_path, "classic") == [
+        ("europe", "Europe", 1),
+        ("oceania", "Oceania", 1),
+    ]

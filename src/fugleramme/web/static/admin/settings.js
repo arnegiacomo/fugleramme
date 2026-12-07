@@ -103,8 +103,19 @@ function syncMargin() {
   });
 }
 
+// What an empty page draws: none ticked falls back to every plant, as the page does.
+const perchCount = document.getElementById("perch-count");
+function syncPerches() {
+  if (!perchCount) return;
+  const ticked = [...form.querySelectorAll('input[name="perch_regions"]:checked')];
+  const plants = ticked.reduce((sum, box) => sum + Number(box.dataset.plants), 0);
+  const total = perchCount.dataset.total;
+  perchCount.textContent = ticked.length ? `${plants} of ${total} perches` : `None ticked, so all ${total}`;
+}
+
 function sync() {
   syncMode();
+  syncPerches();
   syncPanel();
   syncShape();
   syncNames();

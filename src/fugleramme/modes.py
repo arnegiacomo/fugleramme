@@ -56,7 +56,7 @@ class Context:
     source: Source
     images_dir: Path
     style: str
-    perch_region: str  # "" for every perch
+    perch_regions: tuple[str, ...]  # () for every perch
     day: int  # which variant each bird wears (`image_for`)
     namer: Namer
     resolution: tuple[int, int]
@@ -77,7 +77,7 @@ class Context:
     glass: int | None = None
 
     def perches(self):
-        return perches_for(self.images_dir, self.style, self.perch_region)
+        return perches_for(self.images_dir, self.style, self.perch_regions)
 
     def drawable(self):
         """Species keys this style can draw. One listing, not a search per name:
@@ -119,7 +119,7 @@ def context(
         margin=Edges(*(m / 100 for m in settings.margins(panel))),
         textured=textured,
         glass=glass,
-        perch_region=settings.perch_region,
+        perch_regions=tuple(settings.perch_regions.replace(",", " ").split()),
     )
 
 
@@ -379,7 +379,7 @@ def state_key(ctx: Context) -> tuple:
         ctx.mode,
         ctx.style,
         # The region only picks the perch, and an empty page is the only one drawing it.
-        None if any(page) else ctx.perch_region,
+        None if any(page) else ctx.perch_regions,
         ctx.resolution,
         ctx.glass,
         ctx.show_names,

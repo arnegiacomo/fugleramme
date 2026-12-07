@@ -130,7 +130,7 @@ def test_a_species_with_no_artwork_is_marked_rather_than_dropped(tmp_path):
     assert 'class="noart"' in html and "Corvus cornix" in html
     assert admin.species_html([], name_of, None) == '<li class="empty">none yet</li>'
     perch = admin.species_html([], name_of, ("Palmstruch", ""))
-    assert perch == '<li class="empty">A bare perch <small>Palmstruch</small></li>'
+    assert perch == '<li class="empty">Perch <small>Palmstruch</small></li>'
 
 
 def test_every_single_bird_mode_has_its_lines_for_the_info_panel():
@@ -432,13 +432,22 @@ def test_the_perch_regions_offered_are_the_ones_the_style_has_a_perch_for(tmp_pa
     (style / "birds" / "turdus-merula.png").write_bytes(b"x")
     (style / "perches").mkdir()
     (style / "perches" / "oak.png").write_bytes(b"x")
-    assert 'name="perch_region"' not in _page(tmp_path, source(), style="classic")
+    assert 'name="perch_regions"' not in _page(tmp_path, source(), style="classic")
     (style / "manifest.json").write_text(json.dumps({"perches/oak.png": {"region": "europe"}}))
+    # Nothing saved is every region: the box starts ticked.
     page = _page(tmp_path, source(), style="classic")
-    menu = page.split('name="perch_region">')[1].split("</select>")[0]
-    assert (
-        menu == '<option value="" selected>Worldwide</option><option value="europe">Europe</option>'
-    )
+    boxes = re.findall(r'name="perch_regions" value="(\w*)" data-plants="1"( checked)?', page)
+    assert boxes == [("europe", " checked")]
+    assert 'name="perch_regions_offered" value="europe"' in page
+
+
+def test_every_perch_region_ticked_or_none_saves_as_all():
+    offered = ["europe, oceania"]
+    assert admin.form_changes({"perch_regions_offered": offered}) == {"perch_regions": ""}
+    form = {"perch_regions_offered": offered, "perch_regions": ["europe", "oceania"]}
+    assert admin.form_changes(form) == {"perch_regions": ""}
+    form = {"perch_regions_offered": offered, "perch_regions": ["oceania"]}
+    assert admin.form_changes(form) == {"perch_regions": "oceania"}
 
 
 def test_every_tab_has_the_pane_it_shows(tmp_path, source):
