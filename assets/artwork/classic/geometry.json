@@ -13550,13 +13550,13 @@
  "birds/phylloscopus-trochiloides.webp": {
   "box": [
    0.08,
-   0.03,
+   0.0293,
    0.89,
-   0.7
+   0.6834
   ],
   "cut": [
    1200,
-   782
+   801
   ]
  },
  "birds/phylloscopus-trochilus-2.webp": {
