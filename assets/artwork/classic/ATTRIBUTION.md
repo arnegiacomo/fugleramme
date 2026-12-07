@@ -56,7 +56,7 @@ Manifest key: `dresser`.
 *Onze vogels in huis en tuin* (1869-1876), from the Commons category
 [Onze vogels in huis en tuin](https://commons.wikimedia.org/wiki/Category:Onze_vogels_in_huis_en_tuin)
 and the Internet Archive; the *Proceedings of the Zoological Society of London*
-(1871); *The Ibis* (1870, 1877 and 1891); the *Catalogue of the Birds in the British Museum*, vols. 3 (1877) and 5 (1881);
+(1871); *The Ibis* (1870, 1877, 1887 and 1891); the *Catalogue of the Birds in the British Museum*, vols. 3 (1877) and 5 (1881);
 *Lahore to Yarkand* by **George Henderson** and **Allan O. Hume** (1873); *A Monograph of the Turdidae*
 by **Henry Seebohm**, edited by **R. B. Sharpe** (1898-1902);
 *A monograph of the Capitonidæ, or scansorial barbets* by **C. H. T. Marshall** and
@@ -243,7 +243,7 @@ CC BY 2.0. Manifest key: `jardine`.
 
 **Reed** - *The Bird Book* by **Chester A. Reed** (Worcester, Mass.: C. K. Reed, 1914). Prelinger Library scan via the [Internet Archive](https://archive.org/details/birdbookillustra00reedrich). Public domain (published in the US before 1929; Reed died 1912). Manifest key: `reed`.
 
-**Wolf** - plates drawn and lithographed by **Joseph Wolf** for the *Proceedings of the Zoological Society of London* (1851, printed by **M. & N. Hanhart**; 1852, printed by **Ford & West**), Natural History Museum Library scan via the [Biodiversity Heritage Library](https://www.biodiversitylibrary.org/item/96443) and the [Internet Archive](https://archive.org/details/proceedingsofgen51zool), and Wikimedia Commons, and Ernst Mayr Library, Museum of Comparative Zoology, Harvard University scan via the [Internet Archive](https://archive.org/details/proceedingsofzoo002zool); and for *The Ibis* (1868), printed by **M. & N. Hanhart**, from the Commons category [Ibis (1868)](https://commons.wikimedia.org/wiki/Category:Ibis_(1868)). Public domain (PD-old-100; Wolf died 1899). Manifest key: `wolf`.
+**Wolf** - plates drawn and lithographed by **Joseph Wolf** for the *Proceedings of the Zoological Society of London* (1851, printed by **M. & N. Hanhart**; 1852, printed by **Ford & West**), Natural History Museum Library scan via the [Biodiversity Heritage Library](https://www.biodiversitylibrary.org/item/96443) and the [Internet Archive](https://archive.org/details/proceedingsofgen51zool), and Wikimedia Commons, and Ernst Mayr Library, Museum of Comparative Zoology, Harvard University scan via the [Internet Archive](https://archive.org/details/proceedingsofzoo002zool); and for *The Ibis* (1867 and 1868), printed by **M. & N. Hanhart**, from the Commons category [Ibis (1868)](https://commons.wikimedia.org/wiki/Category:Ibis_(1868)) and the [Internet Archive](https://archive.org/details/ibisns03brit). Public domain (PD-old-100; Wolf died 1899). Manifest key: `wolf`.
 
 **Descourtilz** - *Ornithologie Brésilienne, ou, Histoire des oiseaux du Brésil* by **Jean Théodore Descourtilz** (Rio de Janeiro: Thomas Reeves, 1854), lithographed by **Waterlow and Sons**, Smithsonian Libraries scan via the [Internet Archive](https://archive.org/details/OrnithologieBre00Desc) and Wikimedia Commons. Public domain (Descourtilz died 1855). Manifest key: `descourtilz`.
 
@@ -261,7 +261,7 @@ CC BY 2.0. Manifest key: `jardine`.
 
 **Curtis** - *The Botanical Magazine* (later *Curtis's Botanical Magazine*), founded by **William Curtis** in 1787 and edited from 1801 by **John Sims**, hand-coloured engravings published 1791-1822, the earlier ones drawn by **Sydenham Edwards**. Missouri Botanical Garden and US National Agricultural Library scans on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Curtis%27s_Botanical_Magazine). Public domain (PD-old-100). Manifest key: `curtis`.
 
-**Wilson** - *American Ornithology; or, the Natural History of the Birds of the United States* by **Alexander Wilson** (1808-1814), hand-coloured engravings by **Alexander Lawson** after Wilson's drawings. Oak Spring Garden Library scan of the first edition via the [Internet Archive](https://archive.org/details/Wilson5896-v5), public domain; and [National Gallery of Art](https://www.nga.gov/) open-access scans via Wikimedia Commons (CC0). Manifest key: `wilson`.
+**Wilson** - *American Ornithology; or, the Natural History of the Birds of the United States* by **Alexander Wilson** (1808-1814), hand-coloured engravings by **Alexander Lawson** after Wilson's drawings. Oak Spring Garden Library scans of the first edition via the Internet Archive ([vol. 3](https://archive.org/details/Wilson5896-v3), [vol. 5](https://archive.org/details/Wilson5896-v5)), public domain; and [National Gallery of Art](https://www.nga.gov/) open-access scans via Wikimedia Commons (CC0). Manifest key: `wilson`.
 
 **DeKay** - *Zoology of New-York, or the New-York Fauna*, Part 2: Birds, by **James E. DeKay** (Albany, 1844), hand-coloured lithographs by **J. W. Hill**, printed by **Endicott**. New York Public Library scans via Wikimedia Commons, and a Bayerische Staatsbibliothek scan via the [Internet Archive](https://archive.org/details/10051118bsb). Public domain. Manifest key: `dekay`.
 

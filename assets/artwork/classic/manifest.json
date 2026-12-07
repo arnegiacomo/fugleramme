@@ -139,6 +139,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeICinerousVulture.jpg"
   },
+  "birds/aeronautes-saxatalis.webp": {
+    "source": "keulemans",
+    "url": "https://archive.org/details/ibis55brit/page/n189/mode/1up"
+  },
   "birds/aethopyga-christinae-2.webp": {
     "source": "keulemans",
     "url": "https://archive.org/details/ibis61870brit/page/n605/mode/1up"
@@ -1051,6 +1055,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVSchinzs_Sandpiper.jpg"
   },
+  "birds/calidris-bairdii.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Plate_27-_Red-backed_Sandpiper,_Baird%27s_Sandpiper,_White-rumped_Sandpiper_-_DPLA_-_82bee845ac73cec524bc531aa23fcb32.jpg"
+  },
   "birds/calidris-canutus-2.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00060.jpg"
@@ -1506,6 +1514,18 @@
   "birds/cinclus-cinclus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIDipper.jpg"
+  },
+  "birds/cinclus-mexicanus-2.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:435_I._Columbian_Water_Ouzel_-_2._Arctic_Water_Ouzel.jpg"
+  },
+  "birds/cinclus-mexicanus-3.webp": {
+    "source": "wolf",
+    "url": "https://archive.org/details/ibisns03brit/page/n141/mode/1up"
+  },
+  "birds/cinclus-mexicanus.webp": {
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:435_I._Columbian_Water_Ouzel_-_2._Arctic_Water_Ouzel.jpg"
   },
   "birds/cinclus-pallasii.webp": {
     "source": "gould",
@@ -2335,6 +2355,14 @@
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18243188319).jpg"
   },
+  "birds/empidonax-difficilis-2.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore101908nati/page/n99/mode/1up"
+  },
+  "birds/empidonax-difficilis-3.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcaliforni02daws/page/n540/mode/1up"
+  },
   "birds/empidonax-difficilis.webp": {
     "source": "baird",
     "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n326/mode/1up"
@@ -2350,6 +2378,18 @@
   "birds/empidonax-flaviventris.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:Yellow-bellied_Flycatcher._Male_(NYPL_b13559627-108754).tiff"
+  },
+  "birds/empidonax-fulvifrons.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore101908nati/page/n99/mode/1up"
+  },
+  "birds/empidonax-hammondii-2.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore101908nati/page/n99/mode/1up"
+  },
+  "birds/empidonax-hammondii-3.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcaliforni02daws/page/n540/mode/1up"
   },
   "birds/empidonax-hammondii.webp": {
     "source": "baird",
@@ -2367,6 +2407,14 @@
     "source": "swainson",
     "url": "https://archive.org/details/faunaborealiamer02rich_0/page/n242/mode/1up"
   },
+  "birds/empidonax-oberholseri-2.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcaliforni02daws/page/n540/mode/1up"
+  },
+  "birds/empidonax-oberholseri.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore101908nati/page/n99/mode/1up"
+  },
   "birds/empidonax-traillii.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:45_Traill%27s_Flycatcher.jpg"
@@ -2382,6 +2430,14 @@
   "birds/empidonax-virescens.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:144_Small_Green_Crested_Flycatcher.jpg"
+  },
+  "birds/empidonax-wrightii-2.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcaliforni02daws/page/n540/mode/1up"
+  },
+  "birds/empidonax-wrightii.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdlore101908nati/page/n99/mode/1up"
   },
   "birds/entomyzon-cyanotis.webp": {
     "source": "gould",
@@ -2894,6 +2950,10 @@
   "birds/haematopus-ostralegus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVOyster_Catcher.jpg"
+  },
+  "birds/haemorhous-cassinii.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n130/mode/1up"
   },
   "birds/haemorhous-mexicanus-2.webp": {
     "source": "cassin",
@@ -3435,6 +3495,18 @@
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._443)_(8594210331).jpg"
   },
+  "birds/leucophaeus-pipixcan-2.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n394/mode/1up"
+  },
+  "birds/leucophaeus-pipixcan-3.webp": {
+    "source": "swainson",
+    "url": "https://archive.org/details/faunaborealiamer22rich/page/n590/mode/1up"
+  },
+  "birds/leucophaeus-pipixcan.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n394/mode/1up"
+  },
   "birds/leucosarcia-melanoleuca.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13644"
@@ -3807,6 +3879,10 @@
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:193_Lincoln_Finch.jpg"
   },
+  "birds/melospiza-melodia-2.webp": {
+    "source": "baird",
+    "url": "https://archive.org/details/birdsofnorthamer1860bair/page/n130/mode/1up"
+  },
   "birds/melospiza-melodia.webp": {
     "source": "hines",
     "url": "https://commons.wikimedia.org/wiki/File:Melospiza_melodiaFJ03P03CA.JPG"
@@ -4062,6 +4138,14 @@
   "birds/nucifraga-caryocatactes.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIINutcracker.jpg"
+  },
+  "birds/nucifraga-columbiana-2.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr04audu/page/n181/mode/1up"
+  },
+  "birds/nucifraga-columbiana.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
   },
   "birds/numenius-arquata-2.webp": {
     "source": "vonwright",
@@ -4726,6 +4810,10 @@
   "birds/piranga-ludoviciana-3.webp": {
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/arkansaw-siskin-mealy-red-poll-louisiana-tanager-townsends-bunting-buff"
+  },
+  "birds/piranga-ludoviciana-4.webp": {
+    "source": "wilson",
+    "url": "https://archive.org/details/Wilson5896-v3"
   },
   "birds/piranga-ludoviciana.webp": {
     "source": "audubon",
@@ -5738,6 +5826,10 @@
   "birds/spiza-americana.webp": {
     "source": "audubon",
     "url": "https://archive.org/details/birdsofamericafr03audu/page/n96/mode/1up"
+  },
+  "birds/spizella-pallida.webp": {
+    "source": "audubon",
+    "url": "https://www.biodiversitylibrary.org/page/40419494"
   },
   "birds/spizella-passerina-2.webp": {
     "source": "prang",

@@ -419,6 +419,18 @@
    1200
   ]
  },
+ "birds/aeronautes-saxatalis.webp": {
+  "box": [
+   0.24183333333333332,
+   0.016,
+   0.9948333333333333,
+   0.961
+  ],
+  "cut": [
+   1200,
+   1170
+  ]
+ },
  "birds/aethopyga-christinae-2.webp": {
   "box": [
    0.27508854781582054,
@@ -3155,6 +3167,18 @@
    751
   ]
  },
+ "birds/calidris-bairdii.webp": {
+  "box": [
+   0.053,
+   0.02,
+   0.973,
+   0.954
+  ],
+  "cut": [
+   1200,
+   712
+  ]
+ },
  "birds/calidris-canutus-2.webp": {
   "box": [
    0.0,
@@ -4521,6 +4545,42 @@
   "cut": [
    1200,
    768
+  ]
+ },
+ "birds/cinclus-mexicanus-2.webp": {
+  "box": [
+   0.106,
+   0.013,
+   0.998,
+   0.8835210958444226
+  ],
+  "cut": [
+   871,
+   1200
+  ]
+ },
+ "birds/cinclus-mexicanus-3.webp": {
+  "box": [
+   0.087,
+   0.189,
+   0.983,
+   0.857
+  ],
+  "cut": [
+   1036,
+   1200
+  ]
+ },
+ "birds/cinclus-mexicanus.webp": {
+  "box": [
+   0.013,
+   0.011,
+   0.8472850844774167,
+   0.709083759567406
+  ],
+  "cut": [
+   1200,
+   1138
   ]
  },
  "birds/cinclus-pallasii.webp": {
@@ -7007,6 +7067,30 @@
    678
   ]
  },
+ "birds/empidonax-difficilis-2.webp": {
+  "box": [
+   0.025,
+   0.013,
+   0.953,
+   0.955
+  ],
+  "cut": [
+   628,
+   914
+  ]
+ },
+ "birds/empidonax-difficilis-3.webp": {
+  "box": [
+   0.211,
+   0.024,
+   0.691,
+   0.651
+  ],
+  "cut": [
+   897,
+   819
+  ]
+ },
  "birds/empidonax-difficilis.webp": {
   "box": [
    0.04493856906890869,
@@ -7053,6 +7137,42 @@
   "cut": [
    652,
    1200
+  ]
+ },
+ "birds/empidonax-fulvifrons.webp": {
+  "box": [
+   0.017,
+   0.155,
+   0.993,
+   0.827
+  ],
+  "cut": [
+   1067,
+   834
+  ]
+ },
+ "birds/empidonax-hammondii-2.webp": {
+  "box": [
+   0.035,
+   0.013,
+   0.9,
+   0.95
+  ],
+  "cut": [
+   692,
+   883
+  ]
+ },
+ "birds/empidonax-hammondii-3.webp": {
+  "box": [
+   0.21267637706825543,
+   0.026,
+   0.973,
+   0.834
+  ],
+  "cut": [
+   861,
+   754
   ]
  },
  "birds/empidonax-hammondii.webp": {
@@ -7103,6 +7223,30 @@
    1062
   ]
  },
+ "birds/empidonax-oberholseri-2.webp": {
+  "box": [
+   0.16784526530135585,
+   0.037,
+   0.989,
+   0.6829313616756107
+  ],
+  "cut": [
+   900,
+   883
+  ]
+ },
+ "birds/empidonax-oberholseri.webp": {
+  "box": [
+   0.047,
+   0.01,
+   0.9082051933441181,
+   0.7760672925562938
+  ],
+  "cut": [
+   829,
+   1135
+  ]
+ },
  "birds/empidonax-traillii.webp": {
   "box": [
    0.3173179097086981,
@@ -7149,6 +7293,30 @@
   "cut": [
    736,
    1200
+  ]
+ },
+ "birds/empidonax-wrightii-2.webp": {
+  "box": [
+   0.2597591450429806,
+   0.021,
+   0.922,
+   0.919
+  ],
+  "cut": [
+   996,
+   850
+  ]
+ },
+ "birds/empidonax-wrightii.webp": {
+  "box": [
+   0.07999056618621413,
+   0.088,
+   0.99,
+   0.7728153261209968
+  ],
+  "cut": [
+   1113,
+   886
   ]
  },
  "birds/entomyzon-cyanotis.webp": {
@@ -8685,6 +8853,18 @@
   "cut": [
    1200,
    692
+  ]
+ },
+ "birds/haemorhous-cassinii.webp": {
+  "box": [
+   0.016,
+   0.148,
+   0.986,
+   0.7179753955813531
+  ],
+  "cut": [
+   1200,
+   1054
   ]
  },
  "birds/haemorhous-mexicanus-2.webp": {
@@ -10307,6 +10487,42 @@
    692
   ]
  },
+ "birds/leucophaeus-pipixcan-2.webp": {
+  "box": [
+   0.04098210651631512,
+   0.04750406813331921,
+   0.8992179183023216,
+   0.8072526051960806
+  ],
+  "cut": [
+   1200,
+   944
+  ]
+ },
+ "birds/leucophaeus-pipixcan-3.webp": {
+  "box": [
+   0.046,
+   0.167,
+   0.853,
+   0.931
+  ],
+  "cut": [
+   1200,
+   911
+  ]
+ },
+ "birds/leucophaeus-pipixcan.webp": {
+  "box": [
+   0.027,
+   0.013,
+   0.983,
+   0.87
+  ],
+  "cut": [
+   1200,
+   929
+  ]
+ },
  "birds/leucosarcia-melanoleuca.webp": {
   "box": [
    0.2643,
@@ -11423,6 +11639,18 @@
    1200
   ]
  },
+ "birds/melospiza-melodia-2.webp": {
+  "box": [
+   0.12895259906566756,
+   0.029,
+   0.985,
+   0.6910056574800505
+  ],
+  "cut": [
+   1200,
+   938
+  ]
+ },
  "birds/melospiza-melodia.webp": {
   "box": [
    0.1725552749633789,
@@ -12188,6 +12416,30 @@
   ],
   "cut": [
    1144,
+   1200
+  ]
+ },
+ "birds/nucifraga-columbiana-2.webp": {
+  "box": [
+   0.01723441287929385,
+   0.6298806649407874,
+   0.815,
+   0.831
+  ],
+  "cut": [
+   702,
+   1200
+  ]
+ },
+ "birds/nucifraga-columbiana.webp": {
+  "box": [
+   0.156,
+   0.022,
+   0.932138757144711,
+   0.9359865123600677
+  ],
+  "cut": [
+   1083,
    1200
   ]
  },
@@ -14180,6 +14432,18 @@
   ],
   "cut": [
    786,
+   1200
+  ]
+ },
+ "birds/piranga-ludoviciana-4.webp": {
+  "box": [
+   0.02,
+   0.006,
+   0.992,
+   0.8947105141875927
+  ],
+  "cut": [
+   694,
    1200
   ]
  },
@@ -17216,6 +17480,18 @@
   ],
   "cut": [
    813,
+   1200
+  ]
+ },
+ "birds/spizella-pallida.webp": {
+  "box": [
+   0.35,
+   0.434,
+   0.8375846577959922,
+   0.7384638980682635
+  ],
+  "cut": [
+   699,
    1200
   ]
  },
