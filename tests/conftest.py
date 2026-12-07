@@ -69,6 +69,7 @@ def _clean_language_caches(monkeypatch):
     monkeypatch.setattr(languages, "_catalog", None)
     monkeypatch.setattr(languages, "_dicts", {})
     monkeypatch.setattr(languages, "_station_locale", None)
+    monkeypatch.setattr(languages, "_station_asked", None)
     monkeypatch.setattr(languages, "_translations", None)
 
 

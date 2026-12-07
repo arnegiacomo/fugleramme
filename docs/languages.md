@@ -27,6 +27,8 @@ dictionaries are offered.
 locale)", uses whatever BirdNET-Go's Settings -> Analysis -> Species Language is
 set to. That can be any of
 [BirdNET-Go's species languages](https://github.com/tphakala/birdnet-go/wiki/BirdNET-Go-Guide#supported-languages-for-species-labels).
+A change shows within five minutes (if BirdNET-Go has a password that you
+haven't entered on the Detector tab, it can take an hour).
 
 With BirdWeather, the list is instead the languages BirdWeather has names in. A name it lacks shows as the scientific name.
 

@@ -71,6 +71,10 @@ _HOLD = 10
 # summary cost tens of KB. Only for this long, though: marking a detection a false
 # positive, or deleting one, leaves the newest alone.
 _UNCHANGED_FOR = 300  # seconds
+# The feed is asked for at several lengths (`_WINDOW_SCAN`, `_LATEST_SCAN`, a
+# mode's own), and a shorter one is the head of a longer. So only the longest
+# asked for within this many seconds is fetched, and the rest are cut from it.
+_SCANS_FOR = 60
 _DAY = "%Y-%m-%d"
 
 # /detections/recent carries false positives, so the newest row is not always
@@ -245,6 +249,7 @@ class ApiSource:
         self._opener = build_opener(_NoRedirect, HTTPCookieProcessor(CookieJar()))
         self._lock = threading.RLock()
         self._cache: dict[tuple, _Answer] = {}
+        self._scans: dict[int, float] = {}  # feed length -> when it was last asked for
         self._not_birds: set[str] = set()
         self._bare_clock = False
 
@@ -421,7 +426,23 @@ class ApiSource:
         return self._cached(("summary", start, end), fetch)
 
     def _feed(self, limit: int) -> list[dict]:
-        return self._cached(("recent", limit), lambda: self._get("/detections/recent", limit=limit))
+        with self._lock:
+            now = time.monotonic()
+            self._scans = {
+                length: at for length, at in self._scans.items() if now - at < _SCANS_FOR
+            } | {limit: now}
+            most = max(self._scans)
+            # A feed of another length was fetched before this one: served once
+            # `most` changes, it would take the page back to an older bird.
+            self._cache = {
+                key: answer
+                for key, answer in self._cache.items()
+                if key[0] != "recent" or key[1] == most
+            }
+            rows = self._cached(
+                ("recent", most), lambda: self._get("/detections/recent", limit=most)
+            )
+        return rows[:limit]
 
     # -- source ------------------------------------------------------------
 
