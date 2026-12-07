@@ -567,11 +567,10 @@ def make_handler(
         def _species(self):
             ctx = self._context(self._edited())
             rows = admin.subjects(ctx)
+            html = admin.species_html(rows, ctx.namer, admin.perch_credit(ctx))
             self._send(
                 200,
-                json.dumps(
-                    {"count": len(rows), "html": admin.species_html(rows, ctx.namer)}
-                ).encode(),
+                json.dumps({"count": len(rows), "html": html}).encode(),
                 JSON,
             )
 

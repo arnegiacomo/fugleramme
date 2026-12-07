@@ -15,6 +15,7 @@ from fugleramme.names import (
     drawable_keys,
     image_for,
     origin_of,
+    perch_regions,
     perches_for,
     resolve,
     source_of,
@@ -275,3 +276,28 @@ def test_a_broken_manifest_is_not_fatal(tmp_path):
     _make(tmp_path, "classic", "turdus-merula")
     (tmp_path / "classic" / MANIFEST).write_text("{ not json")
     assert source_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == ""
+
+
+def test_perches_filter_by_region_with_fallback(tmp_path):
+    _make(tmp_path, "classic", "turdus-merula")
+    perches = tmp_path / "classic" / PERCHES
+    perches.mkdir()
+    (perches / "birch.png").write_bytes(b"x")
+    (perches / "banksia.png").write_bytes(b"x")
+    _manifest(
+        tmp_path,
+        "classic",
+        {
+            "perches/birch.png": {"source": "michaux", "region": "europe"},
+            "perches/banksia.png": {"source": "curtis", "region": "oceania"},
+        },
+    )
+    assert [p.name for p in perches_for(tmp_path, "classic", ["oceania"])] == ["banksia.png"]
+    both = perches_for(tmp_path, "classic", ["europe", "oceania"])
+    assert both == perches_for(tmp_path, "classic")
+    # Regions with no perch here draw them all rather than nothing.
+    assert perches_for(tmp_path, "classic", ["africa"]) == perches_for(tmp_path, "classic")
+    assert perch_regions(tmp_path, "classic") == [
+        ("europe", "Europe", 1),
+        ("oceania", "Oceania", 1),
+    ]

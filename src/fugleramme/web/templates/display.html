@@ -62,5 +62,13 @@
 <div class="card">
   <h2>Artwork</h2>
   {{ radios("style", styles, style) }}
+  {% if perch_regions %}
+  {# Nothing saved is every region, so every box starts ticked. settings.js counts the plants. #}
+  <div class="field" id="perches"><span>Perches {{ hint("Plants drawn when no birds have been heard, by the region they are native to.") }}</span>
+    <input type="hidden" name="perch_regions_offered" value="{{ perch_regions|map(attribute=0)|join(', ') }}">
+    {% for value, label, count in perch_regions %}<label class="src"><input type="checkbox" name="perch_regions" value="{{ value }}" data-plants="{{ count }}"{{ flags(checked=not picked_regions or value in picked_regions) }}> {{ label }}</label>{% endfor %}
+    <p class="note" id="perch-count" data-total="{{ perch_total }}"></p>
+  </div>
+  {% endif %}
 </div>
 </div>

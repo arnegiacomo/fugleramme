@@ -630,6 +630,19 @@ def test_the_info_panel_lists_the_birds_on_the_page_most_heard_first(tmp_path, s
         assert "ATTRIBUTION.md" in html and "CC BY-SA 4.0" in html
 
 
+def test_the_info_panel_of_an_empty_page_credits_its_perch(tmp_path, source):
+    perches = tmp_path / "images" / "classic" / "perches"
+    perches.mkdir(parents=True)
+    Image.new("RGBA", (120, 90), (40, 40, 40, 255)).save(perches / "oak-shoot.png")
+    plate = {"source": "palmstruch", "url": "https://example.org/oak"}
+    (perches.parent / "manifest.json").write_text(json.dumps({"perches/oak-shoot.png": plate}))
+    for base in _serve(tmp_path, source(rows=[])):
+        html = _fetch(base + "/info")[2].decode()
+        assert "<h2>No birds heard in the last 24 hours</h2>" in html
+        link = '<a href="https://example.org/oak" target="_blank" rel="noopener">Palmstruch</a>'
+        assert f"<p>Artwork by {link}</p>" in html
+
+
 @pytest.mark.parametrize(
     ("mode", "lines"),
     [

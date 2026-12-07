@@ -31,6 +31,7 @@ from .config import (
 )
 from .languages import NONE, SCIENTIFIC, STATION
 from .modes import DEFAULT_MODE, MODES
+from .names import PERCH_REGIONS
 from .render.collage import DEFAULT_MARGIN, DEFAULT_RANKING, NO_LIMIT, RANKINGS
 from .render.fonts import DEFAULT_FONT, DEFAULT_LABEL_SIZE, FONTS, LABEL_SIZES
 from .render.packing import DEFAULT_LAYOUT, LAYOUTS
@@ -134,6 +135,8 @@ class Settings:
     # Active artwork style folder; empty means "whichever is present" (resolved
     # against the filesystem at render time, so it survives a renamed style).
     style: str = ""
+    # Regions separated by commas whose perches an empty page draws (#433); empty is all of them.
+    perch_regions: str = ""
     # How the collage packs its birds; a plate has one bird and ignores it.
     layout: str = DEFAULT_LAYOUT
     # The collage with the latest bird drawn large in the middle (#185).
@@ -324,6 +327,14 @@ def _station(value, default: str) -> str:
     return ", ".join(pages) if readable else default
 
 
+def _perch_regions(value, default: str) -> str:
+    """Known regions separated by commas, in PERCH_REGIONS order, or "" for every perch."""
+    if not isinstance(value, str):
+        return default
+    picked = {r.strip() for r in value.split(",")}
+    return ", ".join(r for r in PERCH_REGIONS if r in picked)
+
+
 def _text(value, default: str) -> str:
     return value.strip() if isinstance(value, str) else default
 
@@ -384,6 +395,7 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
         species_limit=_as_int(raw.get("species_limit"), d.species_limit, NO_LIMIT, LIMIT_CEILING),
         ranking=_one_of(str(raw.get("ranking", d.ranking)), RANKINGS, d.ranking),
         style=_style(raw, d.style),
+        perch_regions=_perch_regions(raw.get("perch_regions"), d.perch_regions),
         layout=_one_of(str(raw.get("layout", d.layout)), LAYOUTS, d.layout),
         spotlight=_as_bool(raw.get("spotlight"), d.spotlight),
         auto_update=_as_bool(raw.get("auto_update"), d.auto_update),
