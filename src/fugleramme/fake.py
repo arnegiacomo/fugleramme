@@ -52,7 +52,7 @@ SPECIES = [
 ]
 
 # Heard among the birds, so everything running against the fake exercises the
-# filter: the bat is outside v2.4 and the other two are labels within it.
+# filter: the bat is a label of another model and the other two are v2.4's own.
 NON_BIRDS = {
     "Myotis daubentonii": "Daubenton's Bat",
     "Sciurus carolinensis": "Eastern Gray Squirrel",

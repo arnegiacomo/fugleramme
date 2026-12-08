@@ -1,12 +1,12 @@
 """Publish the species list as `species.json` beside the docs.
 
-The species page's search box reads it: one row per bird BirdNET v2.4 can
-report, with the plate count the artwork tree holds for it, so the list is
-built from the repo at build time rather than kept by hand. Rows are keyed
-through `normalize`, so a reclassified bird is one row under its current name
-with the label's spelling beside it. Plates for a bird v2.4 has no label for
-are listed too, marked undetectable, and hybrids are left out since BirdNET
-never emits one.
+The species page's search box reads it: one row per bird a model can report,
+with the plate count the artwork tree holds for it, so the list is built from
+the repo at build time rather than kept by hand. Rows are keyed through
+`normalize`, so a reclassified bird is one row under its current name with the
+label's spelling beside it. Plates for a bird no model has a label for are
+listed too, marked undetectable, and hybrids are left out since BirdNET never
+emits one.
 
 `coverage.json` beside it holds the world map's numbers: per country, how many
 of the birds GBIF regularly records have art, and their share of the records.

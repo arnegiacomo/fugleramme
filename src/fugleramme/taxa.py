@@ -1,16 +1,22 @@
 """Which detections are birds.
 
 A station classifies more than birds, and can run a bat or multi-taxa model beside
-the one that hears them. Two halves, because there are two ways to not be a bird:
+the one that hears them.
 
-The v2.4 label set is an allowlist, and that is what catches a bat whatever its
-genus - artwork filenames are pinned to those labels, so a name outside the set
-could never be drawn anyway.
+`bird_labels.txt` is an allowlist: every bird that BirdNET v2.4, BirdNET+ v3.0 or
+Perch v2 has a label for, which are the models a BirdNET-Go hears birds with
+(`tools/vendor_birds.py` builds it). The newer two name birds v2.4 never had a
+label for, such as the American Barn Owl, split from the Barn Owl since. A name
+off the list is a bat, a frog, a sound, or one of the few birds the newer
+models' taxonomy has no row for - and artwork filenames are pinned to the list,
+so it could never be drawn anyway.
 
 `NON_BIRD_GENERA` covers the 101 labels inside v2.4 that are noise classes, frogs,
 crickets, squirrels and other mammals. It was read off eBird's own taxonomy, which
 prefixes a non-bird taxon's species code with `t-`, and cross-checked against
-BirdNET-Go's genus map, which disagreed nowhere.
+BirdNET-Go's genus map, which disagreed nowhere. It is what cuts v2.4's labels
+down to birds when the list is built, and what still stands when the list cannot
+be read.
 
 An unreadable label file fails open: the odd frog on the glass beats a blank one.
 """
@@ -25,7 +31,7 @@ from .names import normalize
 
 log = logging.getLogger(__name__)
 
-LABELS = REPO_ROOT / "assets" / "birdnet_labels_v2.4.txt"
+LABELS = REPO_ROOT / "assets" / "bird_labels.txt"
 
 # Both spellings where a species has been reclassified, since `normalize` hands
 # over the current one: the label file says "Orocharis saltator", the detector
@@ -46,7 +52,7 @@ NON_BIRD_GENERA = frozenset(_GENERA.split())
 
 @cache
 def _labels() -> dict[str, str]:
-    """Every v2.4 name as an artwork key, against the common name beside it in the
+    """Every bird label as an artwork key, against the common name beside it in the
     file, so a reclassified species answers to the label's spelling and the
     detector's alike. Empty if the file cannot be read, which turns the allowlist
     off rather than emptying the page."""
@@ -60,12 +66,12 @@ def _labels() -> dict[str, str]:
 
 
 def labels() -> dict[str, str]:
-    """Every v2.4 label as an artwork key, against its English common name."""
+    """Every bird label as an artwork key, against its English common name."""
     return dict(_labels())
 
 
 def common_of(scientific_name: str) -> str:
-    """The label's own English common name, or "" for a name v2.4 never emitted.
+    """The label's own English common name, or "" for a name no model has a label for.
     Needs no detector and no dictionary, unlike every other name here."""
     return _labels().get(normalize(scientific_name), "")
 
@@ -74,5 +80,5 @@ def is_bird(scientific_name: str) -> bool:
     key = normalize(scientific_name)
     known = _labels()
     if known and key not in known:
-        return False  # another model's label: nothing here can draw it
+        return False  # no bird's label: nothing here can draw it
     return key.partition("-")[0] not in NON_BIRD_GENERA

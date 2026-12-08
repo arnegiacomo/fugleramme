@@ -51,8 +51,9 @@ def test_reclassified_bird_is_one_row_with_both_names():
 
 def test_art_without_a_label_is_marked_undetectable():
     rows = {row["name"]: row for row in species.rows()}
-    assert rows["Alle alle"]["detectable"] is False
+    assert rows["Pinguinus impennis"]["detectable"] is False
     assert "detectable" not in rows["Turdus merula"]
+    assert "detectable" not in rows["Alle alle"]  # v2.4 has no label for it, v3.0 has
 
 
 def test_badge_species_count_matches_the_page():

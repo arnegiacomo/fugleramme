@@ -62,8 +62,8 @@ def test_a_v2_4_label_that_is_not_a_bird_is_dropped(name):
 
 
 # The label file carries the old spelling and `api._merged` serves the new one.
-# Drop `normalize` and the goshawk goes the way of a bat; drop `hapithus` from the
-# genus list and the cricket comes back a bird.
+# Drop `normalize` and the goshawk goes the way of a bat. The cricket is off the
+# list under either name, and in the genus list under both for when there is none.
 GOSHAWK = ("Accipiter gentilis", "Astur gentilis")
 CRICKET = ("Orocharis saltator", "Hapithus saltator")
 
@@ -80,8 +80,32 @@ def test_a_reclassified_non_bird_is_dropped_under_either_name(name):
 
 @pytest.mark.parametrize("name", [BAT, "Hipposideros armiger", "Pipistrellus pipistrellus"])
 def test_a_label_from_another_model_is_dropped_whatever_its_genus(name):
-    # No genus list to be short of: no bat is a v2.4 label.
+    # No genus list to be short of: no bat is on the list.
     assert not is_bird(name)
+
+
+# An American Barn Owl, an American Herring Gull and a Little Auk: two birds split
+# from a v2.4 species since, and one v2.4 never had a label for.
+@pytest.mark.parametrize("name", ["Tyto furcata", "Larus smithsonianus", "Alle alle"])
+def test_a_bird_only_the_newer_models_name_is_a_bird(name):
+    assert is_bird(name)
+
+
+def test_the_genus_check_drops_no_bird_on_the_list():
+    """The list is built from birds alone, so a name the genus check drops would be
+    a bird sharing a genus name with a frog or a cricket."""
+    names = [line.split("_")[0] for line in taxa.LABELS.read_text().splitlines()]
+
+    assert len(names) > 10000
+    assert all(is_bird(name) for name in names)
+
+
+def test_a_bird_keeps_the_name_v2_4_gave_it():
+    """v3.0 lists the same key as "Astur gentilis", the Eurasian Goshawk after the
+    split. A frame on v2.4 hears the lumped bird, and the gift search finds it by
+    the name it has always had."""
+    assert taxa.common_of("Accipiter gentilis") == "Northern Goshawk"
+    assert taxa.common_of("Astur gentilis") == "Northern Goshawk"
 
 
 def test_a_nameless_row_is_not_a_bird():
@@ -99,6 +123,10 @@ def test_no_label_list_leaves_the_genus_check_standing(monkeypatch, tmp_path):
     assert is_bird(BLACKBIRD)
     assert is_bird(BAT)  # the allowlist caught these, and it is gone
     assert not is_bird(VOICES)  # the genera are compiled in
+    # The genus list alone still drops each of v2.4's 101, the cricket under both names.
+    labels = {line.split("_")[0] for line in LABELS.read_text().split("\n") if line}
+    assert len({name for name in labels if not is_bird(name)}) == 101
+    assert not any(is_bird(name) for name in CRICKET)
 
     taxa._labels.cache_clear()
 

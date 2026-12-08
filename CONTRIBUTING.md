@@ -108,7 +108,7 @@ whether the licensing is A-ok, the illustration looks good and fits the styles, 
 
 The rest is mechanical. `assets/artwork/custom/README.md` covers the file
 itself: a transparent WebP or PNG, named for the scientific name exactly as BirdNET-Go
-emits it (`assets/birdnet_labels_v2.4.txt`), with `-2`, `-3` for more of the
+emits it (`assets/bird_labels.txt`), with `-2`, `-3` for more of the
 same bird. A name that isn't an existing label fails the test suite.
 
 After cutting a bird, use the artwork tool to add it as an asset:

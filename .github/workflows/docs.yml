@@ -10,6 +10,7 @@ on:
       - .github/workflows/docs.yml
       - assets/artwork/**  # the badge counts and the species list
       - assets/birdnet_*  # the species list
+      - assets/bird_labels.txt
   # Build on the PR too, so a broken link fails before it is deployed.
   pull_request:
     paths:
@@ -19,6 +20,7 @@ on:
       - .github/workflows/docs.yml
       - assets/artwork/**  # the badge counts and the species list
       - assets/birdnet_*  # the species list
+      - assets/bird_labels.txt
   workflow_dispatch:
 
 permissions:

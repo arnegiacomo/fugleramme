@@ -212,6 +212,9 @@ Fugleramme shares no code or art with them.
 - BirdNET scientific-name aliases (`assets/birdnet_aliases.json`):
   [OpenFauna](https://github.com/tphakala/openfauna)'s compiled taxonomic alias
   map, CC BY-SA 4.0 - see [`assets/ATTRIBUTION.md`](assets/ATTRIBUTION.md).
+- Bird labels (`assets/bird_labels.txt`): the birds among the labels of
+  BirdNET v2.4, BirdNET+ v3.0 and Perch v2, the newer two Apache 2.0 - see
+  [`assets/ATTRIBUTION.md`](assets/ATTRIBUTION.md#bird-labels).
 - Kiosk icons (`src/fugleramme/web/static/`): cut from a von Wright plate,
   CC BY-SA 4.0 - see [`assets/ATTRIBUTION.md`](assets/ATTRIBUTION.md#kiosk-icons).
 - Docs search (`docs/assets/fuse.min.js`): [Fuse.js](https://www.fusejs.io/) by

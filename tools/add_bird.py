@@ -47,7 +47,7 @@ from fugleramme.render.sizes import GEOMETRY
 
 REPO = Path(__file__).resolve().parents[1]
 ARTWORK = REPO / "assets" / "artwork"
-LABELS = REPO / "assets" / "birdnet_labels_v2.4.txt"
+LABELS = REPO / "assets" / "bird_labels.txt"
 ATTRIBUTION = "ATTRIBUTION.md"
 
 CAP = 1200  # longest side of a shipped plate; nothing ever draws a bird bigger
@@ -66,7 +66,7 @@ class Species(NamedTuple):
 
 
 def labels() -> list[Species]:
-    """BirdNET v2.4's whole label list, keyed by the species' current name: a
+    """Every bird a model has a label for, keyed by the species' current name: a
     plate added today is filed as "coloeus-monedula.webp" even though BirdNET
     still calls the bird Corvus monedula. A filename outside it fails the suite."""
     found = []

@@ -13,6 +13,25 @@ OpenFauna licenses this data under
 [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/).
 The alias-map data in this repository is therefore available under CC BY-SA 4.0.
 
+## Bird labels
+
+`bird_labels.txt` lists every bird among the labels of BirdNET v2.4
+(`birdnet_labels_v2.4.txt`),
+[BirdNET+ v3.0](https://huggingface.co/tphakala/BirdNET-Plus-V3.0) and
+[Perch v2](https://huggingface.co/tphakala/Perch-v2-Models), the newer two as
+[BirdNET-Go](https://github.com/tphakala/birdnet-go) downloads them, with their
+English name and class from `taxonomy.csv` in
+[BirdNET-Geomodel](https://huggingface.co/tphakala/BirdNET-Geomodel). Those
+three repositories are licensed under
+[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+`birdnet_labels_v2.4.txt` is BirdNET v2.4's English label list, as
+[BirdNET-Go](https://github.com/tphakala/birdnet-go) ships it, from
+[BirdNET-Analyzer](https://github.com/birdnet-team/BirdNET-Analyzer) by the
+Cornell Lab of Ornithology and Chemnitz University of Technology. BirdNET v2.4
+is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
 ## Kiosk icons
 
 `src/fugleramme/web/static/apple-touch-icon.png`, `icon-512.png` and

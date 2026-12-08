@@ -85,8 +85,11 @@ def _aliases() -> dict[str, str]:
 
 _CURRENT_NAME = _aliases()
 _CURRENT_KEY = {legacy: _shape(name) for legacy, name in _CURRENT_NAME.items()}
-# No current name has two legacy ones, so a plain inversion is the whole reverse.
-_LEGACY_KEY = {current: legacy for legacy, current in _CURRENT_KEY.items()}
+# A current name can have more than one legacy spelling.
+_LEGACY_KEYS = {
+    current: tuple(legacy for legacy, key in _CURRENT_KEY.items() if key == current)
+    for current in set(_CURRENT_KEY.values())
+}
 
 
 def normalize(scientific_name: str) -> str:
@@ -105,17 +108,16 @@ def canonical(scientific_name: str) -> str:
 
 def artwork_keys(scientific_name: str) -> tuple[str, ...]:
     """Filename keys to look for a species' artwork under: the current name, then
-    the label BirdNET still uses.
+    each older one, the label BirdNET still uses among them.
 
     Shipped plates only ever use the first - `tests/test_artwork_names.py`
-    rejects the second, so the two namesets cannot drift apart again. The label's
+    rejects the rest, so the two namesets cannot drift apart again. The label's
     spelling is read for the sake of a style curated by hand, which no test of
     ours ever sees: someone who filed a jackdaw as "corvus-monedula.png" should
     not have it silently vanish from the glass on an update.
     """
     key = normalize(scientific_name)
-    legacy = _LEGACY_KEY.get(key)
-    return (key, legacy) if legacy else (key,)
+    return (key, *_LEGACY_KEYS.get(key, ()))
 
 
 _NUMBERED = re.compile(r"-\d+$")
@@ -187,7 +189,7 @@ def resolve(requested: str, images_dir: Path) -> str:
 def variants_for(scientific_name: str, images_dir: Path, style: str) -> list[Path]:
     """Every image the style keeps for a name: "<key>" plus its "<key>-N", under
     each of `artwork_keys` in turn. Shipped artwork answers to the first; the
-    second only ever finds a hand-curated file (see `artwork_keys`), and finding
+    rest only ever find a hand-curated file (see `artwork_keys`), and finding
     one must not hide the plates filed under the current name.
 
     Numbered-only matching keeps a species key (e.g. tetrao-urogallus) from

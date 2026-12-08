@@ -108,6 +108,15 @@ def test_variants_merge_both_spellings_when_each_has_artwork(tmp_path):
         ]
 
 
+def test_variants_reach_back_to_each_older_spelling(tmp_path):
+    # The blue crane has two: v2.4's label, and a spelling since corrected.
+    _make(tmp_path, "classic", "anthropoides-paradiseus", "grus-paradisea")
+    assert [p.stem for p in variants_for("Grus paradiseus", tmp_path, "classic")] == [
+        "anthropoides-paradiseus",
+        "grus-paradisea",
+    ]
+
+
 def test_drawable_keys_name_a_reclassified_bird_once(tmp_path):
     """One bird, one key - whichever spelling it is filed under. The non-windowed
     modes match against this one listing, and both spellings in it would let a

@@ -1,8 +1,8 @@
 """Consistency guards for shipped artwork filenames and attribution.
 
 The filename check replaces a hand-maintained mapping: every bird must use a
-BirdNET v2.4 label or an explicit exception. The manifest check ensures every
-shipped bird and perch names the work it came from, and that the work it names
+name on the bird label list or be an explicit exception. The manifest check ensures
+every shipped bird and perch names the work it came from, and that the work it names
 is one ATTRIBUTION.md actually describes - a manifest key is only a word until
 something maps it to terms and a licence. The bird box checks hold geometry.json
 and the plates to each other, both ways: the boxes are hand-made data the collage
@@ -17,39 +17,25 @@ import json
 import re
 from pathlib import Path
 
+from fugleramme import taxa
 from fugleramme.names import BIRDS, MANIFEST, PERCH_REGIONS, PERCHES, SUFFIXES, normalize
 from fugleramme.render.sizes import GEOMETRY
 
 REPO = Path(__file__).resolve().parents[1]
 IMAGES = REPO / "assets" / "artwork"
-LABELS = REPO / "assets" / "birdnet_labels_v2.4.txt"
 SIZES = REPO / "assets" / "bird_sizes.csv"
 ATTRIBUTION = "ATTRIBUTION.md"
 
-# Modern scientific names with no BirdNET v2.4 label - the artwork is kept but
-# can never be triggered, so it is exempt from the label check.
+# No model has a label for this bird - the artwork is kept but can never be
+# triggered, so it is exempt from the label check.
 EXCEPTIONS = {
-    "alle-alle",  # Little Auk / Dovekie
-    "branta-ruficollis",  # Red-breasted Goose
-    "polysticta-stelleri",  # Steller's Eider
-    "pagophila-eburnea",  # Ivory Gull
-    "gulosus-aristotelis",  # European Shag
-    "aquila-fasciata",  # Bonelli's Eagle
-    "bubo-ascalaphus",  # Pharaoh Eagle-Owl
-    "curruca-ruppeli",  # Rüppell's Warbler
-    "falco-biarmicus",  # Lanner Falcon
-    "falco-concolor",  # Sooty Falcon
-    "gymnogyps-californianus",  # California Condor
-    "gypaetus-barbatus",  # Bearded Vulture
-    "neophron-percnopterus",  # Egyptian Vulture
-    "numenius-tenuirostris",  # Slender-billed Curlew
-    "pelecanus-crispus",  # Dalmatian Pelican
     "pinguinus-impennis",  # Great Auk (extinct)
 }
 
 
 def _labels() -> set[str]:
-    """Every label as a filename key, under the species' current name.
+    """Every name `taxa` lets through as a filename key, under the species'
+    current name.
 
     v2.4's label set is frozen at its training taxonomy, so 236 of its 6522
     labels now name a species the detector reports under a newer name.
@@ -60,11 +46,7 @@ def _labels() -> set[str]:
     it here too would leave the convention unenforced and shipped assets free
     to drift back into two namesets.
     """
-    keys = set()
-    for line in LABELS.read_text().splitlines():
-        if "_" in line:
-            keys.add(normalize(line.split("_", 1)[0]))
-    return keys
+    return set(taxa.labels())
 
 
 def _base(stem: str) -> str:
@@ -124,8 +106,7 @@ def test_every_detectable_plate_has_a_body_mass():
     missing row costs no crash and no blank frame - the bird is simply drawn at
     35g whatever it really weighs, which for a large one is half the size it
     should be. Membership of the label set is the test: a hybrid or a species
-    v2.4 has no label for can never be detected, so its fallback is unreachable
-    and AVONET has no row for it to find anyway.
+    no model has a label for can never be detected, so its fallback is unreachable.
     """
     with SIZES.open() as handle:
         masses = {normalize(row["scientific_name"]) for row in csv.DictReader(handle)}
