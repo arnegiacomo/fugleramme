@@ -30,7 +30,7 @@
   const art = (row) => {
     if (!row.plates.length) return ["no art"];
     const links = row.plates.flatMap((file, i) => [i ? ", " : "", link(FILES + file, `plate ${i + 1}`)]);
-    return row.detectable === false ? [...links, " (BirdNET cannot detect it)"] : links;
+    return row.detectable === false ? [...links, " (no model can detect it)"] : links;
   };
   const name = (row) => {
     const wiki = link(WIKI + encodeURIComponent(row.name), row.name);
@@ -57,7 +57,7 @@
       return response.json();
     });
 
-  // A facet caps at 1200 values: page it, and a full last page means a missing tail.
+  // A facet caps at 1000 values: page it, and a full last page means a missing tail.
   const answers = new Map();
   const recorded = async () => {
     const where = sub.value ? { gadmGid: sub.value } : { country: country.value };
@@ -67,11 +67,11 @@
     const year = new Date().getFullYear();
     const counts = new Map();
     let full = false;
-    for (let offset = 0; offset < 3600; offset += 1200) {
+    for (let offset = 0; offset < 3000; offset += 1000) {
       const params = new URLSearchParams({
         taxonKey: 212, // Aves
         facet: "scientificName",
-        facetLimit: 1200,
+        facetLimit: 1000,
         facetOffset: offset,
         facetMincount: floor,
         limit: 0,
@@ -88,7 +88,7 @@
         const binomial = /^[A-Z][a-z]+ [a-z-]+/.exec(scientific); // GBIF appends the author
         if (binomial) counts.set(binomial[0], (counts.get(binomial[0]) || 0) + count);
       });
-      full = values.length === 1200;
+      full = values.length === 1000;
       if (!full) break;
     }
     const answer = { counts, full };
@@ -255,7 +255,7 @@
             const here = new Map();
             counts.forEach((count, scientific) => {
               const row = byKey.get(key(scientific));
-              // A bird v2.4 has no label for is present but unhearable.
+              // A bird no model names is present but unhearable.
               if (row && row.detectable !== false) here.set(row, (here.get(row) || 0) + count);
             });
             // Sorted once here: a Map keeps its order, so keystrokes never re-sort.
@@ -264,7 +264,7 @@
             const where = (sub.selectedIndex > 0 ? `${sub.selectedOptions[0].text}, ` : "") + country.selectedOptions[0].text;
             const covered = [...seen.keys()].filter((row) => row.plates.length).length;
             summary =
-              `${where}: ${covered} of the ${seen.size} species BirdNET can name here have art.` +
+              `${where}: ${covered} of the ${seen.size} species a detector can name here have art.` +
               (full ? " GBIF's facet limit leaves the rarest out." : "");
             update();
           })

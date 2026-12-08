@@ -50,7 +50,9 @@ UNCODED = {"Somaliland": "SO", "Northern Cyprus": "CY", "Crimea": "UA"}
 LEFT_OUT = {"AQ", "-99"}
 
 REGULAR = 25  # the page's vagrant floor: records in a decade
-FACET = 1200
+# The most GBIF answers a facet with. Ask for more and every page comes back
+# short, which reads as the last one.
+FACET = 1000
 
 
 Point = tuple[float, float]

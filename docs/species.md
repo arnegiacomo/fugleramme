@@ -1,6 +1,6 @@
 # Species coverage
 
-Every bird BirdNET can detect, and whether the frame has art for it. Missing
+Every bird BirdNET v2.4, BirdNET+ v3.0 or Perch v2 can detect, and whether the frame has art for it. Missing
 yours? Open a [Missing bird](https://github.com/arnegiacomo/fugleramme/issues/new/choose)
 issue or [cut one yourself](adding-artwork.md) - more plates of a listed bird
 are welcome too.
