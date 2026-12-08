@@ -31,12 +31,21 @@ Where a branch or stem (or other object) runs out of the cut, either fade it int
 
 ### One species per image
 
-Each image shows only its own species. Remove any other species, background or plants you don't want or that don't fit.
+Each image shows only its own species. Remove any other species on the plate.
 
 - If the bird in question can't be separated without cutting through it, keep the whole plate and add it under each species' name, with each copy's [bird box](#box-the-bird) round its own bird.
 - If the birds interact in a meaningful way, like a cuckoo fed by its host, keep the whole plate under the species it's about (in this case the cuckoo).
 - Several birds of the same species can stay together.
-- Remove, don't add: nothing the plate didn't have, and it should still look like the original plate.
+
+### Plants, objects and background
+
+How much of the plants and scenery you keep depends on the composition and on how easy it is to edit. Ideally keep at least the perch or ground the bird sits on, since a bird cut off its perch might look amputated.
+
+- A plain sky, tint or wash behind the bird is best removed (but not required). Keep it when you can't remove it without damaging the rest.
+- Drawn scenery like ground, water, hills and rocks should stay. If it is several times bigger than the bird you can trim it, as long as it looks natural.
+- Don't add anything the plate didn't have. Repairing damage is fine, and [Contributing](https://github.com/arnegiacomo/fugleramme/blob/main/CONTRIBUTING.md#artwork) explains how. It should still look like the original plate.
+
+Use common sense, and if you're unsure, ask in the PR or open an issue.
 
 ### Match the colour
 
