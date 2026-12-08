@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- cover: a phone on its side gives the page the strips beside the notch too, which the insets below keep clear. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Saved to a home screen, it opens full-screen under its own icon. -->
 <meta name="mobile-web-app-capable" content="yes">
 <!-- The manifest's display does this from iOS 16.4; older iPads still read the meta. -->
@@ -23,7 +24,7 @@
   #paper.up { opacity: 1; }
   /* The incoming page, centred by the collage's own rules; never eats a click. */
   #over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-  img { max-width: 100%; max-height: 100vh; object-fit: contain; }
+  img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .fade { animation: in 3s ease-in-out; }
   @keyframes in { from { opacity: 0; } }
   p { font: 1rem/1.5 system-ui, sans-serif; color: #8a8880; text-align: center; }
@@ -50,7 +51,10 @@
   .open #about:not([hidden]) {
     display: flex; flex-direction: column; position: fixed; box-sizing: border-box; overflow: hidden;
     top: calc(56px + env(safe-area-inset-top, 0px)); left: calc(12px + env(safe-area-inset-left, 0px));
-    width: 340px; max-width: calc(100vw - 24px); max-height: calc(100vh - 72px);
+    /* A percentage, not vh: on a phone vh counts the height under the browser's toolbar.
+       The 44px left under it is the shadow's reach, which the page's edge would cut short. */
+    width: 340px; max-width: calc(100vw - 24px);
+    max-height: calc(100% - 100px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     border: 1px solid #dcd6c8; border-radius: 10px;
     background: #f8f4ea; box-shadow: 0 10px 34px rgb(60 48 24 / 0.2);
     font: 14px/1.3 system-ui, sans-serif; color: #33312c;
