@@ -1583,6 +1583,18 @@
    1200
   ]
  },
+ "birds/aprosmictus-erythropterus.webp": {
+  "box": [
+   0.0471,
+   0.4601,
+   0.7152,
+   0.8396
+  ],
+  "cut": [
+   711,
+   1200
+  ]
+ },
  "birds/apus-apus.webp": {
   "box": [
    0.10115347862243652,
@@ -5373,6 +5385,18 @@
   "cut": [
    1200,
    695
+  ]
+ },
+ "birds/cormobates-leucophaea.webp": {
+  "box": [
+   0.0732,
+   0.2692,
+   0.3686,
+   0.5227
+  ],
+  "cut": [
+   767,
+   1200
   ]
  },
  "birds/corthylio-calendula-2.webp": {
@@ -10667,6 +10691,18 @@
    1200
   ]
  },
+ "birds/lonchura-castaneothorax.webp": {
+  "box": [
+   0.3669,
+   0.0183,
+   0.9722,
+   0.2627
+  ],
+  "cut": [
+   829,
+   1200
+  ]
+ },
  "birds/lonchura-punctulata.webp": {
   "box": [
    0.0125,
@@ -12368,6 +12404,18 @@
   ],
   "cut": [
    1004,
+   1200
+  ]
+ },
+ "birds/ninox-connivens.webp": {
+  "box": [
+   0.0808,
+   0.0187,
+   0.8724,
+   0.6189
+  ],
+  "cut": [
+   862,
    1200
   ]
  },
@@ -18165,6 +18213,18 @@
   "cut": [
    752,
    1200
+  ]
+ },
+ "birds/synoicus-ypsilophorus.webp": {
+  "box": [
+   0.3557,
+   0.4649,
+   0.6724,
+   0.7529
+  ],
+  "cut": [
+   1200,
+   682
   ]
  },
  "birds/tachybaptus-novaehollandiae.webp": {

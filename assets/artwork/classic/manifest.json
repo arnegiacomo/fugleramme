@@ -527,6 +527,10 @@
     "source": "emory",
     "url": "https://archive.org/details/mobot31753002023650/page/n144/mode/1up"
   },
+  "birds/aprosmictus-erythropterus.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48401002"
+  },
   "birds/apus-apus.webp": {
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00010.jpg"
@@ -1790,6 +1794,10 @@
   "birds/coragyps-atratus.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:106_Black_Vulture_or_Carrion_Crow.jpg"
+  },
+  "birds/cormobates-leucophaea.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48703207"
   },
   "birds/corthylio-calendula-2.webp": {
     "source": "audubon",
@@ -3555,6 +3563,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIBrake_Locustelle.jpg"
   },
+  "birds/lonchura-castaneothorax.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48286108"
+  },
   "birds/lonchura-punctulata.webp": {
     "source": "temminck",
     "url": "https://archive.org/details/Nouveaurecueild3Temm/page/n479/mode/1up"
@@ -4122,6 +4134,10 @@
   "birds/ninox-boobook.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15208"
+  },
+  "birds/ninox-connivens.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48185184"
   },
   "birds/ninox-novaeseelandiae.webp": {
     "source": "pretre",
@@ -6054,6 +6070,10 @@
   "birds/symposiachrus-trivirgatus.webp": {
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14790"
+  },
+  "birds/synoicus-ypsilophorus.webp": {
+    "source": "gould",
+    "url": "https://www.biodiversitylibrary.org/page/48401286"
   },
   "birds/tachybaptus-novaehollandiae.webp": {
     "source": "gould",
