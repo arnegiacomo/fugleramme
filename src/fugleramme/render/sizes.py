@@ -1,10 +1,13 @@
 """Real-world bird size, used to scale birds in the collage.
 
-Body mass (grams) per species from AVONET (Tobias et al. 2022, Ecology Letters,
-CC BY 4.0), vendored as `assets/bird_sizes.csv` keyed by eBird scientific name.
-AVONET has no body-length column, so mass is the size metric; the collage
-compresses it with a fractional exponent (see SIZE_EXPONENT) so big birds read
-bigger without small ones vanishing.
+Body mass (grams) per species, vendored as `assets/bird_sizes.csv` from two
+sources, both CC BY 4.0: AVONET (Tobias et al. 2022, Ecology Letters) first,
+then BIRDBASE (Sekercioglu et al. 2025, Scientific Data) for the species AVONET
+has no row for. Each row says which it came from, and
+`tools/vendor_sizes.py` builds the file. Neither has a body length, so mass is
+the size metric; the collage compresses it with a fractional
+exponent (see SIZE_EXPONENT) so big birds read bigger without small ones
+vanishing.
 
 Mass answers how big a bird should be drawn; the bird box answers how big the
 plate has to be drawn for it to come out that size (`span_ratio`).
@@ -25,12 +28,12 @@ from ..names import normalize
 # heaviest species roughly 2.5x the lightest, linearly.
 SIZE_EXPONENT = 0.14
 
-_SIZES_CSV = REPO_ROOT / "assets" / "bird_sizes.csv"
+SIZES = REPO_ROOT / "assets" / "bird_sizes.csv"
 
 
 def _load() -> dict[str, float]:
     masses: dict[str, float] = {}
-    with _SIZES_CSV.open() as f:
+    with SIZES.open() as f:
         for row in csv.DictReader(f):
             masses[normalize(row["scientific_name"])] = float(row["mass_g"])
     return masses

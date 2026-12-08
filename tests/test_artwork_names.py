@@ -19,11 +19,10 @@ from pathlib import Path
 
 from fugleramme import taxa
 from fugleramme.names import BIRDS, MANIFEST, PERCH_REGIONS, PERCHES, SUFFIXES, normalize
-from fugleramme.render.sizes import GEOMETRY
+from fugleramme.render.sizes import GEOMETRY, SIZES
 
 REPO = Path(__file__).resolve().parents[1]
 IMAGES = REPO / "assets" / "artwork"
-SIZES = REPO / "assets" / "bird_sizes.csv"
 ATTRIBUTION = "ATTRIBUTION.md"
 
 # No model has a label for this bird - the artwork is kept but can never be
@@ -112,7 +111,15 @@ def test_every_detectable_plate_has_a_body_mass():
         masses = {normalize(row["scientific_name"]) for row in csv.DictReader(handle)}
     labels = _labels()
     missing = sorted({stem for _plate, stem in _plates() if stem in labels} - masses)
-    assert not missing, "shipped plates with no body mass in bird_sizes.csv:\n" + "\n".join(missing)
+    assert not missing, f"shipped plates with no body mass in {SIZES.name}:\n" + "\n".join(missing)
+
+
+def test_every_species_has_one_body_mass():
+    """`sizes` keeps the last row it reads for a key, so two rows that fold to one
+    species would make its size depend on the file's order."""
+    with SIZES.open() as handle:
+        keys = [normalize(row["scientific_name"]) for row in csv.DictReader(handle)]
+    assert len(keys) == len(set(keys))
 
 
 def test_every_bird_box_names_a_plate_that_exists():

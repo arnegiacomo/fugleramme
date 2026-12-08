@@ -208,7 +208,9 @@ Fugleramme shares no code or art with them.
   [`assets/fonts/ATTRIBUTION.md`](assets/fonts/ATTRIBUTION.md).
 - Bird sizes (`assets/bird_sizes.csv`): body mass from AVONET (Tobias et al.
   2022, Ecology Letters, [doi:10.1111/ele.13898](https://doi.org/10.1111/ele.13898)),
-  CC BY 4.0.
+  and from BIRDBASE (Şekercioğlu et al. 2025, Scientific Data,
+  [doi:10.1038/s41597-025-05615-3](https://doi.org/10.1038/s41597-025-05615-3))
+  for the species AVONET has no row for. Both CC BY 4.0; each row names its source.
 - BirdNET scientific-name aliases (`assets/birdnet_aliases.json`):
   [OpenFauna](https://github.com/tphakala/openfauna)'s compiled taxonomic alias
   map, CC BY-SA 4.0 - see [`assets/ATTRIBUTION.md`](assets/ATTRIBUTION.md).
