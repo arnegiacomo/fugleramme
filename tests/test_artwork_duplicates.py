@@ -28,6 +28,9 @@ INK = 5.0
 # Temporary exceptions until we find better alternatives. Two species on one plate
 SHARED = {
     frozenset({"birds/larus-californicus.webp", "birds/larus-occidentalis.webp"}),
+    # One bird under the name each model reports it by: Audubon drew the Northern Yellow
+    # Warbler, which BirdNET v2.4 calls Setophaga petechia and the newer models S. aestiva.
+    frozenset({"birds/setophaga-aestiva.webp", "birds/setophaga-petechia.webp"}),
 }
 
 

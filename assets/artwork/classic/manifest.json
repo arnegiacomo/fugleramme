@@ -671,6 +671,34 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:Asio_otus_by_John_Gould.jpg"
   },
+  "birds/astur-atricapillus-2.webp": {
+    "source": "fuertes",
+    "url": "https://archive.org/details/birdsofnewyork02eato/page/n556/mode/1up"
+  },
+  "birds/astur-atricapillus-3.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr01audu/page/n145/mode/1up"
+  },
+  "birds/astur-atricapillus-4.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr01audu/page/n145/mode/1up"
+  },
+  "birds/astur-atricapillus-5.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:3._The_Rough-legged_Buzzard_(Buteo_sancti-joannis)._4,_5._The_American_Goshawk_(Astur_atricapillus)_(NYPL_b14505696-113544).tiff"
+  },
+  "birds/astur-atricapillus-6.webp": {
+    "source": "jlridgway",
+    "url": "https://archive.org/details/hawksowlsofunite00fish/page/n59/mode/1up"
+  },
+  "birds/astur-atricapillus-7.webp": {
+    "source": "swainson",
+    "url": "https://archive.org/details/faunaborealiamer22rich/page/n117/mode/1up"
+  },
+  "birds/astur-atricapillus.webp": {
+    "source": "dawson",
+    "url": "https://archive.org/details/birdsofcaliforni04daws/page/n194/mode/1up"
+  },
   "birds/astur-cooperii.webp": {
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-36-stanley-hawk.jpg"
@@ -3443,6 +3471,10 @@
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00120.jpg"
   },
+  "birds/larus-marinus-4.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:283._The_Great_Black-backed_Gull_(Larus_marinus)._284._The_Winter_Gull_(Larus_argentatus)_(NYPL_b14505696-113671).tiff"
+  },
   "birds/larus-marinus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVGreat_Black-backed_Gull.jpg"
@@ -3454,6 +3486,18 @@
   "birds/larus-occidentalis.webp": {
     "source": "elliot",
     "url": "https://archive.org/details/newheretoforeun2elli/page/n100/mode/1up"
+  },
+  "birds/larus-smithsonianus-2.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:269._The_American_Gannet,_young_(Sula_americana)._270._The_Winter_Gull_(Larus_argentatus)_(NYPL_b14505696-113664).tiff"
+  },
+  "birds/larus-smithsonianus-3.webp": {
+    "source": "dekay",
+    "url": "https://commons.wikimedia.org/wiki/File:283._The_Great_Black-backed_Gull_(Larus_marinus)._284._The_Winter_Gull_(Larus_argentatus)_(NYPL_b14505696-113671).tiff"
+  },
+  "birds/larus-smithsonianus.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr07audu/page/n225/mode/1up"
   },
   "birds/leiothlypis-celata-2.webp": {
     "source": "horsfall",
@@ -3798,6 +3842,10 @@
   "birds/melanerpes-uropygialis.webp": {
     "source": "prr",
     "url": "https://archive.org/details/reportsofexplora10unit/page/n646/mode/1up"
+  },
+  "birds/melanitta-deglandi.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofameri718391871audu/page/n62/mode/1up"
   },
   "birds/melanitta-fusca-2.webp": {
     "source": "vonwright",
@@ -4170,6 +4218,10 @@
   "birds/numenius-arquata.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCommon_Curlew.jpg"
+  },
+  "birds/numenius-hudsonicus.webp": {
+    "source": "audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n58/mode/1up"
   },
   "birds/numenius-phaeopus-2.webp": {
     "source": "vonwright",
@@ -5494,6 +5546,10 @@
   "birds/serinus-serinus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIISerin_Finch.jpg"
+  },
+  "birds/setophaga-aestiva.webp": {
+    "source": "audubon",
+    "url": "https://www.audubon.org/art/birds-of-america/blue-eyed-yellow-warbler"
   },
   "birds/setophaga-americana.webp": {
     "source": "audubon",
