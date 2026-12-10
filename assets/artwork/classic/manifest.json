@@ -6800,6 +6800,11 @@
     "source": "curtis",
     "url": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine,_Plate_167_(Volume_5,_1792).png"
   },
+  "perches/metrosideros-spray.webp": {
+    "region": "oceania",
+    "source": "curtis",
+    "url": "https://commons.wikimedia.org/wiki/File:Metrosideros_collina_146-8846.jpg"
+  },
   "perches/oak-shoot.webp": {
     "region": "europe",
     "source": "palmstruch",
@@ -6810,9 +6815,19 @@
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_7)_BHL303574.jpg"
   },
+  "perches/sea-hibiscus-branch.webp": {
+    "region": "oceania",
+    "source": "blanco",
+    "url": "https://commons.wikimedia.org/wiki/File:Hibiscus_tiliaceus_Blanco2.274-original.png"
+  },
   "perches/spruce-bough.webp": {
     "region": "europe",
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_8)_BHL303576.jpg"
+  },
+  "perches/wattle-branch.webp": {
+    "region": "oceania",
+    "source": "curtis",
+    "url": "https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_(Plate_3394)_(8615473023).jpg"
   }
 }
