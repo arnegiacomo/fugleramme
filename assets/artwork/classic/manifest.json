@@ -19,6 +19,10 @@
     "source": "gray",
     "url": "https://commons.wikimedia.org/wiki/File:Acanthisitta_chloris_-_1845-1848_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ19200343.tif"
   },
+  "birds/acanthiza-nana.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14500"
+  },
   "birds/acanthiza-pusilla.webp": {
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285944"
@@ -162,6 +166,10 @@
   "birds/agelaius-tricolor.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:388_I._Nuttall%27s_Starling_-_2._Yellow-headed_Troopial_-_3._Bullock%27s_Oriole.jpg"
+  },
+  "birds/ailuroedus-crassirostris.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14286"
   },
   "birds/aix-galericulata.webp": {
     "source": "dorbigny",
@@ -1351,6 +1359,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRufous_Swallow.jpg"
   },
+  "birds/centropus-phasianinus.webp": {
+    "source": "gould",
+    "url": "https://archive.org/details/birdsAustraliav4Goul/page/n379/mode/1up"
+  },
   "birds/centropus-sinensis.webp": {
     "source": "horsfield",
     "url": "https://archive.org/details/zoologicalresear00hors/page/n509/mode/1up"
@@ -1615,6 +1627,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIAsh-coloured_Harrier.jpg"
   },
+  "birds/cisticola-exilis.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14572"
+  },
   "birds/cisticola-juncidis.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIFan-tail_Warbler.jpg"
@@ -1822,6 +1838,10 @@
   "birds/coragyps-atratus.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:106_Black_Vulture_or_Carrion_Crow.jpg"
+  },
+  "birds/corcorax-melanorhamphos.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14266"
   },
   "birds/cormobates-leucophaea.webp": {
     "source": "gould",
@@ -2166,6 +2186,10 @@
   "birds/dessonornis-caffer.webp": {
     "source": "levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Bessonornis_bicolor_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16300353.tif"
+  },
+  "birds/dicaeum-hirundinaceum.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15038"
   },
   "birds/dicrurus-bracteatus.webp": {
     "source": "gould",
@@ -2919,6 +2943,10 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14782"
   },
+  "birds/gerygone-olivacea.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14786"
+  },
   "birds/glareola-pratincola.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCollared_Pratincole.jpg"
@@ -3043,6 +3071,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIWhite-headed_Eagle.jpg"
   },
+  "birds/haliastur-indus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15320"
+  },
   "birds/haliastur-sphenurus.webp": {
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav1Goul/page/n155/mode/1up"
@@ -3074,6 +3106,10 @@
   "birds/himantopus-himantopus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLong-legged_Plover.jpg"
+  },
+  "birds/himantopus-leucocephalus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13414"
   },
   "birds/himantopus-mexicanus-2.webp": {
     "source": "keulemans",
@@ -3567,6 +3603,10 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13644"
   },
+  "birds/lichmera-indistincta.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14206"
+  },
   "birds/limnodromus-scolopaceus.webp": {
     "source": "lawrence",
     "url": "https://archive.org/details/annalsoflyceumof51852lyce/page/n594/mode/1up"
@@ -3923,6 +3963,10 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14038"
   },
+  "birds/melithreptus-lunatus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14042"
+  },
   "birds/melospiza-georgiana-2.webp": {
     "source": "fuertes",
     "url": "https://archive.org/details/birdlore151913nati/page/n265/mode/1up"
@@ -4002,6 +4046,10 @@
   "birds/merops-apiaster.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIBee_Eater.jpg"
+  },
+  "birds/merops-ornatus.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15110"
   },
   "birds/microeca-fascinans.webp": {
     "source": "pretre",
@@ -4143,6 +4191,14 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/little-tawny-thrush-ptiliogonys-townsendi-canada-jay"
   },
+  "birds/myiagra-inquieta.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14826"
+  },
+  "birds/myiagra-rubecula.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14818"
+  },
   "birds/myiarchus-cinerascens.webp": {
     "source": "prr",
     "url": "https://archive.org/details/cu31924090190855/page/n142/mode/1up"
@@ -4171,6 +4227,10 @@
     "source": "audubon",
     "url": "https://archive.org/details/birdsofamericafr06audu/page/n561/mode/1up"
   },
+  "birds/neochmia-temporalis.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14412"
+  },
   "birds/neophron-percnopterus.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIEgyptianVulture.jpg"
@@ -4194,6 +4254,10 @@
   "birds/ninox-novaeseelandiae.webp": {
     "source": "pretre",
     "url": "https://commons.wikimedia.org/wiki/File:Oiseaux-_1._Chev%C3%A8che_de_la_nouvelle_Z%C3%A9lande._(Nouv_Z%C3%A9lande.)%3B_2._Scops_de_Manado._(C%C3%A9l%C3%A8bes.)_(NYPL_b13624459-1267038).jpg"
+  },
+  "birds/ninox-strenua.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15196"
   },
   "birds/nucifraga-caryocatactes-2.webp": {
     "source": "vonwright",
@@ -6010,6 +6074,14 @@
   "birds/sternula-albifrons.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVLittle_Tern.jpg"
+  },
+  "birds/stizoptera-bichenovii-2.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14420"
+  },
+  "birds/stizoptera-bichenovii.webp": {
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14420"
   },
   "birds/strepera-graculina.webp": {
     "source": "gould",

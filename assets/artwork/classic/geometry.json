@@ -59,6 +59,18 @@
    1200
   ]
  },
+ "birds/acanthiza-nana.webp": {
+  "box": [
+   0.4,
+   0.4,
+   0.61,
+   0.52
+  ],
+  "cut": [
+   1023,
+   1200
+  ]
+ },
  "birds/acanthiza-pusilla.webp": {
   "box": [
    0.022694,
@@ -489,6 +501,18 @@
   "cut": [
    1200,
    991
+  ]
+ },
+ "birds/ailuroedus-crassirostris.webp": {
+  "box": [
+   0.031,
+   0.4944,
+   0.6299,
+   0.8349
+  ],
+  "cut": [
+   917,
+   1200
   ]
  },
  "birds/aix-galericulata.webp": {
@@ -4055,6 +4079,18 @@
    836
   ]
  },
+ "birds/centropus-phasianinus.webp": {
+  "box": [
+   0.0228,
+   0.0981,
+   0.8838,
+   0.8416
+  ],
+  "cut": [
+   897,
+   1200
+  ]
+ },
  "birds/centropus-sinensis.webp": {
   "box": [
    0.02,
@@ -4847,6 +4883,18 @@
    871
   ]
  },
+ "birds/cisticola-exilis.webp": {
+  "box": [
+   0.3295,
+   0.4133,
+   0.5836,
+   0.6136
+  ],
+  "cut": [
+   1001,
+   1200
+  ]
+ },
  "birds/cisticola-juncidis.webp": {
   "box": [
    0.4297583740404745,
@@ -5469,6 +5517,18 @@
   "cut": [
    1200,
    695
+  ]
+ },
+ "birds/corcorax-melanorhamphos.webp": {
+  "box": [
+   0.0123,
+   0.3673,
+   0.9724,
+   0.9617
+  ],
+  "cut": [
+   835,
+   1200
   ]
  },
  "birds/cormobates-leucophaea.webp": {
@@ -6500,6 +6560,18 @@
   ],
   "cut": [
    972,
+   1200
+  ]
+ },
+ "birds/dicaeum-hirundinaceum.webp": {
+  "box": [
+   0.0737,
+   0.0204,
+   0.925,
+   0.3443
+  ],
+  "cut": [
+   758,
    1200
   ]
  },
@@ -8759,6 +8831,18 @@
    1200
   ]
  },
+ "birds/gerygone-olivacea.webp": {
+  "box": [
+   0.0166,
+   0.1025,
+   0.5293,
+   0.3831
+  ],
+  "cut": [
+   1119,
+   1200
+  ]
+ },
  "birds/glareola-pratincola.webp": {
   "box": [
    0.10188600540161133,
@@ -9131,6 +9215,18 @@
    1200
   ]
  },
+ "birds/haliastur-indus.webp": {
+  "box": [
+   0.2626,
+   0.0144,
+   0.907,
+   0.8491
+  ],
+  "cut": [
+   1009,
+   1200
+  ]
+ },
  "birds/haliastur-sphenurus.webp": {
   "box": [
    0.15534281046365325,
@@ -9225,6 +9321,18 @@
   "cut": [
    1093,
    1150
+  ]
+ },
+ "birds/himantopus-leucocephalus.webp": {
+  "box": [
+   0.2842,
+   0.0327,
+   0.8933,
+   0.5859
+  ],
+  "cut": [
+   1200,
+   783
   ]
  },
  "birds/himantopus-mexicanus-2.webp": {
@@ -10703,6 +10811,18 @@
    717
   ]
  },
+ "birds/lichmera-indistincta.webp": {
+  "box": [
+   0.0403,
+   0.1779,
+   0.5335,
+   0.3412
+  ],
+  "cut": [
+   928,
+   1200
+  ]
+ },
  "birds/limnodromus-scolopaceus.webp": {
   "box": [
    0.0883,
@@ -11771,6 +11891,18 @@
    1200
   ]
  },
+ "birds/melithreptus-lunatus.webp": {
+  "box": [
+   0.4,
+   0.58,
+   0.575,
+   0.92
+  ],
+  "cut": [
+   1123,
+   1200
+  ]
+ },
  "birds/melospiza-georgiana-2.webp": {
   "box": [
    0.24308299907604883,
@@ -12009,6 +12141,18 @@
   "cut": [
    1200,
    1036
+  ]
+ },
+ "birds/merops-ornatus.webp": {
+  "box": [
+   0.26,
+   0.4818,
+   0.8873,
+   0.8863
+  ],
+  "cut": [
+   716,
+   1200
   ]
  },
  "birds/microeca-fascinans.webp": {
@@ -12431,6 +12575,30 @@
    903
   ]
  },
+ "birds/myiagra-inquieta.webp": {
+  "box": [
+   0.1611,
+   0.3318,
+   0.7693,
+   0.557
+  ],
+  "cut": [
+   743,
+   1200
+  ]
+ },
+ "birds/myiagra-rubecula.webp": {
+  "box": [
+   0.1712,
+   0.291,
+   0.9413,
+   0.6273
+  ],
+  "cut": [
+   1046,
+   1182
+  ]
+ },
  "birds/myiarchus-cinerascens.webp": {
   "box": [
    0.009735816717147827,
@@ -12515,6 +12683,18 @@
    1200
   ]
  },
+ "birds/neochmia-temporalis.webp": {
+  "box": [
+   0.4413,
+   0.1481,
+   0.7941,
+   0.256
+  ],
+  "cut": [
+   870,
+   1200
+  ]
+ },
  "birds/neophron-percnopterus.webp": {
   "box": [
    0.037868958643337315,
@@ -12584,6 +12764,18 @@
   ],
   "cut": [
    999,
+   1200
+  ]
+ },
+ "birds/ninox-strenua.webp": {
+  "box": [
+   0.03,
+   0.02,
+   0.78,
+   0.9445
+  ],
+  "cut": [
+   918,
    1200
   ]
  },
@@ -18033,6 +18225,30 @@
   "cut": [
    1200,
    716
+  ]
+ },
+ "birds/stizoptera-bichenovii-2.webp": {
+  "box": [
+   0.2543,
+   0.2922,
+   0.9871,
+   0.765
+  ],
+  "cut": [
+   1200,
+   984
+  ]
+ },
+ "birds/stizoptera-bichenovii.webp": {
+  "box": [
+   0.6605,
+   0.2876,
+   0.819,
+   0.7062
+  ],
+  "cut": [
+   1161,
+   1200
   ]
  },
  "birds/strepera-graculina.webp": {
