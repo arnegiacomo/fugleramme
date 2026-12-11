@@ -4,7 +4,8 @@ The filename check replaces a hand-maintained mapping: every bird must use a
 name on the bird label list or be an explicit exception. The manifest check ensures
 every shipped bird and perch names the work it came from, and that the work it names
 is one ATTRIBUTION.md actually describes - a manifest key is only a word until
-something maps it to terms and a licence. The bird box checks hold geometry.json
+something maps it to terms and a licence. It also holds every bird to a pose and
+every perch to a region. The bird box checks hold geometry.json
 and the plates to each other, both ways: the boxes are hand-made data the collage
 scales by, and a wrong one comes out as a bird drawn at the wrong size rather than
 as an error.
@@ -18,7 +19,15 @@ import re
 from pathlib import Path
 
 from fugleramme import taxa
-from fugleramme.names import BIRDS, MANIFEST, PERCH_REGIONS, PERCHES, SUFFIXES, normalize
+from fugleramme.names import (
+    BIRDS,
+    MANIFEST,
+    PERCH_REGIONS,
+    PERCHES,
+    POSES,
+    SUFFIXES,
+    normalize,
+)
 from fugleramme.render.sizes import GEOMETRY, SIZES
 
 REPO = Path(__file__).resolve().parents[1]
@@ -231,6 +240,26 @@ def test_every_shipped_perch_names_a_known_region():
             if region not in PERCH_REGIONS:
                 wrong.append(f"{style.name}/{key}: {region!r}")
     assert not wrong, "perches without a known region:\n" + "\n".join(wrong)
+
+
+def test_every_shipped_bird_names_a_known_pose():
+    """A pose is chosen by somebody looking at the plate, so nothing can fill a
+    missing one in - and a misspelt one would read as none to whatever places by it."""
+    wrong = []
+    for style in sorted(path for path in IMAGES.iterdir() if path.is_dir()):
+        path = style / MANIFEST
+        listed = json.loads(path.read_text()) if path.exists() else {}
+        for plate in _artwork(style):
+            key = plate.relative_to(style).as_posix()
+            if not key.startswith(f"{BIRDS}/"):
+                continue
+            pose = listed.get(key, {}).get("pose", "")
+            if pose not in POSES:
+                wrong.append(f"{style.name}/{key}: {pose!r}")
+    assert not wrong, (
+        "birds without a known pose - set them with "
+        "`uv run python tools/bird_pose.py --missing`:\n" + "\n".join(wrong)
+    )
 
 
 def test_every_manifest_source_is_named_in_attribution():
