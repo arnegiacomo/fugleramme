@@ -41,7 +41,16 @@ from typing import NamedTuple
 import numpy as np
 from PIL import Image
 
-from fugleramme.names import BIRDS, MANIFEST, SUFFIXES, artwork_in, canonical, manifest, normalize
+from fugleramme.names import (
+    BIRDS,
+    MANIFEST,
+    POSES,
+    SUFFIXES,
+    artwork_in,
+    canonical,
+    manifest,
+    normalize,
+)
 from fugleramme.render.paper import PAD, paper_texture, process_sprite
 from fugleramme.render.sizes import GEOMETRY
 
@@ -321,6 +330,15 @@ def choose_source(listed: dict[str, dict[str, str]]) -> dict[str, str]:
     return {"source": source, "url": url} if url else {"source": source}
 
 
+def choose_pose() -> str:
+    """Ask what the plate has drawn under the bird: the lowest thing on it."""
+    choices = {f"{pose}  -  {hint}": pose for pose, hint in POSES.items()}
+    selected = _select("pose", list(choices))
+    if not selected:
+        sys.exit("cancelled")
+    return choices[selected]
+
+
 def check_attribution(style: Path, source: str) -> None:
     """ATTRIBUTION.md is prose about terms, so it is written by hand - but a source
     key naming no section there shows the reader nothing, so say when that happens."""
@@ -413,6 +431,12 @@ def main() -> None:
     )
     parser.add_argument("--source", default="", help="manifest source key; asked for if omitted")
     parser.add_argument("--url", default="", help="manifest link to the plate")
+    parser.add_argument(
+        "--pose",
+        default="",
+        choices=list(POSES),
+        help="what the plate has drawn under the bird; asked for if omitted",
+    )
     parser.add_argument("--preview", type=Path, help="also write the bird on paper, to this path")
     parser.add_argument("--cap", type=int, default=CAP, help=f"longest side, px (default {CAP})")
     parser.add_argument(
@@ -431,6 +455,10 @@ def main() -> None:
     source = args.source.strip()
     if args.url and not source:
         sys.exit("--url needs a --source: a link with no work to name records nothing")
+    # Never guessed: a wrong pose looks as valid as a right one, so with nobody to
+    # ask the add stops before it has written anything.
+    if not args.pose and not sys.stdin.isatty():
+        sys.exit(f"--pose is needed when there is no terminal to ask at: {', '.join(POSES)}")
 
     style = choose_style(args.style)
     key = args.key or choose_species(labels(), args.species).key
@@ -440,6 +468,7 @@ def main() -> None:
         entry = {"source": source, "url": args.url} if args.url else {"source": source}
     else:
         entry = choose_source(manifest(style))
+    entry = {**entry, "pose": args.pose or choose_pose()}
 
     img = prepare(args.image, args.cap)
     dest = birds / filename
