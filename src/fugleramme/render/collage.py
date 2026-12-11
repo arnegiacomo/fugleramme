@@ -36,7 +36,7 @@ from typing import NamedTuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from ..names import canonical, drawable_keys, image_for, normalize
+from ..names import canonical, drawable_keys, image_for, normalize, pose_of
 from ..source import Source
 from . import fonts, packing
 from .page import (
@@ -184,6 +184,7 @@ class _Sprite:
     art_at: tuple[int, int] = (0, 0)
     label_at: tuple[int, int] | None = None
     label_w: int = 0  # the reserved box; the redrawn name is centred in it
+    band: packing.Band = packing.WHOLE  # where down the page its centre belongs (`_bands`)
 
 
 def _center(placed, width: int, height: int):
@@ -229,6 +230,45 @@ def _with_label(
     return _Sprite(index, dim, mask, (ax, 0), (lx, top), lw)
 
 
+_SHARED = 0.5  # how far the perched birds' band reaches into the other two
+
+
+def _bands(poses: Sequence[str], weights: Sequence[float]) -> list[packing.Band]:
+    """Where on the page each bird's centre belongs, as a share of its height from
+    the top: the plates with ground or water get the bottom, as deep as their
+    share of the page's bird area, the flying ones the top likewise, and the rest
+    what is between, reaching partway into both. A page of one kind has one band,
+    the whole page."""
+    areas = [weight**2 for weight in weights]
+    total = sum(areas) or 1.0
+    low = (
+        sum(a for a, pose in zip(areas, poses, strict=True) if pose in ("ground", "water")) / total
+    )
+    high = sum(a for a, pose in zip(areas, poses, strict=True) if pose == "flight") / total
+
+    def band(pose: str) -> packing.Band:
+        if pose in ("ground", "water"):
+            return (1.0 - low, 1.0)
+        if pose == "flight":
+            return (0.0, high)
+        return (high * _SHARED, 1.0 - low * _SHARED)
+
+    return [band(pose) for pose in poses]
+
+
+_LOW = ("ground", "water")
+
+
+def _edges(poses: Sequence[str]) -> list[packing.Band]:
+    """The bands of an anchored layout: the bottom edge for the plates with ground
+    or water, the top edge for the flying ones, and the whole page for the rest,
+    which makes them plain voids."""
+    return [
+        (1.0, 1.0) if pose in _LOW else (0.0, 0.0) if pose == "flight" else packing.WHOLE
+        for pose in poses
+    ]
+
+
 def _flip(name: str) -> bool:
     """Mirror a bird or not, decided by its name alone: variety without churn,
     since a set-wide rng would re-roll every bird whenever one arrives."""
@@ -258,6 +298,7 @@ def _layout(
     layout: str,
     mask_of: _Mask = text_room,
     pin: _Pin | None = None,
+    bands: Sequence[packing.Band] = (),
 ):
     """Shrink the set until every bird, name included, fits, then bisect back
     toward the size that failed, for as many steps as the layout affords.
@@ -301,9 +342,10 @@ def _layout(
                 return held(px)
             dim = max(24, int(base * shrink * weights[i]))
             mask = _footprint(_scaled(alphas[i], dim, flips[i]))
+            band = bands[i] if bands else packing.WHOLE
             if not font_key:
-                return _Sprite(i, dim, mask)
-            return _with_label(i, dim, mask, label_of(px, i), round(px * 0.35))
+                return _Sprite(i, dim, mask, band=band)
+            return replace(_with_label(i, dim, mask, label_of(px, i), round(px * 0.35)), band=band)
 
         # Made as the packer takes them: a pack that fails never asks for the rest.
         sprites: Iterable[_Sprite] = (sprite(i) for i in order)
@@ -403,7 +445,16 @@ def _placements(
         rest = [i for i in range(len(names)) if not spotlit or i != spotlit[0]]
         mass = dict(zip(rest, _size_weights([names[i] for i in rest]), strict=True)) if rest else {}
         weights = [mass.get(i, 0.0) * r for i, r in enumerate(ratios)]
+        poses = [pose_of(path) for _, path in kept]
+        anchored = packing.layout_of(layout).anchored
+        bands = _edges(poses) if anchored else _bands(poses, weights)
         order = sorted(rest, key=lambda i: -weights[i])
+        if anchored:
+            # The ground first, then the sky, then everything else into what is left:
+            # nothing perched can take a place at the bottom before the ground has it.
+            order = sorted(
+                order, key=lambda i: 0 if poses[i] in _LOW else 1 if poses[i] == "flight" else 2
+            )
         base = (
             min(
                 math.sqrt(width * height * 1.5 / sum(weights[i] ** 2 for i in rest)),
@@ -420,10 +471,10 @@ def _placements(
             order = [index, *order]
         args = (names, alphas, order, weights, flips, base, *box)
 
-        placed, used_px = _layout(*args, font_key, name_px, label_text, layout, mask_of, pin)
+        placed, used_px = _layout(*args, font_key, name_px, label_text, layout, mask_of, pin, bands)
         if placed is None and font_key:  # birds beat blank paper
             log.warning("No layout fits %d species with names at %dx%d", len(names), *box)
-            placed, used_px = _layout(*args, None, name_px, label_text, layout, mask_of, pin)
+            placed, used_px = _layout(*args, None, name_px, label_text, layout, mask_of, pin, bands)
 
         result = (
             tuple(

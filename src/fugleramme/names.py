@@ -320,6 +320,12 @@ def origin_of(path: Path) -> str:
     return record_of(path).get("url", "")
 
 
+def pose_of(path: Path) -> str:
+    """What a bird's plate has drawn under it (`POSES`), or "" when it names none."""
+    pose = record_of(path).get("pose", "")
+    return pose if pose in POSES else ""
+
+
 def region_of(path: Path) -> str:
     """The region a perch is native to, or "" when it names none."""
     return record_of(path).get("region", "")

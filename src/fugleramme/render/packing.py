@@ -40,7 +40,11 @@ Placed = list[tuple[Sprite, int, int]]
 # (sprites, width, height, anchor): `anchor` is the point of the first sprite
 # pinned to the middle of the page.
 Packer = Callable[[Iterable[Sprite], int, int, tuple[int, int] | None], Placed | None]
-Cost = Callable[["Board", np.ndarray], np.ndarray]
+# Where down the page a sprite's centre belongs, as shares of its height from the top.
+Band = tuple[float, float]
+WHOLE: Band = (0.0, 1.0)
+# (board, pooled mask, the sprite's band)
+Cost = Callable[["Board", np.ndarray, Band], np.ndarray]
 
 _STEP = 6  # spiral: pixels between candidate positions
 _PROBE_BANDS = 8
@@ -168,6 +172,7 @@ class Board:
         self.W, self.H = -(-width // K), -(-height // K)
         self.width, self.height = width, height
         self.occ = np.zeros((self.H, self.W), dtype=bool)
+        self.ground = np.zeros((self.H, self.W), dtype=bool)  # the cells ground birds hold
         yy, xx = np.mgrid[0 : self.H, 0 : self.W]
         self.yy, self.xx = yy.astype(float), xx.astype(float)
         self._blur: tuple[np.ndarray, np.ndarray] | None = None
@@ -192,8 +197,18 @@ class Board:
         ok[:, (self.width - w) // K + 1 :] = False
         return ok
 
-    def take(self, mask: np.ndarray, y: int, x: int) -> None:
+    def take(self, mask: np.ndarray, y: int, x: int, ground: bool = False) -> None:
         self.occ[y : y + mask.shape[0], x : x + mask.shape[1]] |= mask
+        if ground:
+            self.ground[y : y + mask.shape[0], x : x + mask.shape[1]] |= mask
+
+    def floor(self) -> np.ndarray:
+        """How much of the page is ground at each height: the share of a row the
+        ground birds hold, carried down to the bottom, since what is under a row
+        of ground is ground too. One ground bird claims little of its row, a row
+        of them most of it."""
+        share = np.maximum.accumulate(self.ground.sum(axis=1) / self.W)
+        return np.repeat(share[:, None], self.W, axis=1)
 
     def centres(self, mask: np.ndarray) -> np.ndarray:
         """Distance from the sprite's centre to the page's, per offset."""
@@ -253,14 +268,17 @@ def scored(
         if spot:
             y, x = spot[1] // K, spot[0] // K
         else:
-            best = np.unravel_index(np.argmin(np.where(ok, cost(board, mask), np.inf)), ok.shape)
+            scores = cost(board, mask, getattr(sprite, "band", WHOLE))
+            best = np.unravel_index(np.argmin(np.where(ok, scores, np.inf)), ok.shape)
             y, x = int(best[0]), int(best[1])
-        board.take(mask, y, x)
+        board.take(mask, y, x, ground=getattr(sprite, "band", WHOLE)[0] >= 1.0)
         placed.append((sprite, x * K, y * K))
     return placed
 
 
-def _voids(board: Board, mask: np.ndarray, cling: float = 0.8, pull: float = 0.02) -> np.ndarray:
+def _voids(
+    board: Board, mask: np.ndarray, band: Band = WHOLE, cling: float = 0.8, pull: float = 0.02
+) -> np.ndarray:
     """Put each bird on the emptiest paper it fits on, nestled against what is
     already there. The big birds spread over the whole sheet and the small ones
     fill what is left, corners included. `cling` weighs touching a neighbour,
@@ -271,6 +289,24 @@ def _voids(board: Board, mask: np.ndarray, cling: float = 0.8, pull: float = 0.0
     return -empty - cling * touch + pull * board.centres(mask)
 
 
+def _natural(
+    board: Board, mask: np.ndarray, band: Band, lift: float = 6.0, clear: float = 0.0
+) -> np.ndarray:
+    """Voids, with each sprite charged for how far its centre sits outside its
+    band of the page: the ground birds' at the bottom, the flying ones' at the
+    top (#437, `collage._bands`). Inside its band a sprite costs nothing, so the
+    page fills as voids fills it, and a page of one kind of bird is voids exactly.
+    `lift` is what a whole page height outside costs."""
+    low, high = band
+    centre = (board.yy + mask.shape[0] / 2) / board.H
+    outside = np.maximum(low - centre, 0.0) + np.maximum(centre - high, 0.0)
+    scores = _voids(board, mask) + lift * outside
+    if clear and low < 1.0 and board.ground.any():
+        # Keep what is not a ground bird out of the rows the ground birds hold.
+        scores += clear * board.against(board.floor(), mask) / max(1.0, float(mask.sum()))
+    return scores
+
+
 class Layout(NamedTuple):
     label: str  # what the admin radio reads
     blurb: str  # its line in the admin hint
@@ -278,11 +314,31 @@ class Layout(NamedTuple):
     # Bisection steps the size search may spend after its first fit. The spiral
     # keeps its first fit: bisecting would move the birds on every spiral page.
     refine: int
+    # Whether the ground and the flying birds are placed before the rest and held
+    # to their edge of the page, instead of sharing it out in bands.
+    anchored: bool = False
 
 
 LAYOUTS = {
     "spiral": Layout("Spiral", "grows out from the middle", spiral, 0),
     "voids": Layout("Voids", "fills the emptiest spot first", partial(scored, cost=_voids), 3),
+    "natural": Layout(
+        "Natural (bands)", "ground birds low, flying birds high", partial(scored, cost=_natural), 3
+    ),
+    "grounded": Layout(
+        "Natural (ground first)",
+        "ground birds placed first along the bottom",
+        partial(scored, cost=_natural),
+        3,
+        anchored=True,
+    ),
+    "cleared": Layout(
+        "Natural (ground first, bottom kept clear)",
+        "ground birds first, and nothing else among them",
+        partial(scored, cost=partial(_natural, clear=4.0)),
+        3,
+        anchored=True,
+    ),
 }
 
 DEFAULT_LAYOUT = "spiral"
