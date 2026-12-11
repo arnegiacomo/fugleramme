@@ -136,12 +136,7 @@ def save_box(style: Path, name: str, box: Box) -> None:
     holds the file in memory would undo an edit made beside it."""
     path = style / GEOMETRY
     listed = json.loads(path.read_text()) if path.exists() else {}
-    key = f"{BIRDS}/{name}"
-    existing = listed.get(key)
-    entry: dict[str, object] = {"box": list(box), "cut": list(_size(style / BIRDS / name))}
-    if isinstance(existing, dict) and "pose" in existing:
-        entry["pose"] = existing["pose"]
-    listed[key] = entry
+    listed[f"{BIRDS}/{name}"] = {"box": list(box), "cut": list(_size(style / BIRDS / name))}
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(listed, indent=1, sort_keys=True) + "\n")
     os.replace(tmp, path)

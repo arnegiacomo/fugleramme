@@ -142,9 +142,10 @@ Then, for the style folder it lands in:
 - **The folder's `manifest.json` names each file's source and links its
   plate** (`"bird.webp": {"source": "gould", "url": ...}`). A new file means a
   new entry.
-- **The folder's `geometry.json` records each plate's bird box and `pose`**
-  (`"ground"`, `"branch"`, or `"flight"`, with swimming and wading birds grouped
-  under `"ground"`). Include `"pose"` on every new bird.
+- **A bird's manifest entry also names its `pose`** (`"pose": "branch"`, or
+  `ground`, `flight`, `water`): what the bird is standing on. `add_bird` asks
+  for it - the test suite fails a bird without one. See
+  [Set the pose](docs/adding-artwork.md#set-the-pose).
 - **`ATTRIBUTION.md` gives each person one entry and one manifest key**
   (``Manifest key: `gould`.``), naming their works and each work's terms. A new
   person means a new entry - the test suite fails a manifest key no entry names.

@@ -101,7 +101,7 @@ uv run python tools/add_bird.py ~/Desktop/bird.png \
 ```
 
 Run `uv run python tools/add_bird.py --help` for options such as `--style`,
-`--species`, `--source`, and `--url`.
+`--species`, `--source`, `--url`, and `--pose`.
 
 ## Box the bird
 
@@ -138,15 +138,32 @@ Named plates and `--only` both take filenames or paths, so anything that prints 
 Finding the bird runs an object detector on your own machine. The first run downloads PyTorch and the model's weights (~2 GB). You will be prompted before download.
 `--no-detect` skips it and just selects the whole plate, `--no-box` skips the editor. A plate nobody boxes falls back to the whole image.
 
-### Set the bird's pose
+## Set the pose
 
-In the same `geometry.json` entry, set `"pose"` to describe what the plate depicts:
+`add_bird` also asks what the bird is standing on:
 
-- `"ground"` - standing, walking, wading, or swimming on ground or water
-- `"branch"` - perched on a branch, twig, trunk, reed, or nest
-- `"flight"` - airborne in mid-flight with wings spread
+- `branch` - a twig, reed, trunk, stump or post
+- `ground` - grass, shore, mud or rock. (Also standing in shallow water)
+- `flight` - nothing (the bird is in the air)
+- `water` - the bird is swimming
 
-The frame can use `"pose"` to place ground, perched, and flying birds in natural regions of the page. Set `"pose"` for every new plate you add.
+Some are harder to call:
+
+- Two birds doing different things? Go with the lower one. A flying bird above a perched one is `branch`.
+- Nothing drawn under a standing bird? - `ground`
+- A lake or a landscape painted behind the bird? - `ground` (even if it sits on a branch).
+
+Picked the wrong one, or have many to set? It works like the box editor, with one press per plate. (It autosaves your changes)
+
+```bash
+# the ones with no pose yet
+uv run python tools/bird_pose.py --missing
+
+# one plate, by path or by filename
+uv run python tools/bird_pose.py assets/artwork/classic/birds/strix-aluco.webp
+```
+
+(A pose is only required in a PR. Your own `custom/` folder works without.)
 
 ## Preview renders
 
