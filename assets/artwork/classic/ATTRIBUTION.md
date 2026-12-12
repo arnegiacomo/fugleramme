@@ -127,9 +127,8 @@ public domain.
 And colour illustrations in *The Book of Birds: Common Birds of Town and Country
 and American Game Birds* (National Geographic Society, 1918), with text by
 **Henry W. Henshaw** and others, Cornell University Library scans via the
-[Internet Archive](https://archive.org/details/cu31924090257605) and Smithsonian
-Libraries scans through the [Biodiversity Heritage Library](https://www.flickr.com/photos/biodivlibrary/)
-on Wikimedia Commons, public domain (US copyright expired; Fuertes died in 1927).
+[Internet Archive](https://archive.org/details/cu31924090257605), public domain
+(US copyright expired; Fuertes died in 1927).
 Also his plates for **F. E. L. Beal**'s *Birds of California in Relation to the Fruit Industry*,
 Parts I and II (U.S. Biological Survey Bulletins 30 and 34, 1907-1910), via the Internet Archive
 ([Part I](https://archive.org/details/birdsofcaliforni30beal), [Part II](https://archive.org/details/bulletinbiologic3238unit)),
