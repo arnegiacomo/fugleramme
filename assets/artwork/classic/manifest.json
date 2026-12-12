@@ -2234,6 +2234,11 @@
     "source": "elliot",
     "url": "https://archive.org/details/newheretoforeun2elli/page/n40/mode/1up"
   },
+  "birds/columbina-passerina.webp": {
+    "pose": "branch",
+    "source": "vieillot",
+    "url": "https://commons.wikimedia.org/wiki/File:Chaemepelia_passerina_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15600427.tif"
+  },
   "birds/contopus-cooperi.webp": {
     "pose": "branch",
     "source": "fuertes",
