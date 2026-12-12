@@ -1599,6 +1599,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRed-collared_Goatsucker.jpg"
   },
+  "birds/caracara-plancus.webp": {
+    "pose": "branch",
+    "source": "audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:Robert_Havell_after_John_James_Audubon,_Brasilian_Caracara_Eagle,_1833,_NGA_32302.jpg"
+  },
   "birds/cardellina-canadensis-2.webp": {
     "pose": "branch",
     "source": "wilson",
