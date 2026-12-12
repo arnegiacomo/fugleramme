@@ -4074,6 +4074,11 @@
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:12_Baltimore_Oriole.jpg"
   },
+  "birds/icterus-parisorum.webp": {
+    "pose": "branch",
+    "source": "hahn",
+    "url": "https://commons.wikimedia.org/wiki/File:Icterus_parisorum_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15800209.tif"
+  },
   "birds/icterus-spurius-2.webp": {
     "pose": "branch",
     "source": "audubon",
