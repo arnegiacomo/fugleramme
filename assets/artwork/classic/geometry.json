@@ -9839,6 +9839,18 @@
    1200
   ]
  },
+ "birds/ictinia-mississippiensis-2.webp": {
+  "box": [
+   0.25,
+   0.03,
+   0.98,
+   0.8
+  ],
+  "cut": [
+   1200,
+   860
+  ]
+ },
  "birds/ictinia-mississippiensis.webp": {
   "box": [
    0.03,
