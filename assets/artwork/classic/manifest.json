@@ -24,6 +24,16 @@
     "source": "gray",
     "url": "https://commons.wikimedia.org/wiki/File:Acanthisitta_chloris_-_1845-1848_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ19200343.tif"
   },
+  "birds/acanthiza-chrysorrhoa.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14488"
+  },
+  "birds/acanthiza-lineata.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14496"
+  },
   "birds/acanthiza-nana.webp": {
     "pose": "branch",
     "source": "gould",
@@ -78,6 +88,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIReed_Wren.jpg"
+  },
+  "birds/acrocephalus-australis.webp": {
+    "pose": "ground",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14592"
   },
   "birds/acrocephalus-dumetorum.webp": {
     "pose": "branch",
@@ -1303,6 +1318,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav5Goul/page/n19/mode/1up"
+  },
+  "birds/cacatua-tenuirostris.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13876"
   },
   "birds/cacomantis-flabelliformis.webp": {
     "pose": "branch",
@@ -3254,6 +3274,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeILanner_Falcon.jpg"
   },
+  "birds/falco-cenchroides.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15284"
+  },
   "birds/falco-columbarius-2.webp": {
     "pose": "ground",
     "source": "vonwright",
@@ -4759,6 +4784,16 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14644"
   },
+  "birds/malurus-melanocephalus-2.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14632"
+  },
+  "birds/malurus-melanocephalus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14636"
+  },
   "birds/malurus-splendens.webp": {
     "pose": "branch",
     "source": "gould",
@@ -5314,6 +5349,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIEgyptianVulture.jpg"
   },
+  "birds/nesoptilotis-leucotis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14186"
+  },
   "birds/netta-rufina-2.webp": {
     "pose": "ground",
     "source": "vonwright",
@@ -5849,6 +5889,11 @@
     "source": "wolf",
     "url": "https://commons.wikimedia.org/wiki/File:Petrochelidon_spilodera_1868.jpg"
   },
+  "birds/petroica-boodang.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14728"
+  },
   "birds/petroica-goodenovii.webp": {
     "pose": "ground",
     "source": "gould",
@@ -6253,6 +6298,11 @@
     "pose": "ground",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVSpoonbill.jpg"
+  },
+  "birds/platycercus-adscitus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13792"
   },
   "birds/platycercus-elegans.webp": {
     "pose": "branch",
@@ -7838,6 +7888,11 @@
     "pose": "ground",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVCommon_Sheldrake.jpg"
+  },
+  "birds/taeniopygia-guttata.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14392"
   },
   "birds/tarsiger-cyanurus.webp": {
     "pose": "ground",
