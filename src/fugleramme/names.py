@@ -42,7 +42,7 @@ from .config import REPO_ROOT
 
 BIRDS = "birds"
 PERCHES = "perches"
-MANIFEST = "manifest.json"  # a style's record: "<file>.webp" -> {"source", "url", "region"}
+MANIFEST = "manifest.json"  # "<file>.webp" -> {"source", "url"}, plus "pose" or "region"
 ALIASES = REPO_ROOT / "assets" / "birdnet_aliases.json"
 
 # Where a perch's plant is native, as its manifest "region" names it (#433), in
@@ -54,6 +54,16 @@ PERCH_REGIONS: dict[str, str] = {
     "central-south-america": "Central & South America",
     "africa": "Africa",
     "oceania": "Oceania",
+}
+
+# What a bird's plate has drawn under it, as its manifest "pose" names it (#437):
+# the lowest thing on the plate, and what to look for.
+DEFAULT_POSE = "branch"
+POSES: dict[str, str] = {
+    "branch": "twig, reed, trunk, stump, post",
+    "ground": "turf, shore, mud, rock, shallows",
+    "flight": "in the air, nothing under it",
+    "water": "swimming, body on the water",
 }
 
 # Preference order. Anything added must be a format PIL opens and `dither` can quantize.
@@ -313,3 +323,9 @@ def origin_of(path: Path) -> str:
 def region_of(path: Path) -> str:
     """The region a perch is native to, or "" when it names none."""
     return record_of(path).get("region", "")
+
+
+def pose_of(path: Path) -> str:
+    """How the bird is posed on its plate, or 'branch' when untagged."""
+    pose = record_of(path).get("pose", "")
+    return pose if pose in POSES else DEFAULT_POSE

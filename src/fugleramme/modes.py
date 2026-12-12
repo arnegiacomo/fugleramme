@@ -242,6 +242,7 @@ def _collage(ctx: Context) -> Image.Image:
             ctx.species_limit,
             ctx.ranking,
             spotlit,
+            ctx.layout,
         ),
         ctx.resolution,
         ctx.show_names,

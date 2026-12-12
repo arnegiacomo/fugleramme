@@ -280,3 +280,58 @@ def test_a_plate_that_will_not_open_says_which_file(tmp_path):
     with pytest.raises(UnidentifiedImageError) as caught:
         trim(junk)
     assert any(str(junk) in note for note in caught.value.__notes__)
+
+
+def test_natural_places_ground_low_and_flight_high():
+    """Ground birds pack near the bottom, perched in the middle, flyers at the top."""
+    mask = np.ones((50, 50), dtype=bool)
+    sprites = [
+        _Sprite(0, 50, mask, pose="ground"),
+        _Sprite(1, 50, mask, pose="branch"),
+        _Sprite(2, 50, mask, pose="flight"),
+    ]
+    placed = LAYOUTS["natural"].pack(sprites, 400, 400)
+    assert placed is not None
+    y_by_pose = {sprite.pose: y for sprite, _x, y in placed}
+    assert y_by_pose["flight"] < y_by_pose["branch"] < y_by_pose["ground"]
+
+
+def test_natural_still_packs_when_one_pose_overflows_its_zone():
+    """Soft pose bias never blocks packing when many birds share one pose."""
+    mask = np.ones((60, 60), dtype=bool)
+    sprites = [_Sprite(i, 60, mask, pose="ground") for i in range(12)]
+    placed = LAYOUTS["natural"].pack(sprites, 300, 300)
+    assert placed is not None and len(placed) == 12
+
+
+def test_balance_poses_swaps_branch_variants_for_scarce_poses(tmp_path):
+    """Natural mode trades excess branch picks for ground or flight variants."""
+    import json
+
+    style = tmp_path / "classic"
+    birds = style / "birds"
+    birds.mkdir(parents=True)
+    for name in (
+        "turdus-merula.webp",
+        "turdus-merula-2.webp",
+        "carduelis-carduelis.webp",
+        "carduelis-carduelis-2.webp",
+    ):
+        (birds / name).write_bytes(b"")
+    (style / "manifest.json").write_text(
+        json.dumps(
+            {
+                "birds/turdus-merula.webp": {"source": "gould", "pose": "branch"},
+                "birds/turdus-merula-2.webp": {"source": "gould", "pose": "ground"},
+                "birds/carduelis-carduelis.webp": {"source": "gould", "pose": "branch"},
+                "birds/carduelis-carduelis-2.webp": {"source": "gould", "pose": "flight"},
+            }
+        )
+    )
+    entries = [
+        ("Turdus merula", birds / "turdus-merula.webp"),
+        ("Carduelis carduelis", birds / "carduelis-carduelis.webp"),
+    ]
+    balanced = collage._balance_poses(entries, tmp_path, "classic", 0)
+    assert dict(balanced)["Turdus merula"] == birds / "turdus-merula-2.webp"
+    assert dict(balanced)["Carduelis carduelis"] == birds / "carduelis-carduelis-2.webp"

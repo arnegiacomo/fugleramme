@@ -36,7 +36,15 @@ from typing import NamedTuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from ..names import canonical, drawable_keys, image_for, normalize
+from ..names import (
+    DEFAULT_POSE,
+    canonical,
+    drawable_keys,
+    image_for,
+    normalize,
+    pose_of,
+    variants_for,
+)
 from ..source import Source
 from . import fonts, packing
 from .page import (
@@ -184,21 +192,30 @@ class _Sprite:
     art_at: tuple[int, int] = (0, 0)
     label_at: tuple[int, int] | None = None
     label_w: int = 0  # the reserved box; the redrawn name is centred in it
+    pose: str = DEFAULT_POSE
 
 
-def _center(placed, width: int, height: int):
+def _center(placed, width: int, height: int, *, vertical: bool = True):
     """Shift the packed cluster so its bounding box is centred on the canvas."""
     xs0 = min(x for _, x, _ in placed)
-    ys0 = min(y for _, _, y in placed)
     xs1 = max(x + s.mask.shape[1] for s, x, _ in placed)
-    ys1 = max(y + s.mask.shape[0] for s, _, y in placed)
     dx = (width - (xs1 - xs0)) // 2 - xs0
-    dy = (height - (ys1 - ys0)) // 2 - ys0
+    if vertical:
+        ys0 = min(y for _, _, y in placed)
+        ys1 = max(y + s.mask.shape[0] for s, _, y in placed)
+        dy = (height - (ys1 - ys0)) // 2 - ys0
+    else:
+        dy = 0
     return [(sprite, x + dx, y + dy) for sprite, x, y in placed]
 
 
 def _with_label(
-    index: int, dim: int, art_mask: np.ndarray, label: Image.Image, gap: int
+    index: int,
+    dim: int,
+    art_mask: np.ndarray,
+    label: Image.Image,
+    gap: int,
+    pose: str = DEFAULT_POSE,
 ) -> _Sprite:
     """Join a bird and its name into one packable footprint.
 
@@ -226,7 +243,7 @@ def _with_label(
     mask = np.zeros((height, width), dtype=bool)
     mask[:ah, ax : ax + aw] = art_mask
     mask[top : top + lh, lx : lx + lw] = True
-    return _Sprite(index, dim, mask, (ax, 0), (lx, top), lw)
+    return _Sprite(index, dim, mask, (ax, 0), (lx, top), lw, pose=pose)
 
 
 def _flip(name: str) -> bool:
@@ -246,6 +263,7 @@ def _size_weights(names: list[str]) -> list[float]:
 def _layout(
     names: list[str],
     alphas: list[Image.Image],
+    poses: list[str],
     order: list[int],
     weights: list[float],
     flips: list[bool],
@@ -302,8 +320,8 @@ def _layout(
             dim = max(24, int(base * shrink * weights[i]))
             mask = _footprint(_scaled(alphas[i], dim, flips[i]))
             if not font_key:
-                return _Sprite(i, dim, mask)
-            return _with_label(i, dim, mask, label_of(px, i), round(px * 0.35))
+                return _Sprite(i, dim, mask, pose=poses[i])
+            return _with_label(i, dim, mask, label_of(px, i), round(px * 0.35), pose=poses[i])
 
         # Made as the packer takes them: a pack that fails never asks for the rest.
         sprites: Iterable[_Sprite] = (sprite(i) for i in order)
@@ -316,7 +334,7 @@ def _layout(
         placed = chosen.pack(sprites, width, height, anchor)
         if placed is None:
             return None
-        return (placed if pin else _center(placed, width, height)), px
+        return (placed if pin else _center(placed, width, height, vertical=chosen.center_y)), px
 
     fit = None
     failed = None  # the smallest size that did not fit, if any did
@@ -389,6 +407,7 @@ def _placements(
         alphas = [trim(path).getchannel("A") for _, path in kept]
         # Mass sizes the bird; this sizes the plate it is drawn on.
         ratios = [span_ratio(path, a.size) for (_, path), a in zip(kept, alphas, strict=True)]
+        poses = [pose_of(path) for _, path in kept]
         names = [name for name, _ in kept]
         spotlit = _spotlit(kept, alphas, spotlight)
 
@@ -418,7 +437,7 @@ def _placements(
             share = min(SPOTLIGHT_SHARE * ratios[index], _MAX_SHARE)
             pin = _Pin(index, round(share * min(box)), centre)
             order = [index, *order]
-        args = (names, alphas, order, weights, flips, base, *box)
+        args = (names, alphas, poses, order, weights, flips, base, *box)
 
         placed, used_px = _layout(*args, font_key, name_px, label_text, layout, mask_of, pin)
         if placed is None and font_key:  # birds beat blank paper
@@ -879,6 +898,42 @@ def selected_species(
     return sorted(first + [name for name, _n in ranked])
 
 
+def _balance_poses(
+    entries: list[tuple[str, Path | None]],
+    images_dir: Path,
+    style: str,
+    day: int,
+) -> list[tuple[str, Path | None]]:
+    """Swap excess `branch` picks to `ground`/`water` or `flight` variants when a
+    style keeps them, so `natural` gets a balanced horizon and sky crown."""
+    counts = {"ground": 0, "branch": 0, "flight": 0}
+    for _name, path in entries:
+        if path is not None:
+            pose = pose_of(path)
+            counts["ground" if pose == "water" else pose] += 1
+    target = max(4, round(len(entries) * 0.22))
+    out = list(entries)
+    for want in sorted(("ground", "flight"), key=lambda p: counts[p]):
+        need = target - counts[want]
+        if need <= 0:
+            continue
+        wanted = ("ground", "water") if want == "ground" else (want,)
+        for i, (name, path) in enumerate(out):
+            if need <= 0:
+                break
+            if path is None or pose_of(path) != "branch":
+                continue
+            alts = [v for v in variants_for(name, images_dir, style) if pose_of(v) in wanted]
+            if not alts:
+                continue
+            seed = hashlib.blake2b(f"{name}/{day}".encode(), digest_size=4).digest()
+            out[i] = (name, alts[int.from_bytes(seed) % len(alts)])
+            counts["branch"] -= 1
+            counts[want] += 1
+            need -= 1
+    return out
+
+
 def gather_entries(
     source: Source,
     images_dir: Path,
@@ -888,12 +943,16 @@ def gather_entries(
     limit: int = NO_LIMIT,
     ranking: str = DEFAULT_RANKING,
     spotlight: str | None = None,
+    layout: str = packing.DEFAULT_LAYOUT,
 ) -> list[tuple[str, Path | None]]:
     """The page's species paired with the artwork each is wearing. The None only
     stands for a file that vanished between `selected_species` and here."""
-    return [
+    entries = [
         (name, image_for(name, images_dir, style, day))
         for name in selected_species(
             source, images_dir, style, hours, limit, ranking, spotlight=spotlight
         )
     ]
+    if layout == "natural":
+        return _balance_poses(entries, images_dir, style, day)
+    return entries
