@@ -72,6 +72,7 @@ How the birds are arranged on the page. Default is **Spiral**.
 | --- | --- |
 | Spiral | Big birds in the middle, small ones around them |
 | Voids | Birds spread out to fill the whole sheet, corners included |
+| Natural | Ground birds low, perched birds in the middle, flying birds high |
 
 **Spotlight mode** places the latest heard bird in the middle, with the rest
 packed around it. Default is **off**.
