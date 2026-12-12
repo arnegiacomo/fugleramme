@@ -803,6 +803,10 @@
     "source": "dekay",
     "url": "https://commons.wikimedia.org/wiki/File:255._The_Bastard_Broadbill_(Fuligula_rufitorques)._256._The_Canvass-back_(Fuligula_varisneria)_(NYPL_b14505696-113657).tiff"
   },
+  "birds/baeolophus-atricristatus.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird-lore_(1915)_(14755080802).jpg"
+  },
   "birds/baeolophus-bicolor-2.webp": {
     "source": "werner",
     "url": "https://commons.wikimedia.org/wiki/File:Parus_bicolor_-_1842-1848_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16100157.tif"
@@ -2891,6 +2895,10 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeV_Gull-billed_Tern.jpg"
   },
+  "birds/geococcyx-californianus.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:The_book_of_birds_(Page_39)_(6441659315).jpg"
+  },
   "birds/geokichla-sibirica.webp": {
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIISiberianThrush.jpg"
@@ -3862,6 +3870,10 @@
   "birds/megascops-kennicottii.webp": {
     "source": "elliot",
     "url": "https://archive.org/download/newheretoforeun1elli/page/n144.jpg"
+  },
+  "birds/melanerpes-aurifrons.webp": {
+    "source": "emory",
+    "url": "https://archive.org/details/mobot31753002023650/page/n127/mode/1up"
   },
   "birds/melanerpes-carolinus.webp": {
     "source": "audubon",
@@ -5402,6 +5414,10 @@
   "birds/quiscalus-major.webp": {
     "source": "audubon",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._220)_(8577626130).jpg"
+  },
+  "birds/quiscalus-mexicanus.webp": {
+    "source": "fuertes",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird-lore_(1922)_(14564854689).jpg"
   },
   "birds/quiscalus-quiscula.webp": {
     "source": "vieillot",

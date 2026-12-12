@@ -2411,6 +2411,18 @@
    1200
   ]
  },
+ "birds/baeolophus-atricristatus.webp": {
+  "box": [
+   0.19,
+   0.02,
+   0.88,
+   0.62
+  ],
+  "cut": [
+   876,
+   1200
+  ]
+ },
  "birds/baeolophus-bicolor-2.webp": {
   "box": [
    0.0,
@@ -8675,6 +8687,18 @@
    679
   ]
  },
+ "birds/geococcyx-californianus.webp": {
+  "box": [
+   0.1506,
+   0.4688,
+   0.9521,
+   0.9274
+  ],
+  "cut": [
+   526,
+   708
+  ]
+ },
  "birds/geokichla-sibirica.webp": {
   "box": [
    0.13645985557269538,
@@ -11588,6 +11612,18 @@
   ],
   "cut": [
    927,
+   1200
+  ]
+ },
+ "birds/melanerpes-aurifrons.webp": {
+  "box": [
+   0.1639,
+   0.0,
+   1.0,
+   0.6263
+  ],
+  "cut": [
+   829,
    1200
   ]
  },
@@ -16209,6 +16245,18 @@
   "cut": [
    1200,
    1077
+  ]
+ },
+ "birds/quiscalus-mexicanus.webp": {
+  "box": [
+   0.5325,
+   0.0085,
+   0.9906,
+   0.7713
+  ],
+  "cut": [
+   937,
+   1200
   ]
  },
  "birds/quiscalus-quiscula.webp": {
