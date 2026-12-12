@@ -490,7 +490,7 @@ wheels = [
 
 [[package]]
 name = "inky"
-version = "2.7.0"
+version = "2.7.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "gpiodevice" },
@@ -500,9 +500,9 @@ dependencies = [
     { name = "smbus2" },
     { name = "spidev" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/00/c9/58ae4cf023f8f699c60ee55dbcbaa223f4c8c0fe65ed463aa2b5411b2b84/inky-2.7.0.tar.gz", hash = "sha256:23fd2d3f1c7d85a38a10d87f8dcc7ff4b34d535b535cddb9553db1cf488ac022", size = 16171356, upload-time = "2026-11-25T12:15:51.021Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/03/5d/a9c16f037c3e0e6b37b74d2deeb8601c806fd78c329e88cad681b71267cc/inky-2.7.1.tar.gz", hash = "sha256:95a6a0c21c17d1106f3d53c812c8e36d477d4ae648848f9f9e8f11c198eed0ed", size = 16171445, upload-time = "2026-12-01T11:20:54.525Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2c/f8/9a1caf914b3de48daca99ea007db6891fef4257461c4b84beb1e1d9c2005/inky-2.7.0-py3-none-any.whl", hash = "sha256:fa17518b1f419c080b45ca2ae79640e2816406c71cb1da9924bafd4097caf77c", size = 64082, upload-time = "2026-11-25T12:15:49.73Z" },
+    { url = "https://files.pythonhosted.org/packages/41/9e/81922c19ebc1768630409fe6b0ae49c5a34eeb28f54901ccd0b76072c7f3/inky-2.7.1-py3-none-any.whl", hash = "sha256:965e71fcddbbaa8f4d03a161ea09ade0b726a6c610e6c7b2263e7d22681cf366", size = 64127, upload-time = "2026-12-01T11:20:52.188Z" },
 ]
 
 [[package]]
