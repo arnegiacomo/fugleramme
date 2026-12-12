@@ -9779,6 +9779,18 @@
    960
   ]
  },
+ "birds/icterus-parisorum.webp": {
+  "box": [
+   0.0605,
+   0.0417,
+   0.8989,
+   0.8833
+  ],
+  "cut": [
+   1157,
+   1200
+  ]
+ },
  "birds/icterus-spurius-2.webp": {
   "box": [
    0.010112172275391797,
