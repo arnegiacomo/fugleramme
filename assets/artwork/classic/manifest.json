@@ -4274,6 +4274,11 @@
     "source": "fuertes",
     "url": "https://archive.org/details/birdsofnewyork02eat/page/n738/mode/1up"
   },
+  "birds/lanius-collaris.webp": {
+    "pose": "branch",
+    "source": "levaillant",
+    "url": "https://commons.wikimedia.org/wiki/File:Collyrio_collaris_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16600395.tif"
+  },
   "birds/lanius-collurio-2.webp": {
     "pose": "branch",
     "source": "vonwright",
@@ -5298,6 +5303,11 @@
     "pose": "ground",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIWhite-winged_Wagtail.jpg"
+  },
+  "birds/motacilla-capensis.webp": {
+    "pose": "ground",
+    "source": "levaillant",
+    "url": "https://archive.org/details/histoirenaturell04leva/page/n140/mode/1up"
   },
   "birds/motacilla-cinerea.webp": {
     "pose": "branch",
@@ -6638,6 +6648,11 @@
     "pose": "branch",
     "source": "keulemans",
     "url": "https://www.biodiversitylibrary.org/page/47162033"
+  },
+  "birds/prinia-subflava.webp": {
+    "pose": "branch",
+    "source": "martinet",
+    "url": "https://commons.wikimedia.org/wiki/File:Drymoica_subflava_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16200027.tif"
   },
   "birds/progne-subis-2.webp": {
     "pose": "branch",
