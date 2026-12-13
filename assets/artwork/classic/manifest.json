@@ -6827,6 +6827,11 @@
     "source": "levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Zosterops_capensis_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ19200081.tif"
   },
+  "perches/acacia-branch.webp": {
+    "region": "africa",
+    "source": "koehler",
+    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_173)_(8232815566).jpg"
+  },
   "perches/banksia-branch.webp": {
     "region": "oceania",
     "source": "curtis",
@@ -6846,6 +6851,16 @@
     "region": "europe",
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_36)_BHL303634.jpg"
+  },
+  "perches/cinnamon-branch.webp": {
+    "region": "asia",
+    "source": "koehler",
+    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_78)_BHL303720.jpg"
+  },
+  "perches/coffee-branch.webp": {
+    "region": "africa",
+    "source": "koehler",
+    "url": "https://commons.wikimedia.org/wiki/File:Coffea_arabica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-189.jpg"
   },
   "perches/hawthorn-branch.webp": {
     "region": "europe",
@@ -6886,5 +6901,10 @@
     "region": "europe",
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_8)_BHL303576.jpg"
+  },
+  "perches/tea-branch.webp": {
+    "region": "asia",
+    "source": "koehler",
+    "url": "https://commons.wikimedia.org/wiki/File:Camellia_sinensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-025.jpg"
   }
 }
