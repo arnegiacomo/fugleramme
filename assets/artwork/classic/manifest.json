@@ -714,6 +714,11 @@
     "source": "dresser",
     "url": "https://archive.org/details/historyofbirdsof15dres/page/n670/mode/1up"
   },
+  "birds/aquila-audax.webp": {
+    "pose": "ground",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15332"
+  },
   "birds/aquila-chrysaetos-2.webp": {
     "pose": "ground",
     "source": "vonwright",
@@ -2024,6 +2029,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIMarsh_Harrier.jpg"
   },
+  "birds/circus-approximans.webp": {
+    "pose": "ground",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15232"
+  },
   "birds/circus-cyaneus-2.webp": {
     "pose": "branch",
     "source": "vonwright",
@@ -2148,6 +2158,11 @@
     "pose": "ground",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVLong-tailed_Duck.jpg"
+  },
+  "birds/climacteris-picumnus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13958"
   },
   "birds/coccopygia-melanotis.webp": {
     "pose": "branch",
@@ -2328,6 +2343,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14954"
+  },
+  "birds/coracina-papuensis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14946"
   },
   "birds/coragyps-atratus.webp": {
     "pose": "ground",
@@ -2903,6 +2923,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(9398548273).jpg"
+  },
+  "birds/elanus-axillaris.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15244"
   },
   "birds/elanus-caeruleus.webp": {
     "pose": "branch",
@@ -4229,6 +4254,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVRock_Ptarmigan.jpg"
   },
+  "birds/lalage-leucomela.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14930"
+  },
   "birds/lamprotornis-nitens.webp": {
     "pose": "branch",
     "source": "levaillant",
@@ -5013,6 +5043,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav4Goul/page/n139/mode/1up"
+  },
+  "birds/melithreptus-albogularis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14126"
   },
   "birds/melithreptus-chloropsis.webp": {
     "pose": "branch",
@@ -5883,6 +5918,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIHoney_Buzzard.jpg"
+  },
+  "birds/petrochelidon-ariel.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15114"
   },
   "birds/petrochelidon-nigricans.webp": {
     "pose": "branch",
@@ -8053,6 +8093,11 @@
     "pose": "ground",
     "source": "dresser",
     "url": "https://commons.wikimedia.org/wiki/File:Tichodroma_muraria._Dresser.png"
+  },
+  "birds/todiramphus-macleayii.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15078"
   },
   "birds/todiramphus-sanctus-2.webp": {
     "pose": "branch",
