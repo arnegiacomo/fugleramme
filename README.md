@@ -26,6 +26,11 @@ Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio,
 
 Live demo: **[fugleramme.arnegiacomo.dev](https://fugleramme.arnegiacomo.dev)** shows the birds heard in my garden in Bergen, Norway, right now. More frames around the world in the [Showcase](https://arnegiacomo.dev/fugleramme/showcase/). Full docs: **[arnegiacomo.dev/fugleramme](https://arnegiacomo.dev/fugleramme/)**
 
+Like what you see? Check out the other official fugleramme projects:
+
+- **[Fugle](https://fugle.arnegiacomo.dev)** - the daily bird-guessing game played on fugleramme's artwork ([source](https://github.com/fugleramme/fugle))
+- **[fugleramme/clients](https://github.com/fugleramme/clients)** - programs and setups for other devices, community-maintained
+
 ## Inspiration
 
 A [WWF Verdens naturfond poster by Axel Thorenfeldt](https://www.axelthorenfeldt.com/news/wwf-verdens-naturfonds-fugleskole)
