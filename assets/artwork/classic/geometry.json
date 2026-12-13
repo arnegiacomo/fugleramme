@@ -5411,6 +5411,18 @@
    954
   ]
  },
+ "birds/columbina-passerina.webp": {
+  "box": [
+   0.03,
+   0.02,
+   0.96,
+   0.65
+  ],
+  "cut": [
+   826,
+   1200
+  ]
+ },
  "birds/contopus-cooperi.webp": {
   "box": [
    0.023441774432441217,
