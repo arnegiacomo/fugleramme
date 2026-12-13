@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - assets/artwork/*/birds/**
+      - assets/artwork/*/perches/**
 
 permissions:
   contents: read
@@ -27,7 +28,7 @@ jobs:
         run: |
           mkdir preview
           echo "${{ github.event.pull_request.number }}" > preview/pr
-          git diff -z --name-only --diff-filter=A HEAD^1 HEAD -- 'assets/artwork/*/birds/*' \
+          git diff -z --name-only --diff-filter=A HEAD^1 HEAD -- 'assets/artwork/*/birds/*' 'assets/artwork/*/perches/*' \
             | xargs -0 -r uv run python tools/preview_plates.py preview
       - uses: actions/upload-artifact@v7
         with:
