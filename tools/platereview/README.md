@@ -116,7 +116,7 @@ A folder with `crops.js` and no `birds.js` yet opens on `crop.html`.
 uv run python plate.py crop <bird>/spec.json          # crop.png and a gridded overview
 uv run python plate.py cut  <bird>/spec.json          # cut.png and check.jpg on a loud ground
 uv run python finish.py <bird>/cut.png final.png      # downscale, halo-tone the soft edge, deepen a faded scan
-uv run python ../add_bird.py final.png --style classic --key <key> --source <src> --url <plate>
+uv run python ../add_bird.py final.png --style classic --key <key> --source <src> --url <plate> --pose <pose>
 ```
 
 `spec.json` is the whole interface: `scan`, `box` in scan px, `paper_min`, a `seed` inside the
