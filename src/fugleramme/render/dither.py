@@ -16,7 +16,7 @@ dithering against the blend measures color distance in roughly panel space.
 from __future__ import annotations
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from .paper import PANEL_PAPER, _reach
 
@@ -40,6 +40,17 @@ _HALO_REACH = 32
 # `_pop` goes through the page this many rows at a time: in float64 a row is eight times its size.
 _BAND = 64
 
+# The lines in pale plumage, see `_lined`. Lengths are px on a page `_LINE_PAGE` on its short side.
+_LINE_PAGE = 1200
+_LINE_GAIN = 3  # times as far under its surroundings
+_LINE_CAP = 60  # levels, the most one pixel is darkened
+_LINE_ROUND = 6  # sigma of the surroundings a line is measured against
+_PALE = 20  # levels under the paper, on its darkest channel, that still count as pale
+_PALE_END = 45  # levels under the paper, on average, where a pixel is too dark to be a faint line
+_PALE_AREA = 6  # sigma of the neighbourhood that must be mostly pale
+_PALE_SHARE = 0.6  # of that neighbourhood
+_PALE_EDGE = 8  # sigma of the reach past a pale area's edge, where its outline is
+
 PALETTE_6 = [
     tuple(int(s * SATURATION + d * (1.0 - SATURATION)) for s, d in zip(sat, desat, strict=True))
     for sat, desat in zip(_SATURATED, _DESATURATED, strict=True)
@@ -61,11 +72,47 @@ def _boost(rgb: np.ndarray, lift: np.ndarray | float = _LIFT) -> np.ndarray:
     return _PIVOT + (rgb * lift - _PIVOT) * _CONTRAST
 
 
+def _blurred(grey: np.ndarray, sigma: float) -> np.ndarray:
+    return np.asarray(Image.fromarray(grey).filter(ImageFilter.GaussianBlur(sigma)))
+
+
+def _lined(rgb: np.ndarray, paper: np.ndarray) -> np.ndarray:
+    """The page with the faint lines in pale plumage deepened. A white bird is drawn on
+    the paper with an outline and feather lines a few levels under it, which dither to
+    nothing and leave the bird as bare as the page. A pale pixel darker than what
+    surrounds it is taken `_LINE_GAIN` times as far under, in and just round an area
+    that is mostly pale. The flat paper and anything already dark are not touched."""
+    height, width = rgb.shape[:2]
+    scale = min(height, width) / _LINE_PAGE
+    bands = [slice(top, top + _BAND) for top in range(0, height, _BAND)]
+    grey = np.empty((height, width), np.uint8)
+    pale = np.empty((height, width), np.uint8)
+    drawn = np.empty((height, width), bool)  # anything but the page and a halo levelled to it
+    for rows in bands:
+        off = [rgb[rows, :, c] - paper[c] for c in range(3)]
+        apart = sum(one**2 for one in off)
+        grey[rows] = np.rint(sum(off) / 3 + paper.mean())
+        drawn[rows] = apart > 1.5**2
+        pale[rows] = 255 * ((apart > 2**2) & (np.minimum.reduce(off) >= -_PALE))
+    around = _blurred(grey, _LINE_ROUND * scale)
+    mostly = 255 * (_blurred(pale, _PALE_AREA * scale) > _PALE_SHARE * 255).astype(np.uint8)
+    near = _blurred(mostly, _PALE_EDGE * scale)
+    out = np.empty_like(rgb)
+    for rows in bands:
+        tone = grey[rows].astype(np.float64)  # uint8 would wrap in the sums below
+        depth = np.minimum(_LINE_GAIN * np.maximum(around[rows] - tone, 0), _LINE_CAP)
+        faint = np.clip((_PALE_END + tone - paper.mean()) / (_PALE_END - _PALE), 0, 1)
+        drop = np.rint(depth * np.minimum(near[rows] * (4 / 255), 1) * faint * drawn[rows])
+        for c in range(3):
+            out[rows, :, c] = np.maximum(rgb[rows, :, c] - drop, 0)
+    return out
+
+
 def _pop(image: Image.Image) -> Image.Image:
     """Darken the birds so pale plumage takes ink. The paper and the halos keep
     their tone, or the halos would ring the birds."""
-    rgb = np.asarray(image.convert("RGB"))
     paper = np.array(PANEL_PAPER, np.float64)
+    rgb = _lined(np.asarray(image.convert("RGB")), paper)
     bands = [slice(top, top + _BAND) for top in range(0, rgb.shape[0], _BAND)]
     # A channel at a time, here and below: across an axis of three numpy works pixel by pixel.
     dist = np.concatenate(
