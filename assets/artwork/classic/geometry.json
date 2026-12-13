@@ -10259,6 +10259,18 @@
    1152
   ]
  },
+ "birds/lanius-collaris.webp": {
+  "box": [
+   0.0125,
+   0.0182,
+   0.8062,
+   0.8352
+  ],
+  "cut": [
+   1151,
+   1200
+  ]
+ },
  "birds/lanius-collurio-2.webp": {
   "box": [
    0.01513736958264216,
@@ -12717,6 +12729,18 @@
   "cut": [
    1173,
    963
+  ]
+ },
+ "birds/motacilla-capensis.webp": {
+  "box": [
+   0.0841,
+   0.0131,
+   0.9871,
+   0.8486
+  ],
+  "cut": [
+   1200,
+   792
   ]
  },
  "birds/motacilla-cinerea.webp": {
@@ -15933,6 +15957,18 @@
   "cut": [
    1200,
    850
+  ]
+ },
+ "birds/prinia-subflava.webp": {
+  "box": [
+   0.0088,
+   0.0277,
+   0.9008,
+   0.6666
+  ],
+  "cut": [
+   1200,
+   1121
   ]
  },
  "birds/progne-subis-2.webp": {
