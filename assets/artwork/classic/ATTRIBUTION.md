@@ -62,7 +62,8 @@ by **Henry Seebohm**, edited by **R. B. Sharpe** (1898-1902);
 *A monograph of the Capitonidæ, or scansorial barbets* by **C. H. T. Marshall** and
 **G. F. L. Marshall** (1871); *A Monograph of the Alcedinidae, or Family of Kingfishers* by
 **R. B. Sharpe** (1868-1871), Ernst Mayr Library scans via the
-[Biodiversity Heritage Library](https://www.biodiversitylibrary.org/item/137827); *The Avifauna of Laysan and the Neighbouring Islands* by **Walter Rothschild**
+[Biodiversity Heritage Library](https://www.biodiversitylibrary.org/item/137827); *A Monograph of the Nectariniidae, or Family of Sun-birds* by **G. E. Shelley** (1876-1880), Smithsonian Libraries scan via the
+[Biodiversity Heritage Library](https://www.biodiversitylibrary.org/bibliography/53516); *The Avifauna of Laysan and the Neighbouring Islands* by **Walter Rothschild**
 (1893-1900), Smithsonian Libraries scan via the
 [Internet Archive](https://archive.org/details/avifaunaLaysannplatRoth); and *The Birds of Australia* by **Gregory M. Mathews**, vol. 3
 (1913-1914), Smithsonian Libraries scans via the

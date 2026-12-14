@@ -319,6 +319,11 @@
     "source": "gould",
     "url": "https://archive.org/details/BirdsAsiaJohnGoVIIGoul/page/n275"
   },
+  "birds/amblyospiza-albifrons.webp": {
+    "pose": "branch",
+    "source": "smith",
+    "url": "https://archive.org/details/illustrationsofz19220smit/page/n51/mode/1up"
+  },
   "birds/ammodramus-savannarum.webp": {
     "pose": "branch",
     "source": "fuertes",
@@ -693,6 +698,11 @@
     "pose": "ground",
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00010.jpg"
+  },
+  "birds/apus-caffer.webp": {
+    "pose": "branch",
+    "source": "temminck",
+    "url": "https://archive.org/details/Nouveaurecueild4Temm/page/n355/mode/1up"
   },
   "birds/apus-pallidus-2.webp": {
     "pose": "ground",
@@ -2014,6 +2024,11 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/12623"
   },
+  "birds/cinnyris-talatala.webp": {
+    "pose": "branch",
+    "source": "keulemans",
+    "url": "https://www.biodiversitylibrary.org/page/36894525"
+  },
   "birds/circaetus-gallicus.webp": {
     "pose": "branch",
     "source": "gould",
@@ -2713,6 +2728,11 @@
     "pose": "water",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVDomestic_Swan.jpg"
+  },
+  "birds/cypsiurus-parvus.webp": {
+    "pose": "branch",
+    "source": "temminck",
+    "url": "https://archive.org/details/Nouveaurecueild4Temm/page/n355/mode/1up"
   },
   "birds/dacelo-novaeguineae.webp": {
     "pose": "branch",
@@ -8519,10 +8539,20 @@
     "source": "keulemans",
     "url": "https://collections.tepapa.govt.nz/object/1891236"
   },
+  "birds/vanellus-armatus.webp": {
+    "pose": "ground",
+    "source": "temminck",
+    "url": "https://archive.org/details/Nouveaurecueild5Temm/page/526/mode/1up"
+  },
   "birds/vanellus-miles.webp": {
     "pose": "ground",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13470"
+  },
+  "birds/vanellus-senegallus.webp": {
+    "pose": "ground",
+    "source": "smith",
+    "url": "https://archive.org/details/illustrationsofz19220smit/page/n349/mode/1up"
   },
   "birds/vanellus-spinosus.webp": {
     "pose": "ground",
