@@ -322,7 +322,7 @@
   "birds/amblyospiza-albifrons.webp": {
     "pose": "branch",
     "source": "smith",
-    "url": "https://commons.wikimedia.org/wiki/File:Amblyospiza_albifrons_1838.jpg"
+    "url": "https://archive.org/details/illustrationsofz19220smit/page/n51/mode/1up"
   },
   "birds/ammodramus-savannarum.webp": {
     "pose": "branch",
@@ -698,6 +698,11 @@
     "pose": "ground",
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00010.jpg"
+  },
+  "birds/apus-caffer.webp": {
+    "pose": "branch",
+    "source": "temminck",
+    "url": "https://archive.org/details/Nouveaurecueild4Temm/page/n355/mode/1up"
   },
   "birds/apus-pallidus-2.webp": {
     "pose": "ground",
@@ -8532,7 +8537,7 @@
   "birds/vanellus-armatus.webp": {
     "pose": "ground",
     "source": "temminck",
-    "url": "https://commons.wikimedia.org/wiki/File:Vanellus_armatus_1838.jpg"
+    "url": "https://archive.org/details/Nouveaurecueild5Temm/page/526/mode/1up"
   },
   "birds/vanellus-miles.webp": {
     "pose": "ground",
@@ -8542,7 +8547,7 @@
   "birds/vanellus-senegallus.webp": {
     "pose": "ground",
     "source": "smith",
-    "url": "https://commons.wikimedia.org/wiki/File:Vanellus_senegallus_1838.jpg"
+    "url": "https://archive.org/details/illustrationsofz19220smit/page/n349/mode/1up"
   },
   "birds/vanellus-spinosus.webp": {
     "pose": "ground",
