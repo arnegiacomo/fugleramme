@@ -40,8 +40,6 @@ RUN groupadd --gid 1000 fugleramme \
 
 WORKDIR /app
 
-COPY --from=build /app/.venv ./.venv
-
 COPY assets/ATTRIBUTION.md assets/bird_sizes.csv assets/birdnet_aliases.json assets/bird_labels.txt ./assets/
 COPY assets/fonts ./assets/fonts
 COPY assets/artwork/custom ./assets/artwork/custom
@@ -68,6 +66,8 @@ COPY assets/artwork/classic/birds/[r]* ./assets/artwork/classic/birds/
 COPY assets/artwork/classic/birds/[s]* ./assets/artwork/classic/birds/
 COPY assets/artwork/classic/birds/[t]* ./assets/artwork/classic/birds/
 COPY assets/artwork/classic/birds/[u-z]* ./assets/artwork/classic/birds/
+
+COPY --from=build /app/.venv ./.venv
 
 # Last, so an app-only release re-pulls a few hundred kilobytes.
 COPY src ./src
