@@ -16415,6 +16415,18 @@
    1200
   ]
  },
+ "birds/pyrocephalus-rubinus.webp": {
+  "box": [
+   0.14,
+   0.125,
+   0.805,
+   0.395
+  ],
+  "cut": [
+   773,
+   1200
+  ]
+ },
  "birds/pyrrhocorax-graculus.webp": {
   "box": [
    0.021872853010128705,

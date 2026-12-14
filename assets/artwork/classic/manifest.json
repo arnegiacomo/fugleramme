@@ -6839,6 +6839,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:IxusSinensisGould.jpg"
   },
+  "birds/pyrocephalus-rubinus.webp": {
+    "pose": "branch",
+    "source": "cassin",
+    "url": "https://commons.wikimedia.org/wiki/File:Illustrations_of_the_birds_of_California,_Texas,_Oregon,_British_and_Russian_America_(Plate_18)_(6306534134).jpg"
+  },
   "birds/pyrrhocorax-graculus.webp": {
     "pose": "ground",
     "source": "gould",
