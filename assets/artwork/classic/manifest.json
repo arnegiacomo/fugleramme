@@ -44,6 +44,11 @@
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285944"
   },
+  "birds/acanthiza-reguloides.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14492"
+  },
   "birds/acanthorhynchus-superciliosus.webp": {
     "pose": "branch",
     "source": "gould",
@@ -1864,6 +1869,11 @@
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav7Goul/page/n19/mode/1up"
   },
+  "birds/chlamydera-nuchalis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14296"
+  },
   "birds/chlidonias-hybrida.webp": {
     "pose": "ground",
     "source": "gould",
@@ -1983,6 +1993,11 @@
     "pose": "ground",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVBlack_Stork.jpg"
+  },
+  "birds/cincloramphus-timoriensis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14600"
   },
   "birds/cinclus-cinclus-2.webp": {
     "pose": "ground",
@@ -2228,6 +2243,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14870"
+  },
+  "birds/colluricincla-megarhyncha.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14862"
   },
   "birds/coloeus-monedula-2.webp": {
     "pose": "ground",
@@ -2893,6 +2913,11 @@
     "pose": "branch",
     "source": "fuertes",
     "url": "https://commons.wikimedia.org/wiki/Category:Birds_of_New_York_(1912)#/media/File:Annual_report_(1912)_(18243151539).jpg"
+  },
+  "birds/ducula-spilorrhoa.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13656"
   },
   "birds/dumetella-carolinensis-2.webp": {
     "pose": "branch",
@@ -4278,6 +4303,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14930"
+  },
+  "birds/lalage-tricolor.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14922"
   },
   "birds/lamprotornis-nitens.webp": {
     "pose": "branch",
@@ -6144,6 +6174,16 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRedstart.jpg"
   },
+  "birds/phylidonyris-niger-2.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14230"
+  },
+  "birds/phylidonyris-niger.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14230"
+  },
   "birds/phylidonyris-novaehollandiae-2.webp": {
     "pose": "branch",
     "source": "gould",
@@ -6153,6 +6193,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav4Goul/page/n103/mode/1up"
+  },
+  "birds/phylidonyris-pyrrhopterus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14222"
   },
   "birds/phylloscopus-bonelli.webp": {
     "pose": "branch",
@@ -6399,6 +6444,11 @@
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav5Goul/page/n115/mode/1up"
   },
+  "birds/plectorhyncha-lanceolata.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14142"
+  },
   "birds/plectrophenax-nivalis-2.webp": {
     "pose": "branch",
     "source": "vonwright",
@@ -6613,6 +6663,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav4Goul/page/n99/mode/1up"
+  },
+  "birds/pomatostomus-temporalis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14250"
   },
   "birds/poodytes-gramineus.webp": {
     "pose": "branch",
