@@ -319,6 +319,11 @@
     "source": "gould",
     "url": "https://archive.org/details/BirdsAsiaJohnGoVIIGoul/page/n275"
   },
+  "birds/amblyospiza-albifrons.webp": {
+    "pose": "branch",
+    "source": "smith",
+    "url": "https://commons.wikimedia.org/wiki/File:Amblyospiza_albifrons_1838.jpg"
+  },
   "birds/ammodramus-savannarum.webp": {
     "pose": "branch",
     "source": "fuertes",
@@ -2014,6 +2019,11 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/12623"
   },
+  "birds/cinnyris-talatala.webp": {
+    "pose": "branch",
+    "source": "keulemans",
+    "url": "https://www.biodiversitylibrary.org/page/36894525"
+  },
   "birds/circaetus-gallicus.webp": {
     "pose": "branch",
     "source": "gould",
@@ -2713,6 +2723,11 @@
     "pose": "water",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVDomestic_Swan.jpg"
+  },
+  "birds/cypsiurus-parvus.webp": {
+    "pose": "branch",
+    "source": "temminck",
+    "url": "https://archive.org/details/Nouveaurecueild4Temm/page/n355/mode/1up"
   },
   "birds/dacelo-novaeguineae.webp": {
     "pose": "branch",
@@ -8514,10 +8529,20 @@
     "source": "keulemans",
     "url": "https://collections.tepapa.govt.nz/object/1891236"
   },
+  "birds/vanellus-armatus.webp": {
+    "pose": "ground",
+    "source": "temminck",
+    "url": "https://commons.wikimedia.org/wiki/File:Vanellus_armatus_1838.jpg"
+  },
   "birds/vanellus-miles.webp": {
     "pose": "ground",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13470"
+  },
+  "birds/vanellus-senegallus.webp": {
+    "pose": "ground",
+    "source": "smith",
+    "url": "https://commons.wikimedia.org/wiki/File:Vanellus_senegallus_1838.jpg"
   },
   "birds/vanellus-spinosus.webp": {
     "pose": "ground",
