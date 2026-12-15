@@ -69,7 +69,7 @@ Every setting on the admin page can be seeded with `FUGLERAMME_<NAME>`:
       FUGLERAMME_WEB_PORTRAIT: "false"
       FUGLERAMME_ROTATION: 0                         # 0 | 90 | 180 | 270
       FUGLERAMME_EXTERNAL_PANEL: "false"             # serve /frame.e6 for an external e-ink panel
-      FUGLERAMME_EXTERNAL_PANEL_SIZE: "13.3"         # 4 | 5.7 | 7.3 | 7.5 | 13.3 inches
+      FUGLERAMME_EXTERNAL_PANEL_SIZE: "13.3"         # 4 | 5.7 | 7.3 | 7.5 | 13.3 inches, or 13.3-portrait (1200x1600)
       FUGLERAMME_LOOKBACK_HOURS: 24                  # 0.25 … 720, -1 since midnight, or 0 for all time
       FUGLERAMME_REFRESH_MINUTES: 0                  # 0 | 5 | 10 | 15 | 30 | 60
       FUGLERAMME_POLL_SECONDS: 5                     # 5 | 30 | 60 | 300 | 900

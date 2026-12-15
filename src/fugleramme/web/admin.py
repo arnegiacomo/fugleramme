@@ -24,6 +24,7 @@ from ..config import (
     DOCS_URL,
     NEW_ISSUE_URL,
     PANEL_SIZES,
+    PORTRAIT_PANELS,
     REPO_HTTPS_URL,
     SAME_AS_INKY,
     WEB_ASPECTS,
@@ -695,10 +696,18 @@ def display_tab(
     )
 
 
+def _size_label(size: str) -> str:
+    """A panel size as the menu shows it."""
+    w, h = PANEL_SIZES[size]
+    if size in PORTRAIT_PANELS:
+        return f'{size.removesuffix("-portrait")}" ({h}×{w})'
+    return f'{size}" ({w}×{h})'
+
+
 def frame_tab(settings: Settings, panel_size: tuple[int, int], detected: bool) -> Markup:
     """The Frame tab."""
     attached = _attached(settings, panel_size, detected)
-    sizes = {size: '{}" ({}×{})'.format(size, *PANEL_SIZES[size]) for size in PANEL_SIZES}
+    sizes = {size: _size_label(size) for size in PANEL_SIZES}
     if detected:
         sizes = {SAME_AS_INKY: "Same as this frame's Inky", **sizes}
     picked = (

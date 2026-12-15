@@ -308,6 +308,20 @@ def test_the_png_page_is_the_loop_s_frame_in_the_panel_s_native_orientation(ext_
     assert (image.mode, image.size) == ("P", (1600, 1200))
 
 
+def test_a_portrait_pick_gets_the_png_page_as_a_portrait_picture(ext_eink_panel):
+    """The portrait page goes out as drawn, and a new pick repacks a frame that has not moved."""
+    page = Image.new("P", (1200, 1600), 1)
+    page.putpalette([0, 0, 0, 255, 255, 255, 255, 255, 0])  # or the PNG merges the indices
+    page.putpixel((0, 0), 2)  # the page's top left
+    ext_eink_panel.store.update(rotation=90)
+    ext_eink_panel.status.frame = (page, 90)
+    assert _size(_fetch(ext_eink_panel.base + "/frame.png")[2]) == (1600, 1200)
+
+    ext_eink_panel.store.update(external_panel_size="13.3-portrait")
+    picture = Image.open(io.BytesIO(_fetch(ext_eink_panel.base + "/frame.png")[2]))
+    assert picture.size == (1200, 1600) and picture.getpixel((0, 0)) == 2
+
+
 def test_the_png_page_follows_the_e6_page_s_switch_and_first_render(ext_eink_panel):
     assert _fetch(ext_eink_panel.base + "/frame.png")[0] == 503
     ext_eink_panel.store.update(external_panel=False)

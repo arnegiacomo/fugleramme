@@ -16,7 +16,7 @@ import logging
 
 from PIL import Image
 
-from .config import DEFAULT_PANEL_SIZE, PANEL_SIZES
+from .config import DEFAULT_PANEL_SIZE, PANEL_SIZES, PORTRAIT_PANELS
 
 log = logging.getLogger(__name__)
 
@@ -31,6 +31,11 @@ _TRANSPOSE = {
 def to_glass(image: Image.Image, rotation: int) -> Image.Image:
     """A page as the viewer sees it, turned back to the glass's own landscape."""
     return image.transpose(_TRANSPOSE[rotation]) if rotation else image
+
+
+def external_turn(size: str, rotation: int) -> int:
+    """How far /frame.png is turned for this panel size: a quarter less for a portrait one."""
+    return (rotation - 90) % 360 if size in PORTRAIT_PANELS else rotation
 
 
 class Panel:

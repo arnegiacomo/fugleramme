@@ -43,7 +43,7 @@ from urllib.parse import parse_qs, urlencode, urlparse
 
 from .. import __version__, buttons, e6, modes, updates, wifi
 from ..languages import namer
-from ..panel import Panel, resolution_of, to_glass
+from ..panel import Panel, external_turn, resolution_of, to_glass
 from ..render.fonts import FONTS_DIR, TITLE_CUT
 from ..render.page import banded
 from ..render.paper import paper_tile
@@ -192,8 +192,8 @@ def make_handler(
     # The panel page last packed for /frame.e6, the poll it carried, and the frame
     # it was packed from.
     packed: tuple[Frame, int, bytes] | None = None
-    # The same for /frame.png, which carries no poll.
-    pictured: tuple[Frame, bytes] | None = None
+    # The same for /frame.png, with how far it was turned in place of the poll.
+    pictured: tuple[Frame, int, bytes] | None = None
     # The kiosk polls every few seconds, so one warning per failed request would
     # never stop. Say it once, and again on recovery.
     unreachable = False
@@ -522,17 +522,17 @@ def make_handler(
             self._send_cached(packed[2], "application/octet-stream", self._client_headers())
 
         def _frame_png(self):
-            # For a panel driven through inky: in the panel's native orientation, so it
-            # can be pushed through set_image without rotating.
+            # In the panel's own orientation, so it can be shown without rotating.
             nonlocal pictured
             frame = self._external_frame()
             if frame is None:
                 return
-            if pictured is None or pictured[0] is not frame:
+            turn = external_turn(store.get().external_panel_size, frame[1])
+            if pictured is None or pictured[0] is not frame or pictured[1] != turn:
                 buffer = io.BytesIO()
-                to_glass(*frame).save(buffer, format="PNG")
-                pictured = (frame, buffer.getvalue())
-            self._send_cached(pictured[1], "image/png", self._client_headers())
+                to_glass(frame[0], turn).save(buffer, format="PNG")
+                pictured = (frame, turn, buffer.getvalue())
+            self._send_cached(pictured[2], "image/png", self._client_headers())
 
         def _state(self):
             # Cheap enough to poll: one grouped query, no render.
