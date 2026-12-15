@@ -40,11 +40,13 @@ RUN groupadd --gid 1000 fugleramme \
 
 WORKDIR /app
 
-COPY assets/ATTRIBUTION.md assets/bird_sizes.csv assets/birdnet_aliases.json assets/bird_labels.txt ./assets/
-COPY assets/fonts ./assets/fonts
-COPY assets/artwork/custom ./assets/artwork/custom
-COPY assets/artwork/classic/ATTRIBUTION.md assets/artwork/classic/manifest.json assets/artwork/classic/geometry.json ./assets/artwork/classic/
-COPY assets/artwork/classic/perches ./assets/artwork/classic/perches
+# --link, so a layer depends only on the files it copies and a change above it
+# leaves its digest alone.
+COPY --link assets/ATTRIBUTION.md assets/bird_sizes.csv assets/birdnet_aliases.json assets/bird_labels.txt ./assets/
+COPY --link assets/fonts ./assets/fonts
+COPY --link assets/artwork/custom ./assets/artwork/custom
+COPY --link assets/artwork/classic/ATTRIBUTION.md assets/artwork/classic/manifest.json assets/artwork/classic/geometry.json ./assets/artwork/classic/
+COPY --link assets/artwork/classic/perches ./assets/artwork/classic/perches
 
 # The plates are 165 MB, so they ship as a layer per letter: the registry serves
 # blobs by digest, and the ranges a release did not touch are already on disk.
@@ -52,25 +54,23 @@ COPY assets/artwork/classic/perches ./assets/artwork/classic/perches
 # The ranges must leave no letter out. Nothing starts with k, q, w or y today, so
 # a range skipping them would drop tomorrow's species from the image and nowhere
 # else; a range matching nothing fails the build. tests/test_container.py checks both.
-COPY assets/artwork/classic/birds/[a]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[b]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[c]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[d-e]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[f-g]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[h-k]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[l]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[m]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[n-o]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[p-q]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[r]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[s]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[t]* ./assets/artwork/classic/birds/
-COPY assets/artwork/classic/birds/[u-z]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[a]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[b]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[c]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[d-e]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[f-g]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[h-k]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[l]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[m]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[n-o]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[p-q]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[r]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[s]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[t]* ./assets/artwork/classic/birds/
+COPY --link assets/artwork/classic/birds/[u-z]* ./assets/artwork/classic/birds/
 
-COPY --from=build /app/.venv ./.venv
-
-# Last, so an app-only release re-pulls a few hundred kilobytes.
-COPY src ./src
+COPY --link --from=build /app/.venv ./.venv
+COPY --link src ./src
 
 ENV PATH=/app/.venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
