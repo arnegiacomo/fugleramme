@@ -50,6 +50,7 @@ from fugleramme.names import (
     canonical,
     manifest,
     normalize,
+    style_rendering,
 )
 from fugleramme.render.paper import PAD, paper_texture, process_sprite
 from fugleramme.render.sizes import GEOMETRY
@@ -298,7 +299,7 @@ def prepare(path: Path, cap: int = CAP) -> Image.Image:
     return img
 
 
-def preview(img: Image.Image, out: Path, size: int = PREVIEW) -> None:
+def preview(img: Image.Image, out: Path, size: int = PREVIEW, *, paper_halo: bool = True) -> None:
     """The bird on the frame's own paper, at the frame's own halo treatment - the
     only honest look at whether the cut-out sits on the page."""
     scale = size * _BIRD / max(img.size)
@@ -308,7 +309,7 @@ def preview(img: Image.Image, out: Path, size: int = PREVIEW) -> None:
     )
     canvas = paper_texture(size, size)
     origin = ((size - scaled.width) // 2 - PAD, (size - scaled.height) // 2 - PAD)
-    sprite = process_sprite(scaled, origin)
+    sprite = process_sprite(scaled, origin, paper_halo=paper_halo)
     canvas.paste(sprite, origin, sprite)
     out.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out, format="PNG")
@@ -478,7 +479,7 @@ def main() -> None:
     # Written on a dry run too: the point of the preview is deciding whether to
     # keep the cut-out, and it lands wherever you point it, not in the style.
     if args.preview:
-        preview(img, args.preview)
+        preview(img, args.preview, paper_halo=style_rendering(style).paper_halo)
         print(f"  preview: {args.preview}")
 
     if args.dry_run:

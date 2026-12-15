@@ -13,6 +13,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from ..names import rendering_for
 from . import fonts
 from .page import (
     NO_MARGIN,
@@ -74,7 +75,9 @@ def render_plate(
 
     y = y0 + (y1 - y0 - art.height - caption) // 2
     origin = (x0 + (x1 - x0 - art.width) // 2 - PAD, y - PAD)
-    proc = process_sprite(art, origin, textured=textured)
+    proc = process_sprite(
+        art, origin, textured=textured, paper_halo=rendering_for(art_path).paper_halo
+    )
     canvas.paste(proc, origin, proc)
 
     y += art.height
