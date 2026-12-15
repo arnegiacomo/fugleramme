@@ -380,6 +380,7 @@ def state_key(ctx: Context) -> tuple:
         ctx.mode,
         ctx.style,
         hints.paper_halo,
+        hints.padding if mode.windowed and any(page) else None,
         # The region only picks the perch, and an empty page is the only one drawing it.
         None if any(page) else ctx.perch_regions,
         ctx.resolution,

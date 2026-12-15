@@ -436,3 +436,14 @@ def test_changing_the_halo_hint_refreshes_the_cached_page(tmp_path, images, sour
     assert modes.png_bytes(ctx) != png
     descriptor.unlink()
     assert modes.state_key(ctx) == before
+
+
+@pytest.mark.parametrize("mode", list(modes.MODES))
+def test_style_padding_only_refreshes_a_collage_with_birds(tmp_path, images, source, mode):
+    full = _ctx(source(rows=[_row(1, TIT, 1)]), images, tmp_path, mode)
+    empty = _ctx(source(rows=[]), images, tmp_path, mode)
+    before = modes.state_key(full)
+    perch = modes.state_key(empty)
+    (images / "classic/artwork.json").write_text('{"rendering":{"padding":14}}')
+    assert (modes.state_key(full) != before) == (mode == "collage")
+    assert modes.state_key(empty) == perch

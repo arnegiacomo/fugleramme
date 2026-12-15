@@ -271,6 +271,7 @@ _manifests: dict[Path, tuple[float, dict[str, dict[str, str]]]] = {}
 @dataclass(frozen=True)
 class Rendering:
     paper_halo: bool = True
+    padding: int = 0
 
 
 def rendering_for(path: Path) -> Rendering:
@@ -305,7 +306,11 @@ def _rendering(descriptor: Path, mtime: int) -> Rendering:
     hints = data.get("rendering")
     if not isinstance(hints, dict):
         return Rendering()
-    return Rendering(paper_halo=hints.get("paper_halo") is not False)
+    # Bound the growth of each packing mask even for an untrusted style.
+    padding = hints.get("padding", 0)
+    if type(padding) is not int or not 0 <= padding <= 60:
+        padding = 0
+    return Rendering(paper_halo=hints.get("paper_halo") is not False, padding=padding)
 
 
 def manifest(folder: Path) -> dict[str, dict[str, str]]:

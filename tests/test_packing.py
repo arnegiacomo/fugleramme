@@ -4,6 +4,7 @@ so switching layouts is not answered from the cache."""
 
 from __future__ import annotations
 
+import json
 import math
 import os
 import sys
@@ -98,8 +99,8 @@ def packs(monkeypatch):
     made: list[int] = []
     footprint = collage._footprint
 
-    def weighed(alpha):
-        mask = footprint(alpha)
+    def weighed(alpha, padding):
+        mask = footprint(alpha, padding)
         made.append(int(mask.sum()))
         return mask
 
@@ -280,3 +281,94 @@ def test_a_plate_that_will_not_open_says_which_file(tmp_path):
     with pytest.raises(UnidentifiedImageError) as caught:
         trim(junk)
     assert any(str(junk) in note for note in caught.value.__notes__)
+
+
+@pytest.mark.parametrize("value", ["true", "-1", "61", "1.5", '"14"', "null"])
+def test_bad_padding_does_not_disable_the_other_style_hints(tmp_path, value):
+    (tmp_path / "artwork.json").write_text(
+        '{"rendering":{"paper_halo":false,"padding":' + value + "}}"
+    )
+    hints = collage.rendering_for(tmp_path / "birds" / "example.png")
+    assert hints.padding == 0
+    assert not hints.paper_halo
+
+
+def test_padding_keeps_a_thin_feather_in_the_footprint():
+    alpha = Image.new("L", (30, 30))
+    alpha.paste(255, (5, 5, 20, 20))
+    alpha.paste(255, (19, 12, 30, 13))
+    assert not collage._footprint(alpha)[12, 25]
+    assert collage._footprint(alpha, 14)[12, 25]
+
+
+@pytest.mark.parametrize("layout", sorted(LAYOUTS))
+@pytest.mark.parametrize("labels, spotlight", [(False, None), (True, "Bird 0")])
+@pytest.mark.parametrize("padding", [14, 45])
+def test_padding_reaches_the_packer_and_invalidates_cached_placements(
+    tmp_path, layout, labels, spotlight, padding
+):
+    path = tmp_path / "birds" / "one.png"
+    path.parent.mkdir()
+    Image.new("RGBA", (80, 80), (30, 30, 30, 255)).save(path)
+    entries = [(f"Bird {i}", path) for i in range(6)]
+
+    def draw():
+        render_collage(entries, (800, 600), layout=layout, show_names=labels, spotlight=spotlight)
+
+    draw()
+    (tmp_path / "artwork.json").write_text(json.dumps({"rendering": {"padding": padding}}))
+    with patch.object(collage, "_spaced", wraps=collage._spaced) as spaced:
+        draw()
+    assert spaced.called
+    for call in spaced.call_args_list:
+        sprite, gap = call.args
+        assert gap == (
+            max(padding, round(sprite.dim * collage.SPOTLIGHT_GAP))
+            if spotlight and sprite.index == 0
+            else padding
+        )
+        assert (sprite.label_at is not None) == labels
+    with patch.object(collage, "_layout", side_effect=AssertionError("cache miss")):
+        draw()
+
+
+def test_a_crowded_page_can_give_up_padding_before_names(tmp_path):
+    path = tmp_path / "birds" / "example.png"
+    path.parent.mkdir()
+    Image.new("RGBA", (80, 80), (30, 30, 30, 255)).save(path)
+    (tmp_path / "artwork.json").write_text('{"rendering":{"padding":60}}')
+    collage._layouts.clear()
+    render_collage(
+        [("A", path), ("B", path)], (400, 400), margin=collage.Edges(0.33, 0.33, 0.33, 0.33)
+    )
+    ((placed, _),) = collage._layouts.values()
+    assert len(placed) == 2
+    assert all(p.label_at is not None for p in placed)
+
+
+@pytest.mark.parametrize("layout", sorted(LAYOUTS))
+def test_giving_up_padding_still_protects_thin_feathers(tmp_path, layout):
+    path = tmp_path / "birds" / "example.png"
+    path.parent.mkdir()
+    bird = Image.new("RGBA", (80, 80))
+    bird.paste("black", (10, 0, 70, 80))
+    bird.paste("black", (0, 40, 80, 41))
+    bird.save(path)
+    (tmp_path / "artwork.json").write_text('{"rendering":{"paper_halo":false,"padding":60}}')
+    entries = [(f"Bird {i}", path) for i in range(12)]
+    collage._layouts.clear()
+    render_collage(
+        entries, (1200, 1200), layout=layout, margin=collage.Edges(0.25, 0.25, 0.25, 0.25)
+    )
+    ((placed, _),) = collage._layouts.values()
+    assert len(placed) == len(entries)
+    occupied = np.zeros((1200, 1200), dtype=bool)
+    for item in placed:
+        assert item.label_at is not None
+        x, y = item.at
+        flip = collage._flip(entries[item.index][0])
+        mask = np.asarray(collage._scaled(bird.getchannel("A"), item.dim, flip)) > 128
+        h, w = mask.shape
+        area = occupied[y : y + h, x : x + w]
+        assert not (area & mask).any()
+        area |= mask
