@@ -1043,6 +1043,18 @@
    686
   ]
  },
+ "birds/anas-undulata.webp": {
+  "box": [
+   0.0317,
+   0.002,
+   0.9839,
+   0.903
+  ],
+  "cut": [
+   1132,
+   1200
+  ]
+ },
  "birds/anas-zonorhyncha.webp": {
   "box": [
    0.015,
@@ -4187,6 +4199,18 @@
    875
   ]
  },
+ "birds/cecropis-cucullata.webp": {
+  "box": [
+   0.4763,
+   0.2378,
+   0.9407,
+   0.6682
+  ],
+  "cut": [
+   1200,
+   1129
+  ]
+ },
  "birds/cecropis-daurica.webp": {
   "box": [
    0.03504570484161377,
@@ -5432,6 +5456,18 @@
   ],
   "cut": [
    881,
+   1200
+  ]
+ },
+ "birds/columba-arquatrix.webp": {
+  "box": [
+   0.0444,
+   0.0,
+   0.9911,
+   0.7039
+  ],
+  "cut": [
+   876,
    1200
   ]
  },
@@ -17963,6 +17999,18 @@
    1200
   ]
  },
+ "birds/sigelus-silens.webp": {
+  "box": [
+   0.1914,
+   0.0106,
+   0.8673,
+   0.4892
+  ],
+  "cut": [
+   935,
+   1200
+  ]
+ },
  "birds/sitta-canadensis.webp": {
   "box": [
    0.001,
@@ -20636,6 +20684,18 @@
   ],
   "cut": [
    949,
+   1200
+  ]
+ },
+ "birds/vanellus-coronatus.webp": {
+  "box": [
+   0.06,
+   0.012,
+   0.9,
+   0.64
+  ],
+  "cut": [
+   977,
    1200
   ]
  },
