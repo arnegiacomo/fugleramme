@@ -1931,6 +1931,18 @@
    868
   ]
  },
+ "birds/ardea-melanocephala.webp": {
+  "box": [
+   0.03,
+   0.015,
+   0.832,
+   0.58
+  ],
+  "cut": [
+   875,
+   1200
+  ]
+ },
  "birds/ardea-purpurea.webp": {
   "box": [
    0.04219326019287109,
@@ -4400,6 +4412,18 @@
   ],
   "cut": [
    921,
+   1200
+  ]
+ },
+ "birds/chalcomitra-amethystina.webp": {
+  "box": [
+   0.012,
+   0.135,
+   0.862,
+   0.48
+  ],
+  "cut": [
+   1084,
    1200
   ]
  },
@@ -8579,6 +8603,18 @@
    819
   ]
  },
+ "birds/fulica-cristata.webp": {
+  "box": [
+   0.01,
+   0.008,
+   0.988,
+   0.575
+  ],
+  "cut": [
+   1200,
+   1171
+  ]
+ },
  "birds/fulmarus-glacialis.webp": {
   "box": [
    0.01224090814590454,
@@ -9368,6 +9404,18 @@
   ],
   "cut": [
    907,
+   1200
+  ]
+ },
+ "birds/halcyon-albiventris.webp": {
+  "box": [
+   0.295,
+   0.22,
+   0.995,
+   0.8
+  ],
+  "cut": [
+   1080,
    1200
   ]
  },
@@ -18237,6 +18285,18 @@
   "cut": [
    1200,
    730
+  ]
+ },
+ "birds/spermestes-cucullata.webp": {
+  "box": [
+   0.17,
+   0.275,
+   0.825,
+   0.6
+  ],
+  "cut": [
+   1200,
+   1191
   ]
  },
  "birds/sphecotheres-vieilloti.webp": {

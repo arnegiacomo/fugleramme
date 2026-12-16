@@ -804,6 +804,11 @@
     "source": "gould",
     "url": "https://archive.org/details/birdsEuropeIVGoul/page/n153/mode/1up"
   },
+  "birds/ardea-melanocephala.webp": {
+    "pose": "ground",
+    "source": "desmurs",
+    "url": "https://archive.org/details/Iconographieorn00DesMA/page/n372/mode/1up"
+  },
   "birds/ardea-purpurea.webp": {
     "pose": "ground",
     "source": "gould",
@@ -1833,6 +1838,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13974"
+  },
+  "birds/chalcomitra-amethystina.webp": {
+    "pose": "branch",
+    "source": "keulemans",
+    "url": "https://www.biodiversitylibrary.org/page/36894591"
   },
   "birds/chamaea-fasciata.webp": {
     "pose": "branch",
@@ -3574,6 +3584,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCoot.jpg"
   },
+  "birds/fulica-cristata.webp": {
+    "pose": "ground",
+    "source": "vieillot",
+    "url": "https://commons.wikimedia.org/wiki/File:Fulica_cristata_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ17500237.tif"
+  },
   "birds/fulmarus-glacialis.webp": {
     "pose": "ground",
     "source": "gould",
@@ -3903,6 +3918,11 @@
     "pose": "branch",
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/purple-finch"
+  },
+  "birds/halcyon-albiventris.webp": {
+    "pose": "branch",
+    "source": "keulemans",
+    "url": "https://archive.org/details/monographofalced00shar/page/n399/mode/1up"
   },
   "birds/halcyon-smyrnensis-2.webp": {
     "pose": "branch",
@@ -7598,6 +7618,11 @@
     "pose": "water",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVGargany_Teal.jpg"
+  },
+  "birds/spermestes-cucullata.webp": {
+    "pose": "branch",
+    "source": "keulemans",
+    "url": "https://archive.org/details/onzevogelsinhuis01keul/page/n345/mode/1up"
   },
   "birds/sphecotheres-vieilloti.webp": {
     "pose": "branch",
