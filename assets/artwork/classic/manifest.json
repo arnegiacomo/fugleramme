@@ -434,6 +434,11 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13128"
   },
+  "birds/anas-undulata.webp": {
+    "pose": "ground",
+    "source": "finchdavies",
+    "url": "https://archive.org/details/gamebirdswaterfo00hors/page/n257/mode/1up"
+  },
   "birds/anas-zonorhyncha.webp": {
     "pose": "ground",
     "source": "siebold",
@@ -1744,6 +1749,11 @@
     "source": "swainson",
     "url": "https://commons.wikimedia.org/wiki/File:Zoological_Illustrations_Volume_I_Series_2_011.jpg"
   },
+  "birds/cecropis-cucullata.webp": {
+    "pose": "branch",
+    "source": "sharpe",
+    "url": "https://archive.org/details/monographofhirun02sha/page/n130/mode/1up"
+  },
   "birds/cecropis-daurica.webp": {
     "pose": "ground",
     "source": "gould",
@@ -2263,6 +2273,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14752000105).jpg"
+  },
+  "birds/columba-arquatrix.webp": {
+    "pose": "branch",
+    "source": "finchdavies",
+    "url": "https://archive.org/details/gamebirdswaterfo00hors/page/n209/mode/1up"
   },
   "birds/columba-guinea.webp": {
     "pose": "ground",
@@ -7484,6 +7499,11 @@
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-113-blue-bird.jpg"
   },
+  "birds/sigelus-silens.webp": {
+    "pose": "ground",
+    "source": "levaillant",
+    "url": "https://archive.org/details/histoirenaturell02leva/page/n157/mode/1up"
+  },
   "birds/sitta-canadensis.webp": {
     "pose": "ground",
     "source": "audubon",
@@ -8598,6 +8618,11 @@
     "pose": "ground",
     "source": "temminck",
     "url": "https://archive.org/details/Nouveaurecueild5Temm/page/526/mode/1up"
+  },
+  "birds/vanellus-coronatus.webp": {
+    "pose": "ground",
+    "source": "martinet",
+    "url": "https://commons.wikimedia.org/wiki/File:Hoplopterus_coronatus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ17200171.tif"
   },
   "birds/vanellus-miles.webp": {
     "pose": "ground",
