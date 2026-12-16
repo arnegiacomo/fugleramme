@@ -181,6 +181,18 @@ adds its own mat - with an e-ink panel beside it, turn off **Uniform** first, so
 Photos by Conrad Jackson, from
 [Fugleramme for Samsung Frame TV](https://github.com/arnegiacomo/fugleramme/discussions/145).
 
+## On an external colour screen
+
+A colour screen driven by another device can fetch the web page from `http://<host>.local:8080/collage.png` and draw it. Like the kiosk, it needs no sign-in.
+
+Turn off **Lock to panel** on the admin page and set **Resolution** and **Aspect** to fit your screen.
+
+A program that checks often does not have to re-download the same picture twice: the response has an `ETag` header, and a request that sends it back as `If-None-Match` gets `304` and no picture until the page actually changes.
+
+While the detectors are unreachable the frame keeps sending its last page, and answers `503` only if it has none yet.
+
+Programs for such screens live in [fugleramme/clients](https://github.com/fugleramme/clients).
+
 ## On an external e-ink panel
 
 Fugleramme provides image data endpoints which allow an e-ink panel driven by
