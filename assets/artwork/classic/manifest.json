@@ -7500,7 +7500,7 @@
     "url": "https://media.audubon.org/boa_illustration/plate-113-blue-bird.jpg"
   },
   "birds/sigelus-silens.webp": {
-    "pose": "branch",
+    "pose": "ground",
     "source": "levaillant",
     "url": "https://archive.org/details/histoirenaturell02leva/page/n157/mode/1up"
   },
