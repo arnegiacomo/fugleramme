@@ -2039,6 +2039,18 @@
    894
   ]
  },
+ "birds/artamus-cinereus.webp": {
+  "box": [
+   0.3358433168319632,
+   0.2393925259103013,
+   0.7303201076344314,
+   0.5354689958831749
+  ],
+  "cut": [
+   917,
+   1200
+  ]
+ },
  "birds/artamus-cyanopterus-2.webp": {
   "box": [
    0.07764859563918845,
@@ -4811,6 +4823,18 @@
    1200
   ]
  },
+ "birds/cincloramphus-mathewsi.webp": {
+  "box": [
+   0.1906,
+   0.321,
+   0.7998,
+   0.6074
+  ],
+  "cut": [
+   1023,
+   1200
+  ]
+ },
  "birds/cincloramphus-timoriensis.webp": {
   "box": [
    0.27820026918530905,
@@ -6647,6 +6671,18 @@
    1110
   ]
  },
+ "birds/dacelo-leachii.webp": {
+  "box": [
+   0.0411,
+   0.4001,
+   0.7841,
+   0.8106
+  ],
+  "cut": [
+   850,
+   1200
+  ]
+ },
  "birds/dacelo-novaeguineae.webp": {
   "box": [
    0.010447,
@@ -7823,6 +7859,18 @@
    1197
   ]
  },
+ "birds/epthianura-albifrons.webp": {
+  "box": [
+   0.2516,
+   0.394,
+   0.6772,
+   0.5911
+  ],
+  "cut": [
+   950,
+   1200
+  ]
+ },
  "birds/eremophila-alpestris.webp": {
   "box": [
    0.06106874290511099,
@@ -8144,6 +8192,18 @@
   ],
   "cut": [
    842,
+   1200
+  ]
+ },
+ "birds/falco-longipennis.webp": {
+  "box": [
+   0.26164698509224005,
+   0.04698716569360492,
+   0.7164824112315804,
+   0.5131370666361635
+  ],
+  "cut": [
+   818,
    1200
   ]
  },
@@ -13151,6 +13211,18 @@
    1200
   ]
  },
+ "birds/nesoptilotis-flavicollis.webp": {
+  "box": [
+   0.0239,
+   0.6113,
+   0.7502,
+   0.8071
+  ],
+  "cut": [
+   656,
+   1200
+  ]
+ },
  "birds/nesoptilotis-leucotis.webp": {
   "box": [
    0.3800267691564078,
@@ -13581,6 +13653,18 @@
   "cut": [
    1200,
    733
+  ]
+ },
+ "birds/oriolus-flavocinctus.webp": {
+  "box": [
+   0.2472,
+   0.4647,
+   0.7055,
+   0.9201
+  ],
+  "cut": [
+   853,
+   1200
   ]
  },
  "birds/oriolus-oriolus-2.webp": {
@@ -15489,6 +15573,18 @@
   "cut": [
    1200,
    1132
+  ]
+ },
+ "birds/platycercus-caledonicus.webp": {
+  "box": [
+   0.3667,
+   0.286,
+   0.8149,
+   0.8415
+  ],
+  "cut": [
+   767,
+   1200
   ]
  },
  "birds/platycercus-elegans.webp": {
@@ -17423,6 +17519,18 @@
    1200
   ]
  },
+ "birds/sericornis-magnirostra.webp": {
+  "box": [
+   0.08,
+   0.375,
+   0.72,
+   0.5
+  ],
+  "cut": [
+   430,
+   1200
+  ]
+ },
  "birds/serinus-serinus.webp": {
   "box": [
    0.19962192810687823,
@@ -18848,6 +18956,18 @@
   ],
   "cut": [
    1161,
+   1200
+  ]
+ },
+ "birds/stomiopera-unicolor.webp": {
+  "box": [
+   0.2454,
+   0.4887,
+   0.8126,
+   0.6657
+  ],
+  "cut": [
+   790,
    1200
   ]
  },

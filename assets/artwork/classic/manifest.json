@@ -849,6 +849,11 @@
     "source": "lawrence",
     "url": "https://archive.org/details/annalsoflyceumof51852lyce/page/n604/mode/1up"
   },
+  "birds/artamus-cinereus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15054"
+  },
   "birds/artamus-cyanopterus-2.webp": {
     "pose": "branch",
     "source": "gould",
@@ -2004,6 +2009,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVBlack_Stork.jpg"
   },
+  "birds/cincloramphus-mathewsi.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14436"
+  },
   "birds/cincloramphus-timoriensis.webp": {
     "pose": "branch",
     "source": "gould",
@@ -2769,6 +2779,11 @@
     "source": "temminck",
     "url": "https://archive.org/details/Nouveaurecueild4Temm/page/n355/mode/1up"
   },
+  "birds/dacelo-leachii.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15094"
+  },
   "birds/dacelo-novaeguineae.webp": {
     "pose": "branch",
     "source": "gould",
@@ -3259,6 +3274,11 @@
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48285759"
   },
+  "birds/epthianura-albifrons.webp": {
+    "pose": "ground",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14484"
+  },
   "birds/eremophila-alpestris.webp": {
     "pose": "ground",
     "source": "vonwright",
@@ -3393,6 +3413,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(9398542229).jpg"
+  },
+  "birds/falco-longipennis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15296"
   },
   "birds/falco-mexicanus.webp": {
     "pose": "branch",
@@ -5479,6 +5504,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIEgyptianVulture.jpg"
   },
+  "birds/nesoptilotis-flavicollis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14190"
+  },
   "birds/nesoptilotis-leucotis.webp": {
     "pose": "branch",
     "source": "gould",
@@ -5658,6 +5688,11 @@
     "pose": "ground",
     "source": "gould",
     "url": "https://archive.org/details/monographodonto00goul/page/n87/mode/1up"
+  },
+  "birds/oriolus-flavocinctus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14274"
   },
   "birds/oriolus-oriolus-2.webp": {
     "pose": "branch",
@@ -6453,6 +6488,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13792"
+  },
+  "birds/platycercus-caledonicus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13800"
   },
   "birds/platycercus-elegans.webp": {
     "pose": "branch",
@@ -7259,6 +7299,11 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14544"
   },
+  "birds/sericornis-magnirostra.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14532"
+  },
   "birds/serinus-serinus.webp": {
     "pose": "branch",
     "source": "gould",
@@ -7853,6 +7898,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14420"
+  },
+  "birds/stomiopera-unicolor.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14146"
   },
   "birds/strepera-graculina.webp": {
     "pose": "branch",
