@@ -36,7 +36,7 @@ from typing import NamedTuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from ..names import canonical, drawable_keys, image_for, normalize
+from ..names import canonical, drawable_keys, image_for, normalize, rendering_for
 from ..source import Source
 from . import fonts, packing
 from .page import (
@@ -116,10 +116,12 @@ def _scaled(img: Image.Image, max_dim: int, flip: bool) -> Image.Image:
     return img.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if flip else img
 
 
-def _footprint(alpha: Image.Image) -> np.ndarray:
+def _footprint(alpha: Image.Image, padding: int = 0) -> np.ndarray:
     """Opaque area as a bool array (True = keep clear), eroded so birds nestle
     into each other's (invisible on paper) halos. Their bodies still can't."""
     solid = np.asarray(alpha) > _ALPHA_CUTOFF
+    if padding:  # Keep thin tips and toes inside the clearance.
+        return solid
     height, width = solid.shape
     # Eroded by a square: its rows, then its columns. The edge repeats outward, so a
     # bird that runs off its plate keeps its footprint up to the edge.
@@ -157,9 +159,11 @@ def _spaced(sprite: _Sprite, gap: int) -> _Sprite:
     )
 
 
-def _held(pin: _Pin, alpha: Image.Image, flip: bool) -> tuple[np.ndarray, tuple[int, int]]:
+def _held(
+    pin: _Pin, alpha: Image.Image, flip: bool, padding: int
+) -> tuple[np.ndarray, tuple[int, int]]:
     """A pinned bird's footprint, and where the bird's own middle is on its art."""
-    art = _footprint(_scaled(alpha, pin.dim, flip))
+    art = _footprint(_scaled(alpha, pin.dim, flip), padding)
     fx, fy = pin.centre
     return art, (round((1 - fx if flip else fx) * art.shape[1]), round(fy * art.shape[0]))
 
@@ -256,8 +260,11 @@ def _layout(
     name_px: int,
     label_text: Callable[[str], str],
     layout: str,
+    padding: tuple[int, ...],
     mask_of: _Mask = text_room,
     pin: _Pin | None = None,
+    *,
+    tight: bool = False,
 ):
     """Shrink the set until every bird, name included, fits, then bisect back
     toward the size that failed, for as many steps as the layout affords.
@@ -265,7 +272,11 @@ def _layout(
     to shrink too: a fixed-size name never yields, so a full page of them cannot
     converge at all. A `pin` comes first in `order`."""
     chosen = packing.layout_of(layout)
-    art, centre_at = _held(pin, alphas[pin.entry], flips[pin.entry]) if pin else (None, (0, 0))
+    art, centre_at = (
+        _held(pin, alphas[pin.entry], flips[pin.entry], padding[pin.entry])
+        if pin
+        else (None, (0, 0))
+    )
 
     @cache  # one font per size. Only the size is packed; the draw pass re-rasterizes
     def font_at(px: int) -> ImageFont.FreeTypeFont:
@@ -285,7 +296,8 @@ def _layout(
             label = mask_of(label_text(names[pin.entry]), fonts.load(font_key, big), False)
             named = _with_label(pin.entry, pin.dim, art, label, round(big * 0.35))
         # Its name keeps its usual place; the gap holds the neighbours off both.
-        return _spaced(named or _Sprite(pin.entry, pin.dim, art), round(pin.dim * SPOTLIGHT_GAP))
+        gap = max(0 if tight else padding[pin.entry], round(pin.dim * SPOTLIGHT_GAP))
+        return _spaced(named or _Sprite(pin.entry, pin.dim, art), gap)
 
     # Footprints never overlap, so a set with more of them than paper cannot fit, and
     # the packer would only find that out by walking the whole page. Weighing a set
@@ -300,10 +312,14 @@ def _layout(
             if pin and i == pin.entry:
                 return held(px)
             dim = max(24, int(base * shrink * weights[i]))
-            mask = _footprint(_scaled(alphas[i], dim, flips[i]))
-            if not font_key:
-                return _Sprite(i, dim, mask)
-            return _with_label(i, dim, mask, label_of(px, i), round(px * 0.35))
+            gap = 0 if tight else padding[i]
+            mask = _footprint(_scaled(alphas[i], dim, flips[i]), padding[i])
+            bird = (
+                _with_label(i, dim, mask, label_of(px, i), round(px * 0.35))
+                if font_key
+                else _Sprite(i, dim, mask)
+            )
+            return _spaced(bird, gap) if gap else bird
 
         # Made as the packer takes them: a pack that fails never asks for the rest.
         sprites: Iterable[_Sprite] = (sprite(i) for i in order)
@@ -363,6 +379,7 @@ _LAYOUTS_MAX = 8
 
 def _placements(
     key: tuple,
+    padding: tuple[int, ...],
     kept: list[tuple[str, Path]],
     flips: list[bool],
     width: int,
@@ -420,10 +437,20 @@ def _placements(
             order = [index, *order]
         args = (names, alphas, order, weights, flips, base, *box)
 
-        placed, used_px = _layout(*args, font_key, name_px, label_text, layout, mask_of, pin)
+        placed, used_px = _layout(
+            *args, font_key, name_px, label_text, layout, padding, mask_of, pin
+        )
+        if placed is None and any(padding):
+            # Give up extra space before giving up names or birds on a crowded page.
+            # Keep the full silhouette even when the gap goes.
+            placed, used_px = _layout(
+                *args, font_key, name_px, label_text, layout, padding, mask_of, pin, tight=True
+            )
         if placed is None and font_key:  # birds beat blank paper
             log.warning("No layout fits %d species with names at %dx%d", len(names), *box)
-            placed, used_px = _layout(*args, None, name_px, label_text, layout, mask_of, pin)
+            placed, used_px = _layout(
+                *args, None, name_px, label_text, layout, padding, mask_of, pin, tight=True
+            )
 
         result = (
             tuple(
@@ -560,7 +587,10 @@ def _draw_birds(
     names = [name for name, _ in kept]
     flips = [_flip(name) for name in names]
     labels = tuple(label_text(name) for name in names) if font_key else None
+    styles = [rendering_for(path) for _, path in kept]
+    padding = tuple(style.padding for style in styles)
     key = (
+        padding,
         tuple((name, str(path)) for name, path in kept),
         width,
         height,
@@ -574,6 +604,7 @@ def _draw_birds(
     )
     placed, used_px = _placements(
         key,
+        padding,
         kept,
         flips,
         width,
@@ -591,7 +622,7 @@ def _draw_birds(
         art = _scaled(trim(kept[p.index][1]), max(1, round(p.dim * scale)), flips[p.index])
         at = _at(p.at, scale, origin)
         corner = (at[0] - PAD, at[1] - PAD)
-        proc = process_sprite(art, corner, textured=textured)
+        proc = process_sprite(art, corner, textured=textured, paper_halo=styles[p.index].paper_halo)
         canvas.paste(proc, corner, proc)
     return placed, used_px
 

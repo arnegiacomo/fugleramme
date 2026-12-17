@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from PIL import Image, features
+from PIL import Image, ImageDraw, features
 
 from fugleramme import fake, modes
 from fugleramme.api import ApiSource
@@ -421,3 +421,29 @@ def test_a_name_no_face_here_can_draw_reads_as_the_scientific_one(
 
     monkeypatch.setattr(features, "check", lambda name: name == "raqm" or check(name))
     assert modes._labeller(ctx)(TIT) == arabic
+
+
+def test_changing_the_halo_hint_refreshes_the_cached_page(tmp_path, images, source):
+    perch = Image.new("RGBA", (120, 120))
+    ImageDraw.Draw(perch).ellipse((0, 0, 119, 119), fill=(190, 192, 194, 255))
+    perch.save(images / "classic/perches/twig.png")
+    ctx = _ctx(source(rows=[]), images, tmp_path, "latest")
+    before = modes.state_key(ctx)
+    png = modes.png_bytes(ctx)
+    descriptor = images / "classic/artwork.json"
+    descriptor.write_text('{"rendering":{"paper_halo":false}}')
+    assert modes.state_key(ctx) != before
+    assert modes.png_bytes(ctx) != png
+    descriptor.unlink()
+    assert modes.state_key(ctx) == before
+
+
+@pytest.mark.parametrize("mode", list(modes.MODES))
+def test_style_padding_only_refreshes_a_collage_with_birds(tmp_path, images, source, mode):
+    full = _ctx(source(rows=[_row(1, TIT, 1)]), images, tmp_path, mode)
+    empty = _ctx(source(rows=[]), images, tmp_path, mode)
+    before = modes.state_key(full)
+    perch = modes.state_key(empty)
+    (images / "classic/artwork.json").write_text('{"rendering":{"padding":14}}')
+    assert (modes.state_key(full) != before) == (mode == "collage")
+    assert modes.state_key(empty) == perch

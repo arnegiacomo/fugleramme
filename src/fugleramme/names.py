@@ -32,10 +32,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import re
 import time
 from collections import Counter
 from collections.abc import Collection
+from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 from .config import REPO_ROOT
@@ -263,6 +266,51 @@ def perch_regions(images_dir: Path, style: str) -> list[tuple[str, str, int]]:
 
 
 _manifests: dict[Path, tuple[float, dict[str, dict[str, str]]]] = {}
+
+
+@dataclass(frozen=True)
+class Rendering:
+    paper_halo: bool = True
+    padding: int = 0
+
+
+def rendering_for(path: Path) -> Rendering:
+    """Style hints for a plate in birds/ or perches/. Hand-filled folders need no file."""
+    return style_rendering(path.parent.parent)
+
+
+def style_rendering(folder: Path) -> Rendering:
+    """Read optional style settings for the page key and the renderer."""
+    descriptor = folder / "artwork.json"
+    try:
+        return _rendering(descriptor, descriptor.stat().st_mtime_ns)
+    except FileNotFoundError:
+        return Rendering()
+    except OSError as error:
+        logging.getLogger(__name__).warning("Cannot read %s: %s", descriptor, error)
+        return Rendering()
+
+
+@lru_cache(maxsize=16)
+def _rendering(descriptor: Path, mtime: int) -> Rendering:
+    try:
+        data = json.loads(descriptor.read_text(encoding="utf-8"))
+    except ValueError as error:
+        logging.getLogger(__name__).warning("Invalid %s: %s", descriptor, error)
+        return Rendering()
+    if not isinstance(data, dict):
+        return Rendering()
+    version = data.get("schema_version", 1)
+    if type(version) is not int or version != 1:
+        return Rendering()
+    hints = data.get("rendering")
+    if not isinstance(hints, dict):
+        return Rendering()
+    # Bound the growth of each packing mask even for an untrusted style.
+    padding = hints.get("padding", 0)
+    if type(padding) is not int or not 0 <= padding <= 60:
+        padding = 0
+    return Rendering(paper_halo=hints.get("paper_halo") is not False, padding=padding)
 
 
 def manifest(folder: Path) -> dict[str, dict[str, str]]:

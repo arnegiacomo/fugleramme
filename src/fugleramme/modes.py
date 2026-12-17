@@ -28,7 +28,7 @@ from PIL import Image, ImageOps
 
 from . import wifi
 from .languages import STATION, Drawable, Namer, english_name, station_locale
-from .names import drawable_keys, image_for, normalize, perches_for, resolve
+from .names import drawable_keys, image_for, normalize, perches_for, resolve, style_rendering
 from .render import fonts
 from .render.collage import KEY_LIMIT, NO_LIMIT, gather_entries, render_collage, selected_species
 from .render.page import NEW, Edges, day_ordinal, perch_of
@@ -375,9 +375,12 @@ def state_key(ctx: Context) -> tuple:
     kiosk polls to know the picture changed."""
     mode = mode_of(ctx.mode)
     page = mode.key(ctx)
+    hints = style_rendering(ctx.images_dir / ctx.style)
     return (
         ctx.mode,
         ctx.style,
+        hints.paper_halo,
+        hints.padding if mode.windowed and any(page) else None,
         # The region only picks the perch, and an empty page is the only one drawing it.
         None if any(page) else ctx.perch_regions,
         ctx.resolution,
