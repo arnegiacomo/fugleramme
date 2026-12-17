@@ -51,6 +51,16 @@ Use common sense, and if you're unsure, ask in the PR or open an issue.
 
 Old scans are often faded, yellowed or washed out. If your bird looks washed out next to the birds already in the set, raise the saturation or contrast so it doesn't get overshadowed. Every bird should look like they're printed with the same strength.
 
+### Styles without a paper halo
+
+For clean cut-outs, put an optional `artwork.json` beside the style’s `birds/` and `perches/` folders. This keeps pale feathers from being mistaken for scan paper. The frame still softens edges and draws the usual page background.
+
+```json
+{"schema_version": 1, "rendering": {"paper_halo": false}}
+```
+
+Without this setting the frame treats the artwork as a scan. Individual credits still belong in `manifest.json`.
+
 ### Add the halo
 
 The ring of paper around the bird helps us blend it to the page. The frame retones it to the sheet's own colour and feathers its edge, so the join disappears instead of reading as a cut-out pasted on. It also allows for less precise cutouts, backgrounds between legs or behind feathers, and gives some natural spacing.
