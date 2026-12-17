@@ -3974,6 +3974,11 @@
     "source": "gould",
     "url": "https://archive.org/details/birdsAustraliav1Goul/page/n155/mode/1up"
   },
+  "birds/hedydipna-collaris.webp": {
+    "pose": "branch",
+    "source": "keulemans",
+    "url": "https://www.biodiversitylibrary.org/page/36894713"
+  },
   "birds/helmitheros-vermivorum.webp": {
     "pose": "branch",
     "source": "audubon",
