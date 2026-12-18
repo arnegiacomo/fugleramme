@@ -24,6 +24,11 @@
     "source": "gray",
     "url": "https://commons.wikimedia.org/wiki/File:Acanthisitta_chloris_-_1845-1848_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ19200343.tif"
   },
+  "birds/acanthiza-apicalis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14512"
+  },
   "birds/acanthiza-chrysorrhoa.webp": {
     "pose": "branch",
     "source": "gould",
@@ -568,6 +573,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14102"
+  },
+  "birds/anthochaera-paradoxa.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14114"
   },
   "birds/anthornis-melanura-2.webp": {
     "pose": "branch",
@@ -1839,6 +1849,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIISilky_Warbler.jpg"
   },
+  "birds/ceyx-azureus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15074"
+  },
   "birds/chaetura-pelagica-2.webp": {
     "pose": "flight",
     "source": "audubon",
@@ -2303,6 +2318,11 @@
     "pose": "ground",
     "source": "finchdavies",
     "url": "https://commons.wikimedia.org/wiki/File:ColumbaPhaeonotaDavies.jpg"
+  },
+  "birds/columba-leucomela.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13660"
   },
   "birds/columba-livia.webp": {
     "pose": "ground",
@@ -2799,6 +2819,11 @@
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48200560"
   },
+  "birds/daphoenositta-chrysoptera.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13926"
+  },
   "birds/delichon-urbicum-2.webp": {
     "pose": "ground",
     "source": "vonwright",
@@ -2973,6 +2998,11 @@
     "pose": "branch",
     "source": "audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-128-cat-bird.jpg"
+  },
+  "birds/edolisoma-tenuirostre.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14934"
   },
   "birds/egretta-caerulea.webp": {
     "pose": "ground",
@@ -5499,6 +5529,11 @@
     "source": "greene",
     "url": "https://commons.wikimedia.org/wiki/File:Parrots_in_captivity_(Vol._3._PL._07)_Quaker_Grey_Breasted_or_Monte_Video_Parrakeet_(8527254257).jpg"
   },
+  "birds/myzomela-obscura.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14062"
+  },
   "birds/myzomela-sanguinolenta.webp": {
     "pose": "branch",
     "source": "gould",
@@ -6093,6 +6128,11 @@
     "pose": "branch",
     "source": "gray",
     "url": "https://commons.wikimedia.org/wiki/File:Petroica_dieffenbachii_-_1845-1848_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16200368.tif"
+  },
+  "birds/petroica-phoenicea.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14716"
   },
   "birds/petroica-rosea.webp": {
     "pose": "branch",
@@ -6933,6 +6973,11 @@
     "pose": "branch",
     "source": "cassin",
     "url": "https://wellcomecollection.org/works/p4az8g6p"
+  },
+  "birds/ptilotula-fusca.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14154"
   },
   "birds/ptilotula-penicillata.webp": {
     "pose": "branch",
@@ -8353,6 +8398,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://www.biodiversitylibrary.org/page/48401122"
+  },
+  "birds/trichoglossus-rubritorquis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13700"
   },
   "birds/tringa-erythropus-2.webp": {
     "pose": "ground",
