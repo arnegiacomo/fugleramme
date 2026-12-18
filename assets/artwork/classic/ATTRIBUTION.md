@@ -62,7 +62,7 @@ by **Henry Seebohm**, edited by **R. B. Sharpe** (1898-1902);
 *A monograph of the Capitonidæ, or scansorial barbets* by **C. H. T. Marshall** and
 **G. F. L. Marshall** (1871); *A Monograph of the Alcedinidae, or Family of Kingfishers* by
 **R. B. Sharpe** (1868-1871), Ernst Mayr Library scans via the
-[Biodiversity Heritage Library](https://www.biodiversitylibrary.org/item/137827); *A Monograph of the Nectariniidae, or Family of Sun-birds* by **G. E. Shelley** (1876-1880), Smithsonian Libraries scan via the
+[Biodiversity Heritage Library](https://www.biodiversitylibrary.org/item/137827) / [Internet Archive](https://archive.org/details/monographofalced00shar); *A Monograph of the Nectariniidae, or Family of Sun-birds* by **G. E. Shelley** (1876-1880), Smithsonian Libraries scan via the
 [Biodiversity Heritage Library](https://www.biodiversitylibrary.org/bibliography/53516); *The Avifauna of Laysan and the Neighbouring Islands* by **Walter Rothschild**
 (1893-1900), Smithsonian Libraries scan via the
 [Internet Archive](https://archive.org/details/avifaunaLaysannplatRoth); and *The Birds of Australia* by **Gregory M. Mathews**, vol. 3
@@ -97,7 +97,7 @@ Public domain (PD-scan / PD-old-70-expired). Manifest key: `greene`.
 
 **d'Orbigny** - *Dictionnaire Universel D'histoire Naturelle* by **Charles Henry Dessalines d'Orbigny** (1841-1849), from the Biodiversity Heritage Library [scan on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Bird_illustrations_from_Dictionnaire_universel_d%E2%80%99histoire_naturelle). rawpixel plate (CC BY-SA 4.0). Manifest key: `dorbigny`.
 
-**Des Murs** - *Iconographie ornithologique* by **Marc Athanase Parfait Œillet Des Murs** (1845-1849), from the Commons category [Iconographie ornithologique](https://commons.wikimedia.org/wiki/Category:Iconographie_ornithologique). Public domain (PD-scan / PD-old-70). Manifest key: `desmurs`.
+**Des Murs** - *Iconographie ornithologique* by **Marc Athanase Parfait Œillet Des Murs** (1845-1849), from the Commons category [Iconographie ornithologique](https://commons.wikimedia.org/wiki/Category:Iconographie_ornithologique) and the Smithsonian Libraries scan on the [Internet Archive](https://archive.org/details/Iconographieorn00DesMA). Public domain (PD-scan / PD-old-70). Manifest key: `desmurs`.
 
 **Bree** - *A history of the birds of Europe, not observed in the British Isles* by **Charles Robert Bree** (1859-1863 and 1875 editions), Biodiversity Heritage Library scans from the Commons category [A history of the birds of Europe, not observed in the British Isles (1875)](https://commons.wikimedia.org/wiki/Category:A_history_of_the_birds_of_Europe,_not_observed_in_the_British_Isles_(1875)) and the [Internet Archive](https://archive.org/details/historyofbirdsof03bree). Public domain (PD-scan / PD-old-70-expired); the BHL files are also offered under CC BY 2.0. Manifest key: `bree`.
 
