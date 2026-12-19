@@ -54,6 +54,11 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14492"
   },
+  "birds/acanthiza-uropygialis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14516"
+  },
   "birds/acanthorhynchus-superciliosus.webp": {
     "pose": "branch",
     "source": "gould",
@@ -3549,6 +3554,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIRed-footed_Falcon.jpg"
   },
+  "birds/falcunculus-frontatus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14858"
+  },
   "birds/ficedula-albicollis-2.webp": {
     "pose": "branch",
     "source": "vonwright",
@@ -3814,6 +3824,11 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIISiberianThrush.jpg"
   },
+  "birds/geopelia-cuneata.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13600"
+  },
   "birds/geopelia-humeralis.webp": {
     "pose": "branch",
     "source": "gould",
@@ -3863,6 +3878,11 @@
     "pose": "branch",
     "source": "pretre",
     "url": "https://commons.wikimedia.org/wiki/File:Oiseaux-_1._1%27._Gobe-mouche_platyrhunque_m%C3%A2le._(Nouvelle-Hollande.);_2._Fauvette_igata._(Nouvelle-Z%C3%A9lande.);_3._M%C3%A9sange_de_la_Nouvelle-Z%C3%A9lande;_4._Pit_-_Pit_de_western._(Nouvelle-Hollande.)_(NYPL_b13624459-1267047).jpg"
+  },
+  "birds/gerygone-levigaster.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14770"
   },
   "birds/gerygone-mouki-2.webp": {
     "pose": "branch",
@@ -4734,6 +4754,11 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13644"
   },
+  "birds/lichenostomus-melanops.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14182"
+  },
   "birds/lichmera-indistincta.webp": {
     "pose": "branch",
     "source": "gould",
@@ -4808,6 +4833,11 @@
     "pose": "water",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVHooded_Merganser.jpg"
+  },
+  "birds/lopholaimus-antarcticus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13652"
   },
   "birds/lophophanes-cristatus.webp": {
     "pose": "branch",
@@ -5208,6 +5238,16 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14042"
+  },
+  "birds/melloria-quoyi.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14962"
+  },
+  "birds/melopsittacus-undulatus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13720"
   },
   "birds/melospiza-georgiana-2.webp": {
     "pose": "branch",
@@ -5738,6 +5778,11 @@
     "pose": "branch",
     "source": "levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Juida_morio_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15800153.tif"
+  },
+  "birds/oreoica-gutturalis.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14850"
   },
   "birds/oreortyx-pictus.webp": {
     "pose": "ground",
@@ -7968,6 +8013,11 @@
     "pose": "branch",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14420"
+  },
+  "birds/stomiopera-flava.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14162"
   },
   "birds/stomiopera-unicolor.webp": {
     "pose": "branch",
