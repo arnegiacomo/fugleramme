@@ -27,6 +27,7 @@ STRENGTH = 1.6  # levels
 BETA = 2.0  # higher is cloudier
 LARGEST = 96  # px, largest cloud
 HALO_REACH = 24  # px from the cut
+INK_ALPHA = 24  # a cut-out's pixel above this alpha is drawn; at or below it is paper
 HALO_BLOCK = 4  # px, resolution of the local tone
 HALO_SMOOTH = 1  # blocks either side
 HALO_SHIFT = 6  # levels, cap
@@ -137,7 +138,7 @@ def process_sprite(
     out = padded[PAD : PAD + h, PAD : PAD + w]
     out[:] = np.asarray(sprite)
     alpha, rgb = out[..., 3], out[..., :3]
-    opaque = alpha > 24
+    opaque = alpha > INK_ALPHA
 
     # sample the halo tone from the opaque ring next to the transparent edge
     near_edge = _box_sum((~opaque).astype(np.int32), 4) > 0
@@ -177,7 +178,7 @@ def process_sprite(
 
     # give all transparent pixels the paper tone so the feathered edge reveals
     # paper, not whatever RGB sat under the alpha
-    paper_mask = padded[..., 3] <= 24
+    paper_mask = padded[..., 3] <= INK_ALPHA
     for c in range(3):
         np.putmask(padded[..., c], paper_mask, target[c])
 

@@ -19,9 +19,9 @@ from fugleramme.api import ApiSource
 from fugleramme.languages import NONE, STATION, Namer, namer, numeric
 from fugleramme.names import normalize
 from fugleramme.render.collage import KEY_LIMIT, NO_LIMIT
-from fugleramme.render.page import NEW, NO_MARGIN
+from fugleramme.render.page import NEW, Edges
 from fugleramme.render.paper import PANEL_PAPER
-from fugleramme.render.plate import effective_margin, render_plate
+from fugleramme.render.plate import PLATE_MARGIN, render_plate
 from fugleramme.settings import MARGIN_CEILING, Settings
 
 NOW = datetime.now().astimezone()
@@ -272,7 +272,7 @@ def test_a_plate_keeps_to_its_window_and_its_own_floor_on_each_edge(tmp_path, im
     edges = {"margin_lock": False, "margin_top": MARGIN_CEILING, "margin_right": 0}
     ctx = _ctx(detections, images, tmp_path, "latest", panel=True, margin=0, **edges)
     page = np.asarray(modes.render(ctx)).copy()
-    x0, y0, x1, y1 = effective_margin(ctx.margin).window((400, 300))
+    x0, y0, x1, y1 = ctx.birds_margin(PLATE_MARGIN).window((400, 300))
     assert (x0, y0, x1, y1) == (24, 75, 376, 276)
     page[y0:y1, x0:x1] = PANEL_PAPER
     assert (page == PANEL_PAPER).all()
@@ -286,7 +286,7 @@ def test_a_long_plate_caption_shrinks_into_its_window(tmp_path, images):
     page = np.asarray(
         render_plate(art, name, "14:05", size, textured=False, label_size="xlarge")
     ).copy()
-    x0, _, x1, _ = effective_margin(NO_MARGIN).window(size)
+    x0, _, x1, _ = Edges.even(PLATE_MARGIN).window(size)
     page[:, x0:x1] = PANEL_PAPER
     assert (page == PANEL_PAPER).all()
 

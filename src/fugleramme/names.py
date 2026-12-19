@@ -42,7 +42,12 @@ from .config import REPO_ROOT
 
 BIRDS = "birds"
 PERCHES = "perches"
-MANIFEST = "manifest.json"  # "<file>.webp" -> {"source", "url"}, plus "pose" or "region"
+# Beside the styles' folder, and no style's own: any border goes round any style.
+BORDERS = "borders"
+BORDER_SPEC = "border.json"  # what makes a folder under borders/ a border
+# A style's "<file>.webp" -> {"source", "url"} plus "pose" or "region"; a border's folder
+# name -> {"source", "url"}.
+MANIFEST = "manifest.json"
 ALIASES = REPO_ROOT / "assets" / "birdnet_aliases.json"
 
 # Where a perch's plant is native, as its manifest "region" names it (#433), in
@@ -186,6 +191,19 @@ def available_styles(images_dir: Path) -> list[str]:
         return []
 
 
+def borders_dir(images_dir: Path) -> Path:
+    return images_dir.parent / BORDERS
+
+
+def available_borders(images_dir: Path) -> list[str]:
+    """The borders that can be drawn round the page, by folder name, sorted."""
+    try:
+        folders = sorted(d for d in borders_dir(images_dir).iterdir() if d.is_dir())
+    except OSError:
+        return []
+    return [d.name for d in folders if (d / BORDER_SPEC).exists()]
+
+
 def resolve(requested: str, images_dir: Path) -> str:
     """The style folder to draw from: the requested one if it still exists, else
     the first available (a mis-click or a renamed folder must never blank the
@@ -266,7 +284,7 @@ _manifests: dict[Path, tuple[float, dict[str, dict[str, str]]]] = {}
 
 
 def manifest(folder: Path) -> dict[str, dict[str, str]]:
-    """A style folder's provenance record, or {} if it keeps none.
+    """A style's or the borders' provenance record, or {} if it keeps none.
 
     Cached on the file's mtime: the admin page asks for one line of it per
     subject, and re-reading the whole record that often is pointless work.

@@ -78,6 +78,8 @@ Every setting on the admin page can be seeded with `FUGLERAMME_<NAME>`:
       FUGLERAMME_SPOTLIGHT: "false"                  # spotlight the latest heard bird
       FUGLERAMME_STYLE: classic
       FUGLERAMME_PERCH_REGIONS: ""                   # empty for all, or some of europe, asia, north-america, central-south-america, africa, oceania (comma separated)
+      FUGLERAMME_BORDER: ""                          # empty for none, or golden-oak, holly, holly-corners, imbuia, mahogany, pale-oak, walnut
+      FUGLERAMME_BORDER_INSIDE: "false"              # draw the border inside the margin
       FUGLERAMME_SHOW_NAMES: "true"
       FUGLERAMME_NAME_KEY: "false"                   # numbered key instead of names beside the birds
       FUGLERAMME_NAME_KEY_FIRST: "false"             # the key left of the birds, or above them in portrait
