@@ -8,21 +8,21 @@ something cool, let me know!
 
 ## Supported hardware
 
-What I have myself and test on:
+Officially supported (maintainer-verified):
 
 | Board | Runs | Notes |
 | --- | --- | --- |
-| Pi 5 | Full build | Recommended for full build. [USB gadget mode](install.md#4-usb-gadget-mode-optional) needs a bootloader update first |
-| Pi 4 | Full build | |
-| Pi 3A+ | Frame only | Draws 15 birds on the 7.3" panel in under half a minute. Say no to [USB gadget mode](install.md#4-usb-gadget-mode-optional) in the installer: it has no USB-C port, so it would need a USB-A to USB-A cable with the 5V wire cut |
-| Pi Zero 2 W | Frame only | Recommended for frame only. About 25 seconds for 20 birds and a minute for 50 (single-bird modes are unaffected) |
+| [Pi 5](https://shop.pimoroni.com/discount/ARNE?redirect=/products/raspberry-pi-5) | [Full build](#full-build-with-birdnet-go) | Recommended |
+| [Pi 4](https://shop.pimoroni.com/discount/ARNE?redirect=/products/raspberry-pi-4) | [Full build](#full-build-with-birdnet-go) | |
+| [Pi 3A+](https://shop.pimoroni.com/discount/ARNE?redirect=/products/raspberry-pi-3-a-plus) | [Frame only](#frame-only-external-or-existing-birdnet-go) | About as fast as the Zero 2 W |
+| [Pi Zero 2 W](https://shop.pimoroni.com/discount/ARNE?redirect=/products/raspberry-pi-zero-2-w) | [Frame only](#frame-only-external-or-existing-birdnet-go) | Recommended. Renders 15 birds in about 12 seconds and 50 in about 35 (before the panel's own refresh) |
 
 | Panel | Notes |
 | --- | --- |
-| Inky Impression 13.3" (Spectra 6) | Recommended |
-| Inky Impression 7.3" (Spectra 6) | The birds get small fast, so cap the [species on the page](display.md#species-on-the-page-collage-only). With a mic, its USB cable needs a notch cut in the frame, see [Mounting](mounting.md#73-in-a-rodalm-13x18) |
+| [Inky Impression 13.3"](https://shop.pimoroni.com/discount/ARNE?redirect=/products/inky-impression) (Spectra 6) | Recommended |
+| [Inky Impression 7.3"](https://shop.pimoroni.com/discount/ARNE?redirect=/products/inky-impression%3Fvariant%3D55186435244411) (Spectra 6) | The birds get small fast, so cap the [species on the page](display.md#species-on-the-page-collage-only). With a mic, its USB cable needs a notch cut in the frame, see [Mounting](mounting.md#73-in-a-rodalm-13x18) |
 
-The older 7-colour Inkys (4", 5.7" and the older 7.3") are untested, and the colours will likely come out swapped. (If you have one of these - feel free to submit an issue!)
+The older 7-colour Inkys (4", 5.7" and the older 7.3") are untested, and the colours will likely come out wrong. (If you have one of these - feel free to help!)
 
 Other hardware may well work, I just can't test it all.
 

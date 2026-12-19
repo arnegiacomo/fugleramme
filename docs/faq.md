@@ -18,7 +18,7 @@ No. Without one, the frame can use a public BirdWeather station instead - your o
 
 ## Which Raspberry Pi?
 
-A Pi 5 for the full build, because BirdNET-Go classifies around the clock. For a frame that only draws, any 40-pin Pi does - a Pi 4, a Pi 3A+ and a Pi Zero 2 W are all officially supported. (The Zero takes a little longer to render a collage, about 25 seconds for 20 birds). See [Frame only](hardware.md#frame-only-external-or-existing-birdnet-go).
+A Pi 5 for the full build, because BirdNET-Go classifies around the clock. For a frame that only draws, any 40-pin Pi does - a Pi 4, a Pi 3A+ and a Pi Zero 2 W are all officially supported. The smaller boards take a little longer to draw a collage, see [Supported hardware](hardware.md#supported-hardware).
 
 ## Can I use a smaller or a different Inky?
 
