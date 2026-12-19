@@ -1884,6 +1884,11 @@
     "source": "cassin",
     "url": "https://commons.wikimedia.org/wiki/File:Illustrations_of_the_birds_of_California,_Texas,_Oregon,_British_and_Russian_America_(Plate_7)_(6306007047).jpg"
   },
+  "birds/charadrius-hiaticula-2.webp": {
+    "pose": "ground",
+    "source": "vonwright",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00334.jpg"
+  },
   "birds/charadrius-hiaticula.webp": {
     "pose": "ground",
     "source": "gould",
@@ -2420,11 +2425,6 @@
     "url": "https://commons.wikimedia.org/wiki/File:Copsychus_saularis_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16300365.tif"
   },
   "birds/coracias-garrulus-2.webp": {
-    "pose": "ground",
-    "source": "vonwright",
-    "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00334.jpg"
-  },
-  "birds/coracias-garrulus-3.webp": {
     "pose": "branch",
     "source": "vonwright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00182.jpg"
