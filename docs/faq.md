@@ -18,11 +18,11 @@ No. Without one, the frame can use a public BirdWeather station instead - your o
 
 ## Which Raspberry Pi?
 
-A Pi 5 for the full build, because BirdNET-Go classifies around the clock. For a frame that only draws, any 40-pin Pi does - a Pi 4 and a Pi Zero 2 W are both officially supported, and people are running them. (The Zero takes a little longer to render a collage, about 25 seconds for 20 birds). See [Frame only](hardware.md#frame-only-external-or-existing-birdnet-go).
+A Pi 5 for the full build, because BirdNET-Go classifies around the clock. For a frame that only draws, any 40-pin Pi does - a Pi 4, a Pi 3A+ and a Pi Zero 2 W are all officially supported. (The Zero takes a little longer to render a collage, about 25 seconds for 20 birds). See [Frame only](hardware.md#frame-only-external-or-existing-birdnet-go).
 
 ## Can I use a smaller or a different Inky?
 
-Yes. Other Inky Impressions work and fugleramme reads the resolution automatically. You lose size and sharpness, and below 13.3" the birds get small fast - so cap how many birds land on the page, under [Species on the page](display.md#species-on-the-page-collage-only). See [Alternatives](hardware.md#alternatives).
+Yes. The Spectra 6 Inky Impressions work and fugleramme reads the resolution automatically. The older 7-colour ones are untested. You lose size and sharpness, and below 13.3" the birds get small fast - so cap how many birds land on the page, under [Species on the page](display.md#species-on-the-page-collage-only). See [Supported hardware](hardware.md#supported-hardware).
 
 ## What does it cost?
 

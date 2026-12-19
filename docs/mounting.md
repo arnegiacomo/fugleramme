@@ -53,7 +53,7 @@ paper inside the passepartout, so the birds never touch the edges. (Adjust as yo
 
 ## 7.3" in a RÖDALM 13x18
 
-The [Inky Impression 7.3"](https://shop.pimoroni.com/discount/ARNE?redirect=/products/inky-impression)
+The [Inky Impression 7.3"](https://shop.pimoroni.com/discount/ARNE?redirect=/products/inky-impression%3Fvariant%3D55186435244411)
 fits an IKEA [RÖDALM 13x18](https://www.ikea.com/gb/en/p/roedalm-frame-oak-effect-10566390/)
 with a printed
 [insert](https://github.com/arnegiacomo/fugleramme/blob/main/examples/3d/inky-impression-7.3-rodalm-insert.stl)
