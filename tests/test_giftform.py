@@ -83,6 +83,7 @@ def test_each_answer_is_asked_again_until_it_is_right(frame):
         "Steller's Jay",
         "northern cardinal",
         "",
+        ENTER,  # the names stay
         "Happy birthday! " * 12,  # too long for the panel
         "Happy birthday!",
         "",
@@ -192,7 +193,7 @@ def test_no_birds_at_all_is_said_unless_none_were_asked_for(frame):
 
 def test_the_picture_is_drawn_once_and_again_after_a_change(frame):
     drawn: list[gift.Splash] = []
-    io = Script("x", "3", "Merry Christmas!", "", "w")  # a wrong key, then change the note
+    io = Script("x", "4", "Merry Christmas!", "", "w")  # a wrong key, then change the note
     wrapped = giftform.review(
         io, _questions(frame, io), GIFT, drawn.append, lambda _g: giftform.Reset(delete=True)
     )
@@ -201,7 +202,7 @@ def test_the_picture_is_drawn_once_and_again_after_a_change(frame):
     assert "Columbus, Ohio, United States, America/New_York" in io.text()
     assert "w wrap: prepare the frame for its new owner, then shut it down" in io.text()
     assert "q quit without wrapping; nothing is changed" in io.text()
-    assert "✗ Enter 1-4, w or q." in io.text()
+    assert "✗ Enter 1-5, w or q." in io.text()
 
 
 def test_a_wrap_not_confirmed_goes_back_to_the_summary_without_drawing_again(frame):
@@ -229,6 +230,30 @@ def test_a_preview_offers_no_wrap(frame):
     q = _questions(frame, io)
     assert giftform.review(io, q, GIFT, lambda _splash: None) is None
     assert "wrap" not in io.text()
+    assert io.refused() == ["✗ Enter 1-5 or q."]
+
+
+def test_the_names_can_be_left_off_the_picture_alone(frame, monkeypatch):
+    drawn: list[gift.Splash] = []
+    io = Script("3", "n", "q")  # change the names, then quit
+    giftform.review(io, _questions(frame, io), GIFT, drawn.append)
+    assert [s.names for s in drawn] == [True, False]  # drawn again without them
+    assert "Names left off" in io.text()
+
+    asked: list[dict] = []
+    monkeypatch.setattr(giftform, "splash", lambda *_a, **kwargs: asked.append(kwargs))
+    keyed = replace(frame, settings=Settings(name_key=True))
+    for shown in drawn:
+        giftform._page(keyed, shown, textured=True)
+    assert [(a["show_names"], a["name_key"]) for a in asked] == [(True, True), (False, False)]
+    assert keyed.settings.show_names  # the frame's own setting is not the picture's
+
+
+def test_a_frame_that_shows_no_names_is_not_asked_about_them(frame):
+    plain = replace(frame, settings=Settings(show_names=False))
+    io = Script("5", "q")
+    giftform.review(io, _questions(plain, io), GIFT, lambda _splash: None)
+    assert "Names" not in io.text()
     assert io.refused() == ["✗ Enter 1-4 or q."]
 
 
