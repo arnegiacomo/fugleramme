@@ -139,7 +139,8 @@
     next.className = "fade";
     next.alt = "";
     next.onanimationend = () => { collage.src = next.src; collage.decode().finally(() => next.remove()); };
-    over.append(next);
+    // Replaces rather than adds: a hidden tab can leave a fade unfinished, and the row would set them side by side.
+    over.replaceChildren(next);
   };
   const root = document.documentElement;
   let fade;
