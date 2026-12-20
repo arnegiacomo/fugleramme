@@ -25,7 +25,8 @@ may wear a different one each day (`image_for`).
 Each style folder carries its own ATTRIBUTION.md naming the works it draws on,
 and a manifest.json giving each single file the work it was cut from
 (`source_of`) and a link to the plate itself (`origin_of`). A style filled by
-hand has no manifest and simply has no provenance to show.
+hand has no manifest and simply has no provenance to show. A style may also
+carry a style.json saying what its artwork is (`style_spec`).
 """
 
 from __future__ import annotations
@@ -36,6 +37,7 @@ import re
 import time
 from collections import Counter
 from collections.abc import Collection
+from dataclasses import dataclass
 from pathlib import Path
 
 from .config import REPO_ROOT
@@ -45,6 +47,7 @@ PERCHES = "perches"
 # Beside the styles' folder, and no style's own: any border goes round any style.
 BORDERS = "borders"
 BORDER_SPEC = "border.json"  # what makes a folder under borders/ a border
+STYLE_SPEC = "style.json"  # what a style says of its own artwork, beside birds/ and perches/
 # A style's "<file>.webp" -> {"source", "url"} plus "pose" or "region"; a border's folder
 # name -> {"source", "url"}.
 MANIFEST = "manifest.json"
@@ -341,3 +344,46 @@ def origin_of(path: Path) -> str:
 def region_of(path: Path) -> str:
     """The region a perch is native to, or "" when it names none."""
     return record_of(path).get("region", "")
+
+
+@dataclass(frozen=True)
+class StyleSpec:
+    """What a style's style.json says of its artwork. With no file it is a style of scans."""
+
+    # False for clean cut-outs: no ring of scan paper round the bird.
+    paper_halo: bool = True
+
+
+_specs: dict[Path, tuple[float, StyleSpec]] = {}
+
+
+def style_spec(folder: Path) -> StyleSpec:
+    """A style folder's spec, or a style of scans if it keeps none.
+
+    Cached on the file's mtime like `manifest`, since `state_key` asks on every poll.
+    A file that cannot be read, or is not a JSON object, is not cached: it may be
+    half written. An unknown key is ignored.
+    """
+    path = folder / STYLE_SPEC
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        return StyleSpec()
+    cached = _specs.get(path)
+    if cached is not None and cached[0] == mtime:
+        return cached[1]
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return StyleSpec()
+    if not isinstance(loaded, dict):
+        return StyleSpec()
+    # Only a literal false opts out: 0, "false" or null keep the halo.
+    spec = StyleSpec(paper_halo=loaded.get("paper_halo") is not False)
+    _specs[path] = (mtime, spec)
+    return spec
+
+
+def spec_of(path: Path) -> StyleSpec:
+    """The spec of the style a plate in birds/ or perches/ belongs to."""
+    return style_spec(path.parent.parent)

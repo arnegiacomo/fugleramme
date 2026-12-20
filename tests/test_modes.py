@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from PIL import Image, features
+from PIL import Image, ImageDraw, features
 
 from fugleramme import fake, modes
 from fugleramme.api import ApiSource
@@ -421,3 +421,25 @@ def test_a_name_no_face_here_can_draw_reads_as_the_scientific_one(
 
     monkeypatch.setattr(features, "check", lambda name: name == "raqm" or check(name))
     assert modes._labeller(ctx)(TIT) == arabic
+
+
+def test_a_style_that_keeps_its_halo_keeps_its_key(tmp_path, images, source):
+    ctx = _ctx(source(rows=[]), images, tmp_path, "latest")
+    before = modes.state_key(ctx)
+    (images / "classic/style.json").write_text('{"paper_halo":true}')
+    assert modes.state_key(ctx) == before
+
+
+def test_opting_out_of_the_halo_redraws_the_page(tmp_path, images, source):
+    perch = Image.new("RGBA", (120, 120))
+    ImageDraw.Draw(perch).ellipse((0, 0, 119, 119), fill=(190, 192, 194, 255))
+    perch.save(images / "classic/perches/twig.png")
+    ctx = _ctx(source(rows=[]), images, tmp_path, "latest")
+    before = modes.state_key(ctx)
+    png = modes.png_bytes(ctx)
+    spec = images / "classic/style.json"
+    spec.write_text('{"paper_halo":false}')
+    assert modes.state_key(ctx) != before
+    assert modes.png_bytes(ctx) != png
+    spec.unlink()
+    assert modes.state_key(ctx) == before

@@ -61,10 +61,26 @@ def _plates() -> list[Path]:
     return sorted(p for suffix in SUFFIXES for p in assets.rglob(f"*{suffix}"))
 
 
+def _copied() -> set[Path]:
+    """Every repo file some COPY line pulls into the image."""
+    return {p for source in _sources() for p in _matched(source)}
+
+
 def test_every_shipped_plate_lands_in_the_image():
-    copied = {p for source in _sources() for p in _matched(source)}
+    copied = _copied()
     missing = [p.relative_to(REPO) for p in _plates() if p not in copied]
     assert not missing, f"artwork no COPY line reaches: {missing}"
+
+
+def test_every_file_classic_keeps_beside_its_plates_lands_in_the_image():
+    """The files beside classic's plates are copied by name, so one added to the folder is
+    missing from the image and from nowhere else. Hidden files are the machine's, not the
+    style's."""
+    copied = _copied()
+    folder = REPO / "assets/artwork/classic"
+    kept = [p for p in folder.iterdir() if p.is_file() and not p.name.startswith(".")]
+    missing = [p.relative_to(REPO) for p in kept if p not in copied]
+    assert not missing, f"files no COPY line reaches: {missing}"
 
 
 @pytest.mark.parametrize("letter", string.ascii_lowercase)

@@ -11,6 +11,7 @@ from fugleramme.names import (
     BIRDS,
     MANIFEST,
     PERCHES,
+    STYLE_SPEC,
     available_styles,
     drawable_keys,
     image_for,
@@ -19,6 +20,7 @@ from fugleramme.names import (
     perches_for,
     resolve,
     source_of,
+    style_spec,
     variants_for,
 )
 
@@ -285,6 +287,42 @@ def test_a_broken_manifest_is_not_fatal(tmp_path):
     _make(tmp_path, "classic", "turdus-merula")
     (tmp_path / "classic" / MANIFEST).write_text("{ not json")
     assert source_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == ""
+
+
+def test_only_a_literal_false_turns_the_halo_off(tmp_path):
+    assert style_spec(tmp_path).paper_halo
+    kept = (
+        "{",
+        "[]",
+        "{}",
+        '{"paper_halo":0}',
+        '{"paper_halo":"false"}',
+        '{"paper_halo":null}',
+        '{"rendering":{"paper_halo":false}}',
+    )
+    for i, text in enumerate(kept):
+        folder = tmp_path / str(i)
+        folder.mkdir()
+        (folder / STYLE_SPEC).write_text(text)
+        assert style_spec(folder).paper_halo
+    (tmp_path / STYLE_SPEC).write_text('{"paper_halo":false}')
+    assert not style_spec(tmp_path).paper_halo
+
+
+def test_a_style_spec_key_this_release_does_not_know_is_ignored(tmp_path):
+    (tmp_path / STYLE_SPEC).write_text('{"paper_halo":false,"not yet":1}')
+    assert not style_spec(tmp_path).paper_halo
+
+
+def test_a_half_written_style_spec_is_read_again(tmp_path):
+    # Not cached while it cannot be read, or a poll that lands mid-save would stick.
+    spec = tmp_path / STYLE_SPEC
+    spec.write_text("")
+    stamp = spec.stat().st_mtime
+    assert style_spec(tmp_path).paper_halo
+    spec.write_text('{"paper_halo":false}')
+    os.utime(spec, (stamp, stamp))
+    assert not style_spec(tmp_path).paper_halo
 
 
 def test_perches_filter_by_region_with_fallback(tmp_path):

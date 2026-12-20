@@ -36,7 +36,7 @@ from typing import NamedTuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from ..names import canonical, drawable_keys, image_for, normalize
+from ..names import canonical, drawable_keys, image_for, normalize, spec_of
 from ..source import Source
 from . import fonts, packing
 from .page import (
@@ -609,10 +609,11 @@ def _draw_birds(
     )
 
     for p in placed:
-        art = _scaled(trim(kept[p.index][1]), max(1, round(p.dim * scale)), flips[p.index])
+        path = kept[p.index][1]
+        art = _scaled(trim(path), max(1, round(p.dim * scale)), flips[p.index])
         at = _at(p.at, scale, origin)
         corner = (at[0] - PAD, at[1] - PAD)
-        proc = process_sprite(art, corner, textured=textured)
+        proc = process_sprite(art, corner, textured=textured, paper_halo=spec_of(path).paper_halo)
         canvas.paste(proc, corner, proc)
     return placed, used_px
 

@@ -8,7 +8,8 @@ something maps it to terms and a licence. It also holds every bird to a pose and
 every perch to a region. The bird box checks hold geometry.json
 and the plates to each other, both ways: the boxes are hand-made data the collage
 scales by, and a wrong one comes out as a bird drawn at the wrong size rather than
-as an error.
+as an error. The style spec checks hold each shipped style.json to every key the
+frame reads, and classic's to the values no file would give.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+from dataclasses import fields
 from pathlib import Path
 
 from fugleramme import taxa
@@ -25,8 +27,11 @@ from fugleramme.names import (
     PERCH_REGIONS,
     PERCHES,
     POSES,
+    STYLE_SPEC,
     SUFFIXES,
+    StyleSpec,
     normalize,
+    style_spec,
 )
 from fugleramme.render.sizes import GEOMETRY, SIZES
 
@@ -210,6 +215,20 @@ def test_every_bird_box_was_drawn_on_the_plate_it_is_filed_under(library):
         if tuple(cut) != plate.size:
             stale.append(f"{style.name}/{key}: boxed at {tuple(cut)}, plate is {plate.size}")
     assert not stale, "bird boxes drawn on a crop that has since moved:\n" + "\n".join(stale)
+
+
+def test_every_shipped_style_spec_names_every_key():
+    """Each key the frame reads is on show in a shipped folder, so a key the frame
+    learns has to be written here too."""
+    known = {field.name for field in fields(StyleSpec)}
+    for style in sorted(path for path in IMAGES.iterdir() if _artwork(path)):
+        assert set(json.loads((style / STYLE_SPEC).read_text())) == known, style.name
+
+
+def test_classic_keeps_the_values_no_style_spec_would_give():
+    """An updated frame reads this file where it read none, so a value that differs
+    repaints every panel and changes how classic draws."""
+    assert style_spec(IMAGES / "classic") == StyleSpec()
 
 
 def test_every_artwork_image_has_attribution():

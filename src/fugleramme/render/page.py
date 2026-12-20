@@ -15,6 +15,7 @@ from typing import NamedTuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from ..names import spec_of
 from . import fonts
 from .paper import PAD, PANEL_PAPER, paper_texture, process_sprite
 
@@ -313,7 +314,7 @@ def draw_perch(
     x0, y0, x1, y1 = margin.window(canvas.size)
     fitted = fit(perch, (min(target, x1 - x0), min(target, y1 - y0)))
     origin = (x0 + (x1 - x0 - fitted.width) // 2 - PAD, y0 + (y1 - y0 - fitted.height) // 2 - PAD)
-    proc = process_sprite(fitted, origin, textured=textured)
+    proc = process_sprite(fitted, origin, textured=textured, paper_halo=spec_of(path).paper_halo)
     canvas.paste(proc, origin, proc)
 
 

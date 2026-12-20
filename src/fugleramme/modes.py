@@ -36,6 +36,7 @@ from .names import (
     normalize,
     perches_for,
     resolve,
+    style_spec,
 )
 from .render import fonts
 from .render.border import Border, draw as draw_border, load as load_border
@@ -461,6 +462,8 @@ def state_key(ctx: Context) -> tuple:
         ctx.day,
         _marked(ctx),
         page,
+        # Only for a style without a paper halo, so every other frame keeps its key.
+        *(() if style_spec(ctx.images_dir / ctx.style).paper_halo else ("no halo",)),
         # Last, and only with a border, so a frame without one keeps the key it had.
         *((ctx.border.folder.name, ctx.border_inside) if ctx.border else ()),
     )

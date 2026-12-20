@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from ..names import spec_of
 from . import fonts
 from .page import (
     NO_MARGIN,
@@ -112,7 +113,7 @@ def render_plate(
         bird, lines = place(bird_cap, name_cap)
     art, (x, y) = bird
     origin = (x - PAD, y - PAD)
-    proc = process_sprite(art, origin, textured=textured)
+    proc = process_sprite(art, origin, textured=textured, paper_halo=spec_of(art_path).paper_halo)
     canvas.paste(proc, origin, proc)
     for mask, at in lines:
         stamp(canvas, mask, at, textured)
