@@ -10,7 +10,8 @@ import pytest
 from PIL import Image
 
 from fugleramme.panel import Panel, external_resolution, external_turn, resolution_of, to_glass
-from fugleramme.render.dither import dither
+from fugleramme.render.dither import BLACK, INKS, dither
+from fugleramme.render.paper import PANEL_PAPER
 
 # inky.inky_el133uf1.DESATURATED_PALETTE - what the driver quantizes against.
 DESATURATED = [
@@ -100,6 +101,31 @@ def test_dither_survives_the_driver_untouched():
     remapped = image.convert("RGB").quantize(6, palette=palette_image, dither=Image.Dither.NONE)
 
     assert numpy.array_equal(numpy.array(image), numpy.array(remapped))
+
+
+def _linear(srgb: numpy.ndarray) -> numpy.ndarray:
+    level = numpy.asarray(srgb, float) / 255
+    return numpy.where(level <= 0.04045, level / 12.92, ((level + 0.055) / 1.055) ** 2.4)
+
+
+def test_an_orange_redder_than_the_paper_keeps_its_red_on_the_glass():
+    # Yellow is redder than the white ink, so a pixel clipped to white's level loses red it
+    # needs, and an orange mixed from yellow, red and white comes out short of red and
+    # speckled with green.
+    colour = (238, 204, 102)
+    page = Image.new("RGB", (96, 96), colour)
+    inks = _linear(INKS) / _linear(INKS[1])
+    glass = inks[numpy.array(dither(page))].reshape(-1, 3).mean(axis=0)
+    assert abs(glass[0] - _linear(colour)[0] / _linear(PANEL_PAPER)[0]) < 0.01
+
+
+def test_exact_black_stays_black_beside_colour():
+    # Lettering is exact black, and the page promises it lands on the black ink however the
+    # error from its neighbours runs.
+    page = numpy.full((8, 40, 3), PANEL_PAPER, numpy.uint8)
+    page[:, :20] = (0, 170, 0)
+    page[:, 20:30] = (0, 0, 0)
+    assert (numpy.array(dither(Image.fromarray(page)))[:, 20:30] == BLACK).all()
 
 
 def test_the_external_panel_takes_its_pick_else_the_inky_s_size_else_the_13_inch():

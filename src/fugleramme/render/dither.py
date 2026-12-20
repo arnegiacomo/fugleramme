@@ -127,27 +127,32 @@ _XYZ = np.array(
 )
 # The inks relative to the white one, as the paper is relative to its own tone.
 _INK_LIGHT = (_linear(np.array(INKS)) / _linear(np.array(INKS[1]))).astype(np.float32)
+# The most of each channel an ink shows: yellow is redder than the white ink, so clipping a
+# pixel to white's level would leave every yellow dot owing its neighbours red.
+_REACH = _INK_LIGHT.max(axis=0)
 # Lightness counts double in picking an ink: a dark grey just off black then takes a dark
 # blue or red dot rather than a white one, which averages the same and reads as less grain.
 _PICK = np.array([2, 1, 1], np.float32)
 _INK_LAB = _lab(_INK_LIGHT) * _PICK
 
 
-def _diffuse(light: np.ndarray) -> np.ndarray:
-    """Floyd-Steinberg onto `_INK_LIGHT`, the nearest ink picked in Lab weighted by `_PICK`.
-    Consumes `light`. A pixel waits only on its left neighbour and the three above it, so
-    every pixel on a line `x + 2y` is independent of the others on it, and the page goes a
-    line at a time."""
+def _diffuse(light: np.ndarray, black: np.ndarray) -> np.ndarray:
+    """Floyd-Steinberg onto `_INK_LIGHT`, the nearest ink picked in Lab weighted by `_PICK`,
+    and `black` (a mask) always the black ink. Consumes `light`. A pixel waits only on its
+    left neighbour and the three above it, so every pixel on a line `x + 2y` is independent
+    of the others on it, and the page goes a line at a time."""
     height, width = light.shape[:2]
     flat = light.reshape(-1, 3)
+    held = black.reshape(-1)
     out = np.empty(height * width, np.uint8)
     for line in range(width + 2 * (height - 1)):
         y = np.arange(max(0, (line - width + 2) // 2), min(height - 1, line // 2) + 1)
         x = line - 2 * y
         at = y * width + x
-        pixel = np.clip(flat[at], 0, 1)
+        pixel = np.clip(flat[at], 0, _REACH)
         lab = _lab(pixel) * _PICK
-        ink = np.argmin(((lab[:, None, :] - _INK_LAB[None]) ** 2).sum(axis=2), axis=1)
+        nearest = np.argmin(((lab[:, None, :] - _INK_LAB[None]) ** 2).sum(axis=2), axis=1)
+        ink = np.where(held[at], BLACK, nearest)
         out[at] = ink
         error = pixel - _INK_LIGHT[ink]
         right, below = x + 1 < width, y + 1 < height
@@ -170,7 +175,8 @@ def dither(image: Image.Image) -> Image.Image:
     for top in range(0, rgb.shape[0], _BAND):
         for c, level in enumerate(levels):
             light[top : top + _BAND, :, c] = level[rgb[top : top + _BAND, :, c]]
-    page = Image.fromarray(_diffuse(light))
+    # Exact black is lettering and outlines drawn for the panel, which stay solid.
+    page = Image.fromarray(_diffuse(light, ~rgb.any(axis=2)))
     page.putpalette(_palette_image().getpalette() or [])
     return page
 
