@@ -11,6 +11,7 @@ Index order below is the driver's (`inky.inky_el133uf1`), which the remap
 depends on. The palette is a blend of the driver's two: the "desaturated" set is
 what it writes, the "saturated" set is nearer what the panel actually shows, so
 dithering against the blend measures color distance in roughly panel space.
+Black, yellow and green are then set from measured inks, below `PALETTE_6`.
 """
 
 from __future__ import annotations
@@ -55,8 +56,14 @@ PALETTE_6 = [
     tuple(int(s * SATURATION + d * (1.0 - SATURATION)) for s, d in zip(sat, desat, strict=True))
     for sat, desat in zip(_SATURATED, _DESATURATED, strict=True)
 ]
-# A 75% green target stays nearest to the driver's green, avoiding a remap to black.
-PALETTE_6[5] = (44, 132, 53)
+# Three targets moved toward the inks paperlesspaper measured on a 13.3" Spectra 6
+# (https://docs.paperlesspaper.de/panels/dke-13-3-inch), picked by scoring every classic
+# plate as the panel shows it and checked on the glass. Black is the measured ink; green
+# goes 85% of the way to it, about as far as it can before the driver remaps it to black;
+# yellow is the driver's own, which the dither mixes down better than a duller target.
+PALETTE_6[BLACK] = (33, 42, 57)
+PALETTE_6[2] = (255, 255, 0)
+PALETTE_6[5] = (66, 129, 74)
 
 
 def _palette_image() -> Image.Image:
@@ -64,8 +71,8 @@ def _palette_image() -> Image.Image:
     flat: list[int] = []
     for colour in PALETTE_6:
         flat += list(colour)
-    # Pad with black, already index 0, so the palette still reads as 6 unique colors.
-    flat += [0, 0, 0] * (256 - len(PALETTE_6))
+    # Pad with index 0's own colour so the palette still reads as 6 unique colors.
+    flat += list(PALETTE_6[0]) * (256 - len(PALETTE_6))
     pal.putpalette(flat)
     return pal
 
