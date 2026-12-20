@@ -16,12 +16,12 @@ from PIL import Image
 
 from ..names import spec_of
 from . import fonts
+from .border import KeepOut
 from .page import (
     NO_MARGIN,
     SECOND_LANGUAGE,
     Edges,
     blank,
-    corners,
     day_ordinal,
     draw_perch,
     fit,
@@ -58,13 +58,13 @@ def render_plate(
     perches: Sequence[Path] = (),
     day: int | None = None,
     margin: Edges = _PLATE_EDGES,
-    keep_out: Edges = NO_MARGIN,
+    keep_out: KeepOut | None = None,
     perch_margin: Edges = NO_MARGIN,
 ) -> Image.Image:
     """The page for one bird, or the empty perch when there is none to draw. `margin` is
-    the paper round the bird and its name, `keep_out` how far in from each edge they keep
-    off the page's corners, and `perch_margin` the paper the perch keeps inside, all
-    fractions of the short side."""
+    the paper round the bird and its name and `perch_margin` the paper the perch keeps inside,
+    both fractions of the short side, and `keep_out` the paper they keep off in the page's
+    corners."""
     width, height = resolution
     canvas = blank(resolution, textured)
     if art_path is None:
@@ -100,7 +100,7 @@ def render_plate(
         return bird, placed
 
     bird, lines = place()
-    taken = corners(resolution, keep_out) if any(keep_out) else None
+    taken = keep_out.mask(resolution) if keep_out else None
     if taken is not None and _on_corners(taken, [bird, *lines]):
         # Kept clear of the corners where it stands, giving up as little as it can: the name
         # narrowed first, on its own, then the bird shrunk only if it is itself in the way,

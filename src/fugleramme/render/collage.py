@@ -39,13 +39,13 @@ from PIL import Image, ImageDraw, ImageFont
 from ..names import canonical, drawable_keys, image_for, normalize, spec_of
 from ..source import Source
 from . import fonts, packing
+from .border import KeepOut
 from .page import (
     MIN_LABEL_PX,
     NEW,
     NO_MARGIN,
     Edges,
     blank,
-    corners,
     day_ordinal,
     draw_mark,
     draw_perch,
@@ -384,7 +384,7 @@ def _placements(
     margin: Edges,
     mask_of: _Mask,
     spotlight: str | None = None,
-    keep_out: Edges = NO_MARGIN,
+    keep_out: KeepOut | None = None,
 ) -> tuple[tuple[_Placed, ...], int]:
     """Pack the page, or return the cached packing. A kiosk locked to the panel
     packs identically to it - only `scale` and the paper differ - so whichever
@@ -430,7 +430,7 @@ def _placements(
             pin = _Pin(index, round(share * min(box)), centre)
             order = [index, *order]
         args = (names, alphas, order, weights, flips, base, *box)
-        taken = corners((width, height), keep_out)[y0:y1, x0:x1] if any(keep_out) else None
+        taken = keep_out.mask((width, height))[y0:y1, x0:x1] if keep_out else None
 
         placed, used_px = _layout(*args, font_key, name_px, label_text, layout, mask_of, pin, taken)
         if placed is None and font_key:  # birds beat blank paper
@@ -473,7 +473,7 @@ def render_collage(
     spotlight: str | None = None,
     glass: int | None = None,
     name_key_first: bool = False,
-    keep_out: Edges = NO_MARGIN,
+    keep_out: KeepOut | None = None,
     perch_margin: Edges = NO_MARGIN,
 ) -> Image.Image:
     """Composite the given (name, image) entries into a tightly packed collage.
@@ -488,8 +488,7 @@ def render_collage(
     spotlight: the entry drawn large in the middle, the rest packed round it.
     glass: the short side of the screen the page is for, if not this output's.
     name_key_first: the key left of the birds or above them, not right or below.
-    keep_out: how far in from each edge of the page the birds keep off its corners, as
-        fractions of the short side.
+    keep_out: the paper the birds keep off in the page's corners.
     perch_margin: the paper the empty-page perch keeps inside, where that leaves it less room.
     """
     canvas = blank(resolution, textured)
@@ -569,7 +568,7 @@ def _draw_birds(
     mask_of: _Mask = text_room,
     spotlight: str | None = None,
     glass: int = _PACK_SHORT,
-    keep_out: Edges = NO_MARGIN,
+    keep_out: KeepOut | None = None,
 ) -> tuple[tuple[_Placed, ...], int]:
     """Pack the birds into a `pack` box and draw them at `origin`, `scale`
     times larger, labels reserved but not drawn. Returns the placements and
@@ -590,7 +589,7 @@ def _draw_birds(
         margin,
         spotlight,
         glass,  # how small a second language may get
-        keep_out,  # how far in the birds keep off the corners
+        keep_out,  # the paper the birds keep off in the corners
     )
     placed, used_px = _placements(
         key,

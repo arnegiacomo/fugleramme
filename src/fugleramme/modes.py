@@ -39,7 +39,7 @@ from .names import (
     style_spec,
 )
 from .render import fonts
-from .render.border import Border, draw as draw_border, load as load_border
+from .render.border import Border, KeepOut, draw as draw_border, load as load_border
 from .render.collage import (
     DEFAULT_MARGIN,
     KEY_LIMIT,
@@ -118,13 +118,13 @@ class Context:
             return self._past_border(Edges(side, deep, side, deep), floor)
         return self._past_border(Edges(deep, side, deep, side), floor)
 
-    def keep_out(self, floor: float = 0.0) -> Edges:
-        """How far in from each edge of the page the birds keep off the corners: past the
-        border's corner pieces, where they reach deeper than its sides, by the same paper
-        the birds keep from the sides."""
-        if not self.border or not self.border.deep_corners:
-            return NO_MARGIN
-        return self._past_border(Edges.even(self.border.share), floor)
+    def keep_out(self, floor: float = 0.0) -> KeepOut | None:
+        """The paper the birds keep off in the page's corners: a pieced border's corner
+        pieces, and the same paper from their ink as the birds keep from the sides.
+        Corners no deeper than the sides take nothing more."""
+        if not self.border or self.border.wooden:
+            return None
+        return KeepOut(self.border, self.border_at(), self._paper(floor))
 
     def perch_margin(self) -> Edges:
         """The paper the empty-page perch keeps inside, the same in every mode. Without a
@@ -133,9 +133,13 @@ class Context:
 
     def _past_border(self, reach: Edges, floor: float) -> Edges:
         """`reach` past where the border sits on each edge, then the paper inside it."""
+        at, paper = self.border_at(), self._paper(floor)
+        return Edges(*(a + r + p for a, r, p in zip(at, reach, paper, strict=True)))
+
+    def _paper(self, floor: float) -> Edges:
+        """The paper between the border and the birds on each edge, at least `floor`."""
         gaps = Edges.even(DEFAULT_MARGIN) if self.border_inside else self.margin
-        at = self.border_at()
-        return Edges(*(a + r + max(floor, g) for a, r, g in zip(at, reach, gaps, strict=True)))
+        return Edges(*(max(floor, gap) for gap in gaps))
 
     def drawable(self):
         """Species keys this style can draw. One listing, not a search per name:
@@ -322,7 +326,7 @@ def _collage(ctx: Context) -> Image.Image:
         spotlit,
         ctx.glass,
         ctx.name_key_first,
-        NO_MARGIN if ctx.name_key else ctx.keep_out(),
+        None if ctx.name_key else ctx.keep_out(),
         ctx.perch_margin(),
     )
 

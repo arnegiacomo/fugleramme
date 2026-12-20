@@ -12,7 +12,6 @@ from datetime import date
 from pathlib import Path
 from typing import NamedTuple
 
-import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from ..names import spec_of
@@ -58,15 +57,6 @@ class Edges(NamedTuple):
 
 
 NO_MARGIN = Edges(0, 0, 0, 0)
-
-
-def corners(size: tuple[int, int], keep_out: Edges) -> np.ndarray:
-    """The page's four corners as far in as `keep_out` reaches from each edge, as a mask."""
-    width, height = size
-    x0, y0, x1, y1 = keep_out.window(size)
-    taken = np.zeros((height, width), dtype=bool)
-    taken[:y0, :x0] = taken[:y0, x1:] = taken[y1:, :x0] = taken[y1:, x1:] = True
-    return taken
 
 
 def banded(page: Image.Image, margin: Edges, ink: int | tuple[int, int, int]) -> Image.Image:
