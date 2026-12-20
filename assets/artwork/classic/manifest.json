@@ -889,6 +889,21 @@
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15042"
   },
+  "birds/artamus-personatus-2.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15050"
+  },
+  "birds/artamus-personatus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15050"
+  },
+  "birds/artamus-superciliosus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15046"
+  },
   "birds/artemisiospiza-nevadensis.webp": {
     "pose": "branch",
     "source": "fuertes",
@@ -4099,6 +4114,16 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/evening-grosbeak-and-spotted-grosbeak"
   },
+  "birds/heteroscenes-pallidus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13990"
+  },
+  "birds/hieraaetus-morphnoides.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15328"
+  },
   "birds/hieraaetus-pennatus.webp": {
     "pose": "branch",
     "source": "gould",
@@ -5079,6 +5104,11 @@
     "source": "audubon",
     "url": "https://www.audubon.org/art/birds-of-america/belted-kingfisher"
   },
+  "birds/megaloprepia-magnifica.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13664"
+  },
   "birds/megascops-asio-2.webp": {
     "pose": "branch",
     "source": "fuertes",
@@ -5208,6 +5238,11 @@
     "pose": "ground",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIICalandra_Lark.jpg"
+  },
+  "birds/melanodryas-cucullata.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14712"
   },
   "birds/meleagris-gallopavo.webp": {
     "pose": "ground",
@@ -5588,6 +5623,16 @@
     "pose": "ground",
     "source": "audubon",
     "url": "https://archive.org/details/birdsofamericafr06audu/page/n561/mode/1up"
+  },
+  "birds/neochmia-phaeton-2.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14408"
+  },
+  "birds/neochmia-phaeton.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14408"
   },
   "birds/neochmia-temporalis.webp": {
     "pose": "branch",
@@ -7019,10 +7064,20 @@
     "source": "cassin",
     "url": "https://wellcomecollection.org/works/p4az8g6p"
   },
+  "birds/ptilinopus-regina.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13672"
+  },
   "birds/ptilotula-fusca.webp": {
     "pose": "branch",
     "source": "gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14154"
+  },
+  "birds/ptilotula-ornata.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14174"
   },
   "birds/ptilotula-penicillata.webp": {
     "pose": "branch",
@@ -7098,6 +7153,11 @@
     "pose": "ground",
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIChough.jpg"
+  },
+  "birds/pyrrholaemus-sagittatus.webp": {
+    "pose": "branch",
+    "source": "gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14452"
   },
   "birds/pyrrhula-pyrrhula-2.webp": {
     "pose": "branch",
