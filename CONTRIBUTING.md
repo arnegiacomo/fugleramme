@@ -26,6 +26,7 @@ uv run fugleramme-dev                         # :8080, restarts on save
 
 Kiosk on `http://localhost:8080/`, admin on `/admin`.
 `uv run fugleramme-frame --preview out.png` renders the collage once and exits.
+`uv run python tools/hitboxes.py out.png` renders the same page with the "hitboxes" for each bird, and in red the paper that's reserved by borders or margins - use this to debug layouts, placements and overlaps.
 
 The fake serves the same `/api/v2` endpoints the frame reads, over generated
 detections; `--auth` and `--down` reproduce a locked-down and an unreachable

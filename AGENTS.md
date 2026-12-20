@@ -12,6 +12,7 @@ An e-ink bird frame for a Raspberry Pi 5. BirdNET-Go classifies bird sounds from
 uv run fugleramme-dev                       # render loop + kiosk on :8080, restarting on source change
 uv run fugleramme-fake-detector             # stand-in BirdNET-Go on :8090
 uv run fugleramme-frame --preview out.png   # render the collage once and exit
+uv run python tools/hitboxes.py out.png     # render that page again, with what the packer saw drawn on it
 uv run pytest -q                            # ci also runs ruff format/check, mypy and shellcheck
 ```
 
