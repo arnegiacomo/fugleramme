@@ -8,10 +8,10 @@ exactly 6 palette entries makes it skip its own dither and just remap indices,
 so this module owns the reduction and the saved frame matches the glass.
 
 Index order below is the driver's (`inky.inky_el133uf1`), which the remap
-depends on. The palette is a blend of the driver's two: the "desaturated" set is
-what it writes, the "saturated" set is nearer what the panel actually shows, so
-dithering against the blend measures color distance in roughly panel space.
-Black, yellow and green are then set from measured inks, below `PALETTE_6`.
+depends on. Each pixel's index is picked against `INKS`, the colors the glass
+actually shows, with the error carried in linear light, so a mix of inks averages
+to the plate on the glass. The page carries `PALETTE_6` on those indices, a blend
+of the driver's two palettes that the driver remaps 1:1.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from __future__ import annotations
 import numpy as np
 from PIL import Image, ImageFilter
 
-from .paper import PANEL_PAPER, _reach
+from .paper import PANEL_PAPER
 
 # Driver index order: black, white, yellow, red, blue, green.
 _DESATURATED = [(0, 0, 0), (255, 255, 255), (255, 255, 0), (255, 0, 0), (0, 0, 255), (0, 255, 0)]
@@ -27,18 +27,15 @@ _SATURATED = [(0, 0, 0), (161, 164, 165), (208, 190, 71), (156, 72, 75), (61, 59
 
 BLACK = 0  # the index, for painting straight onto a dithered page
 
-# Matches the inky default. Raising it dithers against duller targets, which
-# spreads more ink; the blend must stay nearest-neighbour to _DESATURATED or the
+# Matches the inky default. The blend must stay nearest-neighbour to _DESATURATED or the
 # driver's remap will land on the wrong color.
 SATURATION = 0.5
 
-_LIFT = np.array([0.887, 0.906, 0.950])
-_PIVOT = 182
-_CONTRAST = 1.15
-_FADE = 4
-_HALO = 12
-_HALO_REACH = 32
-# `_pop` goes through the page this many rows at a time: in float64 a row is eight times its size.
+# The six inks of a 13.3" Spectra 6 as photographed by paperlesspaper, in driver order:
+# https://docs.paperlesspaper.de/panels/dke-13-3-inch.
+INKS = [(33, 42, 57), (192, 192, 197), (207, 191, 33), (163, 33, 44), (7, 87, 173), (78, 107, 88)]
+
+# `_lined` goes through the page this many rows at a time: in float64 a row is eight times its size.
 _BAND = 64
 
 # The lines in pale plumage, see `_lined`. Lengths are px on a page `_LINE_PAGE` on its short side.
@@ -56,14 +53,6 @@ PALETTE_6 = [
     tuple(int(s * SATURATION + d * (1.0 - SATURATION)) for s, d in zip(sat, desat, strict=True))
     for sat, desat in zip(_SATURATED, _DESATURATED, strict=True)
 ]
-# Three targets moved toward the inks paperlesspaper measured on a 13.3" Spectra 6
-# (https://docs.paperlesspaper.de/panels/dke-13-3-inch), picked by scoring every classic
-# plate as the panel shows it and checked on the glass. Black is the measured ink; green
-# goes 85% of the way to it, about as far as it can before the driver remaps it to black;
-# yellow is the driver's own, which the dither mixes down better than a duller target.
-PALETTE_6[BLACK] = (33, 42, 57)
-PALETTE_6[2] = (255, 255, 0)
-PALETTE_6[5] = (66, 129, 74)
 
 
 def _palette_image() -> Image.Image:
@@ -75,10 +64,6 @@ def _palette_image() -> Image.Image:
     flat += list(PALETTE_6[0]) * (256 - len(PALETTE_6))
     pal.putpalette(flat)
     return pal
-
-
-def _boost(rgb: np.ndarray, lift: np.ndarray | float = _LIFT) -> np.ndarray:
-    return _PIVOT + (rgb * lift - _PIVOT) * _CONTRAST
 
 
 def _blurred(grey: np.ndarray, sigma: float) -> np.ndarray:
@@ -117,30 +102,77 @@ def _lined(rgb: np.ndarray, paper: np.ndarray) -> np.ndarray:
     return out
 
 
-def _pop(image: Image.Image) -> Image.Image:
-    """Darken the birds so pale plumage takes ink. The paper and the halos keep
-    their tone, or the halos would ring the birds."""
-    paper = np.array(PANEL_PAPER, np.float64)
-    rgb = _lined(np.asarray(image.convert("RGB")), paper)
-    bands = [slice(top, top + _BAND) for top in range(0, rgb.shape[0], _BAND)]
-    # A channel at a time, here and below: across an axis of three numpy works pixel by pixel.
-    dist = np.concatenate(
-        [np.sqrt(sum((rgb[rows, :, c] - paper[c]) ** 2 for c in range(3))) for rows in bands]
+def _linear(srgb: np.ndarray) -> np.ndarray:
+    level = srgb / 255
+    return np.where(level <= 0.04045, level / 12.92, ((level + 0.055) / 1.055) ** 2.4)
+
+
+def _lab(rgb: np.ndarray) -> np.ndarray:
+    """CIE Lab of linear RGB in rows of three, white at (1, 1, 1)."""
+    xyz = rgb @ _XYZ.T
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack(
+        [116 * f[:, 1] - 16, 500 * (f[:, 0] - f[:, 1]), 200 * (f[:, 1] - f[:, 2])], axis=1
     )
-    halo = _reach(dist <= 1, dist <= _HALO, _HALO_REACH) > 0
-    out = np.empty_like(rgb)
-    back = paper - _boost(paper)
-    for rows in bands:
-        keep = np.maximum(np.exp(-dist[rows] / _FADE), halo[rows])
-        for c in range(3):
-            boosted = _boost(rgb[rows, :, c], _LIFT[c])
-            out[rows, :, c] = np.clip(np.rint(boosted + keep * back[c]), 0, 255)
-    return Image.fromarray(out)
+
+
+# sRGB to XYZ, each row over D65 white so white lands on (1, 1, 1).
+_XYZ = np.array(
+    [
+        [0.4124 / 0.9505, 0.3576 / 0.9505, 0.1805 / 0.9505],
+        [0.2126, 0.7152, 0.0722],
+        [0.0193 / 1.0890, 0.1192 / 1.0890, 0.9505 / 1.0890],
+    ],
+    np.float32,
+)
+# The inks relative to the white one, as the paper is relative to its own tone.
+_INK_LIGHT = (_linear(np.array(INKS)) / _linear(np.array(INKS[1]))).astype(np.float32)
+# Lightness counts double in picking an ink: a dark grey just off black then takes a dark
+# blue or red dot rather than a white one, which averages the same and reads as less grain.
+_PICK = np.array([2, 1, 1], np.float32)
+_INK_LAB = _lab(_INK_LIGHT) * _PICK
+
+
+def _diffuse(light: np.ndarray) -> np.ndarray:
+    """Floyd-Steinberg onto `_INK_LIGHT`, the nearest ink picked in Lab weighted by `_PICK`.
+    Consumes `light`. A pixel waits only on its left neighbour and the three above it, so
+    every pixel on a line `x + 2y` is independent of the others on it, and the page goes a
+    line at a time."""
+    height, width = light.shape[:2]
+    flat = light.reshape(-1, 3)
+    out = np.empty(height * width, np.uint8)
+    for line in range(width + 2 * (height - 1)):
+        y = np.arange(max(0, (line - width + 2) // 2), min(height - 1, line // 2) + 1)
+        x = line - 2 * y
+        at = y * width + x
+        pixel = np.clip(flat[at], 0, 1)
+        lab = _lab(pixel) * _PICK
+        ink = np.argmin(((lab[:, None, :] - _INK_LAB[None]) ** 2).sum(axis=2), axis=1)
+        out[at] = ink
+        error = pixel - _INK_LIGHT[ink]
+        right, below = x + 1 < width, y + 1 < height
+        flat[at[right] + 1] += error[right] * (7 / 16)
+        left = below & (x > 0)
+        flat[at[left] + width - 1] += error[left] * (3 / 16)
+        flat[at[below] + width] += error[below] * (5 / 16)
+        both = below & right
+        flat[at[both] + width + 1] += error[both] * (1 / 16)
+    return out.reshape(height, width)
 
 
 def dither(image: Image.Image) -> Image.Image:
-    """Quantize an RGB image to the 6-color panel palette (returns mode "P")."""
-    return _pop(image).quantize(palette=_palette_image(), dither=Image.Dither.FLOYDSTEINBERG)
+    """Reduce an RGB image to the panel's 6 inks (returns mode "P"). The page's paper
+    is the white ink, and the faint lines in pale plumage are deepened first."""
+    paper = np.array(PANEL_PAPER, np.float64)
+    rgb = _lined(np.asarray(image.convert("RGB")), paper)
+    levels = [(_linear(np.arange(256)) / _linear(one)).astype(np.float32) for one in paper]
+    light = np.empty(rgb.shape, np.float32)
+    for top in range(0, rgb.shape[0], _BAND):
+        for c, level in enumerate(levels):
+            light[top : top + _BAND, :, c] = level[rgb[top : top + _BAND, :, c]]
+    page = Image.fromarray(_diffuse(light))
+    page.putpalette(_palette_image().getpalette() or [])
+    return page
 
 
 def monochrome(image: Image.Image) -> Image.Image:

@@ -82,7 +82,8 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
     assert "Detector unavailable" in caplog.text  # the blind ticks did see the outage
     assert render.call_count == 1  # and did not draw an empty page over it
     assert len(set(ticks)) == 1  # and the file they would have written it to is untouched
-    assert np.asarray(Image.open(config.output_path)).std() > 0.5  # birds, not bare paper
+    page = np.asarray(Image.open(config.output_path))
+    assert (page != 1).mean() > 0.05  # birds in ink, not bare paper in white (index 1)
 
 
 def test_a_render_error_holds_the_page_instead_of_ending_the_service(

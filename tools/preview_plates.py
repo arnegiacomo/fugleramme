@@ -4,7 +4,7 @@
 
 Birds are packed into a collage; each perch is drawn centered on its own page.
 Writes `web.png` and `panel.png` into the folder, at the fallback panel's size.
-`panel.png` shows each pixel in the ink it gets, not the dither's target colour.
+`panel.png` shows each pixel in the ink it gets.
 """
 
 from __future__ import annotations
@@ -19,14 +19,8 @@ from PIL import Image
 from fugleramme.config import DEFAULT_PANEL_SIZE, PANEL_SIZES
 from fugleramme.names import PERCHES
 from fugleramme.render.collage import render_collage
-from fugleramme.render.dither import dither
+from fugleramme.render.dither import INKS, dither
 from fugleramme.render.page import PANEL_PAPER, blank, draw_perch
-
-# The six inks of a 13.3" Spectra 6 as photographed by paperlesspaper, in the dither's index
-# order: https://docs.paperlesspaper.de/panels/dke-13-3-inch. Drawn in the dither's own targets,
-# the preview averages back to the plate and hides colours the glass loses, like dark greens.
-# Dithered mixes still come out duller on the glass than here, where the screen averages them.
-INKS = [(33, 42, 57), (192, 192, 197), (207, 191, 33), (163, 33, 44), (7, 87, 173), (78, 107, 88)]
 
 
 def species(plate: Path) -> str:
@@ -45,6 +39,7 @@ def _perch_page(plate: Path, size: tuple[int, int], textured: bool) -> Image.Ima
 
 
 def _in_inks(page: Image.Image) -> Image.Image:
+    """The page in the inks the glass shows, rather than the driver's `PALETTE_6`."""
     inked = page.copy()
     inked.putpalette([level for colour in INKS for level in colour])
     return inked

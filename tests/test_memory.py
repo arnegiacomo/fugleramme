@@ -126,7 +126,7 @@ def test_memory_does_not_build_up_from_one_render_to_the_next(plates):
 
 def test_a_render_peaks_under_its_ceiling(plates):
     """Two tripwires, each with room for a library to grow in. The dither takes the
-    process 40 MB above where it stood, and 80 MB or more with its pre-pass over the
+    process 31 MB above where it stood, and 80 MB or more with its pre-pass over the
     whole page at once, or with one more copy of the page in float64. Packing and
     drawing this page takes 57 MB, and 157 MB with every decoded plate kept to the end
     of the draw."""
