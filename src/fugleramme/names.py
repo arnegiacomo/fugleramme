@@ -25,20 +25,19 @@ may wear a different one each day (`image_for`).
 Each style folder carries its own ATTRIBUTION.md naming the works it draws on,
 and a manifest.json giving each single file the work it was cut from
 (`source_of`) and a link to the plate itself (`origin_of`). A style filled by
-hand has no manifest and simply has no provenance to show.
+hand has no manifest and simply has no provenance to show. A style may also
+carry a style.json saying what its artwork is (`style_spec`).
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-import logging
 import re
 import time
 from collections import Counter
 from collections.abc import Collection
 from dataclasses import dataclass
-from functools import lru_cache
 from pathlib import Path
 
 from .config import REPO_ROOT
@@ -48,6 +47,7 @@ PERCHES = "perches"
 # Beside the styles' folder, and no style's own: any border goes round any style.
 BORDERS = "borders"
 BORDER_SPEC = "border.json"  # what makes a folder under borders/ a border
+STYLE_SPEC = "style.json"  # what a style says of its own artwork, beside birds/ and perches/
 # A style's "<file>.webp" -> {"source", "url"} plus "pose" or "region"; a border's folder
 # name -> {"source", "url"}.
 MANIFEST = "manifest.json"
@@ -286,46 +286,6 @@ def perch_regions(images_dir: Path, style: str) -> list[tuple[str, str, int]]:
 _manifests: dict[Path, tuple[float, dict[str, dict[str, str]]]] = {}
 
 
-@dataclass(frozen=True)
-class Rendering:
-    paper_halo: bool = True
-
-
-def rendering_for(path: Path) -> Rendering:
-    """Style hints for a plate in birds/ or perches/. Hand-filled folders need no file."""
-    return style_rendering(path.parent.parent)
-
-
-def style_rendering(folder: Path) -> Rendering:
-    """Read optional style settings for the page key and the renderer."""
-    descriptor = folder / "artwork.json"
-    try:
-        return _rendering(descriptor, descriptor.stat().st_mtime_ns)
-    except FileNotFoundError:
-        return Rendering()
-    except OSError as error:
-        logging.getLogger(__name__).warning("Cannot read %s: %s", descriptor, error)
-        return Rendering()
-
-
-@lru_cache(maxsize=16)
-def _rendering(descriptor: Path, mtime: int) -> Rendering:
-    try:
-        data = json.loads(descriptor.read_text(encoding="utf-8"))
-    except ValueError as error:
-        logging.getLogger(__name__).warning("Invalid %s: %s", descriptor, error)
-        return Rendering()
-    if not isinstance(data, dict):
-        return Rendering()
-    version = data.get("schema_version", 1)
-    if type(version) is not int or version != 1:
-        return Rendering()
-    hints = data.get("rendering")
-    if not isinstance(hints, dict):
-        return Rendering()
-    return Rendering(paper_halo=hints.get("paper_halo") is not False)
-
-
 def manifest(folder: Path) -> dict[str, dict[str, str]]:
     """A style's or the borders' provenance record, or {} if it keeps none.
 
@@ -384,3 +344,46 @@ def origin_of(path: Path) -> str:
 def region_of(path: Path) -> str:
     """The region a perch is native to, or "" when it names none."""
     return record_of(path).get("region", "")
+
+
+@dataclass(frozen=True)
+class StyleSpec:
+    """What a style's style.json says of its artwork. With no file it is a style of scans."""
+
+    # False for clean cut-outs: no ring of scan paper round the bird.
+    paper_halo: bool = True
+
+
+_specs: dict[Path, tuple[float, StyleSpec]] = {}
+
+
+def style_spec(folder: Path) -> StyleSpec:
+    """A style folder's spec, or a style of scans if it keeps none.
+
+    Cached on the file's mtime like `manifest`, since `state_key` asks on every poll.
+    A file that cannot be read, or is not a JSON object, is not cached: it may be
+    half written. An unknown key is ignored.
+    """
+    path = folder / STYLE_SPEC
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        return StyleSpec()
+    cached = _specs.get(path)
+    if cached is not None and cached[0] == mtime:
+        return cached[1]
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return StyleSpec()
+    if not isinstance(loaded, dict):
+        return StyleSpec()
+    # Only a literal false opts out: 0, "false" or null keep the halo.
+    spec = StyleSpec(paper_halo=loaded.get("paper_halo") is not False)
+    _specs[path] = (mtime, spec)
+    return spec
+
+
+def spec_of(path: Path) -> StyleSpec:
+    """The spec of the style a plate in birds/ or perches/ belongs to."""
+    return style_spec(path.parent.parent)

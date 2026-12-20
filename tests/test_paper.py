@@ -9,7 +9,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from fugleramme.render import paper
+from fugleramme.render.collage import render_collage
 from fugleramme.render.paper import PAD, TARGET_PAPER, TILE, paper_texture, process_sprite
+from fugleramme.render.plate import render_plate
 from fugleramme.web import STATIC_DIR
 
 
@@ -85,43 +87,21 @@ def test_levelling_stays_near_the_cut_and_within_its_cap(monkeypatch):
     assert moved[inside].max() == 0
 
 
-def test_only_an_explicit_opt_out_skips_paper_levelling(tmp_path):
-    from fugleramme.names import rendering_for
-
-    path = tmp_path / "birds" / "example.png"
-    assert rendering_for(path).paper_halo
-    for i, text in enumerate(
-        (
-            "{",
-            "[]",
-            "{}",
-            '{"rendering":false}',
-            '{"rendering":{"paper_halo":0}}',
-            '{"schema_version":true,"rendering":{"paper_halo":false}}',
-            '{"schema_version":2,"rendering":{"paper_halo":false}}',
-        )
-    ):
-        folder = tmp_path / str(i)
-        folder.mkdir()
-        (folder / "artwork.json").write_text(text)
-        assert rendering_for(folder / "birds" / path.name).paper_halo
-
-
-def test_no_halo_keeps_pale_colours_and_feathers_the_same_edge():
-    sprite = Image.new("RGBA", (100, 100))
-    sprite.paste((192, 195, 197, 255), (10, 10, 90, 90))
+def test_a_sprite_with_no_paper_halo_comes_back_as_it_is():
+    sprite = Image.new("RGBA", (60, 40))
+    sprite.paste((192, 195, 197, 255), (10, 10, 50, 30))  # as pale as scan paper
+    sprite.paste((30, 30, 30, 255), (28, 30, 30, 40))  # a leg two pixels wide
+    sprite.paste((90, 140, 210, 12), (0, 0, 60, 6))  # a wash below the alpha that counts as ink
+    padded = Image.new("RGBA", (60 + 2 * PAD, 40 + 2 * PAD))
+    padded.paste(sprite, (PAD, PAD))
     for textured in (False, True):
-        classic = process_sprite(sprite, (0, 0), textured=textured)
-        cut = process_sprite(sprite, (0, 0), textured=textured, paper_halo=False)
-        assert cut.getchannel("A").tobytes() == classic.getchannel("A").tobytes()
-        assert cut.getpixel((PAD + 50, PAD + 50))[:3] == (192, 195, 197)
-        assert classic.getpixel((PAD + 50, PAD + 50))[:3] != (192, 195, 197)
+        proc = process_sprite(sprite, (0, 0), textured=textured, paper_halo=False)
+        assert proc.getchannel("A").tobytes() == padded.getchannel("A").tobytes()
+        assert proc.crop((PAD, PAD, PAD + 60, PAD + 40)).tobytes() == sprite.tobytes()
+        assert process_sprite(sprite, (0, 0), textured=textured).tobytes() != proc.tobytes()
 
 
-def test_style_hint_applies_to_plate_collage_and_empty_perch(tmp_path):
-    from fugleramme.render.collage import render_collage
-    from fugleramme.render.plate import render_plate
-
+def test_a_style_without_a_halo_draws_pale_birds_as_they_are_on_every_page(tmp_path):
     colour = (190, 192, 194)
     bird = tmp_path / "birds" / "turdus-merula.png"
     perch = tmp_path / "perches" / "oak.png"
@@ -140,5 +120,5 @@ def test_style_hint_applies_to_plate_collage_and_empty_perch(tmp_path):
         return [page.getpixel((200, 200))[:3] for page in pages]
 
     assert all(rgb != colour for rgb in centres())
-    (tmp_path / "artwork.json").write_text('{"schema_version":1,"rendering":{"paper_halo":false}}')
+    (tmp_path / "style.json").write_text('{"paper_halo":false}')
     assert centres() == [colour] * 3

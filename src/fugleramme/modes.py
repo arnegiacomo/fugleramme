@@ -36,7 +36,7 @@ from .names import (
     normalize,
     perches_for,
     resolve,
-    style_rendering,
+    style_spec,
 )
 from .render import fonts
 from .render.border import Border, draw as draw_border, load as load_border
@@ -443,11 +443,9 @@ def state_key(ctx: Context) -> tuple:
     kiosk polls to know the picture changed."""
     mode = mode_of(ctx.mode)
     page = mode.key(ctx)
-    hints = style_rendering(ctx.images_dir / ctx.style)
     return (
         ctx.mode,
         ctx.style,
-        hints.paper_halo,
         # The region only picks the perch, and an empty page is the only one drawing it.
         None if any(page) else ctx.perch_regions,
         ctx.resolution,
@@ -464,6 +462,8 @@ def state_key(ctx: Context) -> tuple:
         ctx.day,
         _marked(ctx),
         page,
+        # Only for a style without a paper halo, so every other frame keeps its key.
+        *(() if style_spec(ctx.images_dir / ctx.style).paper_halo else ("no halo",)),
         # Last, and only with a border, so a frame without one keeps the key it had.
         *((ctx.border.folder.name, ctx.border_inside) if ctx.border else ()),
     )

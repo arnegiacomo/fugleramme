@@ -50,7 +50,7 @@ from fugleramme.names import (
     canonical,
     manifest,
     normalize,
-    style_rendering,
+    style_spec,
 )
 from fugleramme.render.paper import PAD, paper_texture, process_sprite
 from fugleramme.render.sizes import GEOMETRY
@@ -479,7 +479,7 @@ def main() -> None:
     # Written on a dry run too: the point of the preview is deciding whether to
     # keep the cut-out, and it lands wherever you point it, not in the style.
     if args.preview:
-        preview(img, args.preview, paper_halo=style_rendering(style).paper_halo)
+        preview(img, args.preview, paper_halo=style_spec(style).paper_halo)
         print(f"  preview: {args.preview}")
 
     if args.dry_run:

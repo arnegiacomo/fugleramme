@@ -118,8 +118,32 @@ def _reach(seed: np.ndarray, allowed: np.ndarray, steps: int) -> np.ndarray:
     return depth.reshape(grown.shape)[1:-1, 1:-1]
 
 
-def _level_halo(out: np.ndarray, target) -> np.ndarray:
-    """Retone the scan in place and return the paper pixels that take page grain."""
+def process_sprite(
+    sprite: Image.Image,
+    at: tuple[int, int],
+    target=None,
+    textured: bool = True,
+    *,
+    paper_halo: bool = True,
+) -> Image.Image:
+    """Normalise a scaled RGBA sprite's paper halo to the shared tone and
+    feather its edge. Returns a PAD-padded image to paste with its corner at
+    `at`. When textured, the halo takes the page's texture under it so its edge
+    does not read as an outline; on the flat panel page it stays flat. A sprite
+    with no paper halo comes back as it is, only padded."""
+    target = target or (TARGET_PAPER if textured else PANEL_PAPER)
+    # one uint8 buffer throughout, padded so the feather has room. `out` is the
+    # sprite in its middle and `rgb` the same pixels, so `rgb` follows every write
+    # to `out`. uint8 wraps: widen before a sum or difference that can leave 0..255
+    h, w = sprite.height, sprite.width
+    padded = np.zeros((h + 2 * PAD, w + 2 * PAD, 4), np.uint8)
+    padded[..., :3] = target
+    out = padded[PAD : PAD + h, PAD : PAD + w]
+    out[:] = np.asarray(sprite)
+    if not paper_halo:
+        # A clean cut-out: its pale pixels are plumage, and the feather would fade the
+        # bird where a scan only loses paper.
+        return Image.fromarray(padded, "RGBA")
     alpha, rgb = out[..., 3], out[..., :3]
     opaque = alpha > INK_ALPHA
 
@@ -158,31 +182,6 @@ def _level_halo(out: np.ndarray, target) -> np.ndarray:
     # the outer ring's bright fringe (bg-removal + resize overshoot) survives the
     # median delta and rims the halo; snap it flat to target. Always halo paper.
     out[ring & paper_px, :3] = target
-    return paper_px
-
-
-def process_sprite(
-    sprite: Image.Image,
-    at: tuple[int, int],
-    target=None,
-    textured: bool = True,
-    *,
-    paper_halo: bool = True,
-) -> Image.Image:
-    """Normalise a scaled RGBA sprite's paper halo to the shared tone and
-    feather its edge. Returns a PAD-padded image to paste with its corner at
-    `at`. When textured, the halo takes the page's texture under it so its edge
-    does not read as an outline; on the flat panel page it stays flat."""
-    target = target or (TARGET_PAPER if textured else PANEL_PAPER)
-    # one uint8 buffer throughout, padded so the feather has room. `out` is the
-    # sprite in its middle and `rgb` the same pixels, so `rgb` follows every write
-    # to `out`. uint8 wraps: widen before a sum or difference that can leave 0..255
-    h, w = sprite.height, sprite.width
-    padded = np.zeros((h + 2 * PAD, w + 2 * PAD, 4), np.uint8)
-    padded[..., :3] = target
-    out = padded[PAD : PAD + h, PAD : PAD + w]
-    out[:] = np.asarray(sprite)
-    paper_px = _level_halo(out, target) if paper_halo else None
 
     # give all transparent pixels the paper tone so the feathered edge reveals
     # paper, not whatever RGB sat under the alpha
@@ -191,8 +190,7 @@ def process_sprite(
         np.putmask(padded[..., c], paper_mask, target[c])
 
     if textured:
-        if paper_px is not None:
-            paper_mask[PAD : PAD + h, PAD : PAD + w] |= paper_px
+        paper_mask[PAD : PAD + h, PAD : PAD + w] |= paper_px
         rows = (np.arange(padded.shape[0]) + at[1]) % TILE
         cols = (np.arange(padded.shape[1]) + at[0]) % TILE
         # nothing off the paper, so the whole sprite takes it in one sum

@@ -46,7 +46,7 @@ COPY --link assets/ATTRIBUTION.md assets/bird_sizes.csv assets/birdnet_aliases.j
 COPY --link assets/fonts ./assets/fonts
 COPY --link assets/borders ./assets/borders
 COPY --link assets/artwork/custom ./assets/artwork/custom
-COPY --link assets/artwork/classic/ATTRIBUTION.md assets/artwork/classic/manifest.json assets/artwork/classic/geometry.json ./assets/artwork/classic/
+COPY --link assets/artwork/classic/ATTRIBUTION.md assets/artwork/classic/manifest.json assets/artwork/classic/geometry.json assets/artwork/classic/style.json ./assets/artwork/classic/
 COPY --link assets/artwork/classic/perches ./assets/artwork/classic/perches
 
 # The plates are 165 MB, so they ship as a layer per letter: the registry serves
