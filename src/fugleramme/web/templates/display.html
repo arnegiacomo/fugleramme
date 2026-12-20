@@ -62,6 +62,12 @@
 <div class="card">
   <h2>Artwork</h2>
   {{ radios("style", styles, style) }}
+  {% if borders %}
+  <label><span>Border {{ hint("Drawn round the page.") }}</span>
+    <select name="border"><option value="">None</option>{{ options(borders, settings.border) }}</select></label>
+  {% set framed = settings.border in borders|map(attribute=0) %}
+  <div class="sub{% if not framed %} off{% endif %}" id="border-inside">{% call checkbox("border_inside", settings.border_inside, disabled=not framed, declared=true) %}Inside the margin {{ hint("On: the border is drawn inside the margin. Off: the border is drawn at the edge, and the margin is inside it.") }}{% endcall %}</div>
+  {% endif %}
   {% if perch_regions %}
   {# Nothing saved is every region, so every box starts ticked. settings.js counts the plants. #}
   <div class="field" id="perches"><span>Perches {{ hint("Plants drawn when no birds have been heard, by the region they are native to.") }}</span>

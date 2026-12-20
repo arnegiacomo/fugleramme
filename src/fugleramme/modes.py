@@ -28,11 +28,28 @@ from PIL import Image, ImageOps
 
 from . import wifi
 from .languages import STATION, Drawable, Namer, english_name, station_locale
-from .names import drawable_keys, image_for, normalize, perches_for, resolve, style_rendering
+from .names import (
+    available_borders,
+    borders_dir,
+    drawable_keys,
+    image_for,
+    normalize,
+    perches_for,
+    resolve,
+    style_rendering,
+)
 from .render import fonts
-from .render.collage import KEY_LIMIT, NO_LIMIT, gather_entries, render_collage, selected_species
-from .render.page import NEW, Edges, day_ordinal, perch_of
-from .render.plate import effective_margin, render_plate
+from .render.border import Border, draw as draw_border, load as load_border
+from .render.collage import (
+    DEFAULT_MARGIN,
+    KEY_LIMIT,
+    NO_LIMIT,
+    gather_entries,
+    render_collage,
+    selected_species,
+)
+from .render.page import NEW, NO_MARGIN, Edges, day_ordinal, perch_of
+from .render.plate import PLATE_MARGIN, render_plate
 from .render.setup import setup_page
 from .source import Source, Species
 
@@ -71,6 +88,9 @@ class Context:
     layout: str
     spotlight: bool
     margin: Edges  # of the short side; the settings are percents
+    border: Border | None = None
+    # The border drawn inside the margin, so it lines a mat's window instead of going under it.
+    border_inside: bool = False
     textured: bool = True
     # The short side of the screen the page is for, when it is drawn at another
     # size (a kiosk locked to the panel): how small a second language may get.
@@ -78,6 +98,44 @@ class Context:
 
     def perches(self):
         return perches_for(self.images_dir, self.style, self.perch_regions)
+
+    def border_at(self) -> Edges:
+        """Where the border's outer edge sits: the page's edge, or inside the margin."""
+        return self.margin if self.border and self.border_inside else NO_MARGIN
+
+    def birds_margin(self, floor: float = 0.0, whole: bool = False) -> Edges:
+        """The paper between the page's edge and the birds, at least `floor` of it. With a
+        border, that paper starts at the border's inner edge: the margin, or the default
+        margin where the margin is outside the border. `whole` clears the corner pieces
+        too, for a page that cannot pack round them: from the two short edges only, so the
+        short way across, which runs out first, keeps its room."""
+        if not self.border:
+            return Edges(*(max(floor, edge) for edge in self.margin))
+        side, deep = self.border.side_share, self.border.share
+        if not whole:
+            return self._past_border(Edges.even(side), floor)
+        if self.resolution[0] >= self.resolution[1]:
+            return self._past_border(Edges(side, deep, side, deep), floor)
+        return self._past_border(Edges(deep, side, deep, side), floor)
+
+    def keep_out(self, floor: float = 0.0) -> Edges:
+        """How far in from each edge of the page the birds keep off the corners: past the
+        border's corner pieces, where they reach deeper than its sides, by the same paper
+        the birds keep from the sides."""
+        if not self.border or not self.border.deep_corners:
+            return NO_MARGIN
+        return self._past_border(Edges.even(self.border.share), floor)
+
+    def perch_margin(self) -> Edges:
+        """The paper the empty-page perch keeps inside, the same in every mode. Without a
+        border, none: the perch is sized to the page as it always was."""
+        return self.birds_margin(PLATE_MARGIN) if self.border else NO_MARGIN
+
+    def _past_border(self, reach: Edges, floor: float) -> Edges:
+        """`reach` past where the border sits on each edge, then the paper inside it."""
+        gaps = Edges.even(DEFAULT_MARGIN) if self.border_inside else self.margin
+        at = self.border_at()
+        return Edges(*(a + r + max(floor, g) for a, r, g in zip(at, reach, gaps, strict=True)))
 
     def drawable(self):
         """Species keys this style can draw. One listing, not a search per name:
@@ -117,6 +175,11 @@ def context(
         layout=settings.layout,
         spotlight=settings.spotlight,
         margin=Edges(*(m / 100 for m in settings.margins(panel))),
+        # Only a folder the borders list names is read, so the setting cannot point outside it.
+        border=load_border(borders_dir(images_dir) / settings.border)
+        if settings.border in available_borders(images_dir)
+        else None,
+        border_inside=settings.border_inside,
         textured=textured,
         glass=glass,
         perch_regions=tuple(settings.perch_regions.replace(",", " ").split()),
@@ -194,7 +257,9 @@ def _plate(ctx: Context, name: str | None, note: str = "", art: Path | None = No
         ctx.font_key,
         ctx.label_size,
         ctx.perches(),
-        margin=ctx.margin,
+        margin=ctx.birds_margin(PLATE_MARGIN),
+        keep_out=ctx.keep_out(PLATE_MARGIN),
+        perch_margin=ctx.perch_margin(),
     )
 
 
@@ -251,11 +316,14 @@ def _collage(ctx: Context) -> Image.Image:
         _labeller(ctx),
         ctx.perches(),
         ctx.layout,
-        ctx.margin,
+        # The key is a strip along one edge, so a keyed page stays clear of the corners whole.
+        ctx.birds_margin(whole=ctx.name_key),
         ctx.name_key,
         spotlit,
         ctx.glass,
         ctx.name_key_first,
+        NO_MARGIN if ctx.name_key else ctx.keep_out(),
+        ctx.perch_margin(),
     )
 
 
@@ -389,13 +457,15 @@ def state_key(ctx: Context) -> tuple:
         ctx.label_size,
         ctx.layout if mode.windowed else None,
         (ctx.name_key, ctx.name_key_first) if mode.windowed else None,
-        # The plate clamps to its own margin, so a nudge under it must not repaint.
-        ctx.margin if mode.windowed else effective_margin(ctx.margin),
+        # The plate keeps its own floor of paper, so a nudge under it must not repaint.
+        ctx.margin if mode.windowed else ctx.birds_margin(PLATE_MARGIN),
         ctx.namer.key,
         # Each bird's plate is picked again overnight, so the page redraws then.
         ctx.day,
         _marked(ctx),
         page,
+        # Last, and only with a border, so a frame without one keeps the key it had.
+        *((ctx.border.folder.name, ctx.border_inside) if ctx.border else ()),
     )
 
 
@@ -416,7 +486,10 @@ def token(key: tuple) -> str:
 
 
 def render(ctx: Context) -> Image.Image:
-    return mode_of(ctx.mode).render(ctx)
+    page = mode_of(ctx.mode).render(ctx)
+    if not ctx.border:
+        return page
+    return draw_border(page, ctx.border, ctx.border_at())
 
 
 def subjects(ctx: Context) -> list[str]:

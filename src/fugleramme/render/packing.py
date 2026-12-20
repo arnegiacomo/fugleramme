@@ -37,9 +37,11 @@ class Sprite(Protocol):
 
 
 Placed = list[tuple[Sprite, int, int]]
-# (sprites, width, height, anchor): `anchor` is the point of the first sprite
-# pinned to the middle of the page.
-Packer = Callable[[Iterable[Sprite], int, int, tuple[int, int] | None], Placed | None]
+# (sprites, width, height, anchor, taken): `anchor` is the point of the first sprite
+# pinned to the middle of the page, `taken` the paper no sprite may cover.
+Packer = Callable[
+    [Iterable[Sprite], int, int, tuple[int, int] | None, np.ndarray | None], Placed | None
+]
 Cost = Callable[["Board", np.ndarray], np.ndarray]
 
 _STEP = 6  # spiral: pixels between candidate positions
@@ -125,14 +127,19 @@ def _first_free(occ: np.ndarray, filled: np.ndarray, mask: np.ndarray) -> tuple[
 
 
 def spiral(
-    sprites: Iterable[Sprite], width: int, height: int, anchor: tuple[int, int] | None = None
+    sprites: Iterable[Sprite],
+    width: int,
+    height: int,
+    anchor: tuple[int, int] | None = None,
+    taken: np.ndarray | None = None,
 ) -> Placed | None:
     """Place every sprite with no opaque overlap and fully on-screen, or return
     None if one does not fit. Sprites should be pre-sorted largest-first."""
-    occ = np.zeros((height, width), dtype=bool)
+    occ = np.zeros((height, width), dtype=bool) if taken is None else taken.copy()
     # Occupied pixels left of each column, row by row. Past 65,535 it wraps,
     # which can only make a colliding run look clear and leave it to the box test.
     filled = np.zeros((height, width + 1), dtype=np.uint16)
+    np.cumsum(occ, axis=1, dtype=np.uint16, out=filled[:, 1:])
     placed: Placed = []
     for n, sprite in enumerate(sprites):
         if anchor and n == 0:
@@ -164,10 +171,10 @@ def _dilate(a: np.ndarray) -> np.ndarray:
 class Board:
     """The page as a grid of cells, and the fields a cost scores against."""
 
-    def __init__(self, width: int, height: int) -> None:
+    def __init__(self, width: int, height: int, taken: np.ndarray | None = None) -> None:
         self.W, self.H = -(-width // K), -(-height // K)
         self.width, self.height = width, height
-        self.occ = np.zeros((self.H, self.W), dtype=bool)
+        self.occ = np.zeros((self.H, self.W), dtype=bool) if taken is None else _pool(taken)
         yy, xx = np.mgrid[0 : self.H, 0 : self.W]
         self.yy, self.xx = yy.astype(float), xx.astype(float)
         self._blur: tuple[np.ndarray, np.ndarray] | None = None
@@ -236,12 +243,13 @@ def scored(
     width: int,
     height: int,
     anchor: tuple[int, int] | None = None,
+    taken: np.ndarray | None = None,
     *,
     cost: Cost,
 ) -> Placed | None:
     """Place each sprite at the cheapest legal offset, largest first as `spiral`
     takes them, the first pinned by `anchor` if given. None if one does not fit."""
-    board = Board(width, height)
+    board = Board(width, height, taken)
     placed: Placed = []
     for n, sprite in enumerate(sprites):
         h, w = sprite.mask.shape

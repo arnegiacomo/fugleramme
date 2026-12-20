@@ -19,12 +19,13 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+from fugleramme.render.paper import INK_ALPHA
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import add_bird
 
 PAPER = (0xF0, 0xEC, 0xE5)
-DRAWN = 24  # render.paper.process_sprite: `opaque = alpha > 24`
 
 
 def _disc(path: Path, size: int, margin: int) -> Path:
@@ -41,7 +42,7 @@ def _disc(path: Path, size: int, margin: int) -> Path:
 def test_shrinking_keeps_the_soft_edge_its_colour(tmp_path: Path) -> None:
     out = np.asarray(add_bird.prepare(_disc(tmp_path / "disc.png", 2400, 200))).astype(int)
     alpha, rgb = out[..., 3], out[..., :3]
-    edge = (alpha > DRAWN) & (alpha < 255)
+    edge = (alpha > INK_ALPHA) & (alpha < 255)
     assert edge.sum() > 1000, "the disc lost its soft edge, so this test checks nothing"
     off = np.abs(rgb - np.array(PAPER)).max(axis=2)
     assert off[edge].max() <= 1, (

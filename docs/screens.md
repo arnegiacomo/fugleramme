@@ -181,6 +181,18 @@ adds its own mat - with an e-ink panel beside it, turn off **Uniform** first, so
 Photos by Conrad Jackson, from
 [Fugleramme for Samsung Frame TV](https://github.com/arnegiacomo/fugleramme/discussions/145).
 
+## On an external colour screen
+
+A colour screen driven by another device can fetch the web page from `http://<host>.local:8080/collage.png` and draw it. Like the kiosk, it needs no sign-in.
+
+Turn off **Lock to panel** on the admin page and set **Resolution** and **Aspect** to fit your screen.
+
+A program that checks often does not have to re-download the same picture twice: the response has an `ETag` header, and a request that sends it back as `If-None-Match` gets `304` and no picture until the page actually changes.
+
+While the detectors are unreachable the frame keeps sending its last page, and answers `503` only if it has none yet.
+
+Programs for such screens live in [fugleramme/clients](https://github.com/fugleramme/clients).
+
 ## On an external e-ink panel
 
 Fugleramme provides image data endpoints which allow an e-ink panel driven by
@@ -212,6 +224,8 @@ already dithered and rotated as necessary.
 
 Choose your panel size under **External panel size**. **Rotation**, **Margin** and
 **Panel refresh** all apply to it. Until you choose one, it gets the same as the Inky connected to this frame, or a 13.3" page if there is none.
+
+**External panel size** and **Rotation** are separate choices: the first is the width × height your panel takes, the second is how the frame actually hangs. If the panel refuses the image, the size is likely wrong. If it shows sideways, check the size first, then Rotation.
 
 Every response from `/frame.e6` and `/frame.png`, errors included, has these headers:
 

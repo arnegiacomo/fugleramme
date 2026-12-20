@@ -55,10 +55,10 @@ def _matched(pattern: str) -> list[Path]:
 
 
 def _plates() -> list[Path]:
-    """Every image the frame would draw. Off names.SUFFIXES like the rest of the
-    artwork guards, so a format the frame learns to read is one the image ships."""
-    artwork = REPO / "assets" / "artwork"
-    return sorted(p for suffix in SUFFIXES for p in artwork.rglob(f"*{suffix}"))
+    """Every image the frame would draw, birds, perches and borders. Off names.SUFFIXES like
+    the rest of the artwork guards, so a format the frame learns to read is one the image ships."""
+    assets = REPO / "assets"
+    return sorted(p for suffix in SUFFIXES for p in assets.rglob(f"*{suffix}"))
 
 
 def test_every_shipped_plate_lands_in_the_image():

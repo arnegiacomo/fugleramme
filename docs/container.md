@@ -69,7 +69,7 @@ Every setting on the admin page can be seeded with `FUGLERAMME_<NAME>`:
       FUGLERAMME_WEB_PORTRAIT: "false"
       FUGLERAMME_ROTATION: 0                         # 0 | 90 | 180 | 270
       FUGLERAMME_EXTERNAL_PANEL: "false"             # serve /frame.e6 for an external e-ink panel
-      FUGLERAMME_EXTERNAL_PANEL_SIZE: "13.3"         # 4 | 5.7 | 7.3 | 7.5 | 13.3 inches
+      FUGLERAMME_EXTERNAL_PANEL_SIZE: "13.3"         # 4 | 5.7 | 7.3 | 7.5 | 13.3 inches, or 13.3-portrait (1200x1600)
       FUGLERAMME_LOOKBACK_HOURS: 24                  # 0.25 … 720, -1 since midnight, or 0 for all time
       FUGLERAMME_REFRESH_MINUTES: 0                  # 0 | 5 | 10 | 15 | 30 | 60
       FUGLERAMME_POLL_SECONDS: 5                     # 5 | 30 | 60 | 300 | 900
@@ -78,6 +78,8 @@ Every setting on the admin page can be seeded with `FUGLERAMME_<NAME>`:
       FUGLERAMME_SPOTLIGHT: "false"                  # spotlight the latest heard bird
       FUGLERAMME_STYLE: classic
       FUGLERAMME_PERCH_REGIONS: ""                   # empty for all, or some of europe, asia, north-america, central-south-america, africa, oceania (comma separated)
+      FUGLERAMME_BORDER: ""                          # empty for none, or golden-oak, holly, holly-corners, imbuia, mahogany, pale-oak, walnut
+      FUGLERAMME_BORDER_INSIDE: "false"              # draw the border inside the margin
       FUGLERAMME_SHOW_NAMES: "true"
       FUGLERAMME_NAME_KEY: "false"                   # numbered key instead of names beside the birds
       FUGLERAMME_NAME_KEY_FIRST: "false"             # the key left of the birds, or above them in portrait

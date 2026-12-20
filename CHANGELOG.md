@@ -2,6 +2,282 @@
 
 <!-- version list -->
 
+## v1.2.0 (2026-12-20)
+
+### Bug Fixes
+
+- #484 keep unfinished crossfades from stacking side by side
+  ([#485](https://github.com/arnegiacomo/fugleramme/pull/485),
+  [`59c8d76`](https://github.com/arnegiacomo/fugleramme/commit/59c8d76fbd733b62f9fe562c298d3ae5ccb578d7))
+
+- Fade the foot of the admin's species list when it runs past the window
+  ([`9f6c6bb`](https://github.com/arnegiacomo/fugleramme/commit/9f6c6bb491f6d533826e881ada82f83fef55b842))
+
+- Keep the font licence in the title font subset
+  ([`b9dd33e`](https://github.com/arnegiacomo/fugleramme/commit/b9dd33e9c6c7758e517a5145cf406bca0a9fb9ef))
+
+- Send the saved BirdNET-Go password only to the address it was saved with
+  ([`706eb3d`](https://github.com/arnegiacomo/fugleramme/commit/706eb3dd89e1c6f32525ab1ca11e528e9294353b))
+
+### Chores
+
+- Ask whether the gift picture shows the birds' names
+  ([`c32ca35`](https://github.com/arnegiacomo/fugleramme/commit/c32ca355ab6eb31f025a96ac765f9a79a527a8d0))
+
+- **assets**: #477 add Collared Sunbird
+  ([`409ba79`](https://github.com/arnegiacomo/fugleramme/commit/409ba792e6ad9a9f9cabda4d13daaa8bcf6d2a08))
+
+- **assets**: Add 10 Australian birds
+  ([`c7cd652`](https://github.com/arnegiacomo/fugleramme/commit/c7cd652c8fbb7fec918a8f8bc4c7c8f2c1f1242f))
+
+- **assets**: Add 10 Australian birds
+  ([`eb194e6`](https://github.com/arnegiacomo/fugleramme/commit/eb194e6c0b9fae505effe7dccac98785d88b0db8))
+
+- **assets**: Add 10 Australian birds
+  ([`cc03d82`](https://github.com/arnegiacomo/fugleramme/commit/cc03d82a226db721022f9777ca3ffcd45e644d77))
+
+- **assets**: Add 10 Australian birds
+  ([`ba2b980`](https://github.com/arnegiacomo/fugleramme/commit/ba2b980d105be4831ccb2cd26d40070ae0f4fb8e))
+
+- **assets**: Add 5 South African birds ([#483](https://github.com/arnegiacomo/fugleramme/pull/483),
+  [`87f197e`](https://github.com/arnegiacomo/fugleramme/commit/87f197e979470c37c6247b89c122cf71d49bbc20))
+
+- **assets**: Add 5 South African birds ([#480](https://github.com/arnegiacomo/fugleramme/pull/480),
+  [`304f4a4`](https://github.com/arnegiacomo/fugleramme/commit/304f4a4e09bd32d94abd9670541641e7c90e1a4c))
+
+- **assets**: Recut 20 plates
+  ([`273be35`](https://github.com/arnegiacomo/fugleramme/commit/273be35756741e382771d695cd0d3b03db69ab1d))
+
+- **assets**: Refile a von Wright ringed plover filed as a roller
+  ([`7b674c1`](https://github.com/arnegiacomo/fugleramme/commit/7b674c1226826b762ea22af6a311b9c23ecbc1f2))
+
+- **deps-dev**: Bump ruff from 0.17.6 to 0.17.7 in the python group
+  ([#486](https://github.com/arnegiacomo/fugleramme/pull/486),
+  [`909ea67`](https://github.com/arnegiacomo/fugleramme/commit/909ea671bff3229e35a4825c04781c79485a44eb))
+
+### Documentation
+
+- Link the supported hardware and give the Pi Zero 2 W's render times
+  ([`771efe1`](https://github.com/arnegiacomo/fugleramme/commit/771efe1e714c08c56c78527747afcbbb89133c92))
+
+- List supported hardware and fold the detail on the hardware page
+  ([`895bf61`](https://github.com/arnegiacomo/fugleramme/commit/895bf61f46f962543c2143e5a6ec97bf4916cb8c))
+
+- Promise /collage.png to clients for colour screens
+  ([`923d44e`](https://github.com/arnegiacomo/fugleramme/commit/923d44e2ca6a88ebac340375cc232e8ce4f97191))
+
+### Features
+
+- Add borders round the page
+  ([`8fd175e`](https://github.com/arnegiacomo/fugleramme/commit/8fd175efef356baed90b3581451e903432f5a7fe))
+
+
+## v1.1.0 (2026-12-15)
+
+### Bug Fixes
+
+- #447 stop the usb gadget step looping on a 3A+
+  ([`a8dfe22`](https://github.com/arnegiacomo/fugleramme/commit/a8dfe22d19fd7f37db0924e215ebdd7c894ee1c4))
+
+- #457 accept the birds only BirdNET+ v3.0 and Perch v2 name
+  ([`f97950c`](https://github.com/arnegiacomo/fugleramme/commit/f97950cfd37d653576a13056c38a81504fe1f239))
+
+- #478 add a 1200x1600 size for 13.3" external panels that take portrait images
+  ([`987d239`](https://github.com/arnegiacomo/fugleramme/commit/987d23941f8f844d88212349ad5b62e2dba68924))
+
+- Keep the info panel and the collage clear of a phone browser's toolbar
+  ([`c7b0cc8`](https://github.com/arnegiacomo/fugleramme/commit/c7b0cc8d414b4a34d4f0e72c503aac66d253e0fa))
+
+- Read a settings edit that shares the last save's mtime
+  ([#443](https://github.com/arnegiacomo/fugleramme/pull/443),
+  [`2ef770c`](https://github.com/arnegiacomo/fugleramme/commit/2ef770cf7e86f30f75cbeed9891fd13cacdf75a3))
+
+- Update Dockerfile ([#479](https://github.com/arnegiacomo/fugleramme/pull/479),
+  [`cd5e543`](https://github.com/arnegiacomo/fugleramme/commit/cd5e5439b5afbbb4d44dd7ff8b01ce71b332d746))
+
+- **render**: Deepen the faint lines in white plumage on the panel
+  ([`56a082e`](https://github.com/arnegiacomo/fugleramme/commit/56a082e758c7d51724d5f8ce90bafab285dd4e41))
+
+### Chores
+
+- #457 fill the body masses AVONET lacks from BIRDBASE
+  ([`41b5e30`](https://github.com/arnegiacomo/fugleramme/commit/41b5e307e18d750f35d88b3f66f2bafa60f5239c))
+
+- Drop the 0.x release settings
+  ([`9d86888`](https://github.com/arnegiacomo/fugleramme/commit/9d86888be7eaa9ad6d2822dc6f2fdbed0df08fb2))
+
+- Keep the image's layer digests from one release to the next
+  ([`090aae3`](https://github.com/arnegiacomo/fugleramme/commit/090aae3cb9b9154910931738d954eb56b14caaeb))
+
+- Preview added perches on pull requests
+  ([#472](https://github.com/arnegiacomo/fugleramme/pull/472),
+  [`426c57c`](https://github.com/arnegiacomo/fugleramme/commit/426c57c8f6ed71182be44bfaa59147cbbf8fc691))
+
+- **assets**: #379 add three Central Texas birds
+  ([#461](https://github.com/arnegiacomo/fugleramme/pull/461),
+  [`4d7916e`](https://github.com/arnegiacomo/fugleramme/commit/4d7916ec1882fc0e236772054e7b364e44fb96a6))
+
+- **assets**: #398 extend the greenish warbler's perch and tidy both warbler cuts
+  ([#446](https://github.com/arnegiacomo/fugleramme/pull/446),
+  [`33ac632`](https://github.com/arnegiacomo/fugleramme/commit/33ac6323da8932cb1812f9478dd1702076b29a69))
+
+- **assets**: #398 split the warbler and partridge plates
+  ([#446](https://github.com/arnegiacomo/fugleramme/pull/446),
+  [`33ac632`](https://github.com/arnegiacomo/fugleramme/commit/33ac6323da8932cb1812f9478dd1702076b29a69))
+
+- **assets**: #398 split the warbler and partridge plates and document multi-species rules
+  ([#446](https://github.com/arnegiacomo/fugleramme/pull/446),
+  [`33ac632`](https://github.com/arnegiacomo/fugleramme/commit/33ac6323da8932cb1812f9478dd1702076b29a69))
+
+- **assets**: #406 add 17 birds for Sydney and Newcastle
+  ([`3d4583f`](https://github.com/arnegiacomo/fugleramme/commit/3d4583f7f43b8c1265b4ee829576882a48873bb1))
+
+- **assets**: #426 add six Australian birds
+  ([#431](https://github.com/arnegiacomo/fugleramme/pull/431),
+  [`f0cdc25`](https://github.com/arnegiacomo/fugleramme/commit/f0cdc259ce66787e46168592d62aef0720aa9879))
+
+- **assets**: #432 add four idle perches for Africa and Asia
+  ([#471](https://github.com/arnegiacomo/fugleramme/pull/471),
+  [`47a035d`](https://github.com/arnegiacomo/fugleramme/commit/47a035db2cd529a9dad17d131fd4de6822ad4f28))
+
+- **assets**: #432 add three Oceania perches
+  ([#459](https://github.com/arnegiacomo/fugleramme/pull/459),
+  [`abc714f`](https://github.com/arnegiacomo/fugleramme/commit/abc714f672907c7f7f78753cce922a03317fbb74))
+
+- **assets**: #437 record a pose for every bird plate
+  ([#453](https://github.com/arnegiacomo/fugleramme/pull/453),
+  [`bf6933d`](https://github.com/arnegiacomo/fugleramme/commit/bf6933d7d41635911fb37e2f3e27253812d9618b))
+
+- **assets**: #437 record a pose for the three Central Texas birds
+  ([`daa6e8e`](https://github.com/arnegiacomo/fugleramme/commit/daa6e8e6ff673010502d70cdcc4b7d533e130711))
+
+- **assets**: #440 add 10 birds for western Canada
+  ([`2842a7b`](https://github.com/arnegiacomo/fugleramme/commit/2842a7b8304081a68eed0562a37bbf669314772f))
+
+- **assets**: #441 add five California birds
+  ([`28073eb`](https://github.com/arnegiacomo/fugleramme/commit/28073ebf40654e6d69ccd5eb7a2d5f57ea6f7499))
+
+- **assets**: #444 add four birds for Quebec
+  ([`ff62cdb`](https://github.com/arnegiacomo/fugleramme/commit/ff62cdba3a1ed325f808fc769d663fe28604281c))
+
+- **assets**: #445 add five birds for New Zealand
+  ([`47c4e0a`](https://github.com/arnegiacomo/fugleramme/commit/47c4e0a4541afddbc51fedf7e398bb1aad8e0957))
+
+- **assets**: #445 add nine birds for New Zealand
+  ([`fa886d8`](https://github.com/arnegiacomo/fugleramme/commit/fa886d8520ef70804c3f746f7dd1ec2fbac2c1f0))
+
+- **assets**: #448 add 2 birds for Louisiana
+  ([`3946a35`](https://github.com/arnegiacomo/fugleramme/commit/3946a354956ab8b3058cdd59bc51da18fc2dbeb5))
+
+- **assets**: #448 restore the throat on the female Dickcissel
+  ([`7831c05`](https://github.com/arnegiacomo/fugleramme/commit/7831c05ed6ca33bc42a86e453dacb20846cba2c3))
+
+- **assets**: #451 add 전 to the CJK subset for babel 2.19's Korean AM
+  ([#451](https://github.com/arnegiacomo/fugleramme/pull/451),
+  [`6d77e8c`](https://github.com/arnegiacomo/fugleramme/commit/6d77e8c7f4ef02a08157ea1af40c01a2eccc62aa))
+
+- **assets**: #457 add plates for 5 birds that BirdNET+ v3.0 and Perch v2 report under a new name
+  ([`85b4feb`](https://github.com/arnegiacomo/fugleramme/commit/85b4feb677b74220ff30b03e46d1f045cbcd3878))
+
+- **assets**: #457 add Tyto furcata
+  ([`5fc452e`](https://github.com/arnegiacomo/fugleramme/commit/5fc452e707cbec5917851fa609ff2bb4bed53ad6))
+
+- **assets**: #457 split the Audubon herring gull plate into its two birds
+  ([`4a7779d`](https://github.com/arnegiacomo/fugleramme/commit/4a7779d07ca4d430b57b067069ac55f7b72ce317))
+
+- **assets**: Add 10 Australian birds
+  ([`893ae9e`](https://github.com/arnegiacomo/fugleramme/commit/893ae9e3aaad13fd3d5c062d5a19e94ee1753849))
+
+- **assets**: Add 10 Australian birds
+  ([`69cefd5`](https://github.com/arnegiacomo/fugleramme/commit/69cefd5b457136771545f75d56337d3e0a589591))
+
+- **assets**: Add 6 South African birds ([#476](https://github.com/arnegiacomo/fugleramme/pull/476),
+  [`7e24141`](https://github.com/arnegiacomo/fugleramme/commit/7e2414179ac845d5f3b8faa6a0600b6e27b12c6e))
+
+- **assets**: Add 9 Australian birds
+  ([`c3faad9`](https://github.com/arnegiacomo/fugleramme/commit/c3faad9cf7bce5426bb411ce9c8919d9fe0f558c))
+
+- **assets**: Add Audubon and Fuertes Prairie Warbler variants
+  ([#436](https://github.com/arnegiacomo/fugleramme/pull/436),
+  [`9d84642`](https://github.com/arnegiacomo/fugleramme/commit/9d8464290c81d8a2e9c179caf648d7da7fee9796))
+
+- **assets**: Add Canyon Towhee artwork ([#470](https://github.com/arnegiacomo/fugleramme/pull/470),
+  [`c53a8d9`](https://github.com/arnegiacomo/fugleramme/commit/c53a8d97832851765306b5f6ec26ab5616f5b47f))
+
+- **assets**: Add Caracara plancus (Crested Caracara) classic artwork
+  ([#465](https://github.com/arnegiacomo/fugleramme/pull/465),
+  [`5f3937f`](https://github.com/arnegiacomo/fugleramme/commit/5f3937f15f3ed9e2f3bff561c85fc81fb2360a3b))
+
+- **assets**: Add Columbina passerina ([#469](https://github.com/arnegiacomo/fugleramme/pull/469),
+  [`2438009`](https://github.com/arnegiacomo/fugleramme/commit/243800944a0699ce8cea0ac2adb4a63e11cb112b))
+
+- **assets**: Add five Australian birds ([#455](https://github.com/arnegiacomo/fugleramme/pull/455),
+  [`dd147ca`](https://github.com/arnegiacomo/fugleramme/commit/dd147ca2e76f78c8e4579a347432b392cff1d4f9))
+
+- **assets**: Add four western North American birds
+  ([#435](https://github.com/arnegiacomo/fugleramme/pull/435),
+  [`88ba4f2`](https://github.com/arnegiacomo/fugleramme/commit/88ba4f2f62a42aca9dec0db6ec8ada2f0bc2040b))
+
+- **assets**: Add Lanius collaris, Motacilla capensis and Prinia subflava
+  ([#474](https://github.com/arnegiacomo/fugleramme/pull/474),
+  [`7f5e73e`](https://github.com/arnegiacomo/fugleramme/commit/7f5e73e8a225128c9572aa8e820395881d26473a))
+
+- **assets**: Add Limnodromus scolopaceus
+  ([#454](https://github.com/arnegiacomo/fugleramme/pull/454),
+  [`c5d6f6e`](https://github.com/arnegiacomo/fugleramme/commit/c5d6f6ee5a3b2c8a907aee61222f85b0ec3c63ac))
+
+- **assets**: Add Mississippi Kite (Ictinia mississippiensis)
+  ([#468](https://github.com/arnegiacomo/fugleramme/pull/468),
+  [`adc3bc1`](https://github.com/arnegiacomo/fugleramme/commit/adc3bc171c786878cb8cb0fe73dc5e29fd363de1))
+
+- **assets**: Add Scott's Oriole (Icterus parisorum)
+  ([#467](https://github.com/arnegiacomo/fugleramme/pull/467),
+  [`ed02112`](https://github.com/arnegiacomo/fugleramme/commit/ed02112aa4cc1db8cab383da389b815eb0da5a28))
+
+- **assets**: Add Vermilion Flycatcher (Pyrocephalus rubinus) classic artwork
+  ([#475](https://github.com/arnegiacomo/fugleramme/pull/475),
+  [`b3dbfd0`](https://github.com/arnegiacomo/fugleramme/commit/b3dbfd04373f39f7e67abbee666b0540fb127701))
+
+- **deps**: Bump inky from 2.7.0 to 2.7.1 in the python group
+  ([#464](https://github.com/arnegiacomo/fugleramme/pull/464),
+  [`8b7588c`](https://github.com/arnegiacomo/fugleramme/commit/8b7588c3d90928c07ebc1541808f8a8fcd30508f))
+
+- **deps**: Bump the python group with 3 updates
+  ([#451](https://github.com/arnegiacomo/fugleramme/pull/451),
+  [`6d77e8c`](https://github.com/arnegiacomo/fugleramme/commit/6d77e8c7f4ef02a08157ea1af40c01a2eccc62aa))
+
+### Documentation
+
+- #398 clarify plant and background removal
+  ([`e258b1e`](https://github.com/arnegiacomo/fugleramme/commit/e258b1ef46fee3a1fcc7d463cd30f31865960358))
+
+- #398 one species per image ([#446](https://github.com/arnegiacomo/fugleramme/pull/446),
+  [`33ac632`](https://github.com/arnegiacomo/fugleramme/commit/33ac6323da8932cb1812f9478dd1702076b29a69))
+
+- #457 fix the species map's GBIF paging and refetch it
+  ([`4604328`](https://github.com/arnegiacomo/fugleramme/commit/46043287a080fa308f8308ae3c01e99a44752de7))
+
+- Add showcase figure for Port Pirie, Australia
+  ([#438](https://github.com/arnegiacomo/fugleramme/pull/438),
+  [`09c1fc5`](https://github.com/arnegiacomo/fugleramme/commit/09c1fc513ecfd078f61fad43dee66aa223cbbe08))
+
+- Hide showcase frames whose collage fails to load
+  ([`b3e7520`](https://github.com/arnegiacomo/fugleramme/commit/b3e7520fbf169c9ab978d5721ac09d0289dab3f4))
+
+- Link to Fugle and clients near the top of the README
+  ([`65eb6ca`](https://github.com/arnegiacomo/fugleramme/commit/65eb6ca29021a41a0232ec3329ab5f57237bfda1))
+
+### Features
+
+- #433 add region filtering and extra picks for idle perches
+  ([#434](https://github.com/arnegiacomo/fugleramme/pull/434),
+  [`ce13c66`](https://github.com/arnegiacomo/fugleramme/commit/ce13c661d493b978586cb9426570fa749aa09adc))
+
+- Add detector polling, and download less from the detector
+  ([#452](https://github.com/arnegiacomo/fugleramme/pull/452),
+  [`39ef59c`](https://github.com/arnegiacomo/fugleramme/commit/39ef59c6b652eb37d6e07a785f64a43f6742a8b9))
+
+
 ## v1.0.0 (2026-12-02)
 
 ### Documentation

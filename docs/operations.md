@@ -84,6 +84,8 @@ leave it out), and a password for an instance with Basic Authentication
 configured (OIDC not supported yet). Saving takes effect straight away (no
 restart). **Test connection** lets you check before saving the changes.
 
+If you change the address, type the password again. (The frame only sends a saved password to the address it was originally saved with.)
+
 The frame reads detections only. Everything about how birds are detected stays
 in BirdNET-Go's own settings.
 

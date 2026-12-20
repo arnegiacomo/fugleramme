@@ -103,9 +103,10 @@ def packs(monkeypatch):
         made.append(int(mask.sum()))
         return mask
 
-    def pack(sprites, width, height, anchor=None):
+    def pack(sprites, width, height, anchor=None, kept_clear=None):
         taken = []
-        placed = packing.spiral((taken.append(s) or s for s in sprites), width, height, anchor)
+        watched = (taken.append(s) or s for s in sprites)
+        placed = packing.spiral(watched, width, height, anchor, kept_clear)
         noted.append(_Pack(made.copy(), len(taken), width * height, placed is not None))
         made.clear()
         return placed

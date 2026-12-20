@@ -30,12 +30,13 @@ uv run fugleramme-gift
 
 The frame's web server shuts down while the command runs (so it won't be reachable), and start again if you quit. `sudo` may ask for your password.
 
-It will ask four things:
+It will ask up to five things:
 
 | Question | Answer |
 | --- | --- |
 | Location | Where the recipient lives: a town, an address, or `latitude, longitude`. The command shows the place and timezone it found, so you can check them |
 | Birds on the picture | `1` uses the most common birds near the location this month: 20 of them, or any number from 0 to 40. `2` lets you choose them: type an English or scientific name, pick from the list, and leave a line empty to finish |
+| Names | (Only asked if names are configured) Whether they are shown on the picture too (yes by default). The frame's own setting is not changed |
 | Message | Up to three lines, shown at the bottom of the picture. Leave a line empty to skip/finish |
 | Title | Shown at the top of the picture, with the default text "Birds you may hear in your garden" |
 

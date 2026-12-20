@@ -308,6 +308,20 @@ def test_the_png_page_is_the_loop_s_frame_in_the_panel_s_native_orientation(ext_
     assert (image.mode, image.size) == ("P", (1600, 1200))
 
 
+def test_a_portrait_pick_gets_the_png_page_as_a_portrait_picture(ext_eink_panel):
+    """The portrait page goes out as drawn, and a new pick repacks a frame that has not moved."""
+    page = Image.new("P", (1200, 1600), 1)
+    page.putpalette([0, 0, 0, 255, 255, 255, 255, 255, 0])  # or the PNG merges the indices
+    page.putpixel((0, 0), 2)  # the page's top left
+    ext_eink_panel.store.update(rotation=90)
+    ext_eink_panel.status.frame = (page, 90)
+    assert _size(_fetch(ext_eink_panel.base + "/frame.png")[2]) == (1600, 1200)
+
+    ext_eink_panel.store.update(external_panel_size="13.3-portrait")
+    picture = Image.open(io.BytesIO(_fetch(ext_eink_panel.base + "/frame.png")[2]))
+    assert picture.size == (1200, 1600) and picture.getpixel((0, 0)) == 2
+
+
 def test_the_png_page_follows_the_e6_page_s_switch_and_first_render(ext_eink_panel):
     assert _fetch(ext_eink_panel.base + "/frame.png")[0] == 503
     ext_eink_panel.store.update(external_panel=False)
@@ -422,6 +436,15 @@ def test_the_connection_test_answers_over_the_wire(frame):
     with urllib.request.urlopen(request, timeout=10) as response:
         answer = json.loads(response.read())
     assert answer["state"] == "unreachable"
+
+
+def test_a_save_to_another_address_leaves_the_stored_password_behind(tmp_path, source):
+    saved = Settings(detector_url="http://pi:8090", detector_password="hunter2")
+    store = SettingsStore(tmp_path / SETTINGS, saved)
+    for base in _serve(tmp_path, source(count=40, seed=0), store=store):
+        assert _post(base + "/admin", {"detector_url": "http://elsewhere:8090"})[0] == 303
+        assert store.get().detector_url == "http://elsewhere:8090"
+        assert store.get().detector_password == ""
 
 
 def test_the_search_answers_with_stations_or_why_there_are_none(frame, detector, monkeypatch):

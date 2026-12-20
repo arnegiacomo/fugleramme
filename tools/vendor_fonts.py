@@ -125,7 +125,9 @@ def cjk_subset(font: bytes) -> TTFont:
 
 
 def title_cut() -> TTFont:
-    subsetter = subset.Subsetter()
+    options = subset.Options()
+    options.name_IDs = ["*"]  # the OFL asks for its licence (IDs 13, 14) in every copy
+    subsetter = subset.Subsetter(options)
     subsetter.populate(text=TITLE)
     cut = TTFont(FONTS_DIR / FONTS["cormorant"][1], recalcTimestamp=False)
     subsetter.subset(cut)

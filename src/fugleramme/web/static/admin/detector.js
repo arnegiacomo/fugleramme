@@ -1,6 +1,6 @@
 // The Detector tab: the connection test, the type's own fields, and the
 // BirdWeather stations with their search.
-import {reveal, showLogos, signedOut} from "./common.js";
+import {cfg, reveal, showLogos, signedOut} from "./common.js";
 import {isDirty} from "./forms.js";
 
 const detectorForm = document.getElementById("detector");
@@ -34,6 +34,21 @@ test.addEventListener("click", async () => {
   }
   test.disabled = false;
 });
+
+// The frame sends a stored password only to the address it was saved with, so the
+// bullets standing in for it go while the address is another one.
+const address = detectorForm.elements.detector_url;
+const password = detectorForm.elements.detector_password;
+if (password.value === cfg.passwordSet) {
+  let typed = false;
+  const fit = () => {
+    if (typed) return;
+    password.value = address.value.trim() === address.defaultValue ? cfg.passwordSet : "";
+  };
+  password.addEventListener("input", () => { typed = true; });
+  password.addEventListener("blur", fit);  // after forms.js's own, which fills the bullets back in
+  address.addEventListener("input", fit);
+}
 
 // Each type's own fields: BirdNET-Go's address and password, BirdWeather's stations.
 for (const kind of detectorForm.querySelectorAll("input[name=detector_kind]")) {

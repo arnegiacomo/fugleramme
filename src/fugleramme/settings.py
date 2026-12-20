@@ -149,6 +149,11 @@ class Settings:
     style: str = ""
     # Regions separated by commas whose perches an empty page draws (#433); empty is all of them.
     perch_regions: str = ""
+    # The border drawn round the page, a folder under assets/borders; empty is none. A name
+    # that no longer exists draws none either.
+    border: str = ""
+    # Draw the border inside the margin, for a mat that covers the glass's edge.
+    border_inside: bool = False
     # How the collage packs its birds; a plate has one bird and ignores it.
     layout: str = DEFAULT_LAYOUT
     # The collage with the latest bird drawn large in the middle (#185).
@@ -409,6 +414,8 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
         ranking=_one_of(str(raw.get("ranking", d.ranking)), RANKINGS, d.ranking),
         style=_style(raw, d.style),
         perch_regions=_perch_regions(raw.get("perch_regions"), d.perch_regions),
+        border=_text(raw.get("border"), d.border),
+        border_inside=_as_bool(raw.get("border_inside"), d.border_inside),
         layout=_one_of(str(raw.get("layout", d.layout)), LAYOUTS, d.layout),
         spotlight=_as_bool(raw.get("spotlight"), d.spotlight),
         auto_update=_as_bool(raw.get("auto_update"), d.auto_update),
