@@ -4,6 +4,7 @@
 
 Birds are packed into a collage; each perch is drawn centered on its own page.
 Writes `web.png` and `panel.png` into the folder, at the fallback panel's size.
+`panel.png` shows each pixel in the ink it gets, not the dither's target colour.
 """
 
 from __future__ import annotations
@@ -21,6 +22,12 @@ from fugleramme.render.collage import render_collage
 from fugleramme.render.dither import dither
 from fugleramme.render.page import PANEL_PAPER, blank, draw_perch
 
+# The six inks of a 13.3" Spectra 6 as photographed by paperlesspaper, in the dither's index
+# order: https://docs.paperlesspaper.de/panels/dke-13-3-inch. Drawn in the dither's own targets,
+# the preview averages back to the plate and hides colours the glass loses, like dark greens.
+# Dithered mixes still come out duller on the glass than here, where the screen averages them.
+INKS = [(33, 42, 57), (192, 192, 197), (207, 191, 33), (163, 33, 44), (7, 87, 173), (78, 107, 88)]
+
 
 def species(plate: Path) -> str:
     """ "turdus-merula-2.webp" -> "Turdus merula", the name its mass is looked up by."""
@@ -35,6 +42,12 @@ def _perch_page(plate: Path, size: tuple[int, int], textured: bool) -> Image.Ima
     canvas = blank(size, textured)
     draw_perch(canvas, [plate], 0, textured)
     return canvas
+
+
+def _in_inks(page: Image.Image) -> Image.Image:
+    inked = page.copy()
+    inked.putpalette([level for colour in INKS for level in colour])
+    return inked
 
 
 def _tile(pages: list[Image.Image], size: tuple[int, int]) -> Image.Image:
@@ -79,7 +92,9 @@ def main() -> None:
     web_pages = _render_pages(birds, perches, size, textured=True)
     _tile(web_pages, size).save(args.out / "web.png")
 
-    panel_pages = [dither(page) for page in _render_pages(birds, perches, size, textured=False)]
+    panel_pages = [
+        _in_inks(dither(page)) for page in _render_pages(birds, perches, size, textured=False)
+    ]
     _tile(panel_pages, size).save(args.out / "panel.png")
 
 
