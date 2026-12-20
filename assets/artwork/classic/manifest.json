@@ -9069,20 +9069,50 @@
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_36)_BHL303634.jpg"
   },
+  "perches/cinchona-branch.webp": {
+    "region": "central-south-america",
+    "source": "koehler",
+    "url": "https://archive.org/details/mobot31753002839139/page/n398"
+  },
   "perches/cinnamon-branch.webp": {
     "region": "asia",
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_78)_BHL303720.jpg"
+  },
+  "perches/clove-branch.webp": {
+    "region": "asia",
+    "source": "koehler",
+    "url": "https://archive.org/details/mobot31753002839121/page/n594"
   },
   "perches/coffee-branch.webp": {
     "region": "africa",
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:Coffea_arabica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-189.jpg"
   },
+  "perches/crape-myrtle-branch.webp": {
+    "region": "asia",
+    "source": "roxburgh",
+    "url": "https://archive.org/details/mobot31753000666229/page/n105"
+  },
+  "perches/firebush-branch.webp": {
+    "region": "central-south-america",
+    "source": "curtis",
+    "url": "https://archive.org/details/mobot31753002721550/page/n102"
+  },
+  "perches/flowering-currant-branch.webp": {
+    "region": "north-america",
+    "source": "lindley",
+    "url": "https://archive.org/details/edwardsbotanical16edwa/page/n195"
+  },
   "perches/hawthorn-branch.webp": {
     "region": "europe",
     "source": "palmstruch",
     "url": "https://archive.org/details/svenskbotanik03palm/page/n56"
+  },
+  "perches/holly-branch.webp": {
+    "region": "north-america",
+    "source": "michaux",
+    "url": "https://commons.wikimedia.org/wiki/File:NAS-084_Ilex_opaca.png"
   },
   "perches/jacaranda-spray.webp": {
     "region": "central-south-america",
@@ -9104,15 +9134,40 @@
     "source": "curtis",
     "url": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine,_Plate_167_(Volume_5,_1792).png"
   },
+  "perches/lignum-vitae-branch.webp": {
+    "region": "central-south-america",
+    "source": "koehler",
+    "url": "https://archive.org/details/mobot31753002839121/page/n586"
+  },
+  "perches/live-oak-branch.webp": {
+    "region": "north-america",
+    "source": "michaux",
+    "url": "https://commons.wikimedia.org/wiki/File:NAS-012_Quercus_virginiana.png"
+  },
+  "perches/magnolia-branch.webp": {
+    "region": "asia",
+    "source": "bonpland",
+    "url": "https://archive.org/details/mobot31753000630175/page/n207"
+  },
   "perches/metrosideros-spray.webp": {
     "region": "oceania",
     "source": "curtis",
     "url": "https://commons.wikimedia.org/wiki/File:Metrosideros_collina_146-8846.jpg"
   },
+  "perches/natal-bottlebrush-branch.webp": {
+    "region": "africa",
+    "source": "curtis",
+    "url": "https://archive.org/details/mobot31753002721733/page/n126"
+  },
   "perches/oak-shoot.webp": {
     "region": "europe",
     "source": "palmstruch",
     "url": "https://archive.org/details/svenskbotanik02palm/page/n8"
+  },
+  "perches/olive-branch.webp": {
+    "region": "europe",
+    "source": "duhamel",
+    "url": "https://archive.org/details/b33545558_0005/page/n394"
   },
   "perches/pine-bough.webp": {
     "region": "europe",
@@ -9129,6 +9184,16 @@
     "source": "koehler",
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_8)_BHL303576.jpg"
   },
+  "perches/sweetgum-branch.webp": {
+    "region": "asia",
+    "source": "koehler",
+    "url": "https://archive.org/details/mobot31753002839121/page/n544"
+  },
+  "perches/tamarind-branch.webp": {
+    "region": "africa",
+    "source": "koehler",
+    "url": "https://archive.org/details/mobot31753002839121/page/n606"
+  },
   "perches/tea-branch.webp": {
     "region": "asia",
     "source": "koehler",
@@ -9138,5 +9203,10 @@
     "region": "oceania",
     "source": "curtis",
     "url": "https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_(Plate_3394)_(8615473023).jpg"
+  },
+  "perches/white-pine-bough.webp": {
+    "region": "north-america",
+    "source": "duhamel",
+    "url": "https://archive.org/details/b33545558_0005/page/n496"
   }
 }
