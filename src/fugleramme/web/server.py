@@ -766,7 +766,7 @@ def make_handler(
                 # Without this the old password, set back, would revive the cookies it signed.
                 if password is not None and password != store.get().admin_password:
                     changes["session_secret"] = secrets.token_urlsafe(32)
-                store.update(**changes)
+                store.update(**admin.repointed(changes, store.get()))
                 status.mat_test = None
             self._redirect("/admin")
 

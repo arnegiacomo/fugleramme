@@ -328,6 +328,23 @@ def test_saving_the_form_untouched_leaves_the_password_standing(tmp_path):
     assert store.update(**admin.form_changes(form)).detector_password == "hunter2"
 
 
+def test_saving_another_address_drops_the_password_saved_for_the_old_one(tmp_path):
+    store = SettingsStore(tmp_path / "s.json")
+    store.update(detector_url="http://pi:8090", detector_password="hunter2")
+
+    def saved(**fields: str) -> Settings:
+        form = {name: [value] for name, value in fields.items()}
+        return merged(store.get(), **admin.repointed(admin.form_changes(form), store.get()))
+
+    moved = saved(detector_url="http://elsewhere:8090", detector_password=admin.PASSWORD_SET)
+    assert moved.detector_password == ""
+    assert saved(detector_url="http://elsewhere:8090").detector_password == ""
+    retyped = saved(detector_url="http://elsewhere:8090", detector_password="sparrow")
+    assert retyped.detector_password == "sparrow"
+    assert saved(detector_url="pi:8090/").detector_password == "hunter2"
+    assert saved(margin="40").detector_password == "hunter2"
+
+
 def test_the_collage_fields_render_and_a_plate_mode_save_leaves_the_layout_alone(tmp_path, source):
     page = _page(tmp_path, source())
     assert f'name="margin" min="0" max="{MARGIN_CEILING}"' in page and 'name="layout"' in page
@@ -530,6 +547,29 @@ def test_the_connection_test_reads_the_stored_password_behind_the_placeholder(de
     url, _httpd = detector(password="hunter2")
     settings = Settings(detector_url=url, detector_password="hunter2")
     assert admin.connection({"detector_password": [admin.PASSWORD_SET]}, settings)["state"] == "ok"
+
+
+def test_the_connection_test_keeps_the_stored_password_from_another_address(detector):
+    """The stored password was saved for the stored address. Tested against a
+    typed one, whoever can post the form could have the frame log in to a host
+    of theirs with it."""
+    url, _httpd = detector(password="hunter2")
+    settings = Settings(detector_url="http://pi:8090", detector_password="hunter2")
+
+    def try_(**fields: str) -> str:
+        form = {name: [value] for name, value in fields.items()}
+        return admin.connection(form, settings)["state"]
+
+    assert try_(detector_url=url) == "auth"
+    assert try_(detector_url=url, detector_password=admin.PASSWORD_SET) == "auth"
+    assert try_(detector_url=url, detector_password="hunter2") == "ok"
+
+
+def test_the_stored_password_stands_for_its_own_address_however_it_is_typed(detector):
+    url, _httpd = detector(password="hunter2")
+    settings = Settings(detector_url=url, detector_password="hunter2")
+    typed = url.removeprefix("http://") + "/"
+    assert admin.connection({"detector_url": [typed]}, settings)["state"] == "ok"
 
 
 def test_the_connection_test_answers_in_the_status_row_s_words_too(detector):

@@ -205,6 +205,18 @@ def form_changes(form: dict[str, list[str]]) -> dict:
     return changes
 
 
+def repointed(changes: dict, settings: Settings) -> dict:
+    """`changes` without the stored BirdNET-Go password behind them when they name
+    another address and bring no password of their own. The stored one was saved
+    for the stored address: sent on to a typed one, whoever can post a form could
+    have the frame log in to a host of theirs with it."""
+    if "detector_password" in changes:
+        return changes
+    if merged(settings, **changes).detector_url == settings.detector_url:
+        return changes
+    return {**changes, "detector_password": ""}
+
+
 # The Detector form's type, as the reader knows each one.
 KINDS = {BIRDNET_GO: "BirdNET-Go", BIRDWEATHER: "BirdWeather station(s)"}
 
@@ -621,7 +633,7 @@ def connection(form: dict[str, list[str]], settings: Settings) -> dict:
     if wrong:
         short, said = refusal(wrong, str(changes.get("detector_station", "")))
         return {"state": "refused", "text": said, "status": str(_ROWS.state("bad", short))}
-    tried = merged(settings, **changes)
+    tried = merged(settings, **repointed(changes, settings))
     kind, url = tried.detector_kind, tried.detector_address
     if not url:
         row = _ROWS.state("bad", NO_STATION)

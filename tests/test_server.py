@@ -438,6 +438,15 @@ def test_the_connection_test_answers_over_the_wire(frame):
     assert answer["state"] == "unreachable"
 
 
+def test_a_save_to_another_address_leaves_the_stored_password_behind(tmp_path, source):
+    saved = Settings(detector_url="http://pi:8090", detector_password="hunter2")
+    store = SettingsStore(tmp_path / SETTINGS, saved)
+    for base in _serve(tmp_path, source(count=40, seed=0), store=store):
+        assert _post(base + "/admin", {"detector_url": "http://elsewhere:8090"})[0] == 303
+        assert store.get().detector_url == "http://elsewhere:8090"
+        assert store.get().detector_password == ""
+
+
 def test_the_search_answers_with_stations_or_why_there_are_none(frame, detector, monkeypatch):
     url, _httpd = detector(birdweather=True)
     monkeypatch.setattr(birdweather, "BIRDWEATHER_SITE", url)
