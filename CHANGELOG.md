@@ -2,6 +2,76 @@
 
 <!-- version list -->
 
+## v1.2.0 (2026-12-20)
+
+### Bug Fixes
+
+- #484 keep unfinished crossfades from stacking side by side
+  ([#485](https://github.com/arnegiacomo/fugleramme/pull/485),
+  [`59c8d76`](https://github.com/arnegiacomo/fugleramme/commit/59c8d76fbd733b62f9fe562c298d3ae5ccb578d7))
+
+- Fade the foot of the admin's species list when it runs past the window
+  ([`9f6c6bb`](https://github.com/arnegiacomo/fugleramme/commit/9f6c6bb491f6d533826e881ada82f83fef55b842))
+
+- Keep the font licence in the title font subset
+  ([`b9dd33e`](https://github.com/arnegiacomo/fugleramme/commit/b9dd33e9c6c7758e517a5145cf406bca0a9fb9ef))
+
+- Send the saved BirdNET-Go password only to the address it was saved with
+  ([`706eb3d`](https://github.com/arnegiacomo/fugleramme/commit/706eb3dd89e1c6f32525ab1ca11e528e9294353b))
+
+### Chores
+
+- Ask whether the gift picture shows the birds' names
+  ([`c32ca35`](https://github.com/arnegiacomo/fugleramme/commit/c32ca355ab6eb31f025a96ac765f9a79a527a8d0))
+
+- **assets**: #477 add Collared Sunbird
+  ([`409ba79`](https://github.com/arnegiacomo/fugleramme/commit/409ba792e6ad9a9f9cabda4d13daaa8bcf6d2a08))
+
+- **assets**: Add 10 Australian birds
+  ([`c7cd652`](https://github.com/arnegiacomo/fugleramme/commit/c7cd652c8fbb7fec918a8f8bc4c7c8f2c1f1242f))
+
+- **assets**: Add 10 Australian birds
+  ([`eb194e6`](https://github.com/arnegiacomo/fugleramme/commit/eb194e6c0b9fae505effe7dccac98785d88b0db8))
+
+- **assets**: Add 10 Australian birds
+  ([`cc03d82`](https://github.com/arnegiacomo/fugleramme/commit/cc03d82a226db721022f9777ca3ffcd45e644d77))
+
+- **assets**: Add 10 Australian birds
+  ([`ba2b980`](https://github.com/arnegiacomo/fugleramme/commit/ba2b980d105be4831ccb2cd26d40070ae0f4fb8e))
+
+- **assets**: Add 5 South African birds ([#483](https://github.com/arnegiacomo/fugleramme/pull/483),
+  [`87f197e`](https://github.com/arnegiacomo/fugleramme/commit/87f197e979470c37c6247b89c122cf71d49bbc20))
+
+- **assets**: Add 5 South African birds ([#480](https://github.com/arnegiacomo/fugleramme/pull/480),
+  [`304f4a4`](https://github.com/arnegiacomo/fugleramme/commit/304f4a4e09bd32d94abd9670541641e7c90e1a4c))
+
+- **assets**: Recut 20 plates
+  ([`273be35`](https://github.com/arnegiacomo/fugleramme/commit/273be35756741e382771d695cd0d3b03db69ab1d))
+
+- **assets**: Refile a von Wright ringed plover filed as a roller
+  ([`7b674c1`](https://github.com/arnegiacomo/fugleramme/commit/7b674c1226826b762ea22af6a311b9c23ecbc1f2))
+
+- **deps-dev**: Bump ruff from 0.17.6 to 0.17.7 in the python group
+  ([#486](https://github.com/arnegiacomo/fugleramme/pull/486),
+  [`909ea67`](https://github.com/arnegiacomo/fugleramme/commit/909ea671bff3229e35a4825c04781c79485a44eb))
+
+### Documentation
+
+- Link the supported hardware and give the Pi Zero 2 W's render times
+  ([`771efe1`](https://github.com/arnegiacomo/fugleramme/commit/771efe1e714c08c56c78527747afcbbb89133c92))
+
+- List supported hardware and fold the detail on the hardware page
+  ([`895bf61`](https://github.com/arnegiacomo/fugleramme/commit/895bf61f46f962543c2143e5a6ec97bf4916cb8c))
+
+- Promise /collage.png to clients for colour screens
+  ([`923d44e`](https://github.com/arnegiacomo/fugleramme/commit/923d44e2ca6a88ebac340375cc232e8ce4f97191))
+
+### Features
+
+- Add borders round the page
+  ([`8fd175e`](https://github.com/arnegiacomo/fugleramme/commit/8fd175efef356baed90b3581451e903432f5a7fe))
+
+
 ## v1.1.0 (2026-12-15)
 
 ### Bug Fixes
