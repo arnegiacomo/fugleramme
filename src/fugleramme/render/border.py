@@ -58,9 +58,9 @@ class Border:
 
 @dataclass(frozen=True)
 class KeepOut:
-    """The paper the birds keep off in the page's corners. `border`'s corner pieces are drawn
-    `at` that far in from the page's edges, and the birds keep `paper` from their ink on each
-    edge's side, all fractions of the short side."""
+    """The paper the birds keep off in the page's corners. `border`'s corner pieces sit `at`
+    in from the page's edges, and the birds keep `paper` from their ink on each edge's side,
+    all fractions of the short side."""
 
     border: Border
     at: Edges
@@ -68,52 +68,57 @@ class KeepOut:
 
     def mask(self, size: tuple[int, int]) -> np.ndarray:
         """That paper on a page of `size`: each corner out to a quarter circle that runs on
-        from the lines the birds keep to along its two sides, so the paper they are left is
-        one rectangle with rounded corners, each as tight as its piece's ink lets it be."""
+        from the lines the birds keep to along its two sides, so with the sides' margin the
+        paper they are left is one rectangle with rounded corners. A corner whose two edges
+        keep different paper is rounded for the wider of them."""
         width, height = size
         short = min(size)
         x0, y0, x1, y1 = self.at.window(size)
         side = self.border.side_share
         # Where the birds stop along each side, as `Context.birds_margin` has it.
-        lines = Edges(*(at + side + paper for at, paper in zip(self.at, self.paper, strict=True)))
+        lines = Edges(*(a + side + p for a, p in zip(self.at, self.paper, strict=True)))
         lx0, ly0, lx1, ly1 = lines.window(size)
         top, right, bottom, left = (round(short * edge) for edge in self.paper)
         piece = _corner(self.border, depth(self.border, size))
         iy, ix = np.nonzero(np.asarray(piece.getchannel("A")) > INK_ALPHA)
         taken = np.zeros((height, width), dtype=bool)
-        # Each corner from its own corner of the page, where it is the top left one again.
-        for mirrored, (ax, ex, rx) in enumerate(
+        # Each corner from its own corner of the page, where it is the top left one again:
+        # how far in the border sits, the line the birds keep to, and the paper between.
+        for mirrored, (at_x, line_x, gap_x) in enumerate(
             ((x0, lx0, left), (width - x1, width - lx1, right))
         ):
-            for flipped, (ay, ey, ry) in enumerate(
+            for flipped, (at_y, line_y, gap_y) in enumerate(
                 ((y0, ly0, top), (height - y1, height - ly1, bottom))
             ):
                 # A piece turned a quarter into this corner has its ink the other way round.
                 turned = not self.border.mirror and mirrored != flipped
-                across, down = (iy, ix) if turned else (ix, iy)
-                paper = max(rx, ry)
-                radius = _radius(across + ax + paper - ex + 1, down + ay + paper - ey + 1, paper)
-                cx, cy = ex + radius, ey + radius
+                ink_x, ink_y = (iy, ix) if turned else (ix, iy)
+                # How far each inked pixel is past where the side's own ink may reach.
+                past_x, past_y = ink_x + at_x + gap_x - line_x, ink_y + at_y + gap_y - line_y
+                radius = _radius(past_x, past_y, gap_x, gap_y)
+                cx, cy = line_x + radius, line_y + radius
                 x, y = np.arange(min(width, cx))[None, :], np.arange(min(height, cy))[:, None]
-                corner = taken[:: -1 if flipped else 1, :: -1 if mirrored else 1]
-                corner[: y.size, : x.size] |= (
-                    (x < ex) | (y < ey) | ((x - cx) ** 2 + (y - cy) ** 2 >= radius**2)
-                )
+                view = taken[:: -1 if flipped else 1, :: -1 if mirrored else 1]
+                view[: y.size, : x.size] |= (x - cx) ** 2 + (y - cy) ** 2 >= radius**2
         return taken
 
 
-def _radius(across: np.ndarray, down: np.ndarray, paper: int) -> int:
+def _radius(past_x: np.ndarray, past_y: np.ndarray, gap_x: int, gap_y: int) -> int:
     """The smallest quarter circle that touches both lines the birds keep to in a corner and
-    stays `paper` from the corner piece's ink. `across` and `down` are how far each inked
-    pixel reaches past those lines moved `paper` towards the corner; ink short of either
-    asks nothing, being no deeper than the sides' own. A circle touching the moved lines
-    clears a point (a, b) past them once its radius is a + b + sqrt(2ab), and the circle
-    the birds get is `paper` smaller."""
-    deeper = (across > 0) & (down > 0)
+    stays the wider of the two edges' paper from the corner piece's ink: more than `gap`
+    pixels, centre to centre, which is within a pixel of what the sides keep. `past_x` and
+    `past_y` count each inked pixel from the first one the two sides' own ink leaves bare,
+    and only ink past that on both asks anything. Ink on it is the sides' own rule carried
+    into the piece and smeared a pixel deeper by the resize, and the lines already keep the
+    birds its edge's paper from the rest. A circle touching both lines, each moved `gap`
+    towards the corner, clears a point (a, b) past them once its radius is
+    a + b + sqrt(2ab), and the circle the birds get is `gap` smaller."""
+    deeper = (past_x > 0) & (past_y > 0)
     if not deeper.any():
         return 0
-    a, b = across[deeper], down[deeper]
-    return max(0, math.ceil((a + b + np.sqrt(2 * a * b)).max()) - paper)
+    gap = max(gap_x, gap_y)
+    a, b = past_x[deeper] + gap - gap_x, past_y[deeper] + gap - gap_y
+    return max(0, math.ceil((a + b + np.sqrt(2 * a * b)).max()) - gap)
 
 
 def load(folder: Path) -> Border | None:

@@ -62,9 +62,9 @@ def render_plate(
     perch_margin: Edges = NO_MARGIN,
 ) -> Image.Image:
     """The page for one bird, or the empty perch when there is none to draw. `margin` is
-    the paper round the bird and its name and `perch_margin` the paper the perch keeps inside,
-    both fractions of the short side, and `keep_out` the paper they keep off in the page's
-    corners."""
+    the paper round the bird and its name, `keep_out` the paper they keep off in the page's
+    corners, and `perch_margin` the paper the perch keeps inside. The two margins are
+    fractions of the short side."""
     width, height = resolution
     canvas = blank(resolution, textured)
     if art_path is None:

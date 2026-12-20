@@ -120,8 +120,9 @@ class Context:
 
     def keep_out(self, floor: float = 0.0) -> KeepOut | None:
         """The paper the birds keep off in the page's corners: a pieced border's corner
-        pieces, and the same paper from their ink as the birds keep from the sides.
-        Corners no deeper than the sides take nothing more."""
+        pieces, and to within a pixel the paper from their ink the birds keep from the
+        sides, the wider of the two in a corner whose edges differ. Corners no deeper than
+        the sides take nothing more."""
         if not self.border or self.border.wooden:
             return None
         return KeepOut(self.border, self.border_at(), self._paper(floor))
