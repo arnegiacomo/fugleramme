@@ -55,6 +55,8 @@ PALETTE_6 = [
     tuple(int(s * SATURATION + d * (1.0 - SATURATION)) for s, d in zip(sat, desat, strict=True))
     for sat, desat in zip(_SATURATED, _DESATURATED, strict=True)
 ]
+# A 75% green target stays nearest to the driver's green, avoiding a remap to black.
+PALETTE_6[5] = (44, 132, 53)
 
 
 def _palette_image() -> Image.Image:
