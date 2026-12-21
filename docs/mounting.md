@@ -67,7 +67,9 @@ The frame's included passepartout fits the 7.3" panel as it is.
 > The 13x18 frame doesn't leave enough room for the mic's USB cable. Cut a hole or a
 > notch in the frame, so it fits.
 
-![The 7.3" panel and the Pi in the printed insert, inside a RÖDALM 13x18, seen from the back](assets/inky-7.3-insert.jpg)
+| With a Pi 5 | With a Pi 3A+ |
+| :---: | :---: |
+| ![The 7.3" panel and a Pi 5 in the printed insert, inside a RÖDALM 13x18, seen from the back](assets/inky-7.3-insert.jpg) | ![The 7.3" panel and a Pi 3A+ in the printed insert, inside a RÖDALM 13x18, seen from the back, with a second insert lying beside it](assets/inky-7.3-insert-pi-3a.webp) |
 
 ## Airflow
 
