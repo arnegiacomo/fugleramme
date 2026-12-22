@@ -191,6 +191,8 @@ A program that checks often does not have to re-download the same picture twice:
 
 While the detectors are unreachable the frame keeps sending its last page, and answers `503` only if it has none yet.
 
+`/collage.json` returns the birds on the page as JSON, see [JSON endpoints](#json-endpoints).
+
 Programs for such screens live in [fugleramme/clients](https://github.com/fugleramme/clients).
 
 ## On an external e-ink panel
@@ -212,8 +214,8 @@ another device to render its content:
   or the 7.5" Spectra 6 panel of a
   [Bigme F7 Pro](https://store.bigme.vip/products/bigme-7-3f7-pro-smart-digital-color-e-ink-photo-frame)
   photo frame.
-- `/frame.json` returns the birds on that page, for a program that shows their
-  names somewhere else. See [Bird names](#bird-names).
+- `/frame.json` returns the birds on the page as JSON, see
+  [JSON endpoints](#json-endpoints).
 
 > [!IMPORTANT]
 > Like the kiosk, `/frame.e6`, `/frame.png` and `/frame.json` need no sign-in: anyone who can
@@ -282,27 +284,6 @@ instructions. Got Fugleramme running on something new? Add your program there!
 
 ![Collage on a framed Spectra 6 13.3" eInk display](assets/spectra-13_3.jpg)
 
-### Bird names
-
-`/frame.json` lists the birds on the panel's page, e.g. for a small second screen beside the frame:
-
-```json
-{
-  "birds": [
-    {"number": 1, "names": ["Common Blackbird", "Amsel"], "scientific_name": "Turdus merula"},
-    {"number": 2, "names": ["Great Tit", "Kohlmeise"], "scientific_name": "Parus major"}
-  ]
-}
-```
-
-- `number` - the number drawn beside the bird, or `null` when the page has no numbers
-- `names` - its name in the primary language, then in the second one if that differs
-- `scientific_name` - its scientific name, which does not change with the language settings
-
-It is also there with only an Inky connected to the frame, and answers `404` with no panel at all. The web page can have another shape and number its birds differently, so use it with the panel's page.
-
-Like the images it has an `ETag`, answers `304` while the birds are the same and `503` before the first page is drawn.
-
 ### E6 file format
 
 The E6 file format is not an official standard. It simply consists of a stream
@@ -345,6 +326,39 @@ The response carries an `ETag`; send it back as `If-None-Match` and an
 unchanged page responds with `304` and nothing to download. `404` means the
 setting is off or the panel size is not 7.3", 7.5" or 13.3", and `503` that
 the frame has not drawn a page yet.
+
+## JSON endpoints
+
+Return the birds on the page as JSON, e.g. to show the names on a second screen or in Home Assistant:
+
+- `/frame.json` - the birds in `/frame.png`. (Needs an Inky or **External e-ink panel** enabled, otherwise returns `404`)
+- `/collage.json` - the birds in `/collage.png`. (Always available)
+
+These are [two separate pictures](#two-pictures), and may not show the same birds at the same time. Use the one that matches your shown medium.
+
+```json
+{
+  "birds": [
+    {
+      "number": 1,
+      "names": ["Spettmeis", "Eurasian Nuthatch"],
+      "scientific_name": "Sitta europaea",
+      "new": true,
+      "credit": {"name": "von Wright", "url": "https://commons.wikimedia.org/wiki/File:..."}
+    }
+  ]
+}
+```
+
+- `number` - the number next to the bird, or `null` if **Numbered key** is off (and in the single-bird modes)
+- `names` - the primary language first, then the second language (if set and different)
+- `scientific_name` - the scientific name, unaffected by language settings (use this as a consistent identifier)
+- `new` - `true` if the bird was heard for the first time in the last 24 hours
+- `credit` - the source of the artwork and a link to it, or `null` if unknown (`url` can also be `null`)
+
+More fields may be added, but these won't be renamed or removed.
+
+No sign-in needed. Both have an `ETag` like the images, and return `503` until the first page is drawn.
 
 ## As a desktop wallpaper and/or screensaver (MacOs)
 

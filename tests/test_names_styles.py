@@ -7,6 +7,8 @@ from __future__ import annotations
 import json
 import os
 
+import pytest
+
 from fugleramme.names import (
     BIRDS,
     MANIFEST,
@@ -235,10 +237,11 @@ def test_a_perch_is_keyed_by_its_path_under_the_style(tmp_path):
     assert origin_of(perch) == "https://example.org/p"
 
 
-def test_an_entry_may_carry_a_source_and_no_url(tmp_path):
+@pytest.mark.parametrize("entry", [{"source": "gould"}, {"source": "gould", "url": None}])
+def test_an_entry_may_carry_a_source_and_no_url(tmp_path, entry):
     # Not every plate has a page to cite; the work it came from still holds.
     _make(tmp_path, "classic", "turdus-merula")
-    _manifest(tmp_path, "classic", {"birds/turdus-merula.png": {"source": "gould"}})
+    _manifest(tmp_path, "classic", {"birds/turdus-merula.png": entry})
     assert source_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == "gould"
     assert origin_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == ""
 

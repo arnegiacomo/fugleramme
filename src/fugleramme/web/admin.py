@@ -46,6 +46,7 @@ from ..modes import MODES
 from ..names import (
     available_borders,
     available_styles,
+    display_name,
     image_for,
     manifest,
     normalize,
@@ -104,14 +105,6 @@ _ASPECT = {0: "(landscape)", 90: "(portrait)"}
 
 ISSUE_TEMPLATE = "artwork_request.yml"
 MAX_URL = 8000  # GitHub refuses longer; past it the form opens empty
-
-# Style, plate and border sources that don't title-case into something readable.
-_NAMES = {
-    "vonwright": "von Wright",
-    "atf": "American Type Founders",
-    "vanderburg": "van der Burg",
-    "vanheerden": "van Heerden",
-}
 
 
 def _flags(**on: bool) -> Markup:
@@ -287,7 +280,7 @@ def perch_credit(ctx: modes.Context) -> tuple[str, str] | None:
     perch = modes.perch(ctx)
     if perch is None:
         return None
-    return _display_name(source_of(perch) or ctx.style), origin_of(perch)
+    return display_name(source_of(perch) or ctx.style), origin_of(perch)
 
 
 def border_credit(ctx: modes.Context) -> tuple[str, str] | None:
@@ -298,7 +291,7 @@ def border_credit(ctx: modes.Context) -> tuple[str, str] | None:
     record = manifest(ctx.border.folder.parent).get(ctx.border.folder.name, {})
     if not record.get("source"):
         return None
-    return _display_name(record["source"]), record.get("url", "")
+    return display_name(record["source"]), record.get("url", "")
 
 
 # What a shipped style is offered under, and the borders, as the head of each
@@ -349,7 +342,7 @@ def info(ctx: modes.Context, settings: Settings) -> str:
     repo = REPO_HTTPS_URL.removesuffix(".git") + "/blob/main/assets"
     terms = []
     if ctx.style in TERMS:
-        label = f"{_display_name(ctx.style)} artwork, {TERMS[ctx.style]}"
+        label = f"{display_name(ctx.style)} artwork, {TERMS[ctx.style]}"
         terms.append((label, f"{repo}/artwork/{ctx.style}/ATTRIBUTION.md"))
     border = border_credit(ctx)
     if border:  # only a shipped border is offered under the borders' terms
@@ -360,12 +353,12 @@ def info(ctx: modes.Context, settings: Settings) -> str:
             return str(_ROWS.info(what, "", [], [], perch_credit(ctx), terms, border))
         name, source, url = drawn[0]
         label = ctx.namer.parts(name)[0]
-        credit = (_display_name(source), url)
+        credit = (display_name(source), url)
         return str(_ROWS.info(label, "", [what, number(ctx)], [], credit, terms, border))
     heard = by_species(ctx.source.species_since(ctx.lookback_hours))
     rows = sorted(
         (
-            (ctx.namer.parts(name)[0], _display_name(source), url, heard.get(name, 0))
+            (ctx.namer.parts(name)[0], display_name(source), url, heard.get(name, 0))
             for name, source, url in drawn
         ),
         key=lambda row: (-row[3], row[0]),
@@ -407,10 +400,6 @@ def issue_url(rows: list[tuple[str, int]]) -> str:
     that long. Past it the issue opens empty; Copy always has the whole list."""
     filled = request_url(missing_text(rows))
     return filled if len(filled) <= MAX_URL else request_url()
-
-
-def _display_name(name: str) -> str:
-    return _NAMES.get(name, name.replace("-", " ").title())
 
 
 _OUTAGES = {
@@ -508,7 +497,7 @@ def _species_rows(
 ) -> list[tuple[str, str, str | None, str]]:
     """`subjects` as rows.species lists them: the plate by its display name."""
     return [
-        (name, name_of.inline(name), None if source is None else _display_name(source), url)
+        (name, name_of.inline(name), None if source is None else display_name(source), url)
         for name, source, url in species
     ]
 
@@ -721,7 +710,7 @@ def display_tab(
         face_note=said.get(settings.primary_language) or said.get(settings.secondary_language, ""),
         fonts=[(key, font[0]) for key, font in FONTS.items()],
         label_sizes=[(key, size[0]) for key, size in LABEL_SIZES.items()],
-        styles=[(style, _display_name(style)) for style in available_styles(ctx.images_dir)],
+        styles=[(style, display_name(style)) for style in available_styles(ctx.images_dir)],
         style=ctx.style,
         perch_regions=regions,
         picked_regions=settings.perch_regions.split(", ") if settings.perch_regions else [],

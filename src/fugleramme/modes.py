@@ -31,11 +31,14 @@ from .languages import STATION, Drawable, Namer, english_name, station_locale
 from .names import (
     available_borders,
     borders_dir,
+    display_name,
     drawable_keys,
     image_for,
     normalize,
+    origin_of,
     perches_for,
     resolve,
+    source_of,
     style_spec,
 )
 from .render import fonts
@@ -51,7 +54,7 @@ from .render.collage import (
 from .render.page import NEW, NO_MARGIN, Edges, day_ordinal, perch_of
 from .render.plate import PLATE_MARGIN, render_plate
 from .render.setup import setup_page
-from .source import Source, Species
+from .source import Source, Species, Unavailable
 
 if TYPE_CHECKING:
     from .settings import Settings
@@ -59,12 +62,21 @@ if TYPE_CHECKING:
 log = logging.getLogger(__name__)
 
 
+class Credit(NamedTuple):
+    """Whose work a bird's picture is, and the page its plate can be seen on."""
+
+    name: str
+    url: str | None
+
+
 class Bird(NamedTuple):
-    """A bird on the page, for /frame.json."""
+    """A bird on the page, for /frame.json and /collage.json."""
 
     number: int | None  # as drawn beside it, None when the page draws none
     names: tuple[str, ...]
     scientific_name: str
+    new: bool
+    credit: Credit | None  # None for a picture no manifest records
 
 
 Birds = tuple[Bird, ...]
@@ -74,7 +86,7 @@ Birds = tuple[Bird, ...]
 # the run the holder is on. A species with no plate cannot hold the page, so the
 # latest one that can does instead.
 _RECENT_SCAN = 500
-NEW_HOURS = 24  # how long a bird first heard counts as new, for its mark
+NEW_HOURS = 24  # how long a bird first heard counts as new
 
 
 @dataclass(frozen=True)
@@ -219,11 +231,16 @@ class Mode:
 
 
 def _newcomers(ctx: Context) -> frozenset[str]:
-    """Species first heard in the last `NEW_HOURS`, while names are on to mark."""
-    if not ctx.show_names:
-        return frozenset()
+    """Species first heard in the last `NEW_HOURS`. With names off only the JSON lists
+    them, and a detector that fails to tell must not hold the page back for that: they
+    read as none until the page next changes."""
     since = datetime.now(UTC) - timedelta(hours=NEW_HOURS)
-    return frozenset(s.scientific_name for s in ctx.source.life_list() if s.first_seen >= since)
+    try:
+        return frozenset(s.scientific_name for s in ctx.source.life_list() if s.first_seen >= since)
+    except Unavailable:
+        if ctx.show_names:
+            raise
+        return frozenset()
 
 
 def _drawable(ctx: Context) -> Drawable:
@@ -246,9 +263,8 @@ def _cannot_draw(language: str) -> None:
     log.warning("%s can't be drawn here; showing scientific names and numeric dates", language)
 
 
-def _labeller(ctx: Context) -> Callable[[str], str]:
-    """Scientific name -> label, a newcomer's first line ending in its mark."""
-    new = _newcomers(ctx)
+def _labeller(ctx: Context, new: frozenset[str]) -> Callable[[str], str]:
+    """Scientific name -> label, the first line of one in `new` ending in its mark."""
     drawable = _drawable(ctx)
 
     def label(name: str) -> str:
@@ -261,12 +277,15 @@ def _labeller(ctx: Context) -> Callable[[str], str]:
     return label
 
 
-def _plate(ctx: Context, name: str | None, note: str = "", art: Path | None = None) -> Image.Image:
-    if name and art is None:
-        art = image_for(name, ctx.images_dir, ctx.style, ctx.day)
+def _plate(
+    ctx: Context,
+    name: str | None,
+    note: str = "",
+    new: frozenset[str] = frozenset(),
+) -> Image.Image:
     return render_plate(
-        art,
-        _labeller(ctx)(name) if name else "",
+        image_for(name, ctx.images_dir, ctx.style, ctx.day) if name else None,
+        _labeller(ctx, new)(name) if name else "",
         note,
         ctx.resolution,
         ctx.show_names,
@@ -312,34 +331,51 @@ def _collage_key(ctx: Context) -> tuple:
     return (species, spotlit if spotlit in species else None)
 
 
-def _birds(ctx: Context, names: tuple[str, ...], numbered: bool) -> Birds:
-    """The page's birds for /frame.json, with the names its labels use."""
+def _credit(ctx: Context, name: str) -> Credit | None:
+    pick = image_for(name, ctx.images_dir, ctx.style, ctx.day)
+    if pick is None or not source_of(pick):
+        return None
+    return Credit(display_name(source_of(pick)), origin_of(pick) or None)
+
+
+def _birds(ctx: Context, names: tuple[str, ...], numbered: bool, new: frozenset[str]) -> Birds:
+    """The page's birds as JSON lists them, with the names its labels use."""
     drawable = _drawable(ctx)
     return tuple(
-        Bird(n if numbered else None, ctx.namer.parts(name, drawable), name)
+        Bird(
+            n if numbered else None,
+            ctx.namer.parts(name, drawable),
+            name,
+            name in new,
+            _credit(ctx, name),
+        )
         for n, name in enumerate(names, 1)
     )
 
 
 def _collage_page(ctx: Context) -> tuple[Image.Image, Birds]:
     spotlit = _spotlit(ctx)
+    entries = gather_entries(
+        ctx.source,
+        ctx.images_dir,
+        ctx.style,
+        ctx.day,
+        ctx.lookback_hours,
+        ctx.species_limit,
+        ctx.ranking,
+        spotlit,
+    )
+    # After the entries, or a slow answer lets in a bird the page's key does not have. Before
+    # the drawing, or a detector gone by the end of it costs the page.
+    new = _newcomers(ctx)
     page, names = render_collage_page(
-        gather_entries(
-            ctx.source,
-            ctx.images_dir,
-            ctx.style,
-            ctx.day,
-            ctx.lookback_hours,
-            ctx.species_limit,
-            ctx.ranking,
-            spotlit,
-        ),
+        entries,
         ctx.resolution,
         ctx.show_names,
         ctx.textured,
         ctx.font_key,
         ctx.label_size,
-        _labeller(ctx),
+        _labeller(ctx, new),
         ctx.perches(),
         ctx.layout,
         # The key is a strip along one edge, so a keyed page stays clear of the corners whole.
@@ -351,7 +387,7 @@ def _collage_page(ctx: Context) -> tuple[Image.Image, Birds]:
         None if ctx.name_key else ctx.keep_out(),
         ctx.perch_margin(),
     )
-    return page, _birds(ctx, names, ctx.show_names and ctx.name_key)
+    return page, _birds(ctx, names, ctx.show_names and ctx.name_key, new)
 
 
 def holding(ctx: Context) -> tuple[str, datetime, int] | None:
@@ -386,13 +422,17 @@ def _latest_key(ctx: Context) -> tuple:
     return _holder(ctx) or ()
 
 
+def _bird_page(ctx: Context, name: str, note: str) -> tuple[Image.Image, Birds]:
+    new = _newcomers(ctx)
+    return _plate(ctx, name, note, new), _birds(ctx, (name,), False, new)
+
+
 def _latest_page(ctx: Context) -> tuple[Image.Image, Birds]:
     holder = _holder(ctx)
     if holder is None:
         return _plate(ctx, None), ()
     name, since = holder
-    page = _plate(ctx, name, ctx.namer.moment(since, _drawable(ctx)))
-    return page, _birds(ctx, (name,), False)
+    return _bird_page(ctx, name, ctx.namer.moment(since, _drawable(ctx)))
 
 
 def _arrival(ctx: Context) -> Species | None:
@@ -425,8 +465,8 @@ def _arrival_page(ctx: Context) -> tuple[Image.Image, Birds]:
         return _plate(ctx, None), ()
     # The year stands in for "first heard": only names get translated, and this
     # one can be months old.
-    page = _plate(ctx, species.scientific_name, ctx.namer.date(species.first_seen, _drawable(ctx)))
-    return page, _birds(ctx, (species.scientific_name,), False)
+    note = ctx.namer.date(species.first_seen, _drawable(ctx))
+    return _bird_page(ctx, species.scientific_name, note)
 
 
 def _one(species) -> list[str]:
@@ -503,6 +543,8 @@ def state_key(ctx: Context) -> tuple:
 def _marked(ctx: Context) -> tuple[str, ...]:
     """The page's newcomers: a mark dropping off after a day repaints it. The
     collage's subjects include its artless species, which are never drawn."""
+    if not ctx.show_names:
+        return ()
     new = _newcomers(ctx)
     if not new:
         return ()
@@ -561,14 +603,14 @@ def setup_screen(
     return Image.merge("LA", (Image.new("L", size, 0), ImageOps.invert(page)))
 
 
-_cache: tuple[tuple, bytes] | None = None
+_cache: tuple[tuple, tuple[bytes, Birds]] | None = None
 _cache_lock = threading.Lock()
 
 
-def png_bytes(ctx: Context) -> bytes:
-    """The current page as PNG, for the HTTP endpoints. The lock is held across
-    the render so concurrent kiosk requests wait for one render instead of each
-    doing their own."""
+def png_page(ctx: Context) -> tuple[bytes, Birds]:
+    """The current page as PNG and the birds on it, for the HTTP endpoints. The
+    lock is held across the render so concurrent kiosk requests wait for one
+    render instead of each doing their own."""
     global _cache
     with _cache_lock:
         key = state_key(ctx)
@@ -577,6 +619,11 @@ def png_bytes(ctx: Context) -> bytes:
         buffer = io.BytesIO()
         # Level 4 of 9: the paper's grain barely compresses, so the levels above it
         # cost a third of the encode for a file a tenth smaller at most.
-        render(ctx).save(buffer, format="PNG", compress_level=4)
-        _cache = (key, buffer.getvalue())
+        image, birds = page(ctx)
+        image.save(buffer, format="PNG", compress_level=4)
+        _cache = (key, (buffer.getvalue(), birds))
         return _cache[1]
+
+
+def png_bytes(ctx: Context) -> bytes:
+    return png_page(ctx)[0]
