@@ -534,6 +534,21 @@ def make_handler(
                 pictured = (frame, turn, buffer.getvalue())
             self._send_cached(pictured[2], "image/png", self._client_headers())
 
+        def _frame_json(self):
+            if glass(store.get()) is None:
+                self._send(404, b"not found", "text/plain", self._client_headers())
+                return
+            birds = status.birds
+            if birds is None:
+                self._send(503, b"no page rendered yet", "text/plain", self._client_headers())
+                return
+            payload = {
+                "birds": [{"number": number, "names": list(names)} for number, names in birds]
+            }
+            self._send_cached(
+                json.dumps(payload, ensure_ascii=False).encode(), JSON, self._client_headers()
+            )
+
         def _state(self):
             # Cheap enough to poll: one grouped query, no render.
             settings = store.get()
@@ -622,6 +637,7 @@ def make_handler(
 
         ROUTES: ClassVar[dict] = {
             "/collage.png": _page_png,
+            "/frame.json": _frame_json,
             "/frame.e6": _e6,
             "/frame.png": _frame_png,
             "/preview.png": _preview_png,

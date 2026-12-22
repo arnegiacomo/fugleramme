@@ -882,7 +882,7 @@ def test_a_whole_page_keeps_its_birds_off_the_border(
     ctx = modes.context(
         source(rows=rows), artwork, settings, namer("sci", "", artwork), size, textured=False
     )
-    unframed = np.asarray(modes.mode_of(mode).render(ctx)) != PANEL_PAPER
+    unframed = np.asarray(modes.mode_of(mode).page(ctx)[0]) != PANEL_PAPER
     framed = np.asarray(modes.render(ctx))
     assert ctx.border is not None
     lined = np.asarray(
@@ -898,7 +898,7 @@ def test_a_whole_page_keeps_its_birds_off_the_border(
         paper = collage.DEFAULT_MARGIN if inside else margin / 100
         kept = border.KeepOut(ctx.border, Edges.even(at), Edges.even(max(floor, paper)))
         assert not (page_ink & kept.mask(size)).any()
-        birds = (np.asarray(modes.mode_of(mode).render(ctx)) == (30, 30, 30)).all(axis=2)
+        birds = (np.asarray(modes.mode_of(mode).page(ctx)[0]) == (30, 30, 30)).all(axis=2)
         assert birds.sum() > 400, "the birds still have room"
     x0, y0, x1, y1 = ctx.border_at().window(size)
     bare = np.ones(size[::-1], dtype=bool)

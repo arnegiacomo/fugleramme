@@ -9,6 +9,7 @@ import sys
 from dataclasses import replace
 from datetime import datetime, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pytest
@@ -18,6 +19,7 @@ from fugleramme import fake, modes
 from fugleramme.api import ApiSource
 from fugleramme.languages import NONE, STATION, Namer, namer, numeric
 from fugleramme.names import normalize
+from fugleramme.render import collage
 from fugleramme.render.collage import KEY_LIMIT, NO_LIMIT
 from fugleramme.render.page import NEW, Edges
 from fugleramme.render.paper import PANEL_PAPER
@@ -443,3 +445,75 @@ def test_opting_out_of_the_halo_redraws_the_page(tmp_path, images, source):
     assert modes.png_bytes(ctx) != png
     spec.unlink()
     assert modes.state_key(ctx) == before
+
+
+@pytest.mark.parametrize(
+    ("primary", "secondary", "names", "expected"),
+    [
+        (
+            "en",
+            "de",
+            {"en": {BLACKBIRD: "Common Blackbird"}, "de": {BLACKBIRD: "Amsel"}},
+            ("Common Blackbird", "Amsel"),
+        ),
+        ("en", NONE, {"en": {BLACKBIRD: "Common Blackbird"}}, ("Common Blackbird",)),
+        (
+            "en",
+            "de",
+            {"en": {BLACKBIRD: "Common Blackbird"}, "de": {}},
+            ("Common Blackbird", BLACKBIRD),
+        ),
+    ],
+)
+def test_the_page_s_birds_carry_the_language_names(
+    tmp_path, images, source, primary, secondary, names, expected
+):
+    ctx = replace(
+        _ctx(source(rows=[_row(1, BLACKBIRD, 1)]), images, tmp_path, "collage", name_key=True),
+        namer=Namer(primary, secondary, names, ()),
+    )
+    _, birds = modes.page(ctx)
+    assert birds == ((1, expected),)
+
+
+def test_a_numbered_page_takes_its_numbers_from_the_keyed_order(tmp_path, images, source):
+    _draw(images, ROBIN)
+    detections = source(rows=[_row(3, BLACKBIRD, 0), _row(2, TIT, 1), _row(1, ROBIN, 2)])
+    ctx = _ctx(detections, images, tmp_path, "collage", name_key=True, spotlight=True)
+    drawn: list[dict[int, str]] = []
+    real = collage._stamp_labels
+
+    def spy(canvas, placed, texts, *args, **kwargs):
+        drawn.append(dict(texts))
+        return real(canvas, placed, texts, *args, **kwargs)
+
+    with patch.object(collage, "_stamp_labels", side_effect=spy):
+        _, birds = modes.page(ctx)
+
+    selected = modes._selected(ctx)
+    assert selected == sorted((BLACKBIRD, TIT, ROBIN))  # index -> name
+    assert len(drawn) == 1
+    numbers = {name: int(drawn[0][i]) for i, name in enumerate(selected)}
+    assert numbers[BLACKBIRD] == 1  # spotlit first
+    ordered = sorted(numbers, key=numbers.get)
+    assert ordered != selected  # unlike name order
+    assert birds == tuple((numbers[name], (name,)) for name in ordered)
+
+
+@pytest.mark.parametrize("overrides", [{"name_key": False}, {"show_names": False}])
+def test_an_unnumbered_page_has_null_numbers_and_name_order(tmp_path, images, source, overrides):
+    detections = source(rows=[_row(2, BLACKBIRD, 0), _row(1, TIT, 1)])
+    _, birds = modes.page(_ctx(detections, images, tmp_path, "collage", **overrides))
+    assert birds == ((None, (TIT,)), (None, (BLACKBIRD,)))
+
+
+@pytest.mark.parametrize("mode", ["latest", "arrival"])
+def test_the_single_bird_pages_have_no_number(tmp_path, images, source, mode):
+    _, birds = modes.page(_ctx(source(rows=[_row(1, BLACKBIRD, 1)]), images, tmp_path, mode))
+    assert birds == ((None, (BLACKBIRD,)),)
+
+
+@pytest.mark.parametrize("mode", list(modes.MODES))
+def test_an_empty_page_has_no_birds(tmp_path, images, source, mode):
+    _, birds = modes.page(_ctx(source(rows=[]), images, tmp_path, mode))
+    assert birds == ()

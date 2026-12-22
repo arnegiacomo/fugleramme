@@ -335,6 +335,75 @@ def test_an_unchanged_png_page_revalidates_to_304(ext_eink_panel):
     assert _fetch(ext_eink_panel.base + "/frame.png", headers={"If-None-Match": etag})[0] == 304
 
 
+def test_the_frame_json_is_the_loop_s_page_as_birds(ext_eink_panel):
+    ext_eink_panel.status.rendered(
+        (_dithered(1), 0), ((1, ("Common Blackbird", "Amsel")), (2, ("Great Tit",)))
+    )
+    status, headers, body = _fetch(ext_eink_panel.base + "/frame.json")
+
+    assert status == 200
+    assert headers["Content-Type"] == "application/json"
+    assert json.loads(body) == {
+        "birds": [
+            {"number": 1, "names": ["Common Blackbird", "Amsel"]},
+            {"number": 2, "names": ["Great Tit"]},
+        ]
+    }
+
+
+def test_the_frame_json_revalidates_and_changes_with_the_birds(ext_eink_panel):
+    page = (_dithered(1), 0)
+    ext_eink_panel.status.rendered(page, ((1, ("Turdus merula",)),))
+    etag = _fetch(ext_eink_panel.base + "/frame.json")[1]["ETag"]
+    status, _headers, body = _fetch(
+        ext_eink_panel.base + "/frame.json", headers={"If-None-Match": etag}
+    )
+    assert status == 304 and body == b""
+
+    ext_eink_panel.status.rendered(page, ((1, ("Turdus merula",)), (2, ("Parus major",))))
+    status, headers, body = _fetch(
+        ext_eink_panel.base + "/frame.json", headers={"If-None-Match": etag}
+    )
+    assert status == 200 and headers["ETag"] != etag
+    assert json.loads(body)["birds"][1] == {"number": 2, "names": ["Parus major"]}
+
+
+def test_the_frame_json_waits_for_the_loop_s_first_page(ext_eink_panel):
+    status, headers, body = _fetch(ext_eink_panel.base + "/frame.json")
+    assert (status, body) == (503, b"no page rendered yet")
+    assert headers["Fugleramme-Rotation"] == "0"
+
+
+def test_the_frame_json_is_404_without_any_panel(tmp_path, source):
+    status = Status()
+    for base in _serve(tmp_path, source(count=4, seed=0), status=status):
+        status.rendered((_dithered(1), 0), ((1, ("Turdus merula",)),))
+        code, headers, _body = _fetch(base + "/frame.json")
+        assert code == 404
+        assert headers["Fugleramme-Rotation"] == "0"
+
+
+def test_the_frame_json_is_served_with_an_inky_and_the_external_panel_off(tmp_path, source):
+    panel = SimpleNamespace(resolution=(800, 480))
+    status = Status()
+    for base in _serve(tmp_path, source(count=4, seed=0), panel=panel, status=status):
+        status.rendered((_dithered(1), 0), ((1, ("Turdus merula",)),))
+        code, _headers, body = _fetch(base + "/frame.json")
+        assert code == 200
+        assert json.loads(body) == {"birds": [{"number": 1, "names": ["Turdus merula"]}]}
+
+
+def test_the_frame_json_is_open_like_the_kiosk(tmp_path, source):
+    store = SettingsStore(
+        tmp_path / SETTINGS,
+        Settings(external_panel=True, admin_password=PASSWORD, require_sign_in=True),
+    )
+    status = Status()
+    for base in _serve(tmp_path, source(count=4, seed=0), store=store, status=status):
+        status.rendered((_dithered(1), 0), ((1, ("Turdus merula",)),))
+        assert _fetch(base + "/frame.json")[0] == 200
+
+
 def test_with_the_e6_page_on_the_frame_is_laid_out_for_a_13_inch_panel(ext_eink_panel):
     """No Inky Impression connected, but a panel all the same: its edges, and a preview
     in its shape."""
@@ -590,6 +659,7 @@ def test_every_route_is_either_the_kiosk_or_behind_the_password(tmp_path, source
         "/favicon.png",
         "/manifest.webmanifest",
         "/collage.png",
+        "/frame.json",
         "/frame.e6",
         "/frame.png",
         "/state",
