@@ -229,6 +229,11 @@
     "source": "keulemans",
     "url": "https://archive.org/details/ibis631891brit/page/n697/mode/1up"
   },
+  "birds/agapornis-roseicollis.webp": {
+    "pose": "branch",
+    "source": "gordon",
+    "url": "https://commons.wikimedia.org/wiki/File:Agapornis_roseicollis_(Perzikkopagapornis)_Petite_peruche_m%C3%A2le_(titel_op_object),_RP-T-1914-17-289.jpg"
+  },
   "birds/agelaius-phoeniceus-2.webp": {
     "pose": "branch",
     "source": "audubon",
@@ -2064,6 +2069,16 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVLaughing_Gull.jpg"
   },
+  "birds/chrysococcyx-caprius-2.webp": {
+    "pose": "branch",
+    "source": "levaillant",
+    "url": "https://archive.org/details/histoirenaturell05leva/page/n74/mode/1up"
+  },
+  "birds/chrysococcyx-caprius.webp": {
+    "pose": "branch",
+    "source": "levaillant",
+    "url": "https://archive.org/details/histoirenaturell05leva/page/n72/mode/1up"
+  },
   "birds/ciconia-ciconia-2.webp": {
     "pose": "ground",
     "source": "vonwright",
@@ -2653,6 +2668,11 @@
     "pose": "branch",
     "source": "smith",
     "url": "https://commons.wikimedia.org/wiki/File:Corythaixoides_concolor_1838.jpg"
+  },
+  "birds/crithagra-mozambica.webp": {
+    "pose": "branch",
+    "source": "martinet",
+    "url": "https://commons.wikimedia.org/wiki/File:Crithagra_mozambica_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16000325.tif"
   },
   "birds/cuculus-canorus-2.webp": {
     "pose": "branch",
@@ -7218,6 +7238,16 @@
     "pose": "branch",
     "source": "gwillim",
     "url": "https://archivalcollections.library.mcgill.ca/index.php/red-whiskered-bulbul-pycnonotus-jocosus"
+  },
+  "birds/pycnonotus-nigricans-2.webp": {
+    "pose": "branch",
+    "source": "gordon",
+    "url": "https://commons.wikimedia.org/wiki/File:Pycnonotus_capensis_(Kaapse_buulbuul)_Merle_%C3%A0_but_jaune_(titel_op_object),_RP-T-1914-17-266.jpg"
+  },
+  "birds/pycnonotus-nigricans.webp": {
+    "pose": "branch",
+    "source": "levaillant",
+    "url": "https://commons.wikimedia.org/wiki/File:Pycnonotus_tristis_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16400009.tif"
   },
   "birds/pycnonotus-sinensis-2.webp": {
     "pose": "branch",
