@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from functools import cache
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from PIL import Image, ImageOps
 
@@ -45,7 +45,7 @@ from .render.collage import (
     KEY_LIMIT,
     NO_LIMIT,
     gather_entries,
-    render_collage,
+    render_collage_page,
     selected_species,
 )
 from .render.page import NEW, NO_MARGIN, Edges, day_ordinal, perch_of
@@ -57,6 +57,18 @@ if TYPE_CHECKING:
     from .settings import Settings
 
 log = logging.getLogger(__name__)
+
+
+class Bird(NamedTuple):
+    """A bird on the page, for /frame.json."""
+
+    number: int | None  # as drawn beside it, None when the page draws none
+    names: tuple[str, ...]
+    scientific_name: str
+
+
+Birds = tuple[Bird, ...]
+
 
 # How far back to look for a detection we have artwork for, and for the start of
 # the run the holder is on. A species with no plate cannot hold the page, so the
@@ -198,7 +210,7 @@ def _key_limit(limit: int) -> int:
 @dataclass(frozen=True)
 class Mode:
     label: str
-    render: Callable[[Context], Image.Image]
+    page: Callable[[Context], tuple[Image.Image, Birds]]
     key: Callable[[Context], tuple]
     # The species this page is about, for the admin listing.
     subjects: Callable[[Context], list[str]]
@@ -300,9 +312,18 @@ def _collage_key(ctx: Context) -> tuple:
     return (species, spotlit if spotlit in species else None)
 
 
-def _collage(ctx: Context) -> Image.Image:
+def _birds(ctx: Context, names: tuple[str, ...], numbered: bool) -> Birds:
+    """The page's birds for /frame.json, with the names its labels use."""
+    drawable = _drawable(ctx)
+    return tuple(
+        Bird(n if numbered else None, ctx.namer.parts(name, drawable), name)
+        for n, name in enumerate(names, 1)
+    )
+
+
+def _collage_page(ctx: Context) -> tuple[Image.Image, Birds]:
     spotlit = _spotlit(ctx)
-    return render_collage(
+    page, names = render_collage_page(
         gather_entries(
             ctx.source,
             ctx.images_dir,
@@ -330,6 +351,7 @@ def _collage(ctx: Context) -> Image.Image:
         None if ctx.name_key else ctx.keep_out(),
         ctx.perch_margin(),
     )
+    return page, _birds(ctx, names, ctx.show_names and ctx.name_key)
 
 
 def holding(ctx: Context) -> tuple[str, datetime, int] | None:
@@ -364,12 +386,13 @@ def _latest_key(ctx: Context) -> tuple:
     return _holder(ctx) or ()
 
 
-def _latest_page(ctx: Context) -> Image.Image:
+def _latest_page(ctx: Context) -> tuple[Image.Image, Birds]:
     holder = _holder(ctx)
     if holder is None:
-        return _plate(ctx, None)
+        return _plate(ctx, None), ()
     name, since = holder
-    return _plate(ctx, name, ctx.namer.moment(since, _drawable(ctx)))
+    page = _plate(ctx, name, ctx.namer.moment(since, _drawable(ctx)))
+    return page, _birds(ctx, (name,), False)
 
 
 def _arrival(ctx: Context) -> Species | None:
@@ -396,13 +419,14 @@ def _arrival_key(ctx: Context) -> tuple:
     return (species.scientific_name, species.first_seen.astimezone().date())
 
 
-def _arrival_page(ctx: Context) -> Image.Image:
+def _arrival_page(ctx: Context) -> tuple[Image.Image, Birds]:
     species = _arrival(ctx)
     if species is None:
-        return _plate(ctx, None)
+        return _plate(ctx, None), ()
     # The year stands in for "first heard": only names get translated, and this
     # one can be months old.
-    return _plate(ctx, species.scientific_name, ctx.namer.date(species.first_seen, _drawable(ctx)))
+    page = _plate(ctx, species.scientific_name, ctx.namer.date(species.first_seen, _drawable(ctx)))
+    return page, _birds(ctx, (species.scientific_name,), False)
 
 
 def _one(species) -> list[str]:
@@ -426,7 +450,9 @@ def _collage_subjects(ctx: Context) -> list[str]:
 
 # Insertion order is the order button A walks.
 MODES: dict[str, Mode] = {
-    "collage": Mode("Collage (default)", _collage, _collage_key, _collage_subjects, windowed=True),
+    "collage": Mode(
+        "Collage (default)", _collage_page, _collage_key, _collage_subjects, windowed=True
+    ),
     "latest": Mode(
         "Latest bird",
         _latest_page,
@@ -490,11 +516,15 @@ def token(key: tuple) -> str:
     return hashlib.blake2b(repr(key).encode(), digest_size=8).hexdigest()
 
 
+def page(ctx: Context) -> tuple[Image.Image, Birds]:
+    image, birds = mode_of(ctx.mode).page(ctx)
+    if ctx.border:
+        image = draw_border(image, ctx.border, ctx.border_at())
+    return image, birds
+
+
 def render(ctx: Context) -> Image.Image:
-    page = mode_of(ctx.mode).render(ctx)
-    if not ctx.border:
-        return page
-    return draw_border(page, ctx.border, ctx.border_at())
+    return page(ctx)[0]
 
 
 def subjects(ctx: Context) -> list[str]:

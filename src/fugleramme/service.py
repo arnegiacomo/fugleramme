@@ -285,15 +285,17 @@ def run(config: Config) -> None:
                 log.info("Showing a margin test on the panel at %dx%d", *size)
                 last_key, last_settings = key, paced
             elif due:
-                panel_image = dither(modes.render(ctx))
+                page, birds = modes.page(ctx)
+                panel_image = dither(page)
                 panel_image.save(config.output_path)
                 log.info("Rendered %s for the panel at %dx%d", ctx.mode, *size)
                 frame = (panel_image, settings.rotation)
                 external = frame
                 if outside != size:
-                    external = (dither(modes.render(replace(ctx, resolution=outside))), frame[1])
+                    page, birds = modes.page(replace(ctx, resolution=outside))
+                    external = (dither(page), frame[1])
                     log.info("Rendered %s for the external panel at %dx%d", ctx.mode, *outside)
-                status.rendered(external)
+                status.rendered(external, birds)
                 last_key, last_settings, last_render = key, paced, time.monotonic()
                 pending = frame if panel is not None else None
             if unreachable:

@@ -61,11 +61,14 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
         config_path=tmp_path / "settings.json",
     )
     ticks: list[bytes] = []
+    status = Status()
+    birds_at_first: list[tuple] = []
 
     def sleep(seconds):
         now[0] += seconds
         ticks.append(config.output_path.read_bytes())
         if len(ticks) == 1:
+            birds_at_first.append(status.birds)
             httpd.shutdown()  # BirdNET-Go goes down between two ticks
             httpd.server_close()
         if len(ticks) == 3:
@@ -73,7 +76,8 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
 
     with (
         patch.object(service.updates, "available", return_value=None),
-        patch.object(service.modes, "render", side_effect=modes.render) as render,
+        patch.object(service, "Status", return_value=status),
+        patch.object(service.modes, "page", side_effect=modes.page) as render,
         patch.object(service.time, "sleep", sleep),
         pytest.raises(_Stop),
     ):
@@ -83,6 +87,7 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
     assert render.call_count == 1  # and did not draw an empty page over it
     assert len(set(ticks)) == 1  # and the file they would have written it to is untouched
     assert np.asarray(Image.open(config.output_path)).std() > 0.5  # birds, not bare paper
+    assert status.birds == birds_at_first[0] and birds_at_first[0] is not None
 
 
 def test_a_render_error_holds_the_page_instead_of_ending_the_service(
@@ -106,7 +111,7 @@ def test_a_render_error_holds_the_page_instead_of_ending_the_service(
     # to give render 2 a reason; renders 3 and 4 happen only because a failed render
     # leaves last_key stale, which is the behaviour under test.
     failing = {2: OSError("truncated plate"), 3: OSError("truncated plate"), 4: OSError("no font")}
-    real_render = modes.render  # patched below, so the wrapper must not look it up again
+    real_render = modes.page  # patched below, so the wrapper must not look it up again
     renders = 0
     ticks = 0
     on_glass: list[bytes] = []
@@ -131,7 +136,7 @@ def test_a_render_error_holds_the_page_instead_of_ending_the_service(
 
     with (
         patch.object(service.updates, "available", return_value=None),
-        patch.object(service.modes, "render", render),
+        patch.object(service.modes, "page", render),
         patch.object(service.time, "sleep", sleep),
         pytest.raises(_Stop),
     ):
@@ -256,7 +261,7 @@ def test_the_refresh_floor_paces_the_birds_but_never_a_saved_setting(
 
     with (
         patch.object(service.updates, "available", return_value=None),
-        patch.object(service.modes, "render", side_effect=modes.render) as render,
+        patch.object(service.modes, "page", side_effect=modes.page) as render,
         patch.object(service.time, "sleep", sleep),
         pytest.raises(_Stop),
     ):
@@ -297,7 +302,7 @@ def test_signing_in_does_not_let_the_birds_past_the_refresh_floor(
 
     with (
         patch.object(service.updates, "available", return_value=None),
-        patch.object(service.modes, "render", side_effect=modes.render) as render,
+        patch.object(service.modes, "page", side_effect=modes.page) as render,
         patch.object(service.time, "sleep", sleep),
         pytest.raises(_Stop),
     ):
@@ -366,7 +371,7 @@ def test_with_the_e6_page_on_the_loop_hands_over_a_page_at_the_external_panel_s_
         patch.object(service, "init_panel", return_value=panel),
         patch.object(service.buttons, "watch"),
         patch.object(service, "Status", status),
-        patch.object(service.modes, "render", side_effect=modes.render) as render,
+        patch.object(service.modes, "page", side_effect=modes.page) as render,
         patch.object(service.time, "sleep", sleep),
         pytest.raises(_Stop),
     ):
@@ -499,3 +504,42 @@ def test_a_margin_test_paints_the_glass_and_goes_past_the_floor_both_ways(
     assert page.getpixel((400, 10)) != black and back.getpixel((400, 10)) != black
     assert framed[1] is framed[0]  # the test was not handed to /frame.e6
     assert status.mat_test is None
+
+
+def test_the_loop_keeps_the_external_panel_s_birds(tmp_path, images, detector):
+    url, _httpd = detector(count=4, seed=0)
+    config = Config(
+        images_dir=images,
+        detector_url=url,
+        output_path=tmp_path / "frame.png",
+        host="127.0.0.1",
+        port=0,
+        config_path=tmp_path / "settings.json",
+    )
+    store = SettingsStore(config.config_path, Settings(detector_url=url))
+    store.update(external_panel=True, external_panel_size="13.3")
+    status = Status()
+    panel = SimpleNamespace(resolution=(800, 480), driver="", push=lambda image, _rotation: None)
+
+    def page(ctx):
+        width, height = ctx.resolution
+        return Image.new("RGB", (width, height), (200, 200, 200)), (
+            modes.Bird(1, (f"{width}x{height}",), ""),
+        )
+
+    def sleep(_seconds):
+        raise _Stop
+
+    with (
+        patch.object(service.updates, "available", return_value=None),
+        patch.object(service, "init_panel", return_value=panel),
+        patch.object(service.buttons, "watch"),
+        patch.object(service, "Status", return_value=status),
+        patch.object(service.modes, "page", side_effect=page) as pages,
+        patch.object(service.time, "sleep", sleep),
+        pytest.raises(_Stop),
+    ):
+        service.run(config)
+
+    assert pages.call_count == 2
+    assert status.birds == (modes.Bird(1, ("1600x1200",), ""),)

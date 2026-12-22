@@ -212,9 +212,11 @@ another device to render its content:
   or the 7.5" Spectra 6 panel of a
   [Bigme F7 Pro](https://store.bigme.vip/products/bigme-7-3f7-pro-smart-digital-color-e-ink-photo-frame)
   photo frame.
+- `/frame.json` returns the birds on that page, for a program that shows their
+  names somewhere else. See [Bird names](#bird-names).
 
 > [!IMPORTANT]
-> Like the kiosk, `/frame.e6` and `/frame.png` need no sign-in: anyone who can
+> Like the kiosk, `/frame.e6`, `/frame.png` and `/frame.json` need no sign-in: anyone who can
 > reach the frame can read them.
 
 To activate these endpoints, enable **External e-ink panel** on the admin page,
@@ -227,7 +229,7 @@ Choose your panel size under **External panel size**. **Rotation**, **Margin** a
 
 **External panel size** and **Rotation** are separate choices: the first is the width × height your panel takes, the second is how the frame actually hangs. If the panel refuses the image, the size is likely wrong. If it shows sideways, check the size first, then Rotation.
 
-Every response from `/frame.e6` and `/frame.png`, errors included, has these headers:
+Every response from `/frame.e6`, `/frame.png` and `/frame.json`, errors included, has these headers:
 
 | Header | Example | For |
 | --- | --- | --- |
@@ -279,6 +281,27 @@ They are made and maintained by the community, each with its own install
 instructions. Got Fugleramme running on something new? Add your program there!
 
 ![Collage on a framed Spectra 6 13.3" eInk display](assets/spectra-13_3.jpg)
+
+### Bird names
+
+`/frame.json` lists the birds on the panel's page, e.g. for a small second screen beside the frame:
+
+```json
+{
+  "birds": [
+    {"number": 1, "names": ["Common Blackbird", "Amsel"], "scientific_name": "Turdus merula"},
+    {"number": 2, "names": ["Great Tit", "Kohlmeise"], "scientific_name": "Parus major"}
+  ]
+}
+```
+
+- `number` - the number drawn beside the bird, or `null` when the page has no numbers
+- `names` - its name in the primary language, then in the second one if that differs
+- `scientific_name` - its scientific name, which does not change with the language settings
+
+It is also there with only an Inky connected to the frame, and answers `404` with no panel at all. The web page can have another shape and number its birds differently, so use it with the panel's page.
+
+Like the images it has an `ETag`, answers `304` while the birds are the same and `503` before the first page is drawn.
 
 ### E6 file format
 

@@ -31,7 +31,7 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, ParamSpec
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -458,7 +458,7 @@ def _placements(
         return result
 
 
-def render_collage(
+def render_collage_page(
     entries: list[tuple[str, Path | None]],
     resolution: tuple[int, int] = DEFAULT_RESOLUTION,
     show_names: bool = True,
@@ -475,9 +475,11 @@ def render_collage(
     name_key_first: bool = False,
     keep_out: KeepOut | None = None,
     perch_margin: Edges = NO_MARGIN,
-) -> Image.Image:
+) -> tuple[Image.Image, tuple[str, ...]]:
     """Composite the given (name, image) entries into a tightly packed collage.
 
+    Also returns the scientific names in the order the key numbers them, or name
+    order when the page has no key.
     textured: paper grain for the web, flat paper for the panel, whose dither
     would otherwise turn the grain into noise. It also picks the label ink.
     label_text: scientific name -> what the label reads; str leaves it alone.
@@ -496,10 +498,10 @@ def render_collage(
     kept = [(name, path) for name, path in entries if path is not None]
     if not kept:
         draw_perch(canvas, perches, day_ordinal(), textured, perch_margin)
-        return canvas
+        return canvas, ()
     glass = glass or min(resolution)
     if show_names and name_key:
-        _draw_keyed(
+        order = _draw_keyed(
             canvas,
             kept,
             textured,
@@ -512,7 +514,7 @@ def render_collage(
             spotlight,
             name_key_first,
         )
-        return canvas
+        return canvas, order
 
     # Pack pixels from here down; `scale` takes them to the output.
     scale = min(resolution) / _PACK_SHORT
@@ -543,7 +545,23 @@ def render_collage(
         held = names.index(spotlight) if spotlight in names else None
         mask_of = _with_second(text_mask, min(resolution), glass)
         _stamp_labels(canvas, placed, texts, font, scale, (0, 0), textured, mask_of, held)
-    return canvas
+    return canvas, tuple(name for name, _ in kept)
+
+
+_P = ParamSpec("_P")
+
+
+def _image_only(
+    draw: Callable[_P, tuple[Image.Image, tuple[str, ...]]],
+) -> Callable[_P, Image.Image]:
+    def image(*args: _P.args, **kwargs: _P.kwargs) -> Image.Image:
+        return draw(*args, **kwargs)[0]
+
+    return image
+
+
+# For callers that need no birds list. Typed as `render_collage_page` is.
+render_collage = _image_only(render_collage_page)
 
 
 def _with_second(draw: Callable[..., Image.Image], short: int, glass: int) -> _Mask:
@@ -777,9 +795,10 @@ def _draw_keyed(
     glass: int,
     spotlight: str | None = None,
     key_first: bool = False,
-) -> None:
+) -> tuple[str, ...]:
     """The birds with a number each, and their names in a key. The key is fitted
-    in pack pixels like the birds, so every output of one page gets one layout."""
+    in pack pixels like the birds, so every output of one page gets one layout.
+    Returns the scientific names in the number order it drew."""
     w, h = canvas.size
     scale = min(w, h) / _PACK_SHORT
     pw, ph = round(w / scale), round(h / scale)
@@ -840,6 +859,7 @@ def _draw_keyed(
     else:
         at = (left if key_first else right - ink.width, (ay0 + ay1 - ink.height) // 2)
     stamp(canvas, ink, at, textured)
+    return tuple(kept[p.index][0] for p in order)
 
 
 def _at(at: tuple[int, int], scale: float, origin: tuple[int, int] = (0, 0)) -> tuple[int, int]:
