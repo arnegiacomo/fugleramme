@@ -2029,6 +2029,16 @@
     "source": "gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVLaughing_Gull.jpg"
   },
+  "birds/chrysococcyx-caprius-2.webp": {
+    "pose": "branch",
+    "source": "levaillant",
+    "url": "https://archive.org/details/histoirenaturell05leva/page/n74/mode/1up"
+  },
+  "birds/chrysococcyx-caprius.webp": {
+    "pose": "branch",
+    "source": "levaillant",
+    "url": "https://archive.org/details/histoirenaturell05leva/page/n72/mode/1up"
+  },
   "birds/ciconia-ciconia-2.webp": {
     "pose": "ground",
     "source": "vonwright",
