@@ -31,7 +31,7 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
-from typing import Any, NamedTuple
+from typing import NamedTuple, ParamSpec
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -548,9 +548,20 @@ def render_collage_page(
     return canvas, tuple(name for name, _ in kept)
 
 
-def render_collage(*args: Any, **kwargs: Any) -> Image.Image:
-    """`render_collage_page`'s image alone, for callers that need no birds list."""
-    return render_collage_page(*args, **kwargs)[0]
+_P = ParamSpec("_P")
+
+
+def _image_only(
+    draw: Callable[_P, tuple[Image.Image, tuple[str, ...]]],
+) -> Callable[_P, Image.Image]:
+    def image(*args: _P.args, **kwargs: _P.kwargs) -> Image.Image:
+        return draw(*args, **kwargs)[0]
+
+    return image
+
+
+# For callers that need no birds list. Typed as `render_collage_page` is.
+render_collage = _image_only(render_collage_page)
 
 
 def _with_second(draw: Callable[..., Image.Image], short: int, glass: int) -> _Mask:
