@@ -1,30 +1,30 @@
 {
   "golden-oak": {
-    "source": "warby",
+    "source": "Warby",
     "url": "https://commons.wikimedia.org/wiki/File:Oak_Texture_-_5106733699_c1d5b0df29_b.jpg"
   },
   "holly": {
-    "source": "atf",
+    "source": "American Type Founders",
     "url": "https://archive.org/details/specimenbookcata00amer/page/n677"
   },
   "holly-corners": {
-    "source": "atf",
+    "source": "American Type Founders",
     "url": "https://archive.org/details/specimenbookcata00amer/page/n681"
   },
   "imbuia": {
-    "source": "zinger",
+    "source": "Zinger",
     "url": "https://commons.wikimedia.org/wiki/File:Imbuia_Holz.JPG"
   },
   "mahogany": {
-    "source": "zinger",
+    "source": "Zinger",
     "url": "https://commons.wikimedia.org/wiki/File:Amerikanisches_Mahagoni.jpg"
   },
   "pale-oak": {
-    "source": "vanderburg",
+    "source": "van der Burg",
     "url": "https://archive.org/details/gri_33125014635367/page/n110/mode/1up"
   },
   "walnut": {
-    "source": "vanheerden",
+    "source": "van Heerden",
     "url": "https://polyhaven.com/a/walnut_veneer"
   }
 }

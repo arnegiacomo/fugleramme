@@ -53,14 +53,6 @@ STYLE_SPEC = "style.json"  # what a style says of its own artwork, beside birds/
 MANIFEST = "manifest.json"
 ALIASES = REPO_ROOT / "assets" / "birdnet_aliases.json"
 
-# Style, plate and border sources that don't title-case into something readable.
-_DISPLAY_NAMES = {
-    "vonwright": "von Wright",
-    "atf": "American Type Founders",
-    "vanderburg": "van der Burg",
-    "vanheerden": "van Heerden",
-}
-
 # Where a perch's plant is native, as its manifest "region" names it (#433), in
 # the order the admin lists them.
 PERCH_REGIONS: dict[str, str] = {
@@ -337,8 +329,8 @@ def record_of(path: Path) -> dict[str, str]:
 
 
 def source_of(path: Path) -> str:
-    """The work an image was cut from ("gould"), or "" if it is unlisted. This is
-    the key ATTRIBUTION.md maps to terms, so it is what the admin page shows."""
+    """The work an image was cut from ("Gould"), or "" if it is unlisted. Shown as it
+    is written, and the name ATTRIBUTION.md starts its entry with."""
     return record_of(path).get("source", "")
 
 
@@ -347,11 +339,6 @@ def origin_of(path: Path) -> str:
     when the manifest has none. Not every plate has one: a scan with no page to
     point at, or a file added by hand, keeps its work without a link."""
     return record_of(path).get("url", "")
-
-
-def display_name(name: str) -> str:
-    """A style's folder name or a manifest's source, as people read it."""
-    return _DISPLAY_NAMES.get(name, name.replace("-", " ").title())
 
 
 def region_of(path: Path) -> str:

@@ -764,7 +764,7 @@ def test_the_info_panel_of_an_empty_page_credits_its_perch(tmp_path, source):
     perches = tmp_path / "images" / "classic" / "perches"
     perches.mkdir(parents=True)
     Image.new("RGBA", (120, 90), (40, 40, 40, 255)).save(perches / "oak-shoot.png")
-    plate = {"source": "palmstruch", "url": "https://example.org/oak"}
+    plate = {"source": "Palmstruch", "url": "https://example.org/oak"}
     (perches.parent / "manifest.json").write_text(json.dumps({"perches/oak-shoot.png": plate}))
     for base in _serve(tmp_path, source(rows=[])):
         html = _fetch(base + "/info")[2].decode()

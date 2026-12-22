@@ -47,7 +47,7 @@ paper code.
    and sets the soft edge to the exact halo tone. A faded scan's bird is deepened to match
    the shipped plates; it prints how much (`graded 0%` leaves the cut alone). Hand
    `final.png` to `tools/add_bird.py`, never `cut.png`.
-5. **Add.** `tools/add_bird.py final.png --style classic --key <key> --source <key> --url <plate page> --pose <pose> --preview <png>`.
+5. **Add.** `tools/add_bird.py final.png --style classic --key <key> --source <name> --url <plate page> --pose <pose> --preview <png>`.
    Take the key from `fugleramme.names.normalize`, not from the BirdNET label. The pose is
    what `final.png` has drawn under the bird - `branch`, `ground`, `flight` or `water` - by
    the rule in `.agents/artwork.md`; choose it yourself, the tool stops without one. To replace a

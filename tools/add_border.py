@@ -2,8 +2,8 @@
 
 A border comes in one of two kinds (`src/fugleramme/render/border.py` draws both):
 
-    uv run python tools/add_border.py pieces <cut folder> <name> --source atf --url <page>
-    uv run python tools/add_border.py wood <image> <name> --strip X0 Y0 X1 Y1 --source zinger --url <page>
+    uv run python tools/add_border.py pieces <cut folder> <name> --source "American Type Founders" --url <page>
+    uv run python tools/add_border.py wood <image> <name> --strip X0 Y0 X1 Y1 --source Zinger --url <page>
 
 `pieces` takes a folder of cut pieces: RGBA pieces drawn for the top side, each
 as deep as the band and as long as its body plus its overhang at each end, a square corner piece, and a
@@ -141,7 +141,7 @@ def main() -> None:
     parser.add_argument("kind", choices=["pieces", "wood"])
     parser.add_argument("source_path", type=Path, help="a cut folder, or a picture of wood")
     parser.add_argument("name", help="the border's folder name, for what is drawn: holly, oak")
-    parser.add_argument("--source", required=True, help="the manifest key ATTRIBUTION.md describes")
+    parser.add_argument("--source", required=True, help="as its ATTRIBUTION.md entry starts")
     parser.add_argument("--url", required=True, help="the page the artwork can be seen on")
     parser.add_argument(
         "--strip", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"), help="wood: the box to use"
@@ -166,7 +166,7 @@ def main() -> None:
         files, spec = add_wood(args.source_path, tuple(args.strip), args.vertical, args.tone)
     manifest = BORDERS / names.MANIFEST
     listed = json.loads(manifest.read_text()) if manifest.exists() else {}
-    credited = f"`{args.source}`" in (BORDERS / ATTRIBUTION).read_text()
+    credited = f"**{args.source}** - " in (BORDERS / ATTRIBUTION).read_text()
 
     # Written whole beside the borders, not among them, then swapped in with the old one moved
     # aside: a run that stops part way leaves the border it was replacing as it was.
@@ -187,7 +187,9 @@ def main() -> None:
     manifest.write_text(json.dumps(dict(sorted(listed.items())), indent=2) + "\n")
     print(f"{args.name}: {json.dumps(spec)}")
     if not credited:
-        print(f"  ! {args.source} is not named in borders/{ATTRIBUTION} - add its terms by hand")
+        print(
+            f"  ! no entry in borders/{ATTRIBUTION} starts with **{args.source}** - add its terms"
+        )
 
 
 if __name__ == "__main__":

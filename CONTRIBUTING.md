@@ -118,7 +118,7 @@ After cutting a bird, use the artwork tool to add it as an asset:
 uv run python tools/add_bird.py ~/Desktop/bird.png
 ```
 
-It searches BirdNET species and existing artist/source keys, assigns the next
+It searches BirdNET species and existing artist/source names, assigns the next
 variant filename, and updates the style manifest. `fzf` provides live search
 when installed. See [Adding artwork](docs/adding-artwork.md).
 
@@ -141,21 +141,22 @@ Then, for the style folder it lands in:
 - **The licensing has to work.** Public domain, or terms compatible with the
   folder's own. `classic` is CC BY-SA 4.0.
 - **The folder's `manifest.json` names each file's source and links its
-  plate** (`"bird.webp": {"source": "gould", "url": ...}`). A new file means a
+  plate** (`"bird.webp": {"source": "Gould", "url": ...}`). A new file means a
   new entry.
 - **A bird's manifest entry also names its `pose`** (`"pose": "branch"`, or
   `ground`, `flight`, `water`): what the bird is standing on. `add_bird` asks
   for it - the test suite fails a bird without one. See
   [Set the pose](docs/adding-artwork.md#set-the-pose).
-- **`ATTRIBUTION.md` gives each person one entry and one manifest key**
-  (``Manifest key: `gould`.``), naming their works and each work's terms. A new
-  person means a new entry - the test suite fails a manifest key no entry names.
+- **`ATTRIBUTION.md` gives each person one entry**, starting with their name in
+  bold (`**Gould** - `), spelled exactly like the manifest's `source`. It names
+  their works and each work's terms. A new person means a new entry - the test
+  suite fails a `source` with no entry.
 - **An entry describes works, not plates.** For each work: title, creators,
   dates, where the scans came from, terms. No volume or plate numbers, no
   per-plate engravers or printers - the manifest already links the plate page,
   which carries all of that. A bird from a work already listed touches
   `manifest.json` alone, and a new work by someone already listed goes in their
-  entry under their key, so don't add a second key for the same person.
+  entry, so don't add a second one for the same person.
 
 ## Docs
 

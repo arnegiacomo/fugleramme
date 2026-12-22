@@ -31,7 +31,6 @@ from .languages import STATION, Drawable, Namer, english_name, station_locale
 from .names import (
     available_borders,
     borders_dir,
-    display_name,
     drawable_keys,
     image_for,
     normalize,
@@ -335,7 +334,7 @@ def _credit(ctx: Context, name: str) -> Credit | None:
     pick = image_for(name, ctx.images_dir, ctx.style, ctx.day)
     if pick is None or not source_of(pick):
         return None
-    return Credit(display_name(source_of(pick)), origin_of(pick) or None)
+    return Credit(source_of(pick), origin_of(pick) or None)
 
 
 def _birds(ctx: Context, names: tuple[str, ...], numbered: bool, new: frozenset[str]) -> Birds:

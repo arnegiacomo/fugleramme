@@ -592,7 +592,7 @@ def test_the_credit_is_for_the_variant_the_page_draws(tmp_path, images, source):
     Image.new("RGBA", (120, 90), (40, 40, 40, 255)).save(style / "birds" / "turdus-merula-2.png")
     credited = {"turdus-merula.png": "Gould", "turdus-merula-2.png": "Dresser"}
     (style / "manifest.json").write_text(
-        json.dumps({f"birds/{file}": {"source": name.lower()} for file, name in credited.items()})
+        json.dumps({f"birds/{file}": {"source": name} for file, name in credited.items()})
     )
     ctx = _ctx(source(rows=[_row(1, BLACKBIRD, 1)]), images, tmp_path, "latest")
     seen = set()
@@ -610,8 +610,8 @@ def test_a_bird_is_credited_as_its_plate_is_recorded(tmp_path, images, source):
     (images / "classic" / "manifest.json").write_text(
         json.dumps(
             {
-                "birds/turdus-merula.png": {"source": "vonwright", "url": url},
-                "birds/parus-major.png": {"source": "gould"},
+                "birds/turdus-merula.png": {"source": "von Wright", "url": url},
+                "birds/parus-major.png": {"source": "Gould"},
             }
         )
     )

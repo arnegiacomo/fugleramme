@@ -142,7 +142,7 @@ def test_only_corner_pieces_deeper_than_the_sides_take_paper_from_the_birds(size
 def test_a_shipped_border_is_credited(name):
     record = json.loads((BORDERS / "manifest.json").read_text())[name]
     assert record["url"].startswith("https://")
-    assert f"`{record['source']}`" in (BORDERS / "ATTRIBUTION.md").read_text()
+    assert f"\n**{record['source']}** - " in (BORDERS / "ATTRIBUTION.md").read_text()
 
 
 def test_the_manifest_lists_nothing_that_is_not_shipped():

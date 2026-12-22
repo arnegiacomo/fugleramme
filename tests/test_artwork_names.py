@@ -3,7 +3,7 @@
 The filename check replaces a hand-maintained mapping: every bird must use a
 name on the bird label list or be an explicit exception. The manifest check ensures
 every shipped bird and perch names the work it came from, and that the work it names
-is one ATTRIBUTION.md actually describes - a manifest key is only a word until
+is one ATTRIBUTION.md actually describes - a source is only a name until
 something maps it to terms and a licence. It also holds every bird to a pose and
 every perch to a region. The bird box checks hold geometry.json
 and the plates to each other, both ways: the boxes are hand-made data the collage
@@ -282,12 +282,11 @@ def test_every_shipped_bird_names_a_known_pose():
 
 
 def test_every_manifest_source_is_named_in_attribution():
-    """A source key has to resolve to terms someone wrote down.
+    """A source has to resolve to terms someone wrote down.
 
-    `source_of` hands the admin page the manifest's key and nothing more, so a
-    key with no ATTRIBUTION.md entry ships artwork whose licence is recorded
-    nowhere. Entries name their key as inline code (``Manifest key: `gould` ``),
-    since the prose heading is for humans and does not match the key by rule.
+    The info panel shows the manifest's source as it is written, so one with no
+    ATTRIBUTION.md entry ships artwork whose licence is recorded nowhere. An entry
+    starts with its source in bold, spelled the same (``**Gould** - ``).
     """
     orphans = []
     for style in sorted(path for path in IMAGES.iterdir() if path.is_dir()):
@@ -296,7 +295,7 @@ def test_every_manifest_source_is_named_in_attribution():
             continue
         credits = style / ATTRIBUTION
         text = credits.read_text() if credits.exists() else ""
-        named = set(re.findall(r"`([^`]+)`", text))
+        named = set(re.findall(r"^\*\*(.+?)\*\* - ", text, re.MULTILINE))
         for entry in json.loads(path.read_text()).values():
             source = entry.get("source") if isinstance(entry, dict) else None
             if isinstance(source, str) and source.strip() and source not in named:

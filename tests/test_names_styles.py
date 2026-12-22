@@ -212,12 +212,12 @@ def test_provenance_comes_from_the_styles_manifest(tmp_path):
         tmp_path,
         "classic",
         {
-            "birds/turdus-merula.png": {"source": "gould", "url": "https://example.org/a"},
-            "birds/turdus-merula-2.png": {"source": "vonwright", "url": "https://example.org/b"},
+            "birds/turdus-merula.png": {"source": "Gould", "url": "https://example.org/a"},
+            "birds/turdus-merula-2.png": {"source": "von Wright", "url": "https://example.org/b"},
         },
     )
     pngs = variants_for("Turdus merula", tmp_path, "classic")
-    assert [source_of(p) for p in pngs] == ["gould", "vonwright"]
+    assert [source_of(p) for p in pngs] == ["Gould", "von Wright"]
     assert [origin_of(p) for p in pngs] == ["https://example.org/a", "https://example.org/b"]
 
 
@@ -230,19 +230,19 @@ def test_a_perch_is_keyed_by_its_path_under_the_style(tmp_path):
     _manifest(
         tmp_path,
         "classic",
-        {"perches/birch-twig.png": {"source": "vonwright", "url": "https://example.org/p"}},
+        {"perches/birch-twig.png": {"source": "von Wright", "url": "https://example.org/p"}},
     )
     perch = perches_for(tmp_path, "classic")[0]
-    assert source_of(perch) == "vonwright"
+    assert source_of(perch) == "von Wright"
     assert origin_of(perch) == "https://example.org/p"
 
 
-@pytest.mark.parametrize("entry", [{"source": "gould"}, {"source": "gould", "url": None}])
+@pytest.mark.parametrize("entry", [{"source": "Gould"}, {"source": "Gould", "url": None}])
 def test_an_entry_may_carry_a_source_and_no_url(tmp_path, entry):
     # Not every plate has a page to cite; the work it came from still holds.
     _make(tmp_path, "classic", "turdus-merula")
     _manifest(tmp_path, "classic", {"birds/turdus-merula.png": entry})
-    assert source_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == "gould"
+    assert source_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == "Gould"
     assert origin_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == ""
 
 
@@ -255,7 +255,7 @@ def test_a_style_with_no_manifest_resolves_cleanly(tmp_path):
 
 def test_a_file_the_manifest_omits_has_no_provenance(tmp_path):
     _make(tmp_path, "classic", "turdus-merula", "corvus-corax")
-    _manifest(tmp_path, "classic", {"birds/turdus-merula.png": {"source": "gould"}})
+    _manifest(tmp_path, "classic", {"birds/turdus-merula.png": {"source": "Gould"}})
     assert source_of(tmp_path / "classic" / BIRDS / "corvus-corax.png") == ""
 
 
@@ -267,23 +267,23 @@ def test_an_entry_that_is_not_a_record_is_dropped(tmp_path):
         "classic",
         {
             "birds/turdus-merula.png": "gould/turdus-merula.png",
-            "birds/corvus-corax.png": {"source": "gould"},
+            "birds/corvus-corax.png": {"source": "Gould"},
         },
     )
     assert source_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == ""
-    assert source_of(tmp_path / "classic" / BIRDS / "corvus-corax.png") == "gould"
+    assert source_of(tmp_path / "classic" / BIRDS / "corvus-corax.png") == "Gould"
 
 
 def test_a_rewritten_manifest_is_read_again(tmp_path):
     # Cached per folder, so an edit under the running frame has to invalidate it.
     _make(tmp_path, "classic", "turdus-merula")
     path = tmp_path / "classic" / BIRDS / "turdus-merula.png"
-    _manifest(tmp_path, "classic", {"birds/turdus-merula.png": {"source": "gould"}})
-    assert source_of(path) == "gould"
-    _manifest(tmp_path, "classic", {"birds/turdus-merula.png": {"source": "vonwright"}})
+    _manifest(tmp_path, "classic", {"birds/turdus-merula.png": {"source": "Gould"}})
+    assert source_of(path) == "Gould"
+    _manifest(tmp_path, "classic", {"birds/turdus-merula.png": {"source": "von Wright"}})
     manifest_path = tmp_path / "classic" / MANIFEST
     os.utime(manifest_path, (0, manifest_path.stat().st_mtime + 1))
-    assert source_of(path) == "vonwright"
+    assert source_of(path) == "von Wright"
 
 
 def test_a_broken_manifest_is_not_fatal(tmp_path):

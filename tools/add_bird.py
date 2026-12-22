@@ -342,11 +342,13 @@ def choose_pose() -> str:
 
 def check_attribution(style: Path, source: str) -> None:
     """ATTRIBUTION.md is prose about terms, so it is written by hand - but a source
-    key naming no section there shows the reader nothing, so say when that happens."""
+    with no entry there shows the reader nothing, so say when that happens."""
     path = style / ATTRIBUTION
-    text = path.read_text().lower() if path.exists() else ""
-    if source.lower() not in text:
-        print(f"  ! {source} is not named in {style.name}/{ATTRIBUTION} - add its terms by hand")
+    text = path.read_text() if path.exists() else ""
+    if f"**{source}** - " not in text:
+        print(
+            f"  ! no entry in {style.name}/{ATTRIBUTION} starts with **{source}** - add its terms"
+        )
 
 
 def record(style: Path, filename: str, entry: dict[str, str]) -> None:
@@ -430,7 +432,11 @@ def main() -> None:
     parser.add_argument(
         "--key", default="", help="filename stem outright, for a hybrid or an exception"
     )
-    parser.add_argument("--source", default="", help="manifest source key; asked for if omitted")
+    parser.add_argument(
+        "--source",
+        default="",
+        help="as its ATTRIBUTION.md entry starts, e.g. Gould; asked for if omitted",
+    )
     parser.add_argument("--url", default="", help="manifest link to the plate")
     parser.add_argument(
         "--pose",
