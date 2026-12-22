@@ -43,7 +43,7 @@ volumes:
 ```
 
 `docker compose up -d`, then the kiosk is on `:8080` and the admin on
-`:8080/admin`. `TZ` sets the frame's date on a plate and when **Today (since midnight)** begins, and defaults to UTC.
+`:8080/admin`. `TZ` sets the frame's date on a plate, when **Today (since midnight)** begins and the hours of **Quiet hours**, and defaults to UTC.
 
 > [!NOTE]
 > `127.0.0.1` inside a container is the container itself. Point it at your
@@ -74,6 +74,9 @@ Every setting on the admin page can be seeded with `FUGLERAMME_<NAME>`:
       FUGLERAMME_LOOKBACK_HOURS: 24                  # 0.25 … 720, -1 since midnight, or 0 for all time
       FUGLERAMME_REFRESH_MINUTES: 0                  # 0 | 5 | 10 | 15 | 30 | 60
       FUGLERAMME_POLL_SECONDS: 5                     # 5 | 30 | 60 | 300 | 900
+      FUGLERAMME_QUIET_HOURS: "off"                  # off | set (the two below) | birdnet-go (its own)
+      FUGLERAMME_QUIET_START: 22                     # 0-23, the hour the panel stops redrawing
+      FUGLERAMME_QUIET_END: 7                        # 0-23, the hour it starts again
       FUGLERAMME_SPECIES_LIMIT: 40                   # 0 for no limit
       FUGLERAMME_RANKING: heard                      # heard | rarest | rarest_ever | last_heard
       FUGLERAMME_LAYOUT: spiral                      # spiral | voids

@@ -30,7 +30,7 @@ from .panel import Panel, external_resolution, init_panel, resolution_of
 from .render.dither import BLACK, dither, monochrome
 from .render.page import banded
 from .settings import Settings, SettingsStore, from_env
-from .source import Unavailable, with_scheme
+from .source import BIRDNET_GO, Unavailable, with_scheme
 from .status import Frame, MatTest, Status, under_test
 from .web.server import serve
 
@@ -76,6 +76,15 @@ def detector(config: Config) -> tuple[SettingsStore, Configured]:
 def _due(minutes: int, last: float | None) -> bool:
     """Whether the birds may change the page again yet. 0 minutes is no floor."""
     return last is None or time.monotonic() - last >= minutes * 60
+
+
+def _hour() -> int:
+    """The local hour of the day, for the quiet window."""
+    return time.localtime().tm_hour
+
+
+def _quiet(settings: Settings, source: Configured) -> bool:
+    return source.quiet() if settings.quiet_hours == BIRDNET_GO else settings.quiet(_hour())
 
 
 def _paced(settings: Settings) -> Settings:
@@ -241,12 +250,12 @@ def run(config: Config) -> None:
         hotspot = status.wifi
         if panel is not None and hotspot is not None and hotspot.up:
             # The setup screen stands in for the birds while the hotspot is up, and they come
-            # back the moment it goes, whatever the refresh floor says.
+            # back the moment it goes, whatever the refresh floor or quiet hours say.
             key = _setup_key(hotspot, settings, size)
             if key != last_key:
                 log.info("Showing the Wi-Fi setup screen at %dx%d", *size)
                 pending = _setup_screen(hotspot, settings, size)
-                last_key, last_render = key, None
+                last_key, last_settings = key, None
             if pending is not None and _push(panel, pending, status):
                 pending = None
             time.sleep(_POLL_SECONDS)
@@ -280,11 +289,15 @@ def run(config: Config) -> None:
                 settings.rotation,
                 ctx.margin if test is not None else None,
             )
-            # The floor paces the birds alone; a saved setting, or a test starting or
-            # ending, goes straight through.
+            # The floor and the quiet window pace the birds alone; a saved setting, a
+            # button press, or a test starting or ending, goes straight through.
             paced = (_paced(settings), test)
+            if key == last_key:
+                # A save the page does not show is spent here, or the next bird would ride on it.
+                last_settings = paced
             due = key != last_key and (
-                paced != last_settings or _due(settings.refresh_minutes, last_render)
+                paced != last_settings
+                or (_due(settings.refresh_minutes, last_render) and not _quiet(settings, source))
             )
             if due and test is not None:
                 # The glass's alone: /frame.e6 and /frame.png keep the page.

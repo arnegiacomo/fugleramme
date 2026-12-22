@@ -17,6 +17,14 @@ How the frame hangs: 0° or 180° for landscape, 90° or 270° for portrait. Def
 
 The shortest time the panel holds a render before newly heard birds may change it. Default is **As soon as it changes**. This is a floor and not a timer, and affects all modes. If you have a busy station, you can use this to avoid constant redraws.
 
+### Quiet hours
+
+The hours when new birds do not redraw the panel, for a frame in a bedroom. The birds heard then show when the quiet hours end. Default is **Off**.
+
+**Set hours** runs from one hour to another in the frame's local time, also past midnight. **Same as BirdNET-Go** is quiet while any of its audio sources is, and takes BirdNET-Go 20260418 or newer. That source does not listen then, so its birds are not heard at all.
+
+A saved setting, a button press or a restart still redraws the panel. The web view is not affected.
+
 ### Resolution (web only)
 
 The resolution of the web renders. Default is **1080p**. Independent from the e-ink panel's own size (automatically identified).

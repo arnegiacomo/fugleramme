@@ -1,6 +1,6 @@
 // The Display and Frame form: which of its fields apply follows what else the
 // form holds, and an edit re-renders the preview.
-import {cfg, dim, reveal, signedOut} from "./common.js";
+import {birdnet, cfg, dim, reveal, signedOut} from "./common.js";
 import {form, glass, holdRender, queueRender, shadeMat} from "./preview.js";
 
 const lock = form.web_lock;
@@ -121,7 +121,15 @@ function syncBorder() {
   dim(borderInside, Boolean(form.border.value));
 }
 
+const quietLink = document.getElementById("quiet-link");
+quietLink.querySelector("a").href = birdnet + "/ui/settings/audio";
+function syncQuiet() {
+  reveal(document.getElementById("quiet-window"), form.quiet_hours.value === "set");
+  quietLink.hidden = form.quiet_hours.value !== cfg.kind;  // a BirdWeather station has none
+}
+
 function sync() {
+  syncQuiet();
   syncMode();
   syncBorder();
   syncPerches();

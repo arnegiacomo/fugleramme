@@ -373,6 +373,35 @@ def test_a_window_of_minutes_survives_the_form_and_the_file(tmp_path):
     assert isinstance(store.update(lookback_hours="24").lookback_hours, int)
 
 
+@pytest.mark.parametrize(
+    ("start", "end", "quiet", "loud"),
+    [
+        (7, 7, (), (6, 7, 8)),
+        (1, 6, (1, 3, 5), (0, 6, 23)),
+        (22, 7, (22, 23, 0, 6), (7, 12, 21)),  # across midnight
+    ],
+)
+def test_quiet_hours_run_from_the_start_up_to_the_end(start, end, quiet, loud):
+    settings = Settings(quiet_hours="set", quiet_start=start, quiet_end=end)
+    assert all(settings.quiet(hour) for hour in quiet)
+    assert not any(settings.quiet(hour) for hour in loud)
+
+
+def test_quiet_hours_are_off_unless_picked(tmp_path):
+    store = SettingsStore(tmp_path / "s.json")
+    assert store.get().quiet_hours == "off"
+    assert store.update(quiet_hours="set").quiet_hours == "set"
+    assert store.update(quiet_hours="always").quiet_hours == "off"
+
+
+def test_quiet_hours_clamp_to_the_day(tmp_path):
+    store = SettingsStore(tmp_path / "s.json")
+    assert store.update(quiet_start="22", quiet_end="7").quiet_start == 22
+    assert store.update(quiet_start="24").quiet_start == 23
+    assert store.update(quiet_end="-1").quiet_end == 0
+    assert store.update(quiet_end="soon").quiet_end == 7  # the default
+
+
 def test_the_refresh_floor_clamps_to_a_day(tmp_path):
     store = SettingsStore(tmp_path / "settings.json")
     assert store.update(refresh_minutes="10").refresh_minutes == 10

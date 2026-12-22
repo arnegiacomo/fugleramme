@@ -556,6 +556,25 @@ class ApiSource:
             ],
         }
 
+    def quiet(self) -> bool:
+        """Whether any of its audio sources is in BirdNET-Go's quiet hours."""
+
+        def fetch() -> bool:
+            path = "/streams/quiet-hours/status"
+            status, _headers, body = self.request(path)
+            if status >= 500:
+                raise Unavailable(f"GET {path} answered {status}")
+            if status != 200:
+                # An older BirdNET-Go has none (upstream #2066) or asks for a password
+                # first (#2775). Raising would hold the page for good.
+                return False
+            try:
+                return bool(_loads(body, f"GET {path}")["anyActive"])
+            except (KeyError, TypeError) as error:
+                raise Unavailable(f"unreadable quiet hours: {error}") from error
+
+        return self._cached(("quiet",), fetch, probed=False)
+
     def close(self) -> None:
         """No connection to release: every call is its own request."""
 
@@ -618,6 +637,11 @@ class Configured:
 
     def stats(self) -> dict:
         return self.source.stats()
+
+    def quiet(self) -> bool:
+        """Whether the detector is in quiet hours. A BirdWeather station has none."""
+        source = self.source
+        return isinstance(source, ApiSource) and source.quiet()
 
     def request(
         self,
