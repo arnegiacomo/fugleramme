@@ -851,11 +851,12 @@ SPECIES = [
     [
         ("collage", 12, False),
         ("collage", 12, True),
+        ("collage", 12, "hidden"),
         ("latest", 1, False),
         ("collage", 0, False),
         ("latest", 0, False),
     ],
-    ids=["crowded", "keyed", "plate", "empty", "empty plate"],
+    ids=["crowded", "keyed", "numbers", "plate", "empty", "empty plate"],
 )
 @pytest.mark.parametrize("inside", [False, True])
 @pytest.mark.parametrize("size", [(800, 480), (480, 800)])
@@ -877,7 +878,12 @@ def test_a_whole_page_keeps_its_birds_off_the_border(
         for n, name in enumerate(SPECIES[:heard], 1)
     ]
     settings = Settings(
-        mode=mode, border="holly-corners", border_inside=inside, margin=margin, name_key=keyed
+        mode=mode,
+        border="holly-corners",
+        border_inside=inside,
+        margin=margin,
+        name_key=bool(keyed),
+        name_key_hidden=keyed == "hidden",
     )
     ctx = modes.context(
         source(rows=rows), artwork, settings, namer("sci", "", artwork), size, textured=False
@@ -904,3 +910,18 @@ def test_a_whole_page_keeps_its_birds_off_the_border(
     bare = np.ones(size[::-1], dtype=bool)
     bare[y0:y1, x0:x1] = False
     assert (framed[bare] == PANEL_PAPER).all()
+
+
+def test_a_page_of_only_numbers_packs_round_the_corners(source, artwork):
+    """As a page with names does, not clear of the whole edges as a listed key needs."""
+    for name in SPECIES[:4]:
+        path = artwork / "classic" / "birds" / f"{name.lower().replace(' ', '-')}.png"
+        Image.new("RGBA", (160, 90), (40, 40, 40, 255)).save(path)
+    now = datetime.now().astimezone()
+    heard = source(rows=[fake.Detection(n, now, SPECIES[n], 0.9, False) for n in range(4)])
+
+    def inked(**settings) -> int:
+        page = modes.render(_ctx(heard, artwork, border="holly-corners", **settings))
+        return (np.asarray(page) == (40, 40, 40)).all(axis=2).sum()
+
+    assert inked(name_key=True, name_key_hidden=True) > 0.9 * inked()

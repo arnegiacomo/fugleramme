@@ -476,6 +476,7 @@ def render_collage_page(
     keep_out: KeepOut | None = None,
     perch_margin: Edges = NO_MARGIN,
     day: int | None = None,
+    name_key_hidden: bool = False,
 ) -> tuple[Image.Image, tuple[str, ...]]:
     """Composite the given (name, image) entries into a tightly packed collage.
 
@@ -494,6 +495,7 @@ def render_collage_page(
     keep_out: the paper the birds keep off in the page's corners.
     perch_margin: the paper the empty-page perch keeps inside, where that leaves it less room.
     day: which perch an empty page draws; today's if not given.
+    name_key_hidden: number the birds without listing the names.
     """
     canvas = blank(resolution, textured)
 
@@ -515,6 +517,8 @@ def render_collage_page(
             glass,
             spotlight,
             name_key_first,
+            name_key_hidden,
+            keep_out,
         )
         return canvas, order
 
@@ -797,17 +801,22 @@ def _draw_keyed(
     glass: int,
     spotlight: str | None = None,
     key_first: bool = False,
+    key_hidden: bool = False,
+    keep_out: KeepOut | None = None,
 ) -> tuple[str, ...]:
-    """The birds with a number each, and their names in a key. The key is fitted
-    in pack pixels like the birds, so every output of one page gets one layout.
+    """The birds with a number each, and their names in a key unless it is hidden. The
+    key is fitted in pack pixels like the birds, so every output of one page gets one layout.
     Returns the scientific names in the number order it drew."""
     w, h = canvas.size
     scale = min(w, h) / _PACK_SHORT
     pw, ph = round(w / scale), round(h / scale)
     texts = [label_text(name).split("\n") for name, _ in kept]
-    key, (bx0, by0, bx1, by1) = _fit_key(
-        texts, font_key, label_px(pw, ph, label_size), margin.window((pw, ph)), glass, key_first
-    )
+    key, (bx0, by0, bx1, by1), edges = None, (0, 0, pw, ph), margin
+    if not key_hidden:
+        key, (bx0, by0, bx1, by1) = _fit_key(
+            texts, font_key, label_px(pw, ph, label_size), margin.window((pw, ph)), glass, key_first
+        )
+        edges = NO_MARGIN
 
     # Numbering waits on the pack, so every bird reserves room for any number.
     count = len(kept)
@@ -823,16 +832,20 @@ def _draw_keyed(
         label_px(pw, ph, label_size),
         lambda _: f"1-{count}",  # only the cache key reads this
         layout,
-        NO_MARGIN,
+        edges,
         _figures_box(count),
         spotlight,
+        keep_out=keep_out,
     )
     held = next((i for i, (name, _) in enumerate(kept) if name == spotlight), None)
     order = _numbered(placed, bx1 - bx0, by1 - by0, held)
+    names = tuple(kept[p.index][0] for p in order)
     if used_px:
         font = fonts.load(font_key, max(1, round(used_px * scale)))
         numbers = {p.index: str(n) for n, p in enumerate(order, 1)}
         _stamp_labels(canvas, order, numbers, font, scale, origin, textured, figures_mask, held)
+    if key is None:
+        return names
 
     pad = max(1, round(key.px * scale))  # also room for the italic's overhang, cropped off below
     font = fonts.load(font_key, pad)
@@ -861,7 +874,7 @@ def _draw_keyed(
     else:
         at = (left if key_first else right - ink.width, (ay0 + ay1 - ink.height) // 2)
     stamp(canvas, ink, at, textured)
-    return tuple(kept[p.index][0] for p in order)
+    return names
 
 
 def _at(at: tuple[int, int], scale: float, origin: tuple[int, int] = (0, 0)) -> tuple[int, int]:

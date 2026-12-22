@@ -356,7 +356,7 @@ These are [two separate pictures](#two-pictures), and may not show the same bird
 
 Each bird has:
 
-- `number` - the number next to the bird, or `null` if **Numbered key** is off (and in the single-bird modes)
+- `number` - the number next to the bird, or `null` if bird names or **Numbered key** are off (and in the single-bird modes)
 - `names` - the primary language first, then the second language (if set and different)
 - `scientific_name` - the scientific name, unaffected by language settings (use this as a consistent identifier)
 - `new` - `true` if the bird was heard for the first time in the last 24 hours

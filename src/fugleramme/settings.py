@@ -164,6 +164,8 @@ class Settings:
     name_key: bool = False
     # The key left of the birds, or above them on a portrait page, not right or below.
     name_key_first: bool = False
+    # Only the numbers, for a page whose names are shown somewhere else (#490).
+    name_key_hidden: bool = False
     # Species-name languages: BirdNET-Go dictionary locales, resolved
     # against its API at render time like `sources`.
     primary_language: str = SCIENTIFIC
@@ -422,6 +424,7 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
         show_names=_as_bool(raw.get("show_names"), d.show_names),
         name_key=_as_bool(raw.get("name_key"), d.name_key),
         name_key_first=_as_bool(raw.get("name_key_first"), d.name_key_first),
+        name_key_hidden=_as_bool(raw.get("name_key_hidden"), d.name_key_hidden),
         # A primary language is required: an empty pick means the scientific name.
         primary_language=_language(raw.get("primary_language"), d.primary_language) or SCIENTIFIC,
         secondary_language=_language(raw.get("secondary_language"), d.secondary_language),

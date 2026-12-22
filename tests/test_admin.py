@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import asdict
 from urllib.parse import urljoin, urlsplit
 
 import pytest
@@ -16,6 +17,7 @@ from fugleramme import fake, languages, modes
 from fugleramme.birdweather import BirdWeatherSource
 from fugleramme.config import BIRDNET_PORT, DEFAULT_DETECTOR_URL, REPO_ROOT
 from fugleramme.languages import namer
+from fugleramme.render.collage import NO_LIMIT
 from fugleramme.settings import MARGIN_CEILING, Settings, SettingsStore, merged
 from fugleramme.source import BIRDNET_GO, BIRDWEATHER, NEEDS_PASSWORD
 from fugleramme.status import Status
@@ -1090,3 +1092,17 @@ def test_the_wifi_setup_is_offered_only_on_the_pis_own_service(tmp_path, monkeyp
     offered = field(Settings(hotspot_password="birdsbirds"), ready)
     assert 'name="hotspot_password" value="birdsbirds"' in offered
     assert "Join Fugleramme-A215 to use it" in offered
+
+
+@pytest.mark.parametrize("place", ["", "first", "hidden"])
+def test_the_key_s_menu_shows_the_place_it_saved(tmp_path, source, place):
+    before = Settings(
+        name_key=True, name_key_first=True, name_key_hidden=True, species_limit=NO_LIMIT
+    )
+    saved = merged(before, **admin.form_changes({"name_key_place": [place]}))
+    page = _page(tmp_path, source(), **asdict(saved))
+    menu = re.search(r'<select name="name_key_place".*?</select>', page, re.DOTALL).group()
+    assert re.findall(r'value="(\w*)" selected', menu) == [place]
+    cap = re.search(r'<p class="note" id="key-cap"[^>]*>', page).group()
+    assert ("hidden" in cap) is (place == "hidden")  # no list, so no cap to tell of
+    assert admin.form_changes({"mode": ["latest"]}) == {"mode": "latest"}  # not posted, not touched

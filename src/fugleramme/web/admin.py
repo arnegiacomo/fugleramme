@@ -187,6 +187,9 @@ def form_changes(form: dict[str, list[str]]) -> dict:
         changes.pop("perch_regions_offered")
     for field in " ".join(form.get(CHECKBOXES, [])).split():
         changes[field] = field in form
+    if (place := changes.pop("name_key_place", None)) is not None:
+        changes["name_key_first"] = place == "first"
+        changes["name_key_hidden"] = place == "hidden"
     if changes.pop("limit_mode", None) == "all":
         changes["species_limit"] = NO_LIMIT  # the box is disabled, so it posts nothing
     changes.pop("session_secret", None)  # the cookie key is minted, never posted
@@ -698,7 +701,10 @@ def display_tab(
         lookbacks=_lookbacks(settings),
         limited=limited,
         count=count,
-        capped=settings.show_names and settings.name_key and not (limited and count <= KEY_LIMIT),
+        capped=settings.show_names
+        and settings.name_key
+        and not settings.name_key_hidden
+        and not (limited and count <= KEY_LIMIT),
         rankings=list(RANKINGS.items()),
         layouts=[(key, layout.label) for key, layout in LAYOUTS.items()],
         layout_hint="\n\n".join(f"{layout.label}: {layout.blurb}" for layout in LAYOUTS.values()),

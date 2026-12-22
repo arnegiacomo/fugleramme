@@ -359,14 +359,20 @@ def test_a_kiosk_locked_to_a_small_panel_shares_its_pack(crowded):
 
 
 @pytest.mark.parametrize("size", [(700, 500), (500, 700)])
-@pytest.mark.parametrize("name_key", [False, True])
+@pytest.mark.parametrize(("name_key", "hidden"), [(False, False), (True, False), (True, True)])
 @pytest.mark.parametrize(
     "margin",
     [Edges.even(collage.DEFAULT_MARGIN), Edges.even(0.15), Edges(0.02, 0.2, 0.1, 0.05)],
 )
-def test_nothing_is_drawn_against_the_page_edge(crowded, margin, name_key, size):
+def test_nothing_is_drawn_against_the_page_edge(crowded, margin, name_key, hidden, size):
     page = render_collage(
-        crowded(12), size, show_names=True, textured=False, margin=margin, name_key=name_key
+        crowded(12),
+        size,
+        show_names=True,
+        textured=False,
+        margin=margin,
+        name_key=name_key,
+        name_key_hidden=hidden,
     )
     x0, y0, x1, y1 = margin.window(page.size)
     band = np.asarray(page).copy()
@@ -640,6 +646,23 @@ def test_the_key_sits_on_the_side_it_is_given(crowded, size, first):
         assert (xs.min() == x0) if first else (xs.max() == x1 - 1)
     else:
         assert (ys.min() == y0) if first else (ys.max() == y1 - 1)
+
+
+@pytest.mark.parametrize("size", [(700, 500), (500, 700)])
+def test_a_hidden_key_draws_nothing_but_the_numbers(crowded, size):
+    """The page is the one of birds labelled with figures: no name reaches it."""
+    pages = [
+        render_collage(
+            crowded(12),
+            size,
+            textured=False,
+            name_key=True,
+            name_key_hidden=True,
+            label_text=label,
+        ).tobytes()
+        for label in (str, lambda name: f"Another {name}")
+    ]
+    assert pages[0] == pages[1]
 
 
 @pytest.mark.parametrize("name", ["Erithacus rubecula", SCRIPTS["zh"]])

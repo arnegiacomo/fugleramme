@@ -116,7 +116,8 @@ class Context:
     resolution: tuple[int, int]
     show_names: bool
     name_key: bool  # only while names are on
-    name_key_first: bool  # only while name_key is on
+    name_key_first: bool  # only while the key's names are listed
+    name_key_hidden: bool  # numbers without the names; only while name_key is on
     lookback_hours: float
     font_key: str
     label_size: str
@@ -198,6 +199,7 @@ def context(
     """`panel`: the page is the panel's or follows it, and takes its edges.
     `glass`: the short side of the screen it is for, if not `resolution`'s."""
     keyed = settings.show_names and settings.name_key
+    listed = keyed and not settings.name_key_hidden
     return Context(
         mode=settings.mode,
         source=source,
@@ -208,11 +210,12 @@ def context(
         resolution=resolution,
         show_names=settings.show_names,
         name_key=keyed,
-        name_key_first=keyed and settings.name_key_first,
+        name_key_first=listed and settings.name_key_first,
+        name_key_hidden=keyed and settings.name_key_hidden,
         lookback_hours=settings.window_hours(),
         font_key=settings.label_font,
         label_size=settings.label_size,
-        species_limit=_key_limit(settings.species_limit) if keyed else settings.species_limit,
+        species_limit=_key_limit(settings.species_limit) if listed else settings.species_limit,
         ranking=settings.ranking,
         layout=settings.layout,
         spotlight=settings.spotlight,
@@ -382,6 +385,7 @@ def _collage_page(ctx: Context) -> tuple[Image.Image, Birds]:
     # After the entries, or a slow answer lets in a bird the page's key does not have. Before
     # the drawing, or a detector gone by the end of it costs the page.
     new = _newcomers(ctx)
+    listed = ctx.name_key and not ctx.name_key_hidden
     page, names = render_collage_page(
         entries,
         ctx.resolution,
@@ -392,15 +396,16 @@ def _collage_page(ctx: Context) -> tuple[Image.Image, Birds]:
         _labeller(ctx, new),
         ctx.perches(),
         ctx.layout,
-        # The key is a strip along one edge, so a keyed page stays clear of the corners whole.
-        ctx.birds_margin(whole=ctx.name_key),
+        # The key is a strip along one edge, so its page stays clear of the corners whole.
+        ctx.birds_margin(whole=listed),
         ctx.name_key,
         spotlit,
         ctx.glass,
         ctx.name_key_first,
-        None if ctx.name_key else ctx.keep_out(),
+        None if listed else ctx.keep_out(),
         ctx.perch_margin(),
         ctx.day,
+        ctx.name_key_hidden,
     )
     return page, _birds(ctx, names, ctx.show_names and ctx.name_key, new)
 
@@ -550,6 +555,8 @@ def state_key(ctx: Context) -> tuple:
         page,
         # Only for a style without a paper halo, so every other frame keeps its key.
         *(() if style_spec(ctx.images_dir / ctx.style).paper_halo else ("no halo",)),
+        # The same for the key's names being left out.
+        *(("no key names",) if ctx.name_key_hidden and mode.windowed else ()),
         # Last, and only with a border, so a frame without one keeps the key it had.
         *((ctx.border.folder.name, ctx.border_inside) if ctx.border else ()),
     )

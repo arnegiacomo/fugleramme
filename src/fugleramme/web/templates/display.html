@@ -37,11 +37,11 @@
   {% if names_failure %}
   <p class="note bad">{{ fix("No languages: " ~ names_failure) }}</p>
   {% endif %}
-  {# The side is a bool in the settings: the empty value reads as off.
-     settings.js names the two for a portrait page. #}
+  {# Two bools in the settings. settings.js names the two sides for a portrait page. #}
   <div class="sub" id="name-key"><div class="src">
-    {% call checkbox("name_key", settings.name_key, declared=true) %}Numbered key {{ hint("Number the birds and list their names in a key, like a poster. Shows at most %d birds, and the list's text shrinks to fit when there are many." % KEY_LIMIT) }}{% endcall %}
-    <select name="name_key_first" aria-label="Where the key goes">{{ options([("", "Right"), ("on", "Left")], "on" if settings.name_key_first else "") }}</select>
+    {% call checkbox("name_key", settings.name_key, declared=true) %}Numbered key {{ hint("Number the birds and list their names in a key, like a poster. The list has at most %d birds, and its text shrinks to fit when there are many." % KEY_LIMIT) }}{% endcall %}
+    <select name="name_key_place" aria-label="Where the names go">{{ options([("", "Right"), ("first", "Left"), ("hidden", "Not shown")], "hidden" if settings.name_key_hidden else "first" if settings.name_key_first else "") }}</select>
+    {{ hint("Where the list of names goes.\n\nNot shown: the birds keep their numbers, but no names appear.") }}
   </div></div>
   <label class="sub"><small>Language</small>
     <select name="primary_language">{{ options(languages, settings.primary_language) }}</select></label>

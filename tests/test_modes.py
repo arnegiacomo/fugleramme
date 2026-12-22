@@ -332,28 +332,24 @@ def test_a_numbered_key_caps_the_page(tmp_path, images, source):
     assert limit(name_key=True, species_limit=NO_LIMIT) == KEY_LIMIT
     assert limit(name_key=True, species_limit=12) == 12
     assert limit(name_key=True, show_names=False, species_limit=NO_LIMIT) == NO_LIMIT
+    # The cap is for the list of names, so a page that leaves it out has none.
+    assert limit(name_key=True, name_key_hidden=True, species_limit=NO_LIMIT) == NO_LIMIT
 
 
 def test_the_numbered_key_moves_only_the_collage(tmp_path, images, source):
     detections = source(rows=[_row(1, BLACKBIRD, 1)])
+
+    def key(mode, **settings):
+        return modes.state_key(_ctx(detections, images, tmp_path, mode, **settings))
+
     for mode, moves in (("collage", True), ("latest", False)):
-        keys = [
-            modes.state_key(_ctx(detections, images, tmp_path, mode, name_key=on))
-            for on in (False, True)
-        ]
-        assert (keys[0] != keys[1]) is moves
-        sides = [
-            modes.state_key(
-                _ctx(detections, images, tmp_path, mode, name_key=True, name_key_first=first)
-            )
-            for first in (False, True)
-        ]
-        assert (sides[0] != sides[1]) is moves
-    assert modes.state_key(
-        _ctx(detections, images, tmp_path, "collage", name_key=False, name_key_first=False)
-    ) == modes.state_key(
-        _ctx(detections, images, tmp_path, "collage", name_key=False, name_key_first=True)
-    )
+        off, right = key(mode, name_key=False), key(mode, name_key=True)
+        left = key(mode, name_key=True, name_key_first=True)
+        hidden = key(mode, name_key=True, name_key_hidden=True)
+        assert len({off, right, left, hidden}) == (4 if moves else 1)
+        # No list, so no side for it, and no key, so nothing to hide.
+        assert key(mode, name_key=True, name_key_first=True, name_key_hidden=True) == hidden
+        assert key(mode, name_key=False, name_key_first=True, name_key_hidden=True) == off
 
 
 def test_the_spotlight_puts_the_latest_bird_on_a_limited_page(tmp_path, images, source):
@@ -481,10 +477,19 @@ def test_the_page_s_birds_carry_the_language_names(
     assert birds == ((1, expected, BLACKBIRD, True, None),)
 
 
-def test_a_numbered_page_takes_its_numbers_from_the_keyed_order(tmp_path, images, source):
+@pytest.mark.parametrize("hidden", [False, True])
+def test_a_numbered_page_takes_its_numbers_from_the_drawn_order(tmp_path, images, source, hidden):
     _draw(images, ROBIN)
     detections = source(rows=[_row(3, BLACKBIRD, 0), _row(2, TIT, 1), _row(1, ROBIN, 2)])
-    ctx = _ctx(detections, images, tmp_path, "collage", name_key=True, spotlight=True)
+    ctx = _ctx(
+        detections,
+        images,
+        tmp_path,
+        "collage",
+        name_key=True,
+        name_key_hidden=hidden,
+        spotlight=True,
+    )
     drawn: list[dict[int, str]] = []
     real = collage._stamp_labels
 
