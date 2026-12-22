@@ -7084,6 +7084,16 @@
     "source": "gwillim",
     "url": "https://archivalcollections.library.mcgill.ca/index.php/red-whiskered-bulbul-pycnonotus-jocosus"
   },
+  "birds/pycnonotus-nigricans-2.webp": {
+    "pose": "branch",
+    "source": "gordon",
+    "url": "https://commons.wikimedia.org/wiki/File:Pycnonotus_capensis_(Kaapse_buulbuul)_Merle_%C3%A0_but_jaune_(titel_op_object),_RP-T-1914-17-266.jpg"
+  },
+  "birds/pycnonotus-nigricans.webp": {
+    "pose": "branch",
+    "source": "levaillant",
+    "url": "https://commons.wikimedia.org/wiki/File:Pycnonotus_tristis_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16400009.tif"
+  },
   "birds/pycnonotus-sinensis-2.webp": {
     "pose": "branch",
     "source": "prevost",
