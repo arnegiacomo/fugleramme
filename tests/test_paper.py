@@ -87,6 +87,24 @@ def test_levelling_stays_near_the_cut_and_within_its_cap(monkeypatch):
     assert moved[inside].max() == 0
 
 
+def test_a_smaller_page_keeps_a_faint_outline_near_the_cut():
+    size, cut, line = 80, 10, 13  # the outline is 3 px in from the cut
+    sprite = np.zeros((size, size, 4), np.uint8)
+    sprite[cut : size - cut, cut : size - cut] = (*TARGET_PAPER, 255)
+    faint = tuple(tone - 20 for tone in TARGET_PAPER)
+    sprite[cut : size - cut, line, :3] = faint
+    middle = (PAD + size // 2, PAD + line)
+
+    def outline(short: int) -> tuple[int, ...]:
+        drawn = process_sprite(
+            Image.fromarray(sprite), (0, 0), TARGET_PAPER, textured=False, short=short
+        )
+        return tuple(int(tone) for tone in np.asarray(drawn)[middle][:3])
+
+    assert outline(1200) == TARGET_PAPER
+    assert outline(480) == faint
+
+
 def test_a_sprite_with_no_paper_halo_comes_back_as_it_is():
     sprite = Image.new("RGBA", (60, 40))
     sprite.paste((192, 195, 197, 255), (10, 10, 50, 30))  # as pale as scan paper

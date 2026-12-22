@@ -113,7 +113,13 @@ def render_plate(
         bird, lines = place(bird_cap, name_cap)
     art, (x, y) = bird
     origin = (x - PAD, y - PAD)
-    proc = process_sprite(art, origin, textured=textured, paper_halo=spec_of(art_path).paper_halo)
+    proc = process_sprite(
+        art,
+        origin,
+        textured=textured,
+        paper_halo=spec_of(art_path).paper_halo,
+        short=min(resolution),
+    )
     canvas.paste(proc, origin, proc)
     for mask, at in lines:
         stamp(canvas, mask, at, textured)

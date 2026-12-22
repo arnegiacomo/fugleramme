@@ -42,7 +42,11 @@ _BAND = 64
 
 # The lines in pale plumage, see `_lined`. Lengths are px on a page `_LINE_PAGE` on its short side.
 _LINE_PAGE = 1200
-_LINE_GAIN = 3  # times as far under its surroundings
+# A line drawn smaller comes out fainter, so a smaller page deepens it more: a gain for each of
+# these short sides, and a page in between takes one in between. The cap stays, or the lines of
+# a bird drawn large turn black.
+_LINE_PAGES = (480, _LINE_PAGE)
+_LINE_GAIN = (5, 3)  # times as far under its surroundings
 _LINE_CAP = 60  # levels, the most one pixel is darkened
 _LINE_ROUND = 6  # sigma of the surroundings a line is measured against
 _PALE = 20  # levels under the paper, on its darkest channel, that still count as pale
@@ -83,7 +87,9 @@ def _lined(rgb: np.ndarray, paper: np.ndarray) -> np.ndarray:
     surrounds it is taken `_LINE_GAIN` times as far under, in and just round an area
     that is mostly pale. The flat paper and anything already dark are not touched."""
     height, width = rgb.shape[:2]
-    scale = min(height, width) / _LINE_PAGE
+    short = min(height, width)
+    scale = short / _LINE_PAGE
+    gain = np.interp(short, _LINE_PAGES, _LINE_GAIN)
     bands = [slice(top, top + _BAND) for top in range(0, height, _BAND)]
     grey = np.empty((height, width), np.uint8)
     pale = np.empty((height, width), np.uint8)
@@ -100,7 +106,7 @@ def _lined(rgb: np.ndarray, paper: np.ndarray) -> np.ndarray:
     out = np.empty_like(rgb)
     for rows in bands:
         tone = grey[rows].astype(np.float64)  # uint8 would wrap in the sums below
-        depth = np.minimum(_LINE_GAIN * np.maximum(around[rows] - tone, 0), _LINE_CAP)
+        depth = np.minimum(gain * np.maximum(around[rows] - tone, 0), _LINE_CAP)
         faint = np.clip((_PALE_END + tone - paper.mean()) / (_PALE_END - _PALE), 0, 1)
         drop = np.rint(depth * np.minimum(near[rows] * (4 / 255), 1) * faint * drawn[rows])
         for c in range(3):

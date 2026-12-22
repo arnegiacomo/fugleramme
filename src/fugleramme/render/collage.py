@@ -612,7 +612,13 @@ def _draw_birds(
         art = _scaled(trim(path), max(1, round(p.dim * scale)), flips[p.index])
         at = _at(p.at, scale, origin)
         corner = (at[0] - PAD, at[1] - PAD)
-        proc = process_sprite(art, corner, textured=textured, paper_halo=spec_of(path).paper_halo)
+        proc = process_sprite(
+            art,
+            corner,
+            textured=textured,
+            paper_halo=spec_of(path).paper_halo,
+            short=min(canvas.size),
+        )
         canvas.paste(proc, corner, proc)
     return placed, used_px
 
