@@ -12899,6 +12899,18 @@
    890
   ]
  },
+ "birds/melozone-aberti.webp": {
+  "box": [
+   0.015,
+   0.02,
+   0.86,
+   0.8
+  ],
+  "cut": [
+   1200,
+   1198
+  ]
+ },
  "birds/melozone-crissalis-2.webp": {
   "box": [
    0.14286,
