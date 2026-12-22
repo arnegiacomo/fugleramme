@@ -60,16 +60,32 @@ PALETTE_6 = [
     for sat, desat in zip(_SATURATED, _DESATURATED, strict=True)
 ]
 
+# The green ink is far darker than PALETTE_6's green, so against that, green plumage and leaves
+# dither brown or grey (#487). Against the ink's own colour everywhere, greys and browns take
+# green instead. So only clearly green artwork dithers against it: hue yellow-green to teal,
+# on PIL's 0-255 scale, saturated and bright enough to be more than a dark shadow.
+_GREEN_INK = [*PALETTE_6[:5], _SATURATED[5]]
+_GREEN_HUE = (36, 120)
+_GREEN_SAT = 57
+_GREEN_VAL = 31
 
-def _palette_image() -> Image.Image:
+
+def _palette_image(colours: list[tuple[int, ...]] = PALETTE_6) -> Image.Image:
     pal = Image.new("P", (1, 1))
     flat: list[int] = []
-    for colour in PALETTE_6:
+    for colour in colours:
         flat += list(colour)
     # Pad with black, already index 0, so the palette still reads as 6 unique colors.
-    flat += [0, 0, 0] * (256 - len(PALETTE_6))
+    flat += [0, 0, 0] * (256 - len(colours))
     pal.putpalette(flat)
     return pal
+
+
+def _green(image: Image.Image) -> np.ndarray:
+    hue, sat, val = np.moveaxis(np.asarray(image.convert("HSV")), -1, 0)
+    return (
+        (hue >= _GREEN_HUE[0]) & (hue <= _GREEN_HUE[1]) & (sat >= _GREEN_SAT) & (val >= _GREEN_VAL)
+    )
 
 
 def _boost(rgb: np.ndarray, lift: np.ndarray | float = _LIFT) -> np.ndarray:
@@ -137,7 +153,18 @@ def _pop(image: Image.Image) -> Image.Image:
 
 def dither(image: Image.Image) -> Image.Image:
     """Quantize an RGB image to the 6-color panel palette (returns mode "P")."""
-    return _pop(image).quantize(palette=_palette_image(), dither=Image.Dither.FLOYDSTEINBERG)
+    popped = _pop(image)
+    page = popped.quantize(palette=_palette_image(), dither=Image.Dither.FLOYDSTEINBERG)
+    green = _green(popped)
+    if not green.any():
+        return page
+    greener = popped.quantize(
+        palette=_palette_image(_GREEN_INK), dither=Image.Dither.FLOYDSTEINBERG
+    )
+    # The indices mean the same inks in both, so the page keeps PALETTE_6 for the driver's remap.
+    blend = Image.fromarray(np.where(green, np.asarray(greener), np.asarray(page)).astype(np.uint8))
+    blend.putpalette(page.getpalette() or [])
+    return blend
 
 
 def monochrome(image: Image.Image) -> Image.Image:
