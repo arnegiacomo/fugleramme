@@ -62,14 +62,14 @@ log = logging.getLogger(__name__)
 
 
 class Credit(NamedTuple):
-    """Whose work a bird's picture is, and the page its plate can be seen on."""
+    """Whose work a picture is, and the page it can be seen on."""
 
     name: str
     url: str | None
 
 
 class Bird(NamedTuple):
-    """A bird on the page, for /frame.json and /collage.json."""
+    """A bird on the page."""
 
     number: int | None  # as drawn beside it, None when the page draws none
     names: tuple[str, ...]
@@ -79,6 +79,20 @@ class Bird(NamedTuple):
 
 
 Birds = tuple[Bird, ...]
+
+
+class Art(NamedTuple):
+    """A perch or a border on the page."""
+
+    credit: Credit | None
+
+
+class Listing(NamedTuple):
+    """What the page shows, for /frame.json and /collage.json."""
+
+    birds: Birds = ()
+    perch: Art | None = None  # only on a page with no birds
+    border: Art | None = None
 
 
 # How far back to look for a detection we have artwork for, and for the start of
@@ -292,6 +306,7 @@ def _plate(
         ctx.font_key,
         ctx.label_size,
         ctx.perches(),
+        ctx.day,
         margin=ctx.birds_margin(PLATE_MARGIN),
         keep_out=ctx.keep_out(PLATE_MARGIN),
         perch_margin=ctx.perch_margin(),
@@ -330,11 +345,11 @@ def _collage_key(ctx: Context) -> tuple:
     return (species, spotlit if spotlit in species else None)
 
 
-def _credit(ctx: Context, name: str) -> Credit | None:
-    pick = image_for(name, ctx.images_dir, ctx.style, ctx.day)
-    if pick is None or not source_of(pick):
+def _credit(path: Path | None) -> Credit | None:
+    """The credit of an image or a border's folder, None where no manifest records it."""
+    if path is None or not source_of(path):
         return None
-    return Credit(source_of(pick), origin_of(pick) or None)
+    return Credit(source_of(path), origin_of(path) or None)
 
 
 def _birds(ctx: Context, names: tuple[str, ...], numbered: bool, new: frozenset[str]) -> Birds:
@@ -346,7 +361,7 @@ def _birds(ctx: Context, names: tuple[str, ...], numbered: bool, new: frozenset[
             ctx.namer.parts(name, drawable),
             name,
             name in new,
-            _credit(ctx, name),
+            _credit(image_for(name, ctx.images_dir, ctx.style, ctx.day)),
         )
         for n, name in enumerate(names, 1)
     )
@@ -385,6 +400,7 @@ def _collage_page(ctx: Context) -> tuple[Image.Image, Birds]:
         ctx.name_key_first,
         None if ctx.name_key else ctx.keep_out(),
         ctx.perch_margin(),
+        ctx.day,
     )
     return page, _birds(ctx, names, ctx.show_names and ctx.name_key, new)
 
@@ -557,11 +573,16 @@ def token(key: tuple) -> str:
     return hashlib.blake2b(repr(key).encode(), digest_size=8).hexdigest()
 
 
-def page(ctx: Context) -> tuple[Image.Image, Birds]:
+def page(ctx: Context) -> tuple[Image.Image, Listing]:
     image, birds = mode_of(ctx.mode).page(ctx)
     if ctx.border:
         image = draw_border(image, ctx.border, ctx.border_at())
-    return image, birds
+    perch = None if birds else perch_of(ctx.perches(), ctx.day)
+    return image, Listing(
+        birds,
+        Art(_credit(perch)) if perch else None,
+        Art(_credit(ctx.border.folder)) if ctx.border else None,
+    )
 
 
 def render(ctx: Context) -> Image.Image:
@@ -602,12 +623,12 @@ def setup_screen(
     return Image.merge("LA", (Image.new("L", size, 0), ImageOps.invert(page)))
 
 
-_cache: tuple[tuple, tuple[bytes, Birds]] | None = None
+_cache: tuple[tuple, tuple[bytes, Listing]] | None = None
 _cache_lock = threading.Lock()
 
 
-def png_page(ctx: Context) -> tuple[bytes, Birds]:
-    """The current page as PNG and the birds on it, for the HTTP endpoints. The
+def png_page(ctx: Context) -> tuple[bytes, Listing]:
+    """The current page as PNG and what it shows, for the HTTP endpoints. The
     lock is held across the render so concurrent kiosk requests wait for one
     render instead of each doing their own."""
     global _cache
@@ -618,9 +639,9 @@ def png_page(ctx: Context) -> tuple[bytes, Birds]:
         buffer = io.BytesIO()
         # Level 4 of 9: the paper's grain barely compresses, so the levels above it
         # cost a third of the encode for a file a tenth smaller at most.
-        image, birds = page(ctx)
+        image, listing = page(ctx)
         image.save(buffer, format="PNG", compress_level=4)
-        _cache = (key, (buffer.getvalue(), birds))
+        _cache = (key, (buffer.getvalue(), listing))
         return _cache[1]
 
 

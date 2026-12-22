@@ -191,7 +191,7 @@ A program that checks often does not have to re-download the same picture twice:
 
 While the detectors are unreachable the frame keeps sending its last page, and answers `503` only if it has none yet.
 
-`/collage.json` returns the birds on the page as JSON, see [JSON endpoints](#json-endpoints).
+`/collage.json` returns what's on the page as JSON, see [JSON endpoints](#json-endpoints).
 
 Programs for such screens live in [fugleramme/clients](https://github.com/fugleramme/clients).
 
@@ -214,7 +214,7 @@ another device to render its content:
   or the 7.5" Spectra 6 panel of a
   [Bigme F7 Pro](https://store.bigme.vip/products/bigme-7-3f7-pro-smart-digital-color-e-ink-photo-frame)
   photo frame.
-- `/frame.json` returns the birds on the page as JSON, see
+- `/frame.json` returns what's on the page as JSON, see
   [JSON endpoints](#json-endpoints).
 
 > [!IMPORTANT]
@@ -329,10 +329,10 @@ the frame has not drawn a page yet.
 
 ## JSON endpoints
 
-Return the birds on the page as JSON, e.g. to show the names on a second screen or in Home Assistant:
+Return what's on the page as JSON, e.g. to show the names on a second screen or in Home Assistant:
 
-- `/frame.json` - the birds in `/frame.png`. (Needs an Inky or **External e-ink panel** enabled, otherwise returns `404`)
-- `/collage.json` - the birds in `/collage.png`. (Always available)
+- `/frame.json` - what's in `/frame.png`. (Needs an Inky or **External e-ink panel** enabled, otherwise returns `404`)
+- `/collage.json` - what's in `/collage.png`. (Always available)
 
 These are [two separate pictures](#two-pictures), and may not show the same birds at the same time. Use the one that matches your shown medium.
 
@@ -346,9 +346,15 @@ These are [two separate pictures](#two-pictures), and may not show the same bird
       "new": true,
       "credit": {"name": "von Wright", "url": "https://commons.wikimedia.org/wiki/File:..."}
     }
-  ]
+  ],
+  "perch": null,
+  "border": {
+    "credit": {"name": "Warby", "url": "https://commons.wikimedia.org/wiki/File:..."}
+  }
 }
 ```
+
+Each bird has:
 
 - `number` - the number next to the bird, or `null` if **Numbered key** is off (and in the single-bird modes)
 - `names` - the primary language first, then the second language (if set and different)
@@ -356,9 +362,16 @@ These are [two separate pictures](#two-pictures), and may not show the same bird
 - `new` - `true` if the bird was heard for the first time in the last 24 hours
 - `credit` - the source of the artwork and a link to it, or `null` if unknown (`url` can also be `null`)
 
+The rest of the page:
+
+- `perch` - the source of the perch shown when there are no birds, otherwise `null`
+- `border` - the source of the border, or `null` if **Border** is **None**
+
+If the source is unknown, `credit` is `null` here too.
+
 More fields may be added, but these won't be renamed or removed.
 
-No sign-in needed. Both have an `ETag` like the images, and return `503` until the first page is drawn.
+No sign-in needed. Both endpoints have an `ETag` like the images, and return `503` until the first page is drawn.
 
 ## As a desktop wallpaper and/or screensaver (MacOs)
 

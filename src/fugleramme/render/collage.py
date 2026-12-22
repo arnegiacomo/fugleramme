@@ -475,6 +475,7 @@ def render_collage_page(
     name_key_first: bool = False,
     keep_out: KeepOut | None = None,
     perch_margin: Edges = NO_MARGIN,
+    day: int | None = None,
 ) -> tuple[Image.Image, tuple[str, ...]]:
     """Composite the given (name, image) entries into a tightly packed collage.
 
@@ -492,12 +493,13 @@ def render_collage_page(
     name_key_first: the key left of the birds or above them, not right or below.
     keep_out: the paper the birds keep off in the page's corners.
     perch_margin: the paper the empty-page perch keeps inside, where that leaves it less room.
+    day: which perch an empty page draws; today's if not given.
     """
     canvas = blank(resolution, textured)
 
     kept = [(name, path) for name, path in entries if path is not None]
     if not kept:
-        draw_perch(canvas, perches, day_ordinal(), textured, perch_margin)
+        draw_perch(canvas, perches, day_ordinal() if day is None else day, textured, perch_margin)
         return canvas, ()
     glass = glass or min(resolution)
     if show_names and name_key:

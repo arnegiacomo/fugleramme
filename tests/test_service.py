@@ -62,13 +62,13 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
     )
     ticks: list[bytes] = []
     status = Status()
-    birds_at_first: list[tuple] = []
+    listing_at_first: list[modes.Listing | None] = []
 
     def sleep(seconds):
         now[0] += seconds
         ticks.append(config.output_path.read_bytes())
         if len(ticks) == 1:
-            birds_at_first.append(status.birds)
+            listing_at_first.append(status.listing)
             httpd.shutdown()  # BirdNET-Go goes down between two ticks
             httpd.server_close()
         if len(ticks) == 3:
@@ -87,7 +87,7 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
     assert render.call_count == 1  # and did not draw an empty page over it
     assert len(set(ticks)) == 1  # and the file they would have written it to is untouched
     assert np.asarray(Image.open(config.output_path)).std() > 0.5  # birds, not bare paper
-    assert status.birds == birds_at_first[0] and birds_at_first[0] is not None
+    assert status.listing == listing_at_first[0] and listing_at_first[0] is not None
 
 
 def test_a_render_error_holds_the_page_instead_of_ending_the_service(
@@ -506,7 +506,7 @@ def test_a_margin_test_paints_the_glass_and_goes_past_the_floor_both_ways(
     assert status.mat_test is None
 
 
-def test_the_loop_keeps_the_external_panel_s_birds(tmp_path, images, detector):
+def test_the_loop_keeps_the_external_panel_s_listing(tmp_path, images, detector):
     url, _httpd = detector(count=4, seed=0)
     config = Config(
         images_dir=images,
@@ -523,8 +523,8 @@ def test_the_loop_keeps_the_external_panel_s_birds(tmp_path, images, detector):
 
     def page(ctx):
         width, height = ctx.resolution
-        return Image.new("RGB", (width, height), (200, 200, 200)), (
-            modes.Bird(1, (f"{width}x{height}",), "", False, None),
+        return Image.new("RGB", (width, height), (200, 200, 200)), modes.Listing(
+            (modes.Bird(1, (f"{width}x{height}",), "", False, None),)
         )
 
     def sleep(_seconds):
@@ -542,4 +542,4 @@ def test_the_loop_keeps_the_external_panel_s_birds(tmp_path, images, detector):
         service.run(config)
 
     assert pages.call_count == 2
-    assert status.birds == (modes.Bird(1, ("1600x1200",), "", False, None),)
+    assert status.listing == modes.Listing((modes.Bird(1, ("1600x1200",), "", False, None),))

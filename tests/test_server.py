@@ -17,6 +17,7 @@ import urllib.request
 from dataclasses import replace
 from datetime import datetime, timedelta
 from http.server import ThreadingHTTPServer
+from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import urljoin
 
@@ -25,7 +26,7 @@ from PIL import Image
 
 from fugleramme import api, birdweather, fake
 from fugleramme.api import ApiSource
-from fugleramme.modes import Bird, Credit
+from fugleramme.modes import Art, Bird, Credit, Listing
 from fugleramme.settings import Settings, SettingsStore
 from fugleramme.status import Status
 from fugleramme.web import LOGIN, LOGOUT, STATIC_DIR, admin, base_path, server
@@ -339,12 +340,17 @@ def test_an_unchanged_png_page_revalidates_to_304(ext_eink_panel):
 BLACKBIRD = Bird(1, ("Common Blackbird",), "Turdus merula", False, None)
 
 
-def test_the_frame_json_is_the_loop_s_page_as_birds(ext_eink_panel):
+def test_the_frame_json_is_what_the_loop_s_page_shows(ext_eink_panel):
     ext_eink_panel.status.rendered(
         (_dithered(1), 0),
-        (
-            Bird(1, ("Common Blackbird", "Amsel"), "Turdus merula", True, Credit("Gould", None)),
-            Bird(None, ("Great Tit",), "Parus major", False, None),
+        Listing(
+            (
+                Bird(
+                    1, ("Common Blackbird", "Amsel"), "Turdus merula", True, Credit("Gould", None)
+                ),
+                Bird(None, ("Great Tit",), "Parus major", False, None),
+            ),
+            border=Art(Credit("Warby", "https://example.org/oak")),
         ),
     )
     status, headers, body = _fetch(ext_eink_panel.base + "/frame.json")
@@ -367,13 +373,15 @@ def test_the_frame_json_is_the_loop_s_page_as_birds(ext_eink_panel):
                 "new": False,
                 "credit": None,
             },
-        ]
+        ],
+        "perch": None,
+        "border": {"credit": {"name": "Warby", "url": "https://example.org/oak"}},
     }
 
 
 def test_the_frame_json_revalidates_and_changes_with_the_birds(ext_eink_panel):
     page = (_dithered(1), 0)
-    ext_eink_panel.status.rendered(page, (BLACKBIRD,))
+    ext_eink_panel.status.rendered(page, Listing((BLACKBIRD,)))
     etag = _fetch(ext_eink_panel.base + "/frame.json")[1]["ETag"]
     status, _headers, body = _fetch(
         ext_eink_panel.base + "/frame.json", headers={"If-None-Match": etag}
@@ -381,7 +389,7 @@ def test_the_frame_json_revalidates_and_changes_with_the_birds(ext_eink_panel):
     assert status == 304 and body == b""
 
     ext_eink_panel.status.rendered(
-        page, (BLACKBIRD, Bird(2, ("Great Tit",), "Parus major", False, None))
+        page, Listing((BLACKBIRD, Bird(2, ("Great Tit",), "Parus major", False, None)))
     )
     status, headers, body = _fetch(
         ext_eink_panel.base + "/frame.json", headers={"If-None-Match": etag}
@@ -395,11 +403,14 @@ def test_the_frame_json_waits_for_the_loop_s_first_page(ext_eink_panel):
     assert (status, body) == (503, b"no page rendered yet")
     assert headers["Fugleramme-Rotation"] == "0"
 
+    ext_eink_panel.status.rendered((_dithered(1), 0), Listing())  # a page with nothing on it
+    assert _fetch(ext_eink_panel.base + "/frame.json")[0] == 200
+
 
 def test_the_frame_json_is_404_without_any_panel(tmp_path, source):
     status = Status()
     for base in _serve(tmp_path, source(count=4, seed=0), status=status):
-        status.rendered((_dithered(1), 0), (BLACKBIRD,))
+        status.rendered((_dithered(1), 0), Listing((BLACKBIRD,)))
         code, headers, _body = _fetch(base + "/frame.json")
         assert code == 404
         assert headers["Fugleramme-Rotation"] == "0"
@@ -409,7 +420,7 @@ def test_the_frame_json_is_served_with_an_inky_and_the_external_panel_off(tmp_pa
     panel = SimpleNamespace(resolution=(800, 480))
     status = Status()
     for base in _serve(tmp_path, source(count=4, seed=0), panel=panel, status=status):
-        status.rendered((_dithered(1), 0), (BLACKBIRD,))
+        status.rendered((_dithered(1), 0), Listing((BLACKBIRD,)))
         code, _headers, body = _fetch(base + "/frame.json")
         assert code == 200
         assert [bird["number"] for bird in json.loads(body)["birds"]] == [1]
@@ -422,8 +433,17 @@ def test_the_frame_json_is_open_like_the_kiosk(tmp_path, source):
     )
     status = Status()
     for base in _serve(tmp_path, source(count=4, seed=0), store=store, status=status):
-        status.rendered((_dithered(1), 0), (BLACKBIRD,))
+        status.rendered((_dithered(1), 0), Listing((BLACKBIRD,)))
         assert _fetch(base + "/frame.json")[0] == 200
+
+
+def test_the_collage_json_of_an_empty_page_has_its_perch(tmp_path, source):
+    perches = tmp_path / "images" / "classic" / "perches"
+    perches.mkdir(parents=True)
+    Image.new("RGBA", (120, 90), (40, 40, 40, 255)).save(perches / "oak-shoot.png")
+    for base in _serve(tmp_path, source(rows=[])):
+        listed = json.loads(_fetch(base + "/collage.json")[2])
+        assert listed == {"birds": [], "perch": {"credit": None}, "border": None}
 
 
 def test_the_collage_json_lists_the_web_page_s_birds_without_a_panel(tmp_path, source):
@@ -1228,16 +1248,24 @@ def test_the_kiosk_shows_the_setup_screen_while_the_hotspot_is_up(tmp_path, sour
     """#308: an HDMI screen on the Pi reads the kiosk from localhost, which is not the hotspot."""
     from fugleramme import wifi
 
+    borders = Path(__file__).resolve().parents[1] / "assets" / "borders"
+    (tmp_path / "borders").symlink_to(borders)
+    store = SettingsStore(tmp_path / SETTINGS, Settings(border="holly"))
     status = Status()
-    for base in _serve(tmp_path, source(count=40, seed=0), status=status):
+    for base in _serve(tmp_path, source(count=40, seed=0), store=store, status=status):
         birds = json.loads(_fetch(base + "/state")[2])["token"]
-        assert json.loads(_fetch(base + "/collage.json")[2])["birds"]
+        listed = json.loads(_fetch(base + "/collage.json")[2])
+        assert listed["birds"] and listed["border"]
         status.wifi = wifi.State(available=True, up=True, name="Fugleramme-A215")
         assert json.loads(_fetch(base + "/state")[2])["token"] != birds
         code, _headers, body = _fetch(base + "/collage.png")
         assert code == 200
         assert Image.open(io.BytesIO(body)).mode == "LA"  # ink over the kiosk's paper
-        assert json.loads(_fetch(base + "/collage.json")[2]) == {"birds": []}
+        assert json.loads(_fetch(base + "/collage.json")[2]) == {
+            "birds": [],
+            "perch": None,
+            "border": None,
+        }
 
         status.wifi = replace(status.wifi, up=False)
         assert json.loads(_fetch(base + "/state")[2])["token"] == birds

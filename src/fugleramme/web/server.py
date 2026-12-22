@@ -162,28 +162,37 @@ def _set_cookie(value: str, seconds: int) -> str:
     return f"{COOKIE}={value}; Max-Age={seconds}; Path={BASE_PATH or '/'}; HttpOnly; SameSite=Lax"
 
 
-def _banded_page(ctx: modes.Context) -> tuple[bytes, modes.Birds]:
+def _banded_page(ctx: modes.Context) -> tuple[bytes, modes.Listing]:
     """The kiosk's page under a margin test, rendered past the page cache so the band
     never lands in it."""
     buffer = io.BytesIO()
-    image, birds = modes.page(ctx)
+    image, listing = modes.page(ctx)
     banded(image.convert("RGB"), ctx.margin, (0, 0, 0)).save(buffer, format="PNG")
-    return buffer.getvalue(), birds
+    return buffer.getvalue(), listing
 
 
-def _birds_json(birds: modes.Birds) -> bytes:
+def _credit_json(credit: modes.Credit | None) -> dict[str, object] | None:
+    return credit and {"name": credit.name, "url": credit.url}
+
+
+def _art_json(art: modes.Art | None) -> dict[str, object] | None:
+    return art and {"credit": _credit_json(art.credit)}
+
+
+def _listing_json(listing: modes.Listing) -> bytes:
     """Promised to outside programs: a field may be added here, never renamed or removed."""
-    listed = [
+    birds = [
         {
             "number": bird.number,
             "names": bird.names,
             "scientific_name": bird.scientific_name,
             "new": bird.new,
-            "credit": bird.credit and {"name": bird.credit.name, "url": bird.credit.url},
+            "credit": _credit_json(bird.credit),
         }
-        for bird in birds
+        for bird in listing.birds
     ]
-    return json.dumps({"birds": listed}, ensure_ascii=False).encode()
+    page = {"birds": birds, "perch": _art_json(listing.perch), "border": _art_json(listing.border)}
+    return json.dumps(page, ensure_ascii=False).encode()
 
 
 def make_handler(
@@ -203,7 +212,7 @@ def make_handler(
 
     # Held across requests: an outage must not blank every viewer at once. Tied
     # to the detector that drew it, since another station's birds are not ours.
-    last_page: tuple[bytes, modes.Birds] | None = None
+    last_page: tuple[bytes, modes.Listing] | None = None
     last_from = ""
     # The panel page last packed for /frame.e6, the poll it carried, and the frame
     # it was packed from.
@@ -472,8 +481,8 @@ def make_handler(
             state = status.wifi
             return state if state is not None and state.up else None
 
-        def _web_page(self) -> tuple[bytes, modes.Birds]:
-            """The web page as PNG, and the birds on it."""
+        def _web_page(self) -> tuple[bytes, modes.Listing]:
+            """The web page as PNG, and what it shows."""
             nonlocal last_page, last_from
             shown = self._setup_shown()
             if shown is not None:
@@ -483,7 +492,7 @@ def make_handler(
                 )
                 buffer = io.BytesIO()
                 page.save(buffer, format="PNG")
-                return buffer.getvalue(), ()
+                return buffer.getvalue(), modes.Listing()
             if source.base_url != last_from:
                 last_page, last_from = None, source.base_url
             test = status.testing()
@@ -501,7 +510,7 @@ def make_handler(
             self._send_cached(self._web_page()[0], "image/png")
 
         def _page_json(self):
-            self._send_cached(_birds_json(self._web_page()[1]), JSON)
+            self._send_cached(_listing_json(self._web_page()[1]), JSON)
 
         def _preview_png(self):
             # The panel's page where there is one, else the kiosk's.
@@ -560,11 +569,11 @@ def make_handler(
             if glass(store.get()) is None:
                 self._send(404, b"not found", "text/plain", self._client_headers())
                 return
-            birds = status.birds
-            if birds is None:
+            listing = status.listing
+            if listing is None:
                 self._send(503, b"no page rendered yet", "text/plain", self._client_headers())
                 return
-            self._send_cached(_birds_json(birds), JSON, self._client_headers())
+            self._send_cached(_listing_json(listing), JSON, self._client_headers())
 
         def _state(self):
             # Cheap enough to poll: one grouped query, no render.
