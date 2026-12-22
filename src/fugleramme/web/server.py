@@ -543,7 +543,14 @@ def make_handler(
                 self._send(503, b"no page rendered yet", "text/plain", self._client_headers())
                 return
             payload = {
-                "birds": [{"number": number, "names": list(names)} for number, names in birds]
+                "birds": [
+                    {
+                        "number": bird.number,
+                        "names": bird.names,
+                        "scientific_name": bird.scientific_name,
+                    }
+                    for bird in birds
+                ]
             }
             self._send_cached(
                 json.dumps(payload, ensure_ascii=False).encode(), JSON, self._client_headers()

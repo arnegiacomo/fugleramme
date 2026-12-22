@@ -473,7 +473,7 @@ def test_the_page_s_birds_carry_the_language_names(
         namer=Namer(primary, secondary, names, ()),
     )
     _, birds = modes.page(ctx)
-    assert birds == ((1, expected),)
+    assert birds == ((1, expected, BLACKBIRD),)
 
 
 def test_a_numbered_page_takes_its_numbers_from_the_keyed_order(tmp_path, images, source):
@@ -497,20 +497,20 @@ def test_a_numbered_page_takes_its_numbers_from_the_keyed_order(tmp_path, images
     assert numbers[BLACKBIRD] == 1  # spotlit first
     ordered = sorted(numbers, key=numbers.get)
     assert ordered != selected  # unlike name order
-    assert birds == tuple((numbers[name], (name,)) for name in ordered)
+    assert birds == tuple((numbers[name], (name,), name) for name in ordered)
 
 
 @pytest.mark.parametrize("overrides", [{"name_key": False}, {"show_names": False}])
 def test_an_unnumbered_page_has_null_numbers_and_name_order(tmp_path, images, source, overrides):
     detections = source(rows=[_row(2, BLACKBIRD, 0), _row(1, TIT, 1)])
     _, birds = modes.page(_ctx(detections, images, tmp_path, "collage", **overrides))
-    assert birds == ((None, (TIT,)), (None, (BLACKBIRD,)))
+    assert birds == ((None, (TIT,), TIT), (None, (BLACKBIRD,), BLACKBIRD))
 
 
 @pytest.mark.parametrize("mode", ["latest", "arrival"])
 def test_the_single_bird_pages_have_no_number(tmp_path, images, source, mode):
     _, birds = modes.page(_ctx(source(rows=[_row(1, BLACKBIRD, 1)]), images, tmp_path, mode))
-    assert birds == ((None, (BLACKBIRD,)),)
+    assert birds == ((None, (BLACKBIRD,), BLACKBIRD),)
 
 
 @pytest.mark.parametrize("mode", list(modes.MODES))

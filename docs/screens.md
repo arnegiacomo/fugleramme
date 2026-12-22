@@ -287,11 +287,17 @@ instructions. Got Fugleramme running on something new? Add your program there!
 `/frame.json` lists the birds on the panel's page, e.g. for a small second screen beside the frame:
 
 ```json
-{"birds": [{"number": 1, "names": ["Common Blackbird", "Amsel"]}, {"number": 2, "names": ["Great Tit", "Kohlmeise"]}]}
+{
+  "birds": [
+    {"number": 1, "names": ["Common Blackbird", "Amsel"], "scientific_name": "Turdus merula"},
+    {"number": 2, "names": ["Great Tit", "Kohlmeise"], "scientific_name": "Parus major"}
+  ]
+}
 ```
 
-- `number` - the bird's number on the page, or `null` when the page has no numbered key
+- `number` - the number drawn beside the bird, or `null` when the page has no numbers
 - `names` - its name in the primary language, then in the second one if that differs
+- `scientific_name` - its scientific name, which does not change with the language settings
 
 It is also there with only an Inky connected to the frame, and answers `404` with no panel at all. The web page can have another shape and number its birds differently, so use it with the panel's page.
 

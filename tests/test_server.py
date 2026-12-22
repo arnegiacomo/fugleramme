@@ -25,6 +25,7 @@ from PIL import Image
 
 from fugleramme import api, birdweather, fake
 from fugleramme.api import ApiSource
+from fugleramme.modes import Bird
 from fugleramme.settings import Settings, SettingsStore
 from fugleramme.status import Status
 from fugleramme.web import LOGIN, LOGOUT, STATIC_DIR, admin, base_path, server
@@ -335,9 +336,16 @@ def test_an_unchanged_png_page_revalidates_to_304(ext_eink_panel):
     assert _fetch(ext_eink_panel.base + "/frame.png", headers={"If-None-Match": etag})[0] == 304
 
 
+BLACKBIRD = Bird(1, ("Common Blackbird",), "Turdus merula")
+
+
 def test_the_frame_json_is_the_loop_s_page_as_birds(ext_eink_panel):
     ext_eink_panel.status.rendered(
-        (_dithered(1), 0), ((1, ("Common Blackbird", "Amsel")), (2, ("Great Tit",)))
+        (_dithered(1), 0),
+        (
+            Bird(1, ("Common Blackbird", "Amsel"), "Turdus merula"),
+            Bird(None, ("Great Tit",), "Parus major"),
+        ),
     )
     status, headers, body = _fetch(ext_eink_panel.base + "/frame.json")
 
@@ -345,27 +353,35 @@ def test_the_frame_json_is_the_loop_s_page_as_birds(ext_eink_panel):
     assert headers["Content-Type"] == "application/json"
     assert json.loads(body) == {
         "birds": [
-            {"number": 1, "names": ["Common Blackbird", "Amsel"]},
-            {"number": 2, "names": ["Great Tit"]},
+            {
+                "number": 1,
+                "names": ["Common Blackbird", "Amsel"],
+                "scientific_name": "Turdus merula",
+            },
+            {"number": None, "names": ["Great Tit"], "scientific_name": "Parus major"},
         ]
     }
 
 
 def test_the_frame_json_revalidates_and_changes_with_the_birds(ext_eink_panel):
     page = (_dithered(1), 0)
-    ext_eink_panel.status.rendered(page, ((1, ("Turdus merula",)),))
+    ext_eink_panel.status.rendered(page, (BLACKBIRD,))
     etag = _fetch(ext_eink_panel.base + "/frame.json")[1]["ETag"]
     status, _headers, body = _fetch(
         ext_eink_panel.base + "/frame.json", headers={"If-None-Match": etag}
     )
     assert status == 304 and body == b""
 
-    ext_eink_panel.status.rendered(page, ((1, ("Turdus merula",)), (2, ("Parus major",))))
+    ext_eink_panel.status.rendered(page, (BLACKBIRD, Bird(2, ("Great Tit",), "Parus major")))
     status, headers, body = _fetch(
         ext_eink_panel.base + "/frame.json", headers={"If-None-Match": etag}
     )
     assert status == 200 and headers["ETag"] != etag
-    assert json.loads(body)["birds"][1] == {"number": 2, "names": ["Parus major"]}
+    assert json.loads(body)["birds"][1] == {
+        "number": 2,
+        "names": ["Great Tit"],
+        "scientific_name": "Parus major",
+    }
 
 
 def test_the_frame_json_waits_for_the_loop_s_first_page(ext_eink_panel):
@@ -377,7 +393,7 @@ def test_the_frame_json_waits_for_the_loop_s_first_page(ext_eink_panel):
 def test_the_frame_json_is_404_without_any_panel(tmp_path, source):
     status = Status()
     for base in _serve(tmp_path, source(count=4, seed=0), status=status):
-        status.rendered((_dithered(1), 0), ((1, ("Turdus merula",)),))
+        status.rendered((_dithered(1), 0), (BLACKBIRD,))
         code, headers, _body = _fetch(base + "/frame.json")
         assert code == 404
         assert headers["Fugleramme-Rotation"] == "0"
@@ -387,10 +403,10 @@ def test_the_frame_json_is_served_with_an_inky_and_the_external_panel_off(tmp_pa
     panel = SimpleNamespace(resolution=(800, 480))
     status = Status()
     for base in _serve(tmp_path, source(count=4, seed=0), panel=panel, status=status):
-        status.rendered((_dithered(1), 0), ((1, ("Turdus merula",)),))
+        status.rendered((_dithered(1), 0), (BLACKBIRD,))
         code, _headers, body = _fetch(base + "/frame.json")
         assert code == 200
-        assert json.loads(body) == {"birds": [{"number": 1, "names": ["Turdus merula"]}]}
+        assert [bird["number"] for bird in json.loads(body)["birds"]] == [1]
 
 
 def test_the_frame_json_is_open_like_the_kiosk(tmp_path, source):
@@ -400,7 +416,7 @@ def test_the_frame_json_is_open_like_the_kiosk(tmp_path, source):
     )
     status = Status()
     for base in _serve(tmp_path, source(count=4, seed=0), store=store, status=status):
-        status.rendered((_dithered(1), 0), ((1, ("Turdus merula",)),))
+        status.rendered((_dithered(1), 0), (BLACKBIRD,))
         assert _fetch(base + "/frame.json")[0] == 200
 
 

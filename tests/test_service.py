@@ -523,7 +523,9 @@ def test_the_loop_keeps_the_external_panel_s_birds(tmp_path, images, detector):
 
     def page(ctx):
         width, height = ctx.resolution
-        return Image.new("RGB", (width, height), (200, 200, 200)), ((1, (f"{width}x{height}",)),)
+        return Image.new("RGB", (width, height), (200, 200, 200)), (
+            modes.Bird(1, (f"{width}x{height}",), ""),
+        )
 
     def sleep(_seconds):
         raise _Stop
@@ -540,4 +542,4 @@ def test_the_loop_keeps_the_external_panel_s_birds(tmp_path, images, detector):
         service.run(config)
 
     assert pages.call_count == 2
-    assert status.birds == ((1, ("1600x1200",)),)
+    assert status.birds == (modes.Bird(1, ("1600x1200",), ""),)

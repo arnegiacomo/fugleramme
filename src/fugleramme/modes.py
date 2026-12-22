@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from functools import cache
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from PIL import Image, ImageOps
 
@@ -58,8 +58,17 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 
-# A bird on the page for /frame.json: its number (None without a key), and its name lines.
-Birds = tuple[tuple[int | None, tuple[str, ...]], ...]
+
+class Bird(NamedTuple):
+    """A bird on the page, for /frame.json."""
+
+    number: int | None  # as drawn beside it, None when the page draws none
+    names: tuple[str, ...]
+    scientific_name: str
+
+
+Birds = tuple[Bird, ...]
+
 
 # How far back to look for a detection we have artwork for, and for the start of
 # the run the holder is on. A species with no plate cannot hold the page, so the
@@ -307,7 +316,7 @@ def _birds(ctx: Context, names: tuple[str, ...], numbered: bool) -> Birds:
     """The page's birds for /frame.json, with the names its labels use."""
     drawable = _drawable(ctx)
     return tuple(
-        (n if numbered else None, ctx.namer.parts(name, drawable))
+        Bird(n if numbered else None, ctx.namer.parts(name, drawable), name)
         for n, name in enumerate(names, 1)
     )
 
