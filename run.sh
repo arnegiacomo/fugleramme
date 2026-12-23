@@ -137,6 +137,19 @@ sync_python() {
   uv sync --directory "$REPO_ROOT" --extra panel || uv sync --directory "$REPO_ROOT"
 }
 
+# A newer BirdNET-Go migrates the database in place, so it is copied first, as the
+# self-update does. Not when the version stays: that would replace the copy from
+# before the last upgrade, which is the one a failed migration needs.
+backup_detections() {
+  local running
+  [[ -f "$REPO_ROOT/detector/data/birdnet.db" ]] || return 0
+  running="$(docker_compose --env-file "$REPO_ROOT/detector/.env" \
+    -f "$REPO_ROOT/detector/docker-compose.yml" ps -a --format '{{.Image}}' 2>/dev/null)" || running=""
+  [[ -n "$running" ]] && grep -qF "image: $running" "$REPO_ROOT/detector/docker-compose.yml" && return 0
+  echo "==> backing up detections"
+  uv run --directory "$REPO_ROOT" --no-sync python -c "from fugleramme import updates; updates._backup_db()"
+}
+
 converge_detector() {
   if [[ $SKIP_MIC_CHECK == 1 ]]; then
     echo "==> mic pre-flight (skipped)"
@@ -153,6 +166,10 @@ converge_detector() {
   # force-recreate so a changed config.yaml or .env reloads. Started even under
   # --no-start: restart:unless-stopped only revives a container that was running.
   write_env
+  if ! backup_detections; then
+    echo "   could not back up the detections - BirdNET-Go was left as it is"
+    return 0
+  fi
   docker_compose --env-file "$REPO_ROOT/detector/.env" \
     -f "$REPO_ROOT/detector/docker-compose.yml" up -d --force-recreate
 }
