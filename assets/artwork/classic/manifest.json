@@ -3019,6 +3019,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15038"
   },
+  "birds/dicrurus-adsimilis.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell04leva/page/n97/mode/1up"
+  },
   "birds/dicrurus-bracteatus.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -5929,6 +5934,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:Numenius_tenuirostris.jpg"
   },
+  "birds/numida-meleagris.webp": {
+    "pose": "ground",
+    "source": "Elliot",
+    "url": "https://digitalcollections.nypl.org/items/c8b2f660-c6d2-012f-d2fc-58d385a7bc34"
+  },
   "birds/nycticorax-caledonicus.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -8354,6 +8364,11 @@
     "source": "Gould",
     "url": "https://archive.org/details/birdsaustralia2goul/page/n111"
   },
+  "birds/streptopelia-capicola.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell06leva/page/n122/mode/1up"
+  },
   "birds/streptopelia-decaocto.webp": {
     "pose": "branch",
     "source": "Keulemans",
@@ -8673,6 +8688,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLittle_Ring-Dottrell.jpg"
+  },
+  "birds/threskiornis-aethiopicus.webp": {
+    "pose": "ground",
+    "source": "Dresser",
+    "url": "https://archive.org/details/historyofbirdsof19dres/page/n439/mode/1up"
   },
   "birds/threskiornis-molucca.webp": {
     "pose": "ground",
