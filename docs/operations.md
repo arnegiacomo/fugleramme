@@ -43,9 +43,9 @@ To update by hand, using the version shown in the admin page:
 ```bash
 ssh <user>@<host>.local
 cd ~/fugleramme
-git fetch --tags
-git checkout <version>
-uv sync
+git fetch --depth 1 origin tag <version>
+git checkout --force <version>
+uv sync --extra panel
 sudo systemctl restart fugleramme-frame
 ```
 
