@@ -98,7 +98,7 @@ example behind a reverse proxy, put it under **Public address**. Only the links
 use it; the frame keeps reading detections from **Address**.
 
 If Fugleramme was running a BirdNET-Go of its own and you move the frame to
-another instance for good, re-run `./install.sh` and answer 2 or 3. It offers to stop
+another instance for good, set the new address on the Detector tab first. Then re-run `./install.sh` and answer 2 or 3. It offers to stop
 the old container and hand the port back, so updates stop pulling an image
  and you stop the running container. Your detections stay in `detector/data` either way. Changing only the address on the admin page leaves the old container running, which is what you want if you plan to point back in the future.
 
