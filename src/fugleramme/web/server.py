@@ -579,8 +579,8 @@ def make_handler(
             # Cheap enough to poll: one grouped query, no render.
             settings = store.get()
             shown = self._setup_shown()
-            key = (
-                (
+            if shown is not None:
+                key: tuple = (
                     "wifi",
                     shown.name,
                     shown.password,
@@ -588,12 +588,13 @@ def make_handler(
                     settings.web_size(glass(settings)),
                     settings.margin,
                 )
-                if shown is not None
-                else (
-                    modes.state_key(self._context(under_test(settings, status.testing()))),
-                    status.mat_test is not None,
+            else:
+                test = status.testing()
+                ctx = self._context(under_test(settings, test))
+                key = (
+                    modes.state_key(ctx),
+                    ctx.margin if test is not None else None,
                 )
-            )
             token = modes.token(key)
             self._send(200, json.dumps({"token": token}).encode(), JSON)
 
