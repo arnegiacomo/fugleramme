@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 from PIL import Image, ImageDraw, ImageFilter
 
 from fugleramme.render.paper import INK_ALPHA
@@ -101,8 +102,18 @@ def test_forget_box_is_a_no_op_for_a_style_that_keeps_no_boxes(tmp_path: Path) -
     assert not (style / add_bird.GEOMETRY).exists()
 
 
+@pytest.mark.usefixtures("windows_encoding")
 def test_record_keeps_accented_sources_readable(tmp_path: Path) -> None:
     path = tmp_path / add_bird.MANIFEST
     path.write_text('{"birds/keep.webp": {"source": "Grönvold"}}\n', encoding="utf-8")
     add_bird.record(tmp_path, "new.webp", {"source": "Grönvold"})
     assert path.read_text(encoding="utf-8").count('"Grönvold"') == 2
+
+
+@pytest.mark.usefixtures("windows_encoding")
+def test_an_accented_source_is_found_in_the_attribution(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / add_bird.ATTRIBUTION).write_text("**Grönvold** - terms\n", encoding="utf-8")
+    add_bird.check_attribution(tmp_path, "Grönvold")
+    assert capsys.readouterr().out == ""

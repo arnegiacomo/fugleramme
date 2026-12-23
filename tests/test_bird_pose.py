@@ -57,6 +57,7 @@ def test_saving_no_pose_puts_the_manifest_back_byte_for_byte(tmp_path: Path) -> 
     assert (style / bird_pose.MANIFEST).read_bytes() == before
 
 
+@pytest.mark.usefixtures("windows_encoding")
 def test_saving_a_pose_keeps_accented_sources_readable(tmp_path: Path) -> None:
     path = tmp_path / bird_pose.MANIFEST
     path.write_text('{"birds/crow.webp": {"source": "Grönvold"}}\n', encoding="utf-8")
