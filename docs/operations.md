@@ -49,6 +49,8 @@ uv sync --extra panel
 sudo systemctl restart fugleramme-frame
 ```
 
+(This doesn't update BirdNET-Go - the button in the admin page does however)
+
 ## Re-running the install
 
 `./run.sh` re-applies everything the installer did, minus the initial machine setup:
