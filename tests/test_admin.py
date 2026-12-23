@@ -14,6 +14,7 @@ from markupsafe import escape
 from PIL import features
 
 from fugleramme import fake, languages, modes
+from fugleramme.api import probe
 from fugleramme.birdweather import BirdWeatherSource
 from fugleramme.config import BIRDNET_PORT, DEFAULT_DETECTOR_URL, REPO_ROOT
 from fugleramme.languages import namer
@@ -21,7 +22,7 @@ from fugleramme.render.collage import NO_LIMIT
 from fugleramme.settings import MARGIN_CEILING, Settings, SettingsStore, merged
 from fugleramme.source import BIRDNET_GO, BIRDWEATHER, NEEDS_PASSWORD
 from fugleramme.status import Status
-from fugleramme.web import LOGIN, STATIC_DIR, admin, server
+from fugleramme.web import LOGIN, STATIC_DIR, admin, hostinfo, server
 
 PANEL = (1600, 1200)
 
@@ -752,11 +753,24 @@ def test_a_station_is_saved_as_its_page_however_it_is_typed(typed, saved):
         ("detector_station", "http://127.0.0.1:8090", BIRDWEATHER),
         ("detector_station", "https://app.birdweather.com", BIRDWEATHER),
         ("detector_station", "not an address", BIRDWEATHER),
-        ("detector_station", "https://[31086", BIRDWEATHER),  # urlsplit raises on it
     ],
 )
 def test_an_address_its_type_s_field_cannot_hold_is_refused(field, typed, kind):
     assert admin.refused(admin.form_changes({field: [typed]})) == kind
+
+
+@pytest.mark.parametrize(
+    "typed",
+    ["http://127.0.0.1:80x", "http://[x"],
+)
+def test_a_mistyped_address_is_unreachable_and_stays_to_be_put_right(typed):
+    """It must not raise: the admin page is the only way back from it."""
+    changes = admin.form_changes({"detector_url": [typed]})
+    assert admin.refused(changes) == ""
+    assert merged(Settings(), **changes).detector_url == typed
+    assert admin.birdnet_link(typed)[0] == typed
+    assert probe(typed)[0] == "unreachable"
+    assert hostinfo._probe_detector(typed) == ("down", "")
 
 
 def test_the_station_rows_are_saved_as_one_list():

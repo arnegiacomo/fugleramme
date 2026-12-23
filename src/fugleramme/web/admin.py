@@ -255,7 +255,11 @@ def refused(changes: dict) -> str:
     Settings would otherwise drop the station silently, or save it as a BirdNET-Go."""
     typed = str(changes.get("detector_url", "")).strip()
     url = with_scheme(typed)
-    if typed.isdigit() or station_id(url) or urlparse(url).hostname == _BIRDWEATHER_HOST:
+    try:
+        host = urlparse(url).hostname
+    except ValueError:  # "http://[x"
+        host = None
+    if typed.isdigit() or station_id(url) or host == _BIRDWEATHER_HOST:
         return BIRDNET_GO
     if station_fault(station_pages(str(changes.get("detector_station", "")))):
         return BIRDWEATHER
@@ -590,9 +594,12 @@ def birdnet_link(url: str, kind: str = BIRDNET_GO, public_url: str = "") -> tupl
         return (station_pages(url) or [BIRDWEATHER_SITE])[0], None
     if public_url:
         return public_url, None
-    parsed = urlparse(url)
-    if parsed.hostname in _LOOPBACK:
-        return url, parsed.port or BIRDNET_PORT
+    try:
+        parsed = urlparse(url)
+        if parsed.hostname in _LOOPBACK:
+            return url, parsed.port or BIRDNET_PORT
+    except ValueError:  # mistyped, and this page is where it is put right
+        pass
     return url, None
 
 

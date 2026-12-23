@@ -9,6 +9,7 @@ import json
 import shutil
 import socket
 import time
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError
@@ -58,9 +59,7 @@ def online() -> tuple[bool, str]:
 
 def detector(url: str) -> tuple[str, str]:
     """How BirdNET-Go answers at `url` - "ok", "auth" or "down" - and the version
-    it reports. The frame's update leaves the container alone, so the version
-    drifts from the tag the compose pins until `run.sh` runs. Cached like
-    `online()`, but briefly."""
+    it reports. Cached like `online()`, but briefly."""
     global _detector_cache
     now = time.monotonic()
     cached = _detector_cache if _detector_cache and _detector_cache[0] == url else None
@@ -78,7 +77,7 @@ def _probe_detector(url: str) -> tuple[str, str]:
         # PrivateMode gates /health along with the rest, so a refusal is a
         # detector that is up and will not talk to us - never an absent one.
         return ("auth" if error.code in (401, 403) else "down"), ""
-    except (OSError, ValueError):
+    except (OSError, ValueError, HTTPException):
         return "down", ""
 
 

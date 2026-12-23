@@ -24,6 +24,7 @@ import time
 from collections import Counter
 from collections.abc import Callable, Iterable
 from datetime import UTC, datetime, timedelta, tzinfo
+from http.client import HTTPException
 from http.cookiejar import CookieJar
 from itertools import count
 from typing import Any, NamedTuple
@@ -279,12 +280,12 @@ class ApiSource:
         headers: dict[str, str] | None = None,
         data: bytes | None = None,
     ) -> tuple[int, dict[str, str], bytes]:
-        request = Request(url, data=data, method=method, headers=headers or {})
-        request.add_header("Accept-Encoding", "gzip")
-        if data is not None:
-            request.add_header("Content-Type", "application/json")
         started = time.monotonic()
         try:
+            request = Request(url, data=data, method=method, headers=headers or {})
+            request.add_header("Accept-Encoding", "gzip")
+            if data is not None:
+                request.add_header("Content-Type", "application/json")
             with self._opener.open(request, timeout=self._timeout) as response:
                 body = response.read()
                 if response.headers.get("Content-Encoding") == "gzip":
@@ -292,7 +293,8 @@ class ApiSource:
                 answer = response.status, _headers(response), body
         except HTTPError as error:
             answer = error.code, _headers(error), error.read()
-        except (URLError, OSError) as error:
+        # The last two are what a mistyped address raises: "pi:80x", "[pi".
+        except (URLError, OSError, HTTPException, ValueError) as error:
             log.debug(
                 "%s %s failed after %.1fs: %s", method, url, time.monotonic() - started, error
             )
