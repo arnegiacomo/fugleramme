@@ -137,17 +137,14 @@ sync_python() {
   uv sync --directory "$REPO_ROOT" --extra panel || uv sync --directory "$REPO_ROOT"
 }
 
-# A newer BirdNET-Go migrates the database in place, so it is copied first, as the
-# self-update does. Not when the version stays: that would replace the copy from
-# before the last upgrade, which is the one a failed migration needs.
+# Python decides whether to copy, as in the self-update. Only this script can reach
+# docker through sudo, so it asks which image the container has, stopped or not.
 backup_detections() {
-  local running
-  [[ -f "$REPO_ROOT/detector/data/birdnet.db" ]] || return 0
-  running="$(docker_compose --env-file "$REPO_ROOT/detector/.env" \
-    -f "$REPO_ROOT/detector/docker-compose.yml" ps -a --format '{{.Image}}' 2>/dev/null)" || running=""
-  [[ -n "$running" ]] && grep -qF "image: $running" "$REPO_ROOT/detector/docker-compose.yml" && return 0
-  echo "==> backing up detections"
-  uv run --directory "$REPO_ROOT" --no-sync python -c "from fugleramme import updates; updates._backup_db()"
+  local image
+  image="$(docker_compose --env-file "$REPO_ROOT/detector/.env" \
+    -f "$REPO_ROOT/detector/docker-compose.yml" ps -a --format '{{.Image}}' 2>/dev/null)" || image=""
+  uv run --directory "$REPO_ROOT" --no-sync python -c \
+    "import sys; from fugleramme import updates; updates.back_up_detections(sys.argv[1])" "$image"
 }
 
 converge_detector() {
@@ -167,7 +164,8 @@ converge_detector() {
   # --no-start: restart:unless-stopped only revives a container that was running.
   write_env
   if ! backup_detections; then
-    echo "   could not back up the detections - BirdNET-Go was left as it is"
+    echo "   could not back up the detections (error above), so BirdNET-Go was not started"
+    echo "   or updated. Fix that and run ./run.sh again"
     return 0
   fi
   docker_compose --env-file "$REPO_ROOT/detector/.env" \
