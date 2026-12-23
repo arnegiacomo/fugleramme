@@ -301,7 +301,7 @@ def manifest(folder: Path) -> dict[str, dict[str, str]]:
     if cached is not None and cached[0] == mtime:
         return cached[1]
     try:
-        loaded = json.loads(path.read_text())
+        loaded = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
     if not isinstance(loaded, dict):
