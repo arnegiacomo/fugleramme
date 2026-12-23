@@ -161,7 +161,7 @@ public domain (PD-US).
 Smithsonian Libraries scans, sponsored by the Biodiversity Heritage Library, via [Internet Archive](https://archive.org/details/historyofbirdsof02legg).
 Public domain.
 
-**Vieillot** - *La galerie des oiseaux* by **Louis Pierre Vieillot** (1825-1834), plates drawn by **Paul Louis Oudart** (1796-1860) and lithographed by **Charles Étienne Pierre Motte** (1785-1836). Scans from the **Iconographia Zoologica** collection of the **University of Amsterdam** Special Collections (Artis Library), via the Commons category [Iconographia Zoologica](https://commons.wikimedia.org/wiki/Category:Iconographia_Zoologica). Public domain (PD-Art / PD-old-70-expired).
+**Vieillot** - *La galerie des oiseaux* by **Louis Pierre Vieillot** (1825-1834), plates drawn by **Paul Louis Oudart** (1796-1860) and lithographed by **Charles Étienne Pierre Motte** (1785-1836). Scans from the **Iconographia Zoologica** collection of the **University of Amsterdam** Special Collections (Artis Library), via the Commons category [Iconographia Zoologica](https://commons.wikimedia.org/wiki/Category:Iconographia_Zoologica), and from the **Ernst Mayr Library** of the **Museum of Comparative Zoology, Harvard University**, via the [Internet Archive](https://archive.org/details/galeriedesoisea1viei). Public domain (PD-Art / PD-old-70-expired).
 
 **Sclater** - *Exotic Ornithology* by **Philip Lutley Sclater** and **Osbert Salvin** (London: Bernard Quaritch, 1869), plates by **Joseph Smit**, Smithsonian Libraries scan on the [Internet Archive](https://archive.org/details/Exoticornitholo00Scla). Public domain (not in copyright; Smit died 1929).
 
