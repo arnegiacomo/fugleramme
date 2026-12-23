@@ -169,7 +169,11 @@ EOF
     # keeps detector/.env, which is what makes the self-update converge it.
     if [[ -f "$REPO_DIR/detector/.env" ]]; then
       echo "   this Pi still runs a BirdNET-Go of its own on port $BIRDNET_PORT"
-      confirm "   stop it and leave the frame reading $DETECTOR_URL?" && DROP_BUNDLED=1
+      # Only a person stops it: with -y it was kept on purpose by an earlier answer.
+      # An `if`, not `&&`: as the last command, a "no" would end the script (set -e).
+      if ! unattended && confirm "   stop it and leave the frame reading $DETECTOR_URL?"; then
+        DROP_BUNDLED=1
+      fi
     fi
   fi
 }
