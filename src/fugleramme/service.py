@@ -272,7 +272,12 @@ def run(config: Config) -> None:
         )
         try:
             last_artless = _log_artless(ctx, last_artless)
-            key = (modes.state_key(ctx), outside, settings.rotation, test is not None)
+            key = (
+                modes.state_key(ctx),
+                outside,
+                settings.rotation,
+                ctx.margin if test is not None else None,
+            )
             # The floor paces the birds alone; a saved setting, or a test starting or
             # ending, goes straight through.
             paced = (_paced(settings), test)
