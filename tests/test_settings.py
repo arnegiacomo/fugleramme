@@ -441,6 +441,7 @@ def test_several_stations_are_one_list_and_one_from_before_is_as_it_was(tmp_path
         ",".join(str(n) for n in range(1, 7)),  # more than the frame reads
         "31086, http://127.0.0.1:8090/stations/1",  # asked as one, so on one site
         "31086, http://pi.local:8090",
+        "https://[31086",  # urlsplit raises on it, which kept the frame from starting
     ):
         path.write_text(json.dumps({"detector_station": bad}))
         assert SettingsStore(path).get().detector_station == ""

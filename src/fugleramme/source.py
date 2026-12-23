@@ -34,7 +34,11 @@ _STATION_PAGE = re.compile(r"/stations/(\d+)")
 def station_id(url: str) -> str:
     """The BirdWeather station a page names, or "" for an address that names
     none. Any host: the fake serves its station on loopback."""
-    found = _STATION_PAGE.fullmatch(urlsplit(url).path.rstrip("/"))
+    try:
+        path = urlsplit(url).path
+    except ValueError:  # "https://[x", which it reads as a broken IPv6 address
+        return ""
+    found = _STATION_PAGE.fullmatch(path.rstrip("/"))
     return found.group(1) if found else ""
 
 

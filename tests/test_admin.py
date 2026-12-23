@@ -752,6 +752,7 @@ def test_a_station_is_saved_as_its_page_however_it_is_typed(typed, saved):
         ("detector_station", "http://127.0.0.1:8090", BIRDWEATHER),
         ("detector_station", "https://app.birdweather.com", BIRDWEATHER),
         ("detector_station", "not an address", BIRDWEATHER),
+        ("detector_station", "https://[31086", BIRDWEATHER),  # urlsplit raises on it
     ],
 )
 def test_an_address_its_type_s_field_cannot_hold_is_refused(field, typed, kind):
