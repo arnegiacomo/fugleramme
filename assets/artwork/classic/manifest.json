@@ -8689,6 +8689,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLittle_Ring-Dottrell.jpg"
   },
+  "birds/threskiornis-aethiopicus.webp": {
+    "pose": "ground",
+    "source": "Dresser",
+    "url": "https://archive.org/details/historyofbirdsof19dres/page/n439/mode/1up"
+  },
   "birds/threskiornis-molucca.webp": {
     "pose": "ground",
     "source": "Keulemans",
