@@ -57,6 +57,13 @@ def test_saving_no_pose_puts_the_manifest_back_byte_for_byte(tmp_path: Path) -> 
     assert (style / bird_pose.MANIFEST).read_bytes() == before
 
 
+def test_saving_a_pose_keeps_accented_sources_readable(tmp_path: Path) -> None:
+    path = tmp_path / bird_pose.MANIFEST
+    path.write_text('{"birds/crow.webp": {"source": "Grönvold"}}\n', encoding="utf-8")
+    bird_pose.save_pose(tmp_path, "crow.webp", "ground")
+    assert '"Grönvold"' in path.read_text(encoding="utf-8")
+
+
 def test_missing_queues_the_plates_with_no_pose_and_the_misspelt_ones(tmp_path: Path) -> None:
     style = _style(tmp_path)
     queued = bird_pose.queue(style, [], None, missing=True)

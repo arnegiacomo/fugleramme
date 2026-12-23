@@ -60,7 +60,7 @@ def listed_in(style: Path) -> Listed:
     """The style's manifest as it is on disk, read fresh: this tool writes it, and
     `add_bird` may write it beside this one."""
     path = style / MANIFEST
-    return json.loads(path.read_text()) if path.exists() else {}
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def saved_pose(listed: Listed, name: str) -> str:
@@ -81,9 +81,9 @@ def save_pose(style: Path, name: str, pose: str) -> None:
         entry = {**rest, "pose": pose} if pose else rest
         others = {other: value for other, value in listed.items() if other != key}
         tmp = path.with_suffix(".tmp")
-        tmp.write_text(
-            json.dumps({**others, key: entry} if entry else others, indent=2, sort_keys=True) + "\n"
-        )
+        kept = {**others, key: entry} if entry else others
+        text = json.dumps(kept, indent=2, sort_keys=True, ensure_ascii=False)
+        tmp.write_text(text + "\n", encoding="utf-8")
         os.replace(tmp, path)
     # Every key saves itself, so the terminal is the only record of what changed.
     print(f"  {name}  {pose or '-'}")

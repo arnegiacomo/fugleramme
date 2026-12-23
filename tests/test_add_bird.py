@@ -99,3 +99,10 @@ def test_forget_box_is_a_no_op_for_a_style_that_keeps_no_boxes(tmp_path: Path) -
     (style / add_bird.BIRDS).mkdir(parents=True)
     add_bird.forget_box(style, "anything.webp")
     assert not (style / add_bird.GEOMETRY).exists()
+
+
+def test_record_keeps_accented_sources_readable(tmp_path: Path) -> None:
+    path = tmp_path / add_bird.MANIFEST
+    path.write_text('{"birds/keep.webp": {"source": "Grönvold"}}\n', encoding="utf-8")
+    add_bird.record(tmp_path, "new.webp", {"source": "Grönvold"})
+    assert path.read_text(encoding="utf-8").count('"Grönvold"') == 2

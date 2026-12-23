@@ -344,7 +344,7 @@ def check_attribution(style: Path, source: str) -> None:
     """ATTRIBUTION.md is prose about terms, so it is written by hand - but a source
     with no entry there shows the reader nothing, so say when that happens."""
     path = style / ATTRIBUTION
-    text = path.read_text() if path.exists() else ""
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
     if f"**{source}** - " not in text:
         print(
             f"  ! no entry in {style.name}/{ATTRIBUTION} starts with **{source}** - add its terms"
@@ -357,7 +357,8 @@ def record(style: Path, filename: str, entry: dict[str, str]) -> None:
     listed = {**manifest(style), f"{BIRDS}/{filename}": entry}
     path = style / MANIFEST
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(listed, indent=2, sort_keys=True) + "\n")
+    text = json.dumps(listed, indent=2, sort_keys=True, ensure_ascii=False)
+    tmp.write_text(text + "\n", encoding="utf-8")
     os.replace(tmp, path)
 
 
