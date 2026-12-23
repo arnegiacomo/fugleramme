@@ -164,7 +164,7 @@ nano ~/fugleramme/detector/data/settings.json   # "admin_password": "a-new-one"
 ```
 
 The frame reads the file as you save it (no restart needed). Keep it valid
-JSON: a broken file is ignored, and after a restart the admin page is open.
+JSON: a broken file is ignored, and after a restart the admin page is open. (Fix it before you press a button on the frame or save on the admin page, since both replace the file)
 
 In the container the file is `/data/settings.json` in the volume, so edit it
 from inside:
