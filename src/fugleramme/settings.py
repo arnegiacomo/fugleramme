@@ -515,13 +515,13 @@ class SettingsStore:
 
     def _load(self) -> None:
         try:
-            text = self.path.read_text()
+            data = self.path.read_bytes()
             self._seen = self._stamp()  # recorded first, so a bad file warns once
         except OSError:
             return  # missing: a fresh frame, or one whose file went away
         try:
-            raw = json.loads(text)
-        except json.JSONDecodeError as error:
+            raw = json.loads(data)
+        except ValueError as error:  # bad JSON, or bytes that are not UTF-8
             # Unsaid, a hand edit that broke the file takes every setting with it on
             # the next restart, the admin's own password included.
             log.warning("Ignoring %s, it is not valid JSON: %s", self.path, error)

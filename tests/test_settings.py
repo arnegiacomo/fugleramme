@@ -84,6 +84,21 @@ def test_a_broken_hand_edit_is_held_and_said_out_loud(tmp_path, caplog):
     assert "not valid JSON" in caplog.text
 
 
+def test_a_file_saved_in_another_encoding_is_held_the_same_way(tmp_path, caplog):
+    path = tmp_path / "settings.json"
+    store = SettingsStore(path)
+    store.update(rotation=90)
+
+    path.write_bytes('{"admin_password": "blåmeis"}'.encode("latin-1"))
+    with caplog.at_level(logging.WARNING, logger="fugleramme.settings"):
+        assert store.get().rotation == 90
+        for _ in range(5):
+            store.get()
+    assert len(caplog.records) == 1
+
+    assert SettingsStore(path).get() == Settings()  # and the frame still starts
+
+
 def test_a_file_that_is_json_but_not_settings_is_held_the_same_way(tmp_path, caplog):
     """Valid JSON of the wrong shape used to reach the coercion as a list and take
     the frame down on startup, where nobody is watching the journal."""
