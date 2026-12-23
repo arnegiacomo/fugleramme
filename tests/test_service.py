@@ -156,6 +156,13 @@ def test_a_render_error_holds_the_page_instead_of_ending_the_service(
     assert "Rendering recovered" in messages
 
 
+def test_a_launch_address_is_read_like_one_typed_on_the_admin_page(tmp_path):
+    """An older install's unit can carry an address without http://."""
+    config = Config(tmp_path, "pi.local:8080", tmp_path / "f.png", "", 0, tmp_path / "s.json")
+    store, _source = service.detector(config)
+    assert store.get().detector_url == "http://pi.local:8080"
+
+
 def test_the_configured_detector_is_rebuilt_only_when_the_settings_name_another(tmp_path, detector):
     """service.detector builds the ApiSource once, so a saved URL that did not
     reach the running instance would look like it worked and do nothing."""

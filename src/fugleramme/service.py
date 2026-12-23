@@ -30,7 +30,7 @@ from .panel import Panel, external_resolution, init_panel, resolution_of
 from .render.dither import BLACK, dither, monochrome
 from .render.page import banded
 from .settings import Settings, SettingsStore, from_env
-from .source import Unavailable
+from .source import Unavailable, with_scheme
 from .status import Frame, MatTest, Status, under_test
 from .web.server import serve
 
@@ -65,7 +65,8 @@ def detector(config: Config) -> tuple[SettingsStore, Configured]:
     both of the seeds below whenever it carries the key itself."""
     defaults = from_env()
     if config.detector_url:
-        defaults = replace(defaults, detector_url=config.detector_url)  # --detector beats the env
+        # --detector beats the env
+        defaults = replace(defaults, detector_url=with_scheme(config.detector_url))
     store = SettingsStore(config.config_path, defaults)
     source = Configured(store)
     languages.use(source)

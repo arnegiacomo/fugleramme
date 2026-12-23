@@ -160,6 +160,7 @@ EOF
     DETECTOR_URL="http://127.0.0.1:$BIRDNET_PORT"
   else
     DETECTOR_URL="${DETECTOR_URL%/}"
+    [[ $DETECTOR_URL == *://* ]] || DETECTOR_URL="http://$DETECTOR_URL"
     if [[ $birdweather == 1 ]]; then
       echo "   pick the station on http://<this pi>:$FRAME_PORT/admin, Detector tab"
     else
