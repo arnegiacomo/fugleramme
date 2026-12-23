@@ -165,8 +165,8 @@ def main() -> None:
     else:
         files, spec = add_wood(args.source_path, tuple(args.strip), args.vertical, args.tone)
     manifest = BORDERS / names.MANIFEST
-    listed = json.loads(manifest.read_text()) if manifest.exists() else {}
-    credited = f"**{args.source}** - " in (BORDERS / ATTRIBUTION).read_text()
+    listed = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
+    credited = f"**{args.source}** - " in (BORDERS / ATTRIBUTION).read_text(encoding="utf-8")
 
     # Written whole beside the borders, not among them, then swapped in with the old one moved
     # aside: a run that stops part way leaves the border it was replacing as it was.
@@ -184,7 +184,8 @@ def main() -> None:
         built.rename(dest)
 
     listed[args.name] = {"source": args.source, "url": args.url}
-    manifest.write_text(json.dumps(dict(sorted(listed.items())), indent=2) + "\n")
+    text = json.dumps(dict(sorted(listed.items())), indent=2, ensure_ascii=False)
+    manifest.write_text(text + "\n", encoding="utf-8")
     print(f"{args.name}: {json.dumps(spec)}")
     if not credited:
         print(
