@@ -506,6 +506,56 @@ def test_a_margin_test_paints_the_glass_and_goes_past_the_floor_both_ways(
     assert status.mat_test is None
 
 
+@pytest.mark.parametrize("mode", ["latest", "arrival"])
+def test_a_margin_test_under_the_plate_floor_repaints_on_every_nudge(
+    tmp_path, images, detector, mode
+):
+    """In plate modes, margins under 8% still paint a wider black band during a mat test."""
+    url, _httpd = detector(count=4, seed=0)
+    config = Config(
+        images_dir=images,
+        detector_url=url,
+        output_path=tmp_path / "frame.png",
+        host="127.0.0.1",
+        port=0,
+        config_path=tmp_path / "settings.json",
+    )
+    store = SettingsStore(config.config_path, Settings(detector_url=url))
+    store.update(mode=mode, refresh_minutes=10)
+    status = Status()
+    pushed: list[Image.Image] = []
+    panel = SimpleNamespace(
+        resolution=(800, 480), driver="", push=lambda image, _rotation: pushed.append(image)
+    )
+    ticks = 0
+
+    def sleep(_seconds):
+        nonlocal ticks
+        ticks += 1
+        if ticks == 1:
+            status.mat_test = MatTest(2, (2, 2, 2, 2), service.time.monotonic() + 60)
+        if ticks == 2:
+            status.mat_test = MatTest(6, (6, 6, 6, 6), service.time.monotonic() + 60)
+        if ticks == 3:
+            raise _Stop
+
+    with (
+        patch.object(service.updates, "available", return_value=None),
+        patch.object(service, "init_panel", return_value=panel),
+        patch.object(service.buttons, "watch"),
+        patch.object(service, "Status", return_value=status),
+        patch.object(service.time, "sleep", sleep),
+        pytest.raises(_Stop),
+    ):
+        service.run(config)
+
+    assert len(pushed) == 3
+    black = 0
+    # 2% of 480 is 10px, 6% is 29px: y=20 sits inside the 6% band and outside the 2% band.
+    assert pushed[1].getpixel((400, 20)) != black
+    assert pushed[2].getpixel((400, 20)) == black
+
+
 def test_the_loop_keeps_the_external_panel_s_listing(tmp_path, images, detector):
     url, _httpd = detector(count=4, seed=0)
     config = Config(

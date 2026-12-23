@@ -1307,6 +1307,17 @@ def test_a_margin_test_paints_the_kiosk_and_moves_its_token(frame):
     assert json.loads(_fetch(frame + "/collage.json")[2])["birds"]
 
 
+@pytest.mark.parametrize("mode", ["latest", "arrival"])
+def test_a_margin_test_under_the_plate_floor_moves_the_kiosk_token(frame, mode):
+    """Adjusting a mat test within 0-8% in plate modes must still move /state."""
+    assert _post(frame + "/admin", {"mode": mode})[0] == 303
+    assert _post(frame + "/mat-test", {"margin": "2"})[0] == 204
+    t2 = json.loads(_fetch(frame + "/state")[2])["token"]
+    assert _post(frame + "/mat-test", {"margin": "6"})[0] == 204
+    t6 = json.loads(_fetch(frame + "/state")[2])["token"]
+    assert t6 != t2
+
+
 @pytest.mark.parametrize(
     ("raw", "expected"),
     [("", ""), ("/", ""), ("frame", "/frame"), ("/frame/", "/frame"), ("//a//b/", "/a/b")],
