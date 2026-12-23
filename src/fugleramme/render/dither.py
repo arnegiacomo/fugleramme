@@ -63,10 +63,11 @@ PALETTE_6 = [
 # The green ink is far darker than PALETTE_6's green, so against that, green plumage and leaves
 # dither brown or grey (#487). Against the ink's own colour everywhere, greys and browns take
 # green instead. So only clearly green artwork dithers against it: hue yellow-green to teal,
-# on PIL's 0-255 scale, saturated and bright enough to be more than a dark shadow.
+# on PIL's 0-255 scale, more saturated than the yellow-green cast grey plumage is scanned
+# with, and bright enough to be more than a dark shadow.
 _GREEN_INK = [*PALETTE_6[:5], _SATURATED[5]]
 _GREEN_HUE = (36, 120)
-_GREEN_SAT = 57
+_GREEN_SAT = 97
 _GREEN_VAL = 31
 
 
