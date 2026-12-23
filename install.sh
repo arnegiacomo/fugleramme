@@ -85,7 +85,9 @@ next_free() {  # $1 = first to try
   echo "$1"  # nothing free nearby, so fail loudly on the one that was asked for
 }
 
-ask_port() {  # $1 = prompt, $2 = default
+# $3 marks the default as this frame's own from an earlier install: the frame itself
+# is using it, so checking it would move a working frame to another port.
+ask_port() {  # $1 = prompt, $2 = default, $3 = "own"
   local port held
   while true; do
     port="$(ask "$1" "$2")"
@@ -94,6 +96,7 @@ ask_port() {  # $1 = prompt, $2 = default
       unattended && { next_free "$2"; return 0; }
       continue
     fi
+    [[ "${3:-}" == own && "$port" == "$2" ]] && { echo "$port"; return 0; }
     held="$(listener "$port")" || { echo "$port"; return 0; }
     echo "   port $port is already in use by $held" >&2
     unattended && { next_free "$port"; return 0; }
@@ -148,9 +151,12 @@ EOF
     *) DETECTOR_MODE=bundled ;;
   esac
 
-  FRAME_PORT="$(ask_port "port for the frame's web interface" "$FRAME_PORT")"
+  local own_frame="" own_birdnet=""
+  systemctl is-active --quiet fugleramme-frame 2>/dev/null && own_frame=own
+  [[ -f "$REPO_DIR/detector/.env" ]] && own_birdnet=own
+  FRAME_PORT="$(ask_port "port for the frame's web interface" "$FRAME_PORT" "$own_frame")"
   if [[ $DETECTOR_MODE == bundled ]]; then
-    BIRDNET_PORT="$(ask_port "port to run BirdNET-Go on" "$BIRDNET_PORT")"
+    BIRDNET_PORT="$(ask_port "port to run BirdNET-Go on" "$BIRDNET_PORT" "$own_birdnet")"
     DETECTOR_URL="http://127.0.0.1:$BIRDNET_PORT"
   else
     DETECTOR_URL="${DETECTOR_URL%/}"
