@@ -13,7 +13,7 @@ Covers `wifi.py`, `render/setup.py` and `web/portal.py` (#308). All three import
 ## Where it runs
 
 - On the Pi's own service, with or without a panel or a screen (`service._wifi_setup`): a phone lists the hotspot by name.
-- While the hotspot is up, the kiosk page is the setup screen as see-through greyscale ink on the kiosk's paper (`server._setup_shown`); the panel gets it in 1-bit. The frame is offline then, so only an HDMI screen on the Pi or a computer over USB sees the kiosk's. Holding A is the only way to open it by hand.
+- While the hotspot is up, the kiosk page is the setup screen as see-through greyscale ink on the kiosk's paper (`server._setup_shown`); the panel gets it in 1-bit. On a frame that is offline only an HDMI screen on the Pi or a computer over USB sees the kiosk's. Holding A is the only way to open it by hand.
 
 ## Captive portal
 
@@ -24,9 +24,9 @@ Covers `wifi.py`, `render/setup.py` and `web/portal.py` (#308). All three import
 
 ## Root
 
-- Everything goes through `sudo -n`. Raspberry Pi OS images from 2026-04-13 give the first user no passwordless sudo, so `install.sh` writes a narrow rule (`ensure_sudoers`) naming exactly the commands `Nmcli` runs. A new command here needs a line there, and a frame already installed only gets it by re-running the install. `Nmcli.allowed` checks the same list with `sudo -l`.
+- Changes and scans go through `sudo -n`; the checks that repeat run plain (`Nmcli._look`), as each sudo call leaves two lines in the journal. Raspberry Pi OS images from 2026-04-13 give the first user no passwordless sudo, so `install.sh` writes a narrow rule (`ensure_sudoers`) naming the commands `Nmcli` runs through sudo. A new one of those needs a line there, and a frame already installed only gets it by re-running the install. `Nmcli.allowed` asks `sudo -l` for `nmcli`, `nft -f -` and `tee` only, and a no turns the whole setup off. Leave a new command out of it, or every frame that has not re-run the install loses the setup.
 - "Online" is a default route (`Nmcli.online`), not a device NetworkManager calls connected. The USB gadget's shared profile stays "connected" with no cable plugged in, so counting devices would keep every frame with gadget mode "online" and the hotspot shut. The gadget counts once a computer shares its connection over it, which gives a default route.
 
 ## Defaults
 
-- `wifi_setup` is on for updated frames too, against the usual rule that a release reproduces the previous one's behaviour: it only acts on a frame with no network. A frame offline on purpose with a local BirdNET-Go showed birds before and shows the setup screen after `GRACE` now, until the switch is turned off. Accepted for the Inky and HDMI alike.
+- `wifi_setup` is on for updated frames too, against the usual rule that a release reproduces the previous one's behaviour: it only acts on a frame with no network. A frame offline on purpose with a local BirdNET-Go showed birds before and shows the setup screen now, after `GRACE` with a saved network and at once without one, until the switch is turned off. Accepted for the Inky and HDMI alike.

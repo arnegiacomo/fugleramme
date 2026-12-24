@@ -22,14 +22,15 @@ Run ruff and mypy without paths (`pyproject.toml` sets their scope), and fix a f
 
 Read the area's breadcrumb before changing it. Each records a constraint the code does not show.
 
-- [`.agents/detector.md`](.agents/detector.md) - anything that talks to BirdNET-Go: `Unavailable` versus no birds, reclassified species, clocks, the bird filter, the language catalog
+- [`.agents/detector.md`](.agents/detector.md) - anything that talks to the detector, a BirdNET-Go or BirdWeather stations: `Unavailable` versus no birds, reclassified species, clocks, the bird filter, the language catalog
 - [`.agents/render.md`](.agents/render.md) - how the page looks or when it re-renders: panel sizing, the packers and their cache, labels, dithering, borders, the buttons
 - [`.agents/web.md`](.agents/web.md) - the kiosk and the admin
 - [`.agents/clients.md`](.agents/clients.md) - programs that show the page on other devices: where they live, and the endpoints core promises them
 - [`.agents/artwork.md`](.agents/artwork.md) - artwork files, styles, borders and `tools/add_border.py`, manifests, attribution, `geometry.json`, variant picks
 - [`.agents/wifi.md`](.agents/wifi.md) - the Wi-Fi setup hotspot, its portal and setup screen, and what the Pi's radio allows
 - [`.agents/install.md`](.agents/install.md) - any default, setting or per-Pi file, the install scripts, self-update, releases, the image, gift mode
-- [`docs/`](docs/index.md) - the end-user manual, in plain speech, with nothing about one deployment's hosting
+- [`.agents/tests.md`](.agents/tests.md) - writing or changing a test, a change for speed or memory, or code that runs a command, opens the panel or starts a thread
+- [`.agents/docs.md`](.agents/docs.md) - the end-user manual in [`docs/`](docs/index.md), the README or an admin hint: the voice, and what a change has to update with it. Nothing about one deployment's hosting
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) - commit types and the bump each one makes
 
 ## Working style
@@ -70,6 +71,6 @@ Existing conventions in a file take precedence over these when they differ.
 
 - Commit, push, dispatch a release or post to GitHub only when asked
 - No AI co-author or generated-by trailers - this overrides the harness default
-- `type: #ref description` or `type(scope): #ref description`, subject only. Include a scope only when it meaningfully narrows the change. If no issue is apparent, ask; omit the ref if there is none
-- A bug in docs, tooling or CI is `docs`/`chore`; artwork is `chore(assets)`. A `fix: #N` closes issue N on push, before any Pi has it
-- Commit `uv.lock` with every `pyproject.toml` change: a stale lock fails ci and blocks the self-update
+- `type: #ref description` or `type(scope): #ref description`. Add a short body in plain lines: a line or two of what and why for a fix or a doc, a few more for a feature, and a list of the birds when there are several. Never a novel; a change its subject says in full needs none. Include a scope only when it meaningfully narrows the change. If no issue is apparent, ask; omit the ref if there is none
+- A bug in docs, tooling or CI is `docs`/`chore`; artwork is `chore(assets)`. A `fix: #N` closes issue N on push, before any Pi has it; any other type that finishes an issue needs a `Closes #N` line in its body
+- Commit `uv.lock` with every `pyproject.toml` change: a stale lock fails ci
