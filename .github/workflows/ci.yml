@@ -38,5 +38,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # install.sh is curl'able and neither script is reachable from pytest.
+      # install.sh is curl'able, and pytest only reaches the questions it asks.
       - run: shellcheck install.sh run.sh examples/wallpaper-macos.sh examples/inky/install.sh .claude/skills/pi-test/scripts/pi.sh

@@ -1,0 +1,109 @@
+# The real installer, on an old frame: a release with an older BirdNET-Go, then this
+# change over it, twice. Not a Pi - no panel, no mic, and Docker is already there.
+name: install
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - install.sh
+      - run.sh
+      - detector/**
+      - src/fugleramme/updates.py
+      - .github/workflows/install.yml
+  pull_request:
+    paths:
+      - install.sh
+      - run.sh
+      - detector/**
+      - src/fugleramme/updates.py
+      - .github/workflows/install.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: install-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    env:
+      # The last release with BirdNET-Go 20261014. It stays: from a newer one there may
+      # be no BirdNET-Go to replace, and so no backup to check.
+      OLD: v0.33.0
+      DB: /home/runner/fugleramme/detector/data/birdnet.db
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Stand in for the Pi
+        run: |
+          # Without it install.sh turns USB gadget mode on, from a package only a Pi has.
+          printf '#!/bin/sh\necho "gadget mode is on"\n' | sudo tee /usr/local/bin/rpi-usb-gadget
+          sudo chmod +x /usr/local/bin/rpi-usb-gadget
+          # `sudo -v` wants a password unless every rule for the user is passwordless.
+          echo 'Defaults verifypw=any' | sudo tee /etc/sudoers.d/verifypw
+          # The container is given /dev/snd, which has to exist.
+          sudo mkdir -p /dev/snd
+          sudo mknod /dev/snd/null c 1 3
+          # install.sh -y reboots if it had to add the user to one of these.
+          for group in docker spi i2c gpio; do
+            if getent group "$group"; then sudo usermod -aG "$group" "$USER"; fi
+          done
+
+      - name: Install the old release
+        run: FUGLERAMME_REF=$OLD ./install.sh -y
+
+      - name: Give it 40 detections
+        run: |
+          curl -fsS --retry 60 --retry-delay 2 --retry-all-errors http://127.0.0.1:8090/api/v2/health
+          sqlite3 -bail -cmd '.timeout 30000' "$DB" <<'SQL'
+          insert into labels (scientific_name, model_id, label_type_id, taxonomic_class_id)
+            select 'Turdus merula', (select min(id) from ai_models),
+                   (select id from label_types where name = 'species'),
+                   (select min(id) from taxonomic_classes);
+          with recursive n(i) as (select 1 union all select i + 1 from n where i < 40)
+            insert into detections (model_id, label_id, detected_at, begin_time, end_time, confidence)
+            select model_id, id, unixepoch() - i * 60, (unixepoch() - i * 60) * 1000,
+                   (unixepoch() - i * 60 + 3) * 1000, 0.9
+            from n, labels where scientific_name = 'Turdus merula';
+          SQL
+          sqlite3 "$DB" .schema > "$RUNNER_TEMP/old-schema"
+
+      - name: Install this change over it
+        run: |
+          FUGLERAMME_REF=$GITHUB_SHA ./install.sh -y
+          curl -fsS --retry 60 --retry-delay 2 --retry-all-errors http://127.0.0.1:8090/api/v2/health
+
+      - name: Install it again
+        run: FUGLERAMME_REF=$GITHUB_SHA ./install.sh -y
+
+      - name: Check the frame
+        run: |
+          set -x
+          get() { curl -fsS --retry 60 --retry-delay 2 --retry-all-errors "http://127.0.0.1:$1"; }
+          test "$(git -C ~/fugleramme rev-parse HEAD)" = "$GITHUB_SHA"
+          get 8080/ > /dev/null
+          get 8080/admin > /dev/null
+          systemctl is-active fugleramme-frame
+          test "$(get '8090/api/v2/detections?numResults=1' | jq .total)" = 40
+          # The new BirdNET-Go changed the database, and the copy is from before that:
+          # one made by the second install would have the new schema.
+          sqlite3 "$DB" .schema > "$RUNNER_TEMP/new-schema"
+          sqlite3 "$DB.bak" .schema > "$RUNNER_TEMP/copy-schema"
+          if cmp "$RUNNER_TEMP/old-schema" "$RUNNER_TEMP/new-schema"; then exit 1; fi
+          cmp "$RUNNER_TEMP/old-schema" "$RUNNER_TEMP/copy-schema"
+          test "$(sqlite3 "$DB.bak" 'select count(*) from detections')" = 40
+
+      - name: Logs
+        if: failure()
+        run: |
+          set +e  # whatever is there: the install may have stopped early
+          cat ~/fugleramme/frame.env
+          ls -l ~/fugleramme/detector/data
+          docker ps -a
+          docker logs --tail 100 birdnet-go
+          journalctl -u fugleramme-frame --no-pager -n 100
