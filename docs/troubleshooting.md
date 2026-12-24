@@ -109,6 +109,8 @@ check the ID and that the station is public. If Fugleramme runs
 BirdNET-Go for you, `docker ps` should show it. If it answers but finds no
 birds, that's BirdNET-Go's side - open its own page and check the mic.
 
+"Credentials rejected", but the password is right? If BirdNET-Go's base URL starts with `https://`, the frame needs the `https://` address too.
+
 The frame holds its last page while the detector is away rather than wiping the
 glass, so a short outage looks like nothing happening at all.
 
@@ -152,7 +154,7 @@ then logs each request to BirdNET-Go and how long it took.
 ## Only scientific/latin bird names are available
 
 BirdNET-Go keeps its settings behind a password even when detections are public, and the species names come from those settings. Set the
-password on the Detector tab. (OIDC not supported yet)
+password on the Detector tab. (OIDC not supported yet - turn on Basic Authentication in BirdNET-Go as well, and use that password)
 
 ## Locked out of the admin page
 

@@ -12,9 +12,13 @@ name followed by "illustrations", for example [Streptopelia decaocto illustratio
 
 Choose public-domain or openly licensed artwork whose terms are compatible with
 the style. Keep the artist or work name, licence, and link to the original image
-for its manifest and `ATTRIBUTION.md` entries.
+for its manifest and `ATTRIBUTION.md` entries. Check the scan's own terms too, some libraries don't allow commercial use. (If Commons and the library disagree, go by the library)
 
-Grab the highest resolution version of the scan you can find. Once cut out, the bird should be at least 600 px tall or wide, otherwise it'll look ugly when the frame shows it in a single-bird mode.
+Grab the highest resolution version of the scan you can find. Commons often has a smaller or cropped copy, so follow the Source link to the original. The [Internet Archive](https://archive.org) and [Biodiversity Heritage Library](https://www.biodiversitylibrary.org) have whole books. Check the works we already use in [ATTRIBUTION.md](https://github.com/arnegiacomo/fugleramme/blob/main/assets/artwork/classic/ATTRIBUTION.md) too, there are likely many plates in those we haven't cut yet.
+
+Once cut out, the bird should be at least 600 px tall or wide, otherwise it'll look ugly when the frame shows it in a single-bird mode. Don't upscale a small one, find a bigger scan instead.
+
+Make sure the plate actually shows your bird. Names have changed over the years, and titles on Commons are sometimes wrong. If the plate has another name on it, mention it in the PR.
 
 ## Prepare the image
 
@@ -33,7 +37,7 @@ Where a branch or stem (or other object) runs out of the cut, either fade it int
 
 Each image shows only its own species. Remove any other species on the plate.
 
-- If the bird in question can't be separated without cutting through it, keep the whole plate and add it under each species' name, with each copy's [bird box](#box-the-bird) round its own bird.
+- If the bird in question can't be separated without cutting through it, keep the whole plate and add it under each species' name, with each copy's [bird box](#box-the-bird) round its own bird. Add both files to `SHARED` in `tests/test_artwork_duplicates.py` too, otherwise the tests fail them as duplicates.
 - If the birds interact in a meaningful way, like a cuckoo fed by its host, keep the whole plate under the species it's about (in this case the cuckoo).
 - Several birds of the same species can stay together.
 
@@ -150,7 +154,7 @@ Finding the bird runs an object detector on your own machine. The first run down
 Some are harder to call:
 
 - Two birds doing different things? Go with the lower one. A flying bird above a perched one is `branch`.
-- Nothing drawn under a standing bird? - `ground`
+- Nothing drawn under a standing bird? Look at the feet - gripping is `branch`, flat is `ground`.
 - A lake or a landscape painted behind the bird? - `ground` (even if it sits on a branch).
 
 Picked the wrong one, or have many to set? It works like the box editor, with one press per plate. (It autosaves your changes)

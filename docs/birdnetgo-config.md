@@ -23,7 +23,7 @@ I want to start off with saying that I think BirdNET-Go is a **fantastic** piece
 In my experience, the default BirdNET-Go config is so lax that some pretty wild detections will be made, e.g. a puffin being detected from a motorcycle passing by (anecdotal).
 
 > [!NOTE]
-> This project ships with what I believe to be a reasonable [initial standard config](https://github.com/arnegiacomo/fugleramme/blob/main/detector/config/config.yaml.template) that strikes a good balance between not being too strict and too lax. This will only apply on the first install, and will be configurable via BirdNET-Go's own dashboard (found at `http://<host>.local:8090`).
+> This project ships with what I believe to be a reasonable [initial standard config](https://github.com/arnegiacomo/fugleramme/blob/main/detector/config/config.yaml.template) that strikes a good balance between not being too strict and too lax. This only applies on the first install on a Pi (with Docker you have to set it up yourself). You can change it in BirdNET-Go's own dashboard (found at `http://<host>.local:8090`).
 
 > [!IMPORTANT]
-> I strongly recommend configuring this to your needs and desires, especially setting the correct map location.
+> I strongly recommend configuring this to your needs and desires, especially setting the correct map location. Mine is set to Bergen, Norway (your local birds might be filtered out until you change it).

@@ -83,7 +83,7 @@ admin page. Updates never touch either.
 
 The admin page's Detector tab has the address (`http://` is assumed if you
 leave it out), and a password for an instance with Basic Authentication
-configured (OIDC not supported yet). Saving takes effect straight away (no
+configured (OIDC not supported yet, see [the workaround](troubleshooting.md#only-scientificlatin-bird-names-are-available)). Saving takes effect straight away (no
 restart). **Test connection** lets you check before saving the changes.
 
 If you change the address, type the password again. (The frame only sends a saved password to the address it was originally saved with.)

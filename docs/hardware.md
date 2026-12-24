@@ -140,6 +140,10 @@ capsules, and what you need if you wanna hear bats).
 Whatever you pick, put a windshield (and environmental protection) on it if it lives outdoors (wind straight on
 the capsule drowns out everything else).
 
+Put the mic outside (it won't hear birds through a closed window). Mine is taped under a ledge, with the window shut on the cable.
+
+Can't get a cable to the Pi? BirdNET-Go can also listen over the network (RTSP), e.g. to an IP camera or another Pi running [birdnet-go-remote-mic](https://github.com/tphakala/birdnet-go-remote-mic) (not tested myself, but it should work).
+
 ---
 
 Got all the parts? For putting it together, airflow, and standing or hanging it see [Mounting](mounting.md).

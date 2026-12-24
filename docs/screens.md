@@ -221,7 +221,7 @@ another device to render its content:
 > Like the kiosk, `/frame.e6`, `/frame.png` and `/frame.json` need no sign-in: anyone who can
 > reach the frame can read them.
 
-To activate these endpoints, enable **External e-ink panel** on the admin page,
+To activate `/frame.png` and `/frame.e6`, enable **External e-ink panel** on the admin page,
 under **Frame**. Fugleramme then serves the pages as
 `http://<host>.local:8080/frame.png` and `http://<host>.local:8080/frame.e6`,
 already dithered and rotated as necessary.
@@ -230,6 +230,8 @@ Choose your panel size under **External panel size**. **Rotation**, **Margin** a
 **Panel refresh** all apply to it. Until you choose one, it gets the same as the Inky connected to this frame, or a 13.3" page if there is none.
 
 **External panel size** and **Rotation** are separate choices: the first is the width × height your panel takes, the second is how the frame actually hangs. If the panel refuses the image, the size is likely wrong. If it shows sideways, check the size first, then Rotation.
+
+Several panels can share one Fugleramme as long as they share size and rotation. If not, run one for each.
 
 Every response from `/frame.e6`, `/frame.png` and `/frame.json`, errors included, has these headers:
 
@@ -249,7 +251,9 @@ curl -X POST http://<host>.local:8080/press -d button=A -d password=<admin passw
 - `button` - `A`, `B`, `C` or `D` (there is no 5 second hold for the Wi-Fi setup)
 - `password` - only needed if the admin page requires sign-in
 
-Responses: `204` on success, `400` for an unknown button, `401` for a wrong or missing password, `429` after too many attempts, and `404` if **External e-ink panel** is not enabled.
+Responses: `204` on success, `400` for an unknown button, `401` for a wrong or missing password, `429` after too many attempts (wait 15 minutes), and `404` if **External e-ink panel** is not enabled.
+
+The frame needs a few seconds to draw the new page after a button-press. If your program fetches it right away, it might get the old one, so retry every 2-3 seconds until it changes, or fetch on a delay. Give up after 30 seconds, since not every press changes the page.
 
 The password is sent unencrypted over plain HTTP. If the frame is reachable from the internet or an unsafe network, serve it over HTTPS [behind a reverse proxy](operations.md#behind-a-reverse-proxy).
 
@@ -323,7 +327,7 @@ connected, the file carries that panel's page, which its width and height
 reveal, so check them.
 
 The response carries an `ETag`; send it back as `If-None-Match` and an
-unchanged page responds with `304` and nothing to download. `404` means the
+unchanged page responds with `304` and nothing to download. It has no poll minutes either, so keep the last value. `404` means the
 setting is off or the panel size is not 7.3", 7.5" or 13.3", and `503` that
 the frame has not drawn a page yet.
 
@@ -399,7 +403,7 @@ Not set fugleramme up yourself yet? Point it at a demo, `https://fugleramme.arne
 
 Run this to disable:
 ```Bash
-sh examples/wallpaper-macos.sh --remove
+curl -fsSL https://raw.githubusercontent.com/arnegiacomo/fugleramme/main/examples/wallpaper-macos.sh | sh -s -- --remove
 ```
 
 ![The collage on the lock screen of a MacBook](assets/macos-lock-screen.jpg)
