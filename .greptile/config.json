@@ -1,0 +1,329 @@
+{
+  "strictness": 1,
+  "commentTypes": [
+    "logic",
+    "syntax",
+    "style"
+  ],
+  "ignorePatterns": "**/*.webp\n**/*.jpg\ndocs/**/*.png\nuv.lock",
+  "confidenceScoreSection": {
+    "included": false
+  },
+  "sequenceDiagramSection": {
+    "included": false
+  },
+  "rules": [
+    {
+      "id": "pr-title",
+      "rule": "The PR is squashed, so its title is the commit and the release note. Check the form `type(scope): #ref description`, where the scope and the #ref are optional, and the type: `feat` only for something new the frame can do, `fix` for a small addition or a change in how something is shown, `docs` for documentation, `chore(assets)` for artwork, `chore` for CI, tooling, refactors and example clients. Several birds are a count and a region, `add 5 South African birds`; one bird is its name, Latin or common. The count matches the birds added. Suggest the whole corrected title in one line.",
+      "severity": "medium"
+    },
+    {
+      "id": "one-user",
+      "rule": "Flag code for a need the repo does not have yet (a helper with one caller is fine): an exception class, registry or scheduler for one task, a parameter nothing passes, a second control where a fixed value does, a handler for a case another path covers. Name the plain version. Suggest deleting dead code before making it work. Code that only a later PR uses belongs in that PR. Stay quiet when the PR shows the fault the guard is for.",
+      "scope": [
+        "src/**",
+        "tools/**",
+        "examples/**",
+        "hooks/**",
+        "docs/assets/*.js"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "reason-removed",
+      "rule": "When a comment that gives an issue number as the reason for a value is deleted or rewritten, or that value changes, quote the comment with its issue number and ask whether the reason still holds, unless the PR says so. Read the issue if you can.",
+      "scope": [
+        "src/**",
+        "install.sh",
+        "run.sh",
+        "Dockerfile",
+        "detector/**"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "dependency",
+      "rule": "For a new dependency ask whether the standard library, pytest or an existing one already does it. A runtime one is installed on every Raspberry Pi, so it is pure Python or has wheels for it. torch goes in no group or extra. Flag new code, data or a model whose licence forbids commercial use.",
+      "scope": [
+        "pyproject.toml",
+        "Dockerfile",
+        "assets/*"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "old-frames",
+      "rule": "A frame updates itself with the old release's code and never runs `run.sh` again. Flag a changed default, port, unit setting or `detector/.env` key; a new compose variable without its default inline, as in `${BIRDNET_PORT:-8090}`; a settings key no longer read under its old name; a shipped style folder that sorts before `classic`; a rename of the `panel` extra, `detector/docker-compose.yml`, `fugleramme-frame`, `--port` or `--detector`. A feature that needs an apt package, a sudo rule or a unit line has to work without it, and the admin prints the command to run.",
+      "scope": [
+        "src/fugleramme/settings.py",
+        "src/fugleramme/updates.py",
+        "run.sh",
+        "install.sh",
+        "detector/**",
+        "pyproject.toml",
+        "Dockerfile",
+        "assets/artwork/*/style.json"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "before-update",
+      "rule": "An error before the first `_update` in `service.run` is a restart loop no release can end, so code there logs and falls back. Flag code that runs at import, while reading settings or while starting the server, and can raise on a bad file, a missing package or missing hardware. Stay quiet about errors inside the loop's `try`, which hold the page, and about `gift.py`, `giftform.py`, `check.py`, `dev.py` and `fake.py`.",
+      "scope": [
+        "src/fugleramme/**"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "install-scripts",
+      "rule": "The install scripts are also run again on frames that already work. Flag a check that takes the frame's own port, container or file for somebody else's, a program that may ask a question without `</dev/tty`, a pipe into `grep -q` after a command that prints many lines, and a new `sudo -n` command missing from `ensure_sudoers`. A command added to `Nmcli.allowed` turns Wi-Fi setup off on every frame that has not re-run the install. If the PR does not say, ask which Pi and image it ran on, and whether it was run twice.",
+      "scope": [
+        "install.sh",
+        "run.sh",
+        "examples/inky/install.sh",
+        "src/fugleramme/wifi.py"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "docs-commands",
+      "rule": "An install or update command in the docs does what `updates.apply` and `run.sh` do: one tag fetched at depth 1, a forced checkout, `uv sync --extra panel`. Flag a bare `uv sync` on a Pi, which removes the panel driver, `git fetch --tags`, and a command that needs a repo file the reader does not have.",
+      "scope": [
+        "docs/**",
+        "README.md",
+        ".claude/skills/**"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "unreadable-answer",
+      "rule": "A detector's answer in an unexpected shape raises `Unavailable`, like a timeout. Flag a field read where a missing field, a null row, a wrong type or a cut-off body raises something else, and ask for a test with a malformed answer for a new endpoint. Stay quiet inside the `try` blocks of `_summary` and `recent` and in BirdWeather's `_cached`.",
+      "scope": [
+        "src/fugleramme/api.py",
+        "src/fugleramme/birdweather.py"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "detector-times",
+      "rule": "Flag a time read from a BirdNET-Go answer that does not go through `api._aware` or `api._time` before it is used, and a `replace(tzinfo=...)` that gives several rows one offset. Ask for a test on both sides of a daylight-saving change. Stay quiet about `datetime.min.replace(tzinfo=UTC)`, BirdWeather's stamps, and `Detection.detected_at` and `Species.first_seen`, which already carry an offset.",
+      "scope": [
+        "src/fugleramme/api.py",
+        "src/fugleramme/birdweather.py",
+        "src/fugleramme/modes.py",
+        "src/fugleramme/fake.py"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "station-cache",
+      "rule": "Flag a new cache of anything from the detector that is not dropped when the detector's address or password changes, that has a date in its key and keeps old entries, or that stores a failed or empty answer over a good one. Stay quiet about caches inside `ApiSource` and `BirdWeatherSource`.",
+      "scope": [
+        "src/fugleramme/**"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "every-poll",
+      "rule": "The loop and every open page ask every few seconds. Flag a log line that repeats while nothing changes (log the change, and once when it recovers), a file written without checking that it changed, and rows downloaded that are the head of a list already fetched. For more or new requests to the detector, ask for the count and bytes over an hour, before and after. Stay quiet about `frame.png` on a new page and settings a person saves.",
+      "scope": [
+        "src/fugleramme/**"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "upstream-claims",
+      "rule": "Frames read BirdNET-Go versions much older than the pinned one. When a change relies on a field or endpoint, ask which release added it and what the frame does without it. A comment that says \"since <date>\" gives the upstream PR number.",
+      "scope": [
+        "src/fugleramme/api.py",
+        "src/fugleramme/languages.py",
+        "src/fugleramme/fake.py"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "state-key",
+      "rule": "When a setting or `Context` field starts to affect the page, `modes.state_key` carries the value that is drawn, after any clamp or floor, whether the setting is on or off. A value drawn from outside `state_key` goes into both the loop's key and the one behind `/state`. What moves the birds goes into `_draw_birds`'s cache key, in pack pixels or as a share of the page. A key that misses only what someone edits by hand in a file is non-blocking. Flag a count, a last-call time or an undrawn species in a key. Stay quiet about `textured`, the conditions already in `state_key`, and settings that never reach `Context`.",
+      "scope": [
+        "src/fugleramme/modes.py",
+        "src/fugleramme/service.py",
+        "src/fugleramme/settings.py",
+        "src/fugleramme/web/server.py",
+        "src/fugleramme/render/**"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "panel-colours",
+      "rule": "Colours on the e-ink panel can only be judged on a real one. For a change to the dither, its palettes or the panel's paper tone, ask for photos before and after, side by side, over green, brown and white birds and a pale grey one such as a fieldfare, which panel it was, and the time on a Pi. Ask about a page turned plain white, which hides white birds (#138). A score or simulation is no proof. Never call such a change safe to merge.",
+      "scope": [
+        "src/fugleramme/render/dither.py",
+        "src/fugleramme/render/paper.py",
+        "src/fugleramme/panel.py",
+        "tests/expected/**"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "page-text",
+      "rule": "New or changed text or marks on the page need a step that fits them to their width, and go through `page.flat_mode` for the panel. For a changed visual constant outside the dither, ask whether it was looked at on 800x480 and 1600x1200, with names beside the birds, as a numbered key and on a single plate. Stay quiet when nothing drawn changes.",
+      "scope": [
+        "src/fugleramme/render/**"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "render-budget",
+      "rule": "A render has to fit a Pi Zero 2 W with 512 MB. Flag code that decodes all plates before it draws the first, a float64 array the size of the page, a Python loop per pixel or per line, and uint8 sums that can wrap. A change made for speed or memory leaves `tests/expected/` untouched. If the PR adds a pass, a loop or a layout step and gives no time on a Pi, ask for one. A time on another computer does not count. Stay quiet when nothing drawn changes, and about a loop of a few steps.",
+      "scope": [
+        "src/fugleramme/render/**"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "no-dice",
+      "rule": "The panel and the kiosk draw their own copies of the page, so what looks random is worked out from the bird's name and `Context.day`. Flag `random`, `hash()` on a string, and `date.today()` or `day_ordinal()` inside a function that is given a day. Ask for a test against written-out values. Stay quiet about `fake.py` and the seeded noise in `render/paper.py`.",
+      "scope": [
+        "src/fugleramme/**"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "one-plate",
+      "rule": "Which plate a bird wears is decided in `names.image_for`, which the drawing, the JSON credit and the info panel each ask. Flag a layout or setting that swaps plates anywhere else. Stay quiet when only position, size or mirroring changes.",
+      "scope": [
+        "src/fugleramme/names.py",
+        "src/fugleramme/modes.py",
+        "src/fugleramme/render/collage.py",
+        "src/fugleramme/web/admin.py"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "new-route",
+      "rule": "Judge a new route as if the frame were on the internet. One that changes a setting or tells more than the picture does is in `GATED` or checks the password itself. The route test cannot see `do_POST`, so ask for a test that a signed-out POST changes nothing. A route that sends the external panel's picture answers 404 while that setting is off; the JSON about the page does not have to. Stay quiet about read-only routes that say what the picture shows.",
+      "scope": [
+        "src/fugleramme/web/server.py"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "device-program",
+      "rule": "A program for one more device belongs in fugleramme/clients. Core keeps `examples/inky` and `examples/wallpaper-macos.sh`.",
+      "scope": [
+        "examples/**"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "client-contract",
+      "rule": "Devices nobody can update read these. In `/frame.json` and `/collage.json`, flag a field renamed, removed or given another meaning, a list whose items have only translated names, one of the two changed alone, and a new field missing from `docs/screens.md`. In `/frame.e6`, flag a changed byte, length or turn for an existing size. Every answer to a panel's client carries `_client_headers`.",
+      "scope": [
+        "src/fugleramme/e6.py",
+        "src/fugleramme/status.py",
+        "src/fugleramme/panel.py",
+        "src/fugleramme/modes.py",
+        "src/fugleramme/web/server.py"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "form-save",
+      "rule": "Saving one field leaves the others as they were, but a browser posts neither an unticked box nor a disabled field. Flag a new checkbox for a setting without `declared=true`, a script that disables a control but not its declaration, and a menu that no longer offers the saved value. Stay quiet about menus with fixed options that `settings.py` coerces.",
+      "scope": [
+        "src/fugleramme/web/templates/**",
+        "src/fugleramme/web/admin.py",
+        "src/fugleramme/web/static/admin/**"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "new-setting",
+      "rule": "A released settings key cannot be reshaped. Ask whether one choice or yes/no is likely to become a list, and whether the name says what it does and is not one product's. \"Everything\" is stored as empty. Labels are in sentence case, with one name per thing. An error says what the detector did, not \"unreachable\" for one that was slow or refused. The field has a line in `docs/container.md`, except `session_secret` and settings that only work on a Pi.",
+      "scope": [
+        "src/fugleramme/settings.py",
+        "src/fugleramme/web/**"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "setting-coerce",
+      "rule": "A new field of `Settings` has its own line in `settings._coerce`. Without one, every value for it from the file, the admin or the environment is dropped without an error.",
+      "scope": [
+        "src/fugleramme/settings.py"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "test-proves",
+      "rule": "A regression test fails when the fix is taken out. Flag a function compared with itself, an offset tested in the machine's own time zone, a Windows fault tested on Linux defaults (use the `windows_encoding` fixture), and any test that measures elapsed time. Name the change that would still pass.",
+      "scope": [
+        "tests/**"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "test-isolation",
+      "rule": "Neither a test nor the code under it touches the machine. Flag a command in `updates.py` that changes something outside `_run`, `service.run` called outside `tests/test_service.py`, a test that reaches `init_panel` through `cli` or `giftform` without stubbing it there, sudo, Wi-Fi, git signing or the local time zone.",
+      "scope": [
+        "tests/**",
+        "src/fugleramme/updates.py",
+        "src/fugleramme/service.py"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "test-cache",
+      "rule": "A new module-level cache that could answer one test with another's data is cleared by an autouse fixture in `tests/conftest.py`, as `_no_cached_layouts` does.",
+      "scope": [
+        "src/fugleramme/**"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "right-species",
+      "rule": "Compare the species in a new `birds/` key with the one the PR text gives for that file, and with the `url` when it spells out a bird. An old name for the same bird is normal, also in another genus: say nothing. If the other name is a different bird today and the PR does not explain it, ask what the plate's own book says.",
+      "scope": [
+        "assets/artwork/*/manifest.json"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "source-record",
+      "rule": "The `url` opens the scan that was cut. Flag one that is another scan than the PR text names. Flag non-commercial, no-derivatives or unknown terms, and a work under 95 years old whose entry names no open licence or other reason it is free, and leave the decision to the maintainer. Stay quiet about an unusual host and about lines the PR did not add.",
+      "scope": [
+        "assets/artwork/*/manifest.json",
+        "assets/artwork/*/ATTRIBUTION.md"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "source-credit",
+      "rule": "A source's entry in `ATTRIBUTION.md` names the book and the library that scanned it, with no volume or plate number and no link to a single plate. Stay quiet about other wording and about lines the PR did not add.",
+      "scope": [
+        "assets/artwork/*/manifest.json",
+        "assets/artwork/*/ATTRIBUTION.md"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "disclosed-choices",
+      "rule": "Read what the PR says about each plate and quote the sentence you mean. Ask for a change when a signature, plate number or scale mark was kept, or the box leaves out all of the legs, bill or tail and the missing part could become the box's longest side, which is what sizes the bird. Ask for the reason, if it gives none, when wash or paper stays between leaves, or a mate, young, a perch, ground or a painted scene was cut away. Flag an AI-upscaled or AI-restored scan, and a generative fill that is not described or covers more than a small spot of damage. Ask how a repair was done if it does not say. Stay quiet about levels, white balance, SAM or rembg masks, and a hidden or guessed edge it explains.",
+      "scope": [
+        "assets/artwork/**"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "batch",
+      "rule": "For a PR that adds birds, say once and first if it adds more than about five, touches files outside `assets/artwork/`, or adds a `url` the style already links for that species. A changed `CHANGELOG.md` or `__version__` means the fork cut its own release: ask for a clean branch. Ask about a box over 98% of the plate both ways when its pose is `branch` or `ground`, and about one whose long side is under a quarter of the plate's. A second plate from another work is welcome.",
+      "scope": [
+        "assets/artwork/**",
+        "CHANGELOG.md",
+        "src/fugleramme/__init__.py"
+      ],
+      "severity": "medium"
+    }
+  ]
+}

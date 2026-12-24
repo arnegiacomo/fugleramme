@@ -31,6 +31,7 @@ Read the area's breadcrumb before changing it. Each records a constraint the cod
 - [`.agents/install.md`](.agents/install.md) - any default, setting or per-Pi file, the install scripts, self-update, releases, the image, gift mode
 - [`.agents/tests.md`](.agents/tests.md) - writing or changing a test, a change for speed or memory, or code that runs a command, opens the panel or starts a thread
 - [`.agents/docs.md`](.agents/docs.md) - the end-user manual in [`docs/`](docs/index.md), the README or an admin hint: the voice, and what a change has to update with it. Nothing about one deployment's hosting
+- [`.greptile/`](.greptile/rules.md) - reviewing a PR or a diff: `rules.md` says how to comment, `config.json` holds the checks for each path. Greptile reads the same files. A check that names a file or function you rename is updated with it
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) - commit types and the bump each one makes
 
 ## Working style

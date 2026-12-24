@@ -1,0 +1,114 @@
+{
+  "files": [
+    {
+      "path": ".agents/detector.md",
+      "description": "Constraints on everything that talks to BirdNET-Go or BirdWeather",
+      "scope": [
+        "src/fugleramme/api.py",
+        "src/fugleramme/birdweather.py",
+        "src/fugleramme/source.py",
+        "src/fugleramme/languages.py",
+        "src/fugleramme/taxa.py",
+        "src/fugleramme/check.py",
+        "src/fugleramme/fake.py",
+        "detector/**"
+      ]
+    },
+    {
+      "path": ".agents/render.md",
+      "description": "Constraints on how the page looks and when it is drawn again",
+      "scope": [
+        "src/fugleramme/service.py",
+        "src/fugleramme/modes.py",
+        "src/fugleramme/panel.py",
+        "src/fugleramme/buttons.py",
+        "src/fugleramme/render/**",
+        "tools/hitboxes.py"
+      ]
+    },
+    {
+      "path": ".agents/web.md",
+      "description": "Constraints on the kiosk, the admin and sign-in",
+      "scope": [
+        "src/fugleramme/web/**"
+      ]
+    },
+    {
+      "path": ".agents/clients.md",
+      "description": "What the endpoints promise programs outside this repo",
+      "scope": [
+        "src/fugleramme/e6.py",
+        "src/fugleramme/status.py",
+        "src/fugleramme/web/server.py",
+        "examples/inky/**",
+        "docs/screens.md"
+      ]
+    },
+    {
+      "path": ".agents/install.md",
+      "description": "Constraints on defaults, settings, install scripts, self-update, the image and gift mode",
+      "scope": [
+        "install.sh",
+        "run.sh",
+        "Dockerfile",
+        "detector/**",
+        ".github/workflows/**",
+        "src/fugleramme/settings.py",
+        "src/fugleramme/updates.py",
+        "src/fugleramme/gift.py",
+        "src/fugleramme/giftform.py"
+      ]
+    },
+    {
+      "path": ".agents/wifi.md",
+      "description": "Constraints on the Wi-Fi setup hotspot and its portal",
+      "scope": [
+        "src/fugleramme/wifi.py",
+        "src/fugleramme/web/portal.py",
+        "src/fugleramme/render/setup.py"
+      ]
+    },
+    {
+      "path": ".agents/artwork.md",
+      "description": "Rules for artwork files, manifests, credits, bird boxes and borders",
+      "scope": [
+        "assets/artwork/**",
+        "assets/borders/**",
+        "src/fugleramme/names.py",
+        "tools/*.py"
+      ]
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "description": "What an artwork PR has to contain, and commit types",
+      "scope": [
+        "assets/artwork/**"
+      ]
+    },
+    {
+      "path": "docs/adding-artwork.md",
+      "description": "How a plate is chosen, cut, boxed and posed",
+      "scope": [
+        "assets/artwork/**"
+      ]
+    },
+    {
+      "path": ".agents/tests.md",
+      "description": "What a test must not touch, and what makes one prove something",
+      "scope": [
+        "tests/**",
+        "src/fugleramme/updates.py",
+        "src/fugleramme/service.py"
+      ]
+    },
+    {
+      "path": ".agents/docs.md",
+      "description": "How the manual, the README and admin hints are written, and what a change updates with it",
+      "scope": [
+        "docs/**",
+        "README.md",
+        "src/fugleramme/web/templates/**"
+      ]
+    }
+  ]
+}
