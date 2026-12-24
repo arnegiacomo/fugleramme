@@ -113,3 +113,19 @@ jobs:
             [ "$(gh api "repos/$GITHUB_REPOSITORY/issues/$n" --jq .state)" = closed ] || continue
             gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" -f body="Released in [$tag]($url)." > /dev/null
           done
+      # For people who want the plates and not the frame. The name carries no version,
+      # so releases/latest/download/classic.zip stays the same link. -0: webp does not shrink.
+      # Last, with a timeout: a stalled upload must not hold up the steps above.
+      - name: Attach the classic artwork as a zip
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BEFORE: ${{ steps.before.outputs.tag }}
+        run: |
+          tag=$(git describe --tags --abbrev=0)
+          if [ "$tag" = "$BEFORE" ]; then
+            exit 0
+          fi
+          git archive --format=zip -0 --prefix=classic/ -o "$RUNNER_TEMP/classic.zip" "$tag:assets/artwork/classic"
+          gh release upload "$tag" "$RUNNER_TEMP/classic.zip"

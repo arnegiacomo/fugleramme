@@ -209,6 +209,8 @@ Fugleramme shares no code or art with them.
   manifest links the plate every file was cut from. `classic` is
   CC BY-SA 4.0 - see
   [`assets/artwork/classic/ATTRIBUTION.md`](assets/artwork/classic/ATTRIBUTION.md).
+  Every release releases the classic style as a
+  [zip](https://github.com/arnegiacomo/fugleramme/releases/latest/download/classic.zip).
 - Borders (`assets/borders/`): CC BY-SA 4.0 - see
   [`assets/borders/ATTRIBUTION.md`](assets/borders/ATTRIBUTION.md).
 - Label fonts (`assets/fonts/`): SIL OFL 1.1 - see
