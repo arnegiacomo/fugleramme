@@ -8929,6 +8929,11 @@
     "source": "Audubon",
     "url": "https://www.audubonart.com/product/audubon-2nd-ed-octavo-pl-121-winter-wren/"
   },
+  "birds/troglodytes-musculus.webp": {
+    "pose": "branch",
+    "source": "Vieillot",
+    "url": "https://commons.wikimedia.org/wiki/File:Troglodytes_furvus_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ19200449.tif"
+  },
   "birds/troglodytes-pacificus.webp": {
     "pose": "branch",
     "source": "Keulemans",
