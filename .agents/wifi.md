@@ -13,7 +13,7 @@ Covers `wifi.py`, `render/setup.py` and `web/portal.py` (#308). All three import
 ## Where it runs
 
 - On the Pi's own service, with or without a panel or a screen (`service._wifi_setup`): a phone lists the hotspot by name.
-- While the hotspot is up, the kiosk page is the setup screen as see-through greyscale ink on the kiosk's paper (`server._setup_shown`); the panel gets it in 1-bit. On a frame that is offline only an HDMI screen on the Pi or a computer over USB sees the kiosk's. Holding A is the only way to open it by hand.
+- While the hotspot is up, the panel shows the setup screen in 1-bit. On a frame that is offline the kiosk page shows it too, as see-through greyscale ink on the kiosk's paper, for an HDMI screen on the Pi or a computer over USB. On one that is online the kiosk keeps the birds; `server._setup_shown` asks on each request, so it follows a cable or a join. Holding A is the only way to open it by hand.
 
 ## Captive portal
 

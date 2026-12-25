@@ -35,7 +35,7 @@ SETTINGS = "s.json"
 PASSWORD = "wren-house"
 
 
-def _serve(tmp_path, source, store=None, panel=None, status=None):
+def _serve(tmp_path, source, store=None, panel=None, status=None, setup=None):
     """A served frame with artwork for two of the fake's species."""
     style = tmp_path / "images" / "classic"
     (style / "birds").mkdir(parents=True)
@@ -48,6 +48,7 @@ def _serve(tmp_path, source, store=None, panel=None, status=None):
         store or SettingsStore(tmp_path / SETTINGS),
         panel,
         status or Status(),
+        setup,
     )
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=lambda: httpd.serve_forever(poll_interval=0.01), daemon=True).start()
@@ -1269,6 +1270,25 @@ def test_the_kiosk_shows_the_setup_screen_while_the_hotspot_is_up(tmp_path, sour
 
         status.wifi = replace(status.wifi, up=False)
         assert json.loads(_fetch(base + "/state")[2])["token"] == birds
+
+
+def test_the_kiosk_keeps_the_birds_while_the_hotspot_is_up_and_the_frame_is_online(
+    tmp_path, source
+):
+    from fugleramme import wifi
+
+    status = Status()
+    online = [True]
+    setup = SimpleNamespace(online=lambda: online[0])
+    for base in _serve(tmp_path, source(count=40, seed=0), status=status, setup=setup):
+        routes = ("/state", "/collage.png", "/collage.json", "/info")
+        birds = [_fetch(base + route)[2] for route in routes]
+        status.wifi = wifi.State(available=True, up=True, name="Fugleramme-A215")
+        assert [_fetch(base + route)[2] for route in routes] == birds
+
+        online[0] = False
+        setup_screen = [_fetch(base + route)[2] for route in routes]
+        assert all(now != then for now, then in zip(setup_screen, birds, strict=True))
 
 
 @pytest.fixture

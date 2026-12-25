@@ -476,10 +476,14 @@ def make_handler(
             return merged(store.get(), **admin.form_changes(self._query()))
 
         def _setup_shown(self) -> wifi.State | None:
-            """The hotspot's state while the setup screen stands in for the page (#308). The
-            frame is offline then, so only a browser on the Pi itself or over USB sees it."""
+            """The hotspot's state while the setup screen stands in for the page (#308): only
+            on a frame that is offline. Online, the page keeps the birds and the setup screen
+            is the panel's alone. Asked afresh each time, since a cable or a join can change
+            it while the hotspot is up."""
             state = status.wifi
-            return state if state is not None and state.up else None
+            if state is None or not state.up or (setup is not None and setup.online()):
+                return None
+            return state
 
         def _web_page(self) -> tuple[bytes, modes.Listing]:
             """The web page as PNG, and what it shows."""
