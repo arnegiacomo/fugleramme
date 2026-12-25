@@ -1884,6 +1884,11 @@
     "source": "Horsfield",
     "url": "https://archive.org/details/zoologicalresear00hors/page/n509/mode/1up"
   },
+  "birds/centropus-superciliosus.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell05leva/page/n116/mode/1up"
+  },
   "birds/cepphus-grylle-2.webp": {
     "pose": "water",
     "source": "von Wright",
@@ -2269,10 +2274,20 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14572"
   },
+  "birds/cisticola-fulvicapilla.webp": {
+    "pose": "branch",
+    "source": "Wolf",
+    "url": "https://archive.org/details/ibis05brit/page/n354/mode/1up"
+  },
   "birds/cisticola-juncidis.webp": {
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIFan-tail_Warbler.jpg"
+  },
+  "birds/cisticola-tinniens.webp": {
+    "pose": "branch",
+    "source": "Smith",
+    "url": "https://archive.org/details/illustrationsofz19220smit/page/n101/mode/1up"
   },
   "birds/cistothorus-palustris.webp": {
     "pose": "branch",
@@ -3108,6 +3123,11 @@
     "pose": "branch",
     "source": "Fuertes",
     "url": "https://commons.wikimedia.org/wiki/Category:Birds_of_New_York_(1912)#/media/File:Annual_report_(1912)_(18243151539).jpg"
+  },
+  "birds/dryoscopus-cubla.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell02leva/page/n139/mode/1up"
   },
   "birds/ducula-spilorrhoa.webp": {
     "pose": "branch",
@@ -4993,6 +5013,11 @@
     "pose": "branch",
     "source": "Temminck",
     "url": "https://archive.org/details/Nouveaurecueild3Temm/page/n479/mode/1up"
+  },
+  "birds/lophoceros-nasutus.webp": {
+    "pose": "ground",
+    "source": "Elliot",
+    "url": "https://archive.org/details/monographBucero00Elli/page/n251/mode/1up"
   },
   "birds/lophodytes-cucullatus.webp": {
     "pose": "water",
@@ -7319,6 +7344,11 @@
     "source": "Gould",
     "url": "https://archive.org/details/birdsAustraliav4Goul/page/n183/mode/1up"
   },
+  "birds/ptyonoprogne-fuligula.webp": {
+    "pose": "branch",
+    "source": "Sharpe",
+    "url": "https://archive.org/details/monographofhirun02sha/page/n42/mode/1up"
+  },
   "birds/ptyonoprogne-rupestris.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -7628,6 +7658,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIStonechat.jpg"
+  },
+  "birds/saxicola-torquatus.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell04leva/page/n154/mode/1up"
   },
   "birds/sayornis-nigricans-2.webp": {
     "pose": "branch",
@@ -8598,6 +8633,11 @@
     "pose": "branch",
     "source": "Levaillant",
     "url": "https://archive.org/details/histoirenaturell02leva/page/n105/mode/1up"
+  },
+  "birds/terpsiphone-viridis.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell03leva/page/n279/mode/1up"
   },
   "birds/tetrao-urogallus-2.webp": {
     "pose": "ground",

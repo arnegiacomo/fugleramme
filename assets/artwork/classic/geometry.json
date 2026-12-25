@@ -4523,6 +4523,18 @@
    1200
   ]
  },
+ "birds/centropus-superciliosus.webp": {
+  "box": [
+   0.012,
+   0.012,
+   0.986,
+   0.91
+  ],
+  "cut": [
+   941,
+   1200
+  ]
+ },
  "birds/cepphus-grylle-2.webp": {
   "box": [
    0.03477158228556315,
@@ -5447,6 +5459,18 @@
    1200
   ]
  },
+ "birds/cisticola-fulvicapilla.webp": {
+  "box": [
+   0.0793,
+   0.1206,
+   0.9891,
+   0.8096
+  ],
+  "cut": [
+   1198,
+   1045
+  ]
+ },
  "birds/cisticola-juncidis.webp": {
   "box": [
    0.4297583740404745,
@@ -5457,6 +5481,18 @@
   "cut": [
    523,
    1200
+  ]
+ },
+ "birds/cisticola-tinniens.webp": {
+  "box": [
+   0.012,
+   0.032,
+   0.98,
+   0.642
+  ],
+  "cut": [
+   1200,
+   1014
   ]
  },
  "birds/cistothorus-palustris.webp": {
@@ -7460,6 +7496,18 @@
   ],
   "cut": [
    701,
+   1200
+  ]
+ },
+ "birds/dryoscopus-cubla.webp": {
+  "box": [
+   0.078,
+   0.142,
+   0.908,
+   0.488
+  ],
+  "cut": [
+   921,
    1200
   ]
  },
@@ -11985,6 +12033,18 @@
   "cut": [
    1200,
    1022
+  ]
+ },
+ "birds/lophoceros-nasutus.webp": {
+  "box": [
+   0.01,
+   0.1027,
+   0.9886,
+   0.99
+  ],
+  "cut": [
+   966,
+   1198
   ]
  },
  "birds/lophodytes-cucullatus.webp": {
@@ -17567,6 +17627,18 @@
    1200
   ]
  },
+ "birds/ptyonoprogne-fuligula.webp": {
+  "box": [
+   0.142,
+   0.1,
+   0.93,
+   0.678
+  ],
+  "cut": [
+   1200,
+   1055
+  ]
+ },
  "birds/ptyonoprogne-rupestris.webp": {
   "box": [
    0.26519914863867455,
@@ -18308,6 +18380,18 @@
   ],
   "cut": [
    1188,
+   1200
+  ]
+ },
+ "birds/saxicola-torquatus.webp": {
+  "box": [
+   0.292,
+   0.01,
+   0.922,
+   0.39
+  ],
+  "cut": [
+   936,
    1200
   ]
  },
@@ -20636,6 +20720,18 @@
   ],
   "cut": [
    849,
+   1200
+  ]
+ },
+ "birds/terpsiphone-viridis.webp": {
+  "box": [
+   0.012,
+   0.014,
+   0.44,
+   0.37
+  ],
+  "cut": [
+   1010,
    1200
   ]
  },
