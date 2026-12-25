@@ -12,8 +12,9 @@ the issue number if there is one:
 
 
 
-<!-- If it touches the panel, the buttons or the install scripts, say what you
-ran it on - I can only test the hardware I have. -->
+<!-- A few lines is enough. Add before and after pictures if the page looks different.
+If it touches the panel, the buttons or the install scripts, say which Pi and panel
+you ran it on - I can only test the hardware I have. -->
 
 ## Checks
 
@@ -25,11 +26,11 @@ ran it on - I can only test the hardware I have. -->
 ## Artwork
 
 - [ ] Many birds? - split a bigger batch into several PRs
-- [ ] Cut from a real plate and retouched with conventional tools ([Artwork](../CONTRIBUTING.md#artwork)); any generative fill is described below
+- [ ] Cut from a real plate and retouched with conventional tools ([Artwork](../CONTRIBUTING.md#artwork)); any repair or generative fill is described below
 - [ ] Licensing is public domain or compatible with the style folder's own terms
 - [ ] Added with `tools/add_bird.py`, halo per [Adding artwork](../docs/adding-artwork.md)
 - [ ] Shipped as WebP - `add_bird.py` writes it, whatever you hand it
-- [ ] `manifest.json` entry per file; `ATTRIBUTION.md` entry if the source is new
+- [ ] `manifest.json` entry per file, with its `pose` and a link to the exact scan; `ATTRIBUTION.md` covers the book and the scan
 - [ ] `geometry.json` entry per file, boxing the main bird alone - not the perch, the ground or a second bird
 
 Plate(s) it came from:

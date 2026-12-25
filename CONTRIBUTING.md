@@ -54,7 +54,16 @@ uv run pytest -q
 If you touched `pyproject.toml`, commit `uv.lock` with it - CI installs with
 `uv sync --locked` and fails on a drifted lock.
 
+On Windows, mypy and some tests fail on `main` too. Use WSL, or leave those to CI.
+
 Whether you write the code yourself or use an LLM is up to you, as long as you can explain, understand and be accountable for it.
+
+## After you open it
+
+- I don't usually look at drafts, so mark it as ready or tag me!
+- Leave "Allow edits by maintainers" on. I sometimes push small changes to your branch.
+- Some changes have to be tested on a physical setup first and can take a few days.
+- Once merged, it's included in the next release.
 
 ## Commit messages
 
@@ -75,6 +84,8 @@ The type decides what the next release bumps:
 
 A major is never bumped by a commit. I cut those by hand.
 
+Use `feat` for new features, `fix` for bugs and small improvements, and `chore` for tooling and CI.
+
 PRs are squashed, so the title is the message that counts.
 
 **Artwork is `chore`, not `fix`** - `chore(assets): add Sturnus unicolor`. A new
@@ -94,40 +105,23 @@ Retouching uses conventional tools - masking, levels, cloning the plate's own st
 | A masked generative fill over a small hole, disclosed | Redrawing texture or feathers |
 | Removing background, plants or another species | Adding anything the plate didn't have |
 
-**A bird missing from `classic`** is the usual one - [Species coverage](https://arnegiacomo.dev/fugleramme/species/) shows the current coverage. Check the [open PRs](https://github.com/arnegiacomo/fugleramme/pulls) first, in case someone is already cutting it. Then cut it and open a PR. If
+**A bird missing from `classic`** is the usual one - [Species coverage](https://arnegiacomo.dev/fugleramme/species/) shows the current coverage. Check the [open PRs](https://github.com/arnegiacomo/fugleramme/pulls) first, in case someone is already cutting it. If it has an issue, please comment on it saying you're working on it. Then cut it and open a PR. If
 you'd rather point at a plate than cut it yourself, open a
 [Missing bird](https://github.com/arnegiacomo/fugleramme/issues/new/choose)
 issue instead.
 
-**A whole new style** is the nicest thing you can contribute: its own folder
-under `assets/artwork/`, its own `ATTRIBUTION.md`, picked from the admin page.
+**A whole new style** goes in its own repo, as a pack people can choose to install. (Not fully ready yet see [#463](https://github.com/arnegiacomo/fugleramme/issues/463))
 
-**Keep artwork PRs small** - around five birds each. Small PRs merge quicker and need fewer rounds of review, which is easier for both the contributor and the reviewer. If you've cut more, please split them into batches, and open the next one once the last has merged. I want to keep the bar for contributing low, and small PRs are help with that.
+**Keep artwork PRs small** - around five birds each. Small PRs merge quicker and need fewer rounds of review, which is easier for both the contributor and the reviewer. If you've cut more, please split them into batches, and open the next one once the last has merged. (Not as strict once you've had a few merged - use common sense) I want to keep the bar for contributing low, and small PRs help with that.
 
 Some things no tool can check, so they're what an artwork PR gets read for:
 whether the licensing is A-ok, the illustration looks good and fits the styles, and whether the cut-out blends nicely on the page.
 
 The rest is mechanical. `assets/artwork/custom/README.md` covers the file
-itself: a transparent WebP or PNG, named for the scientific name exactly as BirdNET-Go
-emits it (`assets/bird_labels.txt`), with `-2`, `-3` for more of the
-same bird. A name that isn't an existing label fails the test suite.
+itself: a transparent WebP or PNG, named for the bird's current scientific name, with
+`-2`, `-3` for more of the same bird. `add_bird` finds the name for you.
 
-After cutting a bird, use the artwork tool to add it as an asset:
-
-```bash
-uv run python tools/add_bird.py ~/Desktop/bird.png
-```
-
-It searches BirdNET species and existing artist/source names, assigns the next
-variant filename, and updates the style manifest. `fzf` provides live search
-when installed. See [Adding artwork](docs/adding-artwork.md).
-
-`--preview` renders your cut-out on the page's paper before it is written, which
-is the quickest way to see whether the halo blends:
-
-```bash
-uv run python tools/add_bird.py ~/Desktop/bird.png --preview /tmp/bird.png --dry-run
-```
+See [Adding artwork](docs/adding-artwork.md) for how to do it, step by step.
 
 > [!WARNING]
 > Look at every cut yourself at full size before opening the PR. An agent's own checks passing isn't a review.
@@ -141,8 +135,8 @@ Then, for the style folder it lands in:
 - **The licensing has to work.** Public domain, or terms compatible with the
   folder's own. `classic` is CC BY-SA 4.0.
 - **The folder's `manifest.json` names each file's source and links its
-  plate** (`"bird.webp": {"source": "Gould", "url": ...}`). A new file means a
-  new entry.
+  plate** (`"birds/turdus-merula.webp": {"source": "Gould", "url": ...}`). A new file means a
+  new entry. Link the page of the exact scan you cut, not the whole book or the bare image file.
 - **A bird's manifest entry also names its `pose`** (`"pose": "branch"`, or
   `ground`, `flight`, `water`): what the bird is standing on. `add_bird` asks
   for it - the test suite fails a bird without one. See
@@ -154,9 +148,7 @@ Then, for the style folder it lands in:
 - **An entry describes works, not plates.** For each work: title, creators,
   dates, where the scans came from, terms. No volume or plate numbers, no
   per-plate engravers or printers - the manifest already links the plate page,
-  which carries all of that. A bird from a work already listed touches
-  `manifest.json` alone, and a new work by someone already listed goes in their
-  entry, so don't add a second one for the same person.
+  which carries all of that. New book or scan from someone already listed? Add it to their entry. If the book is already listed under another name, use that.
 
 ## Docs
 

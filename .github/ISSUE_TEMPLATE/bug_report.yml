@@ -45,6 +45,13 @@ body:
     validations:
       required: true
 
+  - type: input
+    id: detector
+    attributes:
+      label: Detector
+      description: BirdNET-Go or BirdWeather. For BirdNET-Go, also its version and whether it runs on the same Pi.
+      placeholder: BirdNET-Go nightly-20261201 on the same Pi, or BirdWeather
+
   - type: textarea
     id: logs
     attributes:
@@ -52,4 +59,5 @@ body:
       description: |
         `journalctl -u fugleramme-frame -n 100 --no-pager`, and if Fugleramme runs
         BirdNET-Go for you, `docker compose -f detector/docker-compose.yml logs --tail 100`.
+        If you attach `settings.json`, remove the passwords and `session_secret` first.
       render: text
