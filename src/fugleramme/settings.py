@@ -264,7 +264,7 @@ class Settings:
 def _as_int(value, default: int, lo: int, hi: int) -> int:
     try:
         return max(lo, min(hi, int(value)))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):  # OverflowError: JSON's Infinity
         return default
 
 
@@ -272,7 +272,7 @@ def _as_edge(value, default: int | None) -> int | None:
     """Like `_as_int`, but the default may be None."""
     try:
         return max(0, min(MARGIN_CEILING, int(value)))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return default
 
 
@@ -281,7 +281,7 @@ def _as_hours(value, default: float) -> float:
     the settings file reads as plain hours."""
     try:
         hours = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return default
     if hours == TODAY:
         return TODAY
@@ -382,7 +382,7 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
     d = base or _DEFAULTS
     try:
         rotation = int(raw.get("rotation", d.rotation))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         rotation = d.rotation
     rotation = _one_of(rotation, ROTATIONS, d.rotation)
     return Settings(

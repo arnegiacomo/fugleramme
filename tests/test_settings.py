@@ -67,6 +67,13 @@ def test_invalid_values_fall_back_to_defaults(tmp_path):
     assert settings.lookback_hours == 24
 
 
+def test_a_number_too_large_to_convert_falls_back_to_the_default(tmp_path):
+    path = tmp_path / "settings.json"
+    whole = ("refresh_minutes", "margin", "margin_top", "species_limit", "rotation")
+    path.write_text(json.dumps(dict.fromkeys(whole, float("inf")) | {"lookback_hours": 10**400}))
+    assert SettingsStore(path).get() == Settings()
+
+
 def test_a_broken_hand_edit_is_held_and_said_out_loud(tmp_path, caplog):
     """Silently, this costs every setting on the next restart - the admin's own
     password with it - and the journal is the only place anyone would see why."""
