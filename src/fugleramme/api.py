@@ -251,6 +251,8 @@ class ApiSource:
         self._lock = threading.RLock()
         self._cache: dict[tuple, _Answer] = {}
         self._scans: dict[int, float] = {}  # feed length -> when it was last asked for
+        self._down: tuple[float, Unavailable] | None = None  # until when, and why
+        self._answered = float("-inf")  # when it last answered anything
         self._not_birds: set[str] = set()
         self._bare_clock = False
 
@@ -295,14 +297,18 @@ class ApiSource:
             answer = error.code, _headers(error), error.read()
         # The last two are what a mistyped address raises: "pi:80x", "[pi".
         except (URLError, OSError, HTTPException, ValueError) as error:
-            log.debug(
-                "%s %s failed after %.1fs: %s", method, url, time.monotonic() - started, error
-            )
+            took = time.monotonic() - started
+            log.debug("%s %s failed after %.1fs: %s", method, url, took, error)
+            failure = Unavailable(f"{self.base_url} unreachable: {error}")
             # Slow is not unreachable: that would send the reader to check a fine address.
             if isinstance(error.reason if isinstance(error, URLError) else error, TimeoutError):
-                raise Unavailable(f"{url} did not answer within {self._timeout:g}s") from error
-            raise Unavailable(f"{self.base_url} unreachable: {error}") from error
-        log.debug("%s %s answered %s in %.1fs", method, url, answer[0], time.monotonic() - started)
+                failure = Unavailable(f"{url} did not answer within {self._timeout:g}s")
+            # One that answered just before is up: it is this question alone that failed.
+            if started - self._answered > self._timeout:
+                self._down = (time.monotonic() + took, failure)
+            raise failure from error
+        self._answered, self._down = time.monotonic(), None
+        log.debug("%s %s answered %s in %.1fs", method, url, answer[0], self._answered - started)
         return answer
 
     def _login(self) -> bool:
@@ -335,9 +341,13 @@ class ApiSource:
         headers: dict[str, str] | None = None,
         params: dict[str, Any] | None = None,
     ) -> tuple[int, dict[str, str], bytes]:
-        """One API call. Raises Unavailable when the detector cannot be reached;
-        any status it does answer with is returned as it came. A lapsed session
-        is worth exactly one re-login."""
+        """One API call. Raises Unavailable when the detector cannot be reached,
+        and without asking while it is held as down (`_open`). Any status it does
+        answer with is returned as it came. A lapsed session is worth exactly one
+        re-login."""
+        down = self._down  # read once: an answer to another thread clears it
+        if down is not None and time.monotonic() < down[0]:
+            raise down[1]
         url = self._url(path, params)
         status, response_headers, body = self._open(url, method, headers)
         if status == 401 and self._password and self._login():
@@ -352,10 +362,8 @@ class ApiSource:
 
     def _cached(self, key: tuple, fetch: Callable[[], Any], probed: bool = True) -> Any:
         """A few seconds of memory: one page render costs one round trip per
-        endpoint rather than one per caller. Failures are cached too - a name
-        that will not resolve costs a DNS timeout per call, and one admin page
-        makes five. Past its hold a `probed` answer is kept while `_newest` is
-        unchanged."""
+        endpoint rather than one per caller. Failures are cached too. Past its hold
+        a `probed` answer is kept while `_newest` is unchanged."""
         with self._lock:
             now = time.monotonic()
             entry = self._cache.get(key)
