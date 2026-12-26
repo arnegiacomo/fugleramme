@@ -4,6 +4,7 @@ that read the whole library."""
 
 from __future__ import annotations
 
+import os
 import signal
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -103,6 +104,13 @@ def _no_panel(monkeypatch):
     """On a Pi with the frame stopped, `service.run` would find the real panel and
     draw every test's page on the glass."""
     monkeypatch.setattr(service, "init_panel", lambda: None)
+
+
+@pytest.fixture(autouse=True)
+def _no_disk_sync(monkeypatch):
+    """Gift mode ends with one. It flushes every disk on the machine, and hangs on a busy
+    network drive."""
+    monkeypatch.setattr(os, "sync", lambda: None)
 
 
 @pytest.fixture(autouse=True)
