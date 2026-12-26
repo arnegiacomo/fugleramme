@@ -634,6 +634,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRed-throated_Pipit.jpg"
   },
+  "birds/anthus-cinnamomeus.webp": {
+    "pose": "ground",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell04leva/page/n236/mode/1up"
+  },
   "birds/anthus-hodgsoni.webp": {
     "pose": "branch",
     "source": "Gould",
