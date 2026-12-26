@@ -5,9 +5,13 @@
     plate.py cut   spec.json            the cut-out with its halo, plus a check image
 
 Spec: scan, box (scan px), paper_min, seed, and optionally remove (polygons),
-caps ([x, y, r] discs kept inside a removed area, to round a branch's cut end),
-gaps (seeds in paper the outside flood cannot reach), clones ([polygon, dx, dy]).
-All but box are in crop pixels. The halo follows docs/adding-artwork.md.
+discs ([x, y, r] kept inside a removed area, to plug a branch's cut end),
+caps ([x, y_lo, y_hi], the same with the disc fitted to the branch at column x),
+hcaps ([y, x_lo, x_hi], for a branch that runs upright), keep (polygons the paper
+flood never enters), fade ([polygon, px]), gaps (seeds in paper the outside flood
+cannot reach), clones ([polygon, dx, dy]) and balance ([r, g, b], the scan's paper
+colour, measured when left out).
+All but box and balance are in crop pixels. The halo follows docs/adding-artwork.md.
 """
 
 import json
@@ -21,6 +25,7 @@ Image.MAX_IMAGE_PIXELS = None
 WORK = 2400  # longest side of the working crop; the shipped plate is capped at 1200
 PAPER = (0xF0, 0xEC, 0xE5)
 HALO_SHIPPED = 17  # px of halo wanted once the plate is capped at 1200
+YELLOW = 10  # levels of red over blue, past the halo's own, that make a scan's paper yellow
 SEVERED = 20000  # px of ink off the seed's component worth warning about: a heron's legs
 # ran to 71,000, a plate number to a few hundred
 
@@ -75,6 +80,22 @@ def zoom(out, box, source, name, step=50):
     print("zoom", name, view.size)
 
 
+def balance(arr, paper, around):
+    """The scan with its paper on the halo's tone. Without a paper colour from the spec it is
+    read off the clean paper round the bird, and only a yellowed scan is changed."""
+    if paper is None:
+        if not around.any():
+            print("paper not measured: no clean paper round the bird, set balance if it is yellow")
+            return Image.fromarray(arr)
+        paper = np.median(arr[around], axis=0)
+        if (paper[0] - paper[2]) - (PAPER[0] - PAPER[2]) <= YELLOW:
+            print(f"paper {paper.astype(int).tolist()}, colours left alone")
+            return Image.fromarray(arr)
+    gain = np.array(PAPER) / np.array(paper)
+    print(f"paper {[int(v) for v in paper]}, colours scaled by {gain.round(2).tolist()}")
+    return Image.fromarray(np.clip(arr * gain, 0, 255).round().astype(np.uint8))
+
+
 def cut(spec, out):
     rgb = Image.open(out / "crop.png").convert("RGB")
     for polygon, dx, dy in spec.get("clones", []):
@@ -85,9 +106,6 @@ def cut(spec, out):
     arr = np.asarray(rgb)
     h, w = arr.shape[:2]
     blank = arr.min(axis=2) > spec["paper_min"]
-    if "balance" in spec:  # an aged scan: scale each channel so its paper lands on the halo's tone
-        gain = np.array(PAPER) / np.array(spec["balance"])
-        rgb = Image.fromarray(np.clip(arr * gain, 0, 255).round().astype(np.uint8), "RGB")
     removed = region(spec.get("remove", []), (w, h))
     if "ground" in spec and "outline" in spec:
         # a hand trace is a few px loose: just inside it, drop what is coloured like the
@@ -144,6 +162,7 @@ def cut(spec, out):
         outside = outside | (
             (np.asarray(as_mask(outside).filter(ImageFilter.MaxFilter(3))) > 0) & (clean | removed)
         )
+    rgb = balance(arr, spec.get("balance"), outside & clean)
     # only the piece the bird is in: drops figure numbers, specks and other birds
     bird = flood(~outside, spec["seed"])
     # That flood is also how a leg, a tail or a bill disappears: sever one from the body and

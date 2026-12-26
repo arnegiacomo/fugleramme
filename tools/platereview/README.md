@@ -123,7 +123,8 @@ uv run python ../add_bird.py final.png --style classic --key <key> --source <nam
 bird, then per-plate hints in crop px - `remove` polygons over branches and neighbours, `discs`
 to round a cut branch end, `gaps` to tone enclosed paper to the page, `keep` to stop the paper
 flood walking into white plumage, and `outline` for a bird on painted ground (follow it with
-`snap.py`, which pulls a loose trace onto the ink edge). `fade` takes `[polygon, px]` pairs: inside
+`snap.py`, which pulls a loose trace onto the ink edge). `cut` measures the paper round the bird and
+corrects a yellowed scan; `balance`, the paper colour as `[r, g, b]`, overrides that. `fade` takes `[polygon, px]` pairs: inside
 each polygon the bird's edge fades into the page over about `2*px` instead of being sliced, for
 plumage the artist blurred into a painted ground.
 

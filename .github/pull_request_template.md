@@ -18,21 +18,17 @@ you ran it on - I can only test the hardware I have. -->
 
 ## Checks
 
-- [ ] `uv run ruff format && uv run ruff check && uv run mypy && uv run pytest -q`
+- [ ] `uv run ruff format && uv run ruff check && uv run mypy && uv run pytest -q` (only artwork? You can leave these to CI)
 - [ ] `uv.lock` committed, if `pyproject.toml` changed
 
 <!-- ─────────────  ARTWORK ONLY - delete this section otherwise  ───────────── -->
 
 ## Artwork
 
-- [ ] Many birds? - split a bigger batch into several PRs
-- [ ] Cut from a real plate and retouched with conventional tools ([Artwork](../CONTRIBUTING.md#artwork)); any repair or generative fill is described below
-- [ ] Licensing is public domain or compatible with the style folder's own terms
-- [ ] Added with `tools/add_bird.py`, halo per [Adding artwork](../docs/adding-artwork.md)
-- [ ] Shipped as WebP - `add_bird.py` writes it, whatever you hand it
-- [ ] `manifest.json` entry per file, with its `pose` and a link to the exact scan; `ATTRIBUTION.md` covers the book and the scan
-- [ ] `geometry.json` entry per file, boxing the main bird alone - not the perch, the ground or a second bird
+- [ ] Cut from a real plate, and any repair is described below ([guidelines](../CONTRIBUTING.md#artwork))
+- [ ] Public domain, or a licence that fits the style
+- [ ] Looked at every bird, next to the original scan
 
 Plate(s) it came from:
 
-<!-- A preview of each bird on the page is nice to have. A bot also comments a web and dithered panel collage of the birds you added or recut on the PR. -->
+<!-- Mention it if you're unsure about the species or have adjusted the colours. A preview of each bird on the page is nice to have. A bot also comments a web and dithered panel collage of the birds you added or recut on the PR. -->

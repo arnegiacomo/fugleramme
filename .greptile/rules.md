@@ -1,6 +1,6 @@
 # How to review here
 
-Say what a frame's owner, a contributor or the maintainer would run into, and give the fix. One or two sentences per comment. Raise everything on the first pass. The same fault in several places, or on several plates, is one comment that lists them. A comment about the title goes in the summary.
+Say what a frame's owner, a contributor or the maintainer would run into, and give the fix. One or two sentences per comment. Raise everything on the first pass. The same fault in several places, or on several plates, is one comment that lists them. A comment about the title goes in the summary. In an artwork PR, a fault with an exact fix gets its own comment on the line, with the fix as a suggestion, and all questions go together in one comment.
 
 Read the issue the PR closes, the issues that one links, and the PR's own comments first. Do not raise what they settled.
 
@@ -17,6 +17,10 @@ Start the text of each comment, after its title, with one of the two words. Bloc
 Everything else is non-blocking: style, naming, a simpler way to write it, a missing line in the docs. Still raise it, but never write that it must be fixed before merging. The code style in `AGENTS.md`, such as "avoid mutation", is a preference and never blocks a merge.
 
 Only what you found in the diff blocks. The size of a batch never does. A question, such as how a plate was repaired, or a request for a photo, a time on a Pi, a run on hardware or one more test, is non-blocking. If the author does not have the hardware, say what the maintainer has to try.
+
+## Artwork and first-timers
+
+Many artwork PRs are someone's first. `docs/adding-artwork.md` says how a plate should look, and only the four musts at its top are required: a real plate, a licence that works, the right bird, and that it looks good, which you cannot see and a person judges. Everything else there is a tip. Raise it, but as a suggestion, with the step or command that fixes it.
 
 ## What you cannot see
 

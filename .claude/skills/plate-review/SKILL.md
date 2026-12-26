@@ -14,12 +14,16 @@ a person rather than an agent. Run them with a Python that can import `fugleramm
 (`uv run python tools/platereview/plate.py ...`); `build.py` renders through the frame's own
 paper code.
 
+`docs/adding-artwork.md` says how the plate should look, from "One species per image" to "Compare
+to original". Read it before cutting: it is the only copy of those rules.
+
 ## Workflow
 
 1. **Crop.** Write `<bird>/spec.json` with `scan`, `box` (scan px), `paper_min` (232 suits
    the Audubon scans) and `seed` (a point inside the bird, crop px). `plate.py crop spec.json`
    writes `crop.png` and a gridded overview. `plate.py zoom spec.json x0,y0,x1,y1 crop.png name [step]`
-   gives gridded close-ups for reading coordinates.
+   gives gridded close-ups for reading coordinates. Leave about 150 scan px round the drawing:
+   the halo is drawn inside the crop, and a tight `box` cuts it off flat.
    When the user wants to see the crop first, list the birds in `<review>/crops.json` (`id`,
    `name`, `spec`, and `url` - the full-resolution scan file - when `scan` is not on disk yet)
    and run `crops.py <review> [ids]`. It downloads a missing scan to the spec's `scan` path
@@ -36,7 +40,15 @@ paper code.
    helps - on the Audubon scans grass is pale green and plumes are white.
 3. **Cut.** Add what the bird needs, all in crop px:
    - `remove`: polygons over branches and neighbours to drop.
-   - `discs`: `[x, y, r]` plugs that round a cut branch end and keep a pale branch sealed.
+   - `discs`: `[x, y, r]` plugs that keep a pale branch sealed at the cut. A bare disc looks like
+     a cap, so shape the `remove` polygon along the grain as well, or use `fade`.
+   - `fade`: `[polygon, px]`, fades the edge inside the polygon over about `2*px`.
+   - `keep`: polygons the paper fill must not enter. Trace them along the drawn outline of white
+     plumage before the first cut of any pale bird.
+   - `balance`: the scan's paper colour, `[r, g, b]`. `cut` measures it round the bird, corrects
+     a yellowed scan by itself and prints what it did. Set it only when that reads wrong. The
+     thresholds see the raw scan, so on yellow paper `paper_min` and `paper_clean` have to lie
+     below its blue.
    - `gaps`: seeds in enclosed paper (between legs and perch) to tone to the page.
    - `outline`: a hand-traced edge, only for a bird on painted ground. Follow it with
      `snap.py spec.json <ymin>`, which pulls the trace onto the inked edge and keeps the
@@ -45,12 +57,14 @@ paper code.
    `plate.py cut spec.json` writes `cut.png` and `check.jpg` on a loud ground.
 4. **Finish.** `finish.py cut.png final.png` crops, downscales to 1200 px in floating point
    and sets the soft edge to the exact halo tone. A faded scan's bird is deepened to match
-   the shipped plates; it prints how much (`graded 0%` leaves the cut alone). Hand
-   `final.png` to `tools/add_bird.py`, never `cut.png`.
+   the shipped plates; it prints how much (`graded 0%` leaves the cut alone). A bird that is
+   too strong is left for the user to judge. Hand `final.png` to `tools/add_bird.py`, never
+   `cut.png`. Mention a colour correction in the PR.
 5. **Add.** `tools/add_bird.py final.png --style classic --key <key> --source <name> --url <plate page> --pose <pose> --preview <png>`.
    Take the key from `fugleramme.names.normalize`, not from the BirdNET label. The pose is
    what `final.png` has drawn under the bird - `branch`, `ground`, `flight` or `water` - by
-   the rule in `.agents/artwork.md`; choose it yourself, the tool stops without one. To replace a
+   the rule in `.agents/artwork.md`; choose it yourself, the tool stops without one. Add `--no-box`,
+   or it opens the box editor and waits; the box is set with `tools/bird_box.py`. To replace a
    plate, remove the file and add again: the tool gives the first free name. If the manifest
    entry already exists, check `git diff` afterwards and restore it if only the URL changed.
 6. **Review.** List the plates in `<review>/plates.json` (`id`, `name`, `pr`, `plate`, `scan`,
@@ -71,7 +85,8 @@ paper code.
 7. **Fix and rebuild** until the user passes every plate. Verdicts live in the browser and
    survive a rebuild, so tell the user which birds changed. **Look at the whole preview after
    every re-cut**, not only the region you edited - a heron once lost both legs while every
-   crop being checked looked right.
+   crop being checked looked right. Fix only what is marked, and compare that spot with the scan
+   before saying it is fixed. Do not add or commit a plate before the user has passed it.
 
 ## Faults this process exists to catch
 
@@ -86,37 +101,38 @@ paper code.
   outside in only through clean paper (`paper_clean`), seals openings narrower than `seal`,
   and lets the fill back into clean paper for `regrow` px. A scan whose paper is darker near
   the page edge needs a lower `paper_clean`; a narrow gape or toe gap left scan-white needs
-  a larger `regrow`. `keep` polygons are the last resort.
+  a larger `regrow`. For a pale bird, draw `keep` polygons first.
 - **The dotted ring.** An off colour in the soft edge prints as dots round the bird, since the
   frame draws anything over alpha 24. `finish.py` sets that edge to the halo tone.
   `ringscan.py *.webp` counts the damage; shipped plates must read 0.
 - **Loose hand traces.** Pink ground fringes and clipped ink on a bird cut from scenery.
   Use `snap.py`; do not try to remove ground by colour, claws are the same brown.
 
+- **A notch or a bump in the bird's outline.** The cut line is in the wrong place. Move it onto
+  the drawn edge, never add feathers or ink.
+- **A cut branch.** A flat end or a perfect half circle looks clipped. Keep the artist's own end
+  where there is one, otherwise cut unevenly along the grain, a little rounded, with a fade.
+- **A sky or tint that has to stay.** Fade its outer edge into the paper, so it does not end in a
+  line.
+- **A hard edge.** On printed plates the outline can go straight from dark ink to paper. Fade the
+  outer 2-3 px towards the halo tone. Do not blur it, and skip thin parts like claws and bills.
+
 ## Occlusion is an outcome, not a fault
 
 Where the artist painted a leaf, a stem or another bird in front of the subject, that edge is
-genuinely hidden and removing the obstruction must leave a straight edge. The alternative is
-inventing linework the artist never drew, which is worse. Say so in the PR: an undisclosed
-straight edge reads as a cutting defect and gets sent back.
+genuinely hidden, and removing the obstruction leaves an edge along that object's own outline. The
+alternative is inventing linework the artist never drew, which is worse. Say so in the PR: an
+undisclosed edge reads as a cutting defect.
 
 ## Delegating a cut
 
-Per the user's standing preference, cutting agents run on the cheapest model and the parent
-reviews; a hard cut (painted ground, outline tracing) goes to a mid-tier model. Tell a cutting
-agent to **report the bird's pixel count** and **save a compare image** of its `final.png` beside
-the scan on a solid ground. Its own report describes what it meant to do, not what it made, so
-look at every compare before relaying anything. Tell it to read the image rather than hunt for
-pixel thresholds; agents burn long runs that way.
+Give a cut to a strong model: cheaper ones have damaged edges and white tails and reported them
+as fixed. Tell a cutting agent to **report the bird's pixel count** and **save a compare image**
+of its `final.png` beside the scan on a solid ground. Its own report describes what it meant to
+do, not what it made, so look at every compare before relaying anything. Tell it to read the
+image rather than hunt for pixel thresholds; agents burn long runs that way.
 
-## Repo rules that bite
+## The PR
 
-One species per image: cut a second species out. Keep the whole plate only when the plate's own
-bird cannot come out whole (it then ships under each species' name) or when the birds interact (it
-then ships under the species it is about). Keep the rest of the drawn vignette: birds of the same
-species, the perch, plants, and drawn ground, water, hills and rocks. A plain sky, tint or wash
-behind the bird goes where it comes off without damaging the drawing, and stays where it does not.
-The page, engraver signatures, plate numbers and sex marks go. Add nothing the plate did not have;
-repairing damage follows `CONTRIBUTING.md`. `docs/adding-artwork.md` has the rules as contributors
-read them. A cut branch ends natural or rounded. Disclose any retouching or colour correction in
-the PR, and any occlusion. PR descriptions stay short, with a preview of every bird.
+Describe any retouching, colour correction and hidden edge. Keep the text short, with a preview of
+every bird. Repairing damage follows `CONTRIBUTING.md`.

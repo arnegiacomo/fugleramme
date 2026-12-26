@@ -1,5 +1,22 @@
 # Adding artwork
 
+## Your first bird (introduction)
+
+1. [Find a plate](#source-an-image) of a bird that's missing.
+2. [Cut it out](#prepare-the-image), in Krita (or any editor of your choice) or with an agent, and add the halo.
+3. Run `uv run python tools/add_bird.py bird.png`. It guides you through the rest.
+4. [Preview it](#preview-renders) to see how it will look on the panel and in the web view.
+5. [Open a PR](#open-a-pr).
+
+These four are a must:
+
+- It's cut from a real plate (nothing AI-generated).
+- It's free to use: public domain, CC0, CC BY or CC BY-SA. Not "non-commercial" (NC) or "no derivatives" (ND).
+- It's the right bird. (Not sure? Just say so in the PR)
+- It looks good! Check it yourself in full size, and compare it to the original scan.
+
+Everything below is there to help you, so use what you need. Not perfect? Open the PR anyway, and we'll sort it out there.
+
 ## Find what is missing
 
 The admin page's Detector tab counts every bird your station has heard without art, and opens a Missing bird issue
@@ -8,11 +25,10 @@ with the list pre-filled or copies it. If you like logs: `journalctl -u fugleram
 ## Source an image
 
 Wikimedia Commons is a good place to find public domain artwork. Search for the scientific
-name followed by "illustrations", for example [Streptopelia decaocto illustrations](https://commons.wikimedia.org/w/index.php?search=Streptopelia+decaocto+illustrations&title=Special%3AMediaSearch&type=image).
+name followed by "illustrations", for example [Streptopelia decaocto illustrations](https://commons.wikimedia.org/w/index.php?search=Streptopelia+decaocto+illustrations&title=Special%3AMediaSearch&type=image). Nothing there? Try the English name (Commons often files birds under older names).
 
-Choose public-domain or openly licensed artwork whose terms are compatible with
-the style. Keep the artist or work name, licence, and link to the original image
-for its manifest and `ATTRIBUTION.md` entries. Check the scan's own terms too, some libraries don't allow commercial use. (If Commons and the library disagree, go by the library)
+Keep the artist or work name, licence, and link to the original image
+for the manifest and `ATTRIBUTION.md` entries. Check the scan's own terms too, some libraries don't allow commercial use. (If Commons and the library disagree, go by the library)
 
 Grab the highest resolution version of the scan you can find. Commons often has a smaller or cropped copy, so follow the Source link to the original. The [Internet Archive](https://archive.org) and [Biodiversity Heritage Library](https://www.biodiversitylibrary.org) have whole books. Check the works we already use in [ATTRIBUTION.md](https://github.com/arnegiacomo/fugleramme/blob/main/assets/artwork/classic/ATTRIBUTION.md) too, there are likely many plates in those we haven't cut yet.
 
@@ -20,18 +36,22 @@ Once cut out, the bird should be at least 600 px tall or wide, otherwise it'll l
 
 Make sure the plate actually shows your bird. Names have changed over the years, and titles on Commons are sometimes wrong. If the plate has another name on it, mention it in the PR.
 
+Hand-drawn birds on plain paper cut out best. Painted scenery doesn't, because the background bleeds into the feathers. (Visible printing dots, like on Fuertes' plates, are fine)
+
 ## Prepare the image
 
 Krita is my preferred manual tool of choice here (it's free and easy to use)
 
 ### Cut out the bird
 
-Use the Polygonal Selection Tool with anti-aliasing enabled.
+Use the Polygonal Selection Tool with anti-aliasing enabled. Soft edges stop the bird looking cut out with scissors.
 
 Select the bird or the excess. Invert the selection if necessary, then delete
 the background.
 
-Where a branch or stem (or other object) runs out of the cut, either fade it into the paper or cut it round so that it looks natural. A flat cut can be jarring.
+Once the background is gone, you don't have to crop the image. `add_bird` does that for you.
+
+Keep the whole branch or stem if you can. If you have to cut it, either fade it into the paper or cut it round so that it looks natural. A flat cut can be jarring.
 
 ### One species per image
 
@@ -39,21 +59,21 @@ Each image shows only its own species. Remove any other species on the plate.
 
 - If the bird in question can't be separated without cutting through it, keep the whole plate and add it under each species' name, with each copy's [bird box](#box-the-bird) round its own bird. Add both files to `SHARED` in `tests/test_artwork_duplicates.py` too, otherwise the tests fail them as duplicates.
 - If the birds interact in a meaningful way, like a cuckoo fed by its host, keep the whole plate under the species it's about (in this case the cuckoo).
-- Several birds of the same species can stay together.
+- Several birds of the same species can stay together. (Split them if there's a gap between them)
 
 ### Plants, objects and background
 
-How much of the plants and scenery you keep depends on the composition and on how easy it is to edit. Ideally keep at least the perch or ground the bird sits on, since a bird cut off its perch might look amputated.
+Keep the whole plate if you can, and only remove the paper. Trim it if the bird gets lost in it, but try to keep at least the perch or ground it sits on, since a bird cut off its perch might look amputated.
 
 - A plain sky, tint or wash behind the bird is best removed (but not required). Keep it when you can't remove it without damaging the rest.
-- Drawn scenery like ground, water, hills and rocks should stay. If it is several times bigger than the bird you can trim it, as long as it looks natural.
+- Drawn scenery like ground, water, hills and rocks should stay. If the plate is more than about four times as long as the bird you can trim it, as long as it looks natural.
 - Don't add anything the plate didn't have. Repairing damage is fine, and [Contributing](https://github.com/arnegiacomo/fugleramme/blob/main/CONTRIBUTING.md#artwork) explains how. It should still look like the original plate.
 
 Use common sense, and if you're unsure, ask in the PR or open an issue.
 
 ### Match the colour
 
-Old scans are often faded, yellowed or washed out. If your bird looks washed out next to the birds already in the set, raise the saturation or contrast so it doesn't get overshadowed. Every bird should look like they're printed with the same strength.
+Old scans are often yellowed. Start by fixing that, so the paper and white feathers aren't yellow. Then leave the colours alone, unless the bird looks washed out or too strong next to the birds already in the set. If it looks washed out, raise the saturation or contrast a little. Every bird should look like they're printed with the same strength.
 
 ### Add the halo
 
@@ -65,11 +85,20 @@ Use **Image > Flatten Image** first.
 
 1. Set the foreground colour to `#F0ECE5`.
 2. Use **Select > Select Opaque**.
-3. Use **Select > Grow Selection...** with a radius of about 18 px, depending on the image size.
+3. Use **Select > Grow Selection...** with a radius of about 18 px (more on a big image, e.g. 45 px at 3000 px).
 4. Use **Layer > New > Paint Layer**, then drag the layer below the bird.
 5. Use **Edit > Fill with Foreground Color**.
 6. Use **Select > Deselect**, then **Image > Flatten Image**.
 7. Export as PNG and tick **Store alpha channel**.
+
+### Compare to original
+
+Compare the bird next to the original scan, and look for:
+
+- White or pale feathers that got bleached or removed. Removing the background often damages the throat, belly or tail tips (easy to miss!)
+- Missing toes and claws, or clipped bill or tail.
+- Loose specks, foxing (brown ageing spots), signatures, plate numbers and scale marks
+- A halo that's uneven, or cut off by the edge
 
 ### Or try to let an agent cut it
 
@@ -91,6 +120,9 @@ uv run python tools/add_bird.py ~/Desktop/bird.png
 The tool asks for anything not supplied as an input parameter. Species and existing
 artist/source names are searched interactively. It uses `fzf` if available. Attribution is required; the link to the original source is optional (but strongly recommended).
 
+<details markdown="1">
+<summary>File formats and dry-running</summary>
+
 Export from your editor in whatever format suits you and the tool re-encodes the asset as WebP.
 Transparency is kept, and the file becomes about a sixth the size of the same image as PNG (keep repo and container image smaller).
 
@@ -107,15 +139,20 @@ uv run python tools/add_bird.py ~/Desktop/bird.png \
 Run `uv run python tools/add_bird.py --help` for options such as `--style`,
 `--species`, `--source`, `--url`, and `--pose`.
 
+</details>
+
 ## Box the bird
 
 The frame renders bird sizes based on real mass, so it needs to know what part of an image is a bird. On a plate carrying several birds or foliage, the bird would be rendered very small.
 
-A long bill, tail, legs or outstretched wings would make the bird too small, so leave the outer part of them outside the bounding box. But don't overdo it, or the opposite happens.
+A long bill, tail, legs or outstretched wings would make the bird too small, so leave the outer part of them outside the bounding box. But don't overdo it, or the opposite happens. On a pair, box the biggest one.
 
 `add_bird` tries to spot the bird and draw a bounding box. Then it opens an editor in your browser so you can adjust any inaccuracies and compare it to other birds. (It autosaves your changes)
 
 ![The box editor, with the box drawn round the upper redpoll](assets/bird-box.png)
+
+<details markdown="1">
+<summary>Fix the box later, or many at a time</summary>
 
 This can be performed on many at the time:
 
@@ -139,6 +176,8 @@ uv run python tools/bird_box.py
 
 Named plates and `--only` both take filenames or paths, so anything that prints a list of plates can feed it.
 
+</details>
+
 Finding the bird runs an object detector on your own machine. The first run downloads PyTorch and the model's weights (~2 GB). You will be prompted before download.
 `--no-detect` skips it and just selects the whole plate, `--no-box` skips the editor. A plate nobody boxes falls back to the whole image.
 
@@ -157,7 +196,10 @@ Some are harder to call:
 - Nothing drawn under a standing bird? Look at the feet - gripping is `branch`, flat is `ground`.
 - A lake or a landscape painted behind the bird? - `ground` (even if it sits on a branch).
 
-Picked the wrong one, or have many to set? It works like the box editor, with one press per plate. (It autosaves your changes)
+<details markdown="1">
+<summary>Picked the wrong one, or have many to set?</summary>
+
+It works like the box editor, with one press per plate. (It autosaves your changes)
 
 ```bash
 # the ones with no pose yet
@@ -166,6 +208,8 @@ uv run python tools/bird_pose.py --missing
 # one plate, by path or by filename
 uv run python tools/bird_pose.py assets/artwork/classic/birds/strix-aluco.webp
 ```
+
+</details>
 
 (A pose is only required in a PR. Your own `custom/` folder works without.)
 
@@ -188,10 +232,6 @@ Happy with the bird and want to share it with others? Open a PR. See [Contributi
 
 ## Tips
 
-- Hand-drawn birds on paper cut out best. Painted scenery doesn't, because the background bleeds into the feathers and there's no clean edge to follow.
-- Commons often files a bird under an older name than BirdNET uses. If the scientific name finds nothing, search the English one.
-- Leave anti-aliasing on. Soft edges survive, and they stop the bird looking cut out with scissors.
-- No need to trim the empty space around the bird. The tool crops to the cut-out.
 - Always look at `--preview` before you commit. It puts the bird on the frame's own paper with the frame's own halo, which is the only honest check of whether it blends.
 - Nothing that separates the bird from the page: no drop shadows, no glows
 - A second (or more) plate of the same bird is worth adding - the frame picks one per bird per day, so variants show up over days rather than all at once (e.g. variation for male/females, different poses like `"ground"` or `"flight"`, or different coats or scenery).
