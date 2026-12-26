@@ -117,6 +117,15 @@ def test_only_green_artwork_leaves_the_plain_dither():
         assert not moved[~_green(popped)].any()
 
 
+def test_olive_takes_part_of_the_green_dither_and_a_clear_green_all_of_it():
+    page = Image.new("RGB", (160, 120), PANEL_PAPER)
+    page.paste((111, 106, 61), (10, 10, 70, 110))  # the back of the Bokmakierie's female
+    page.paste((60, 120, 50), (90, 10, 150, 110))
+    green = _green(_pop(page))
+    assert 0.1 < green[20:100, 20:60].mean() < 0.6
+    assert green[20:100, 100:140].all()
+
+
 def test_the_external_panel_takes_its_pick_else_the_inky_s_size_else_the_13_inch():
     device = FakeInky()
     device.resolution = (800, 480)

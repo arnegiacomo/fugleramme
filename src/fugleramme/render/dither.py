@@ -64,9 +64,11 @@ PALETTE_6 = [
 # dither brown or grey (#487). Against the ink's own colour everywhere, greys and browns take
 # green instead. So only clearly green artwork dithers against it: hue yellow-green to teal,
 # on PIL's 0-255 scale, more saturated than the yellow-green cast grey plumage is scanned
-# with, and bright enough to be more than a dark shadow.
+# with, and bright enough to be more than a dark shadow. Olive takes only some of it, or it
+# comes out as green as a leaf: from the first hue to the full one, a rising share of the pixels.
 _GREEN_INK = [*PALETTE_6[:5], _SATURATED[5]]
 _GREEN_HUE = (36, 120)
+_GREEN_FULL = 48
 _GREEN_SAT = 97
 _GREEN_VAL = 31
 
@@ -82,11 +84,22 @@ def _palette_image(colours: list[tuple[int, ...]] = PALETTE_6) -> Image.Image:
     return pal
 
 
+def _green_from(height: int, width: int) -> np.ndarray:
+    """The hue each pixel counts as green from, spread evenly between `_GREEN_HUE`'s first and
+    `_GREEN_FULL` by interleaved gradient noise (Jimenez, 2014), the same on every render."""
+    x = 0.06711056 * np.arange(width)
+    steps = _GREEN_FULL - _GREEN_HUE[0] + 1
+    out = np.empty((height, width), np.uint8)
+    for top in range(0, height, _BAND):
+        y = 0.00583715 * np.arange(top, min(top + _BAND, height))[:, None]
+        out[top : top + _BAND] = _GREEN_HUE[0] + steps * (52.9829189 * ((x + y) % 1) % 1)
+    return out
+
+
 def _green(image: Image.Image) -> np.ndarray:
     hue, sat, val = np.moveaxis(np.asarray(image.convert("HSV")), -1, 0)
-    return (
-        (hue >= _GREEN_HUE[0]) & (hue <= _GREEN_HUE[1]) & (sat >= _GREEN_SAT) & (val >= _GREEN_VAL)
-    )
+    first = _green_from(*hue.shape)
+    return (hue >= first) & (hue <= _GREEN_HUE[1]) & (sat >= _GREEN_SAT) & (val >= _GREEN_VAL)
 
 
 def _boost(rgb: np.ndarray, lift: np.ndarray | float = _LIFT) -> np.ndarray:
