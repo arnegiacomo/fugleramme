@@ -1874,6 +1874,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRufous_Swallow.jpg"
   },
+  "birds/centropus-burchellii.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell05leva/page/n116/mode/1up"
+  },
   "birds/centropus-phasianinus.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -7319,6 +7324,11 @@
     "source": "Gould",
     "url": "https://archive.org/details/birdsAustraliav4Goul/page/n183/mode/1up"
   },
+  "birds/ptyonoprogne-fuligula.webp": {
+    "pose": "ground",
+    "source": "Sharpe",
+    "url": "https://archive.org/details/monographofhirun02sha/page/n42/mode/1up"
+  },
   "birds/ptyonoprogne-rupestris.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -7628,6 +7638,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIStonechat.jpg"
+  },
+  "birds/saxicola-torquatus.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell04leva/page/n154/mode/1up"
   },
   "birds/sayornis-nigricans-2.webp": {
     "pose": "branch",
@@ -8598,6 +8613,11 @@
     "pose": "branch",
     "source": "Levaillant",
     "url": "https://archive.org/details/histoirenaturell02leva/page/n105/mode/1up"
+  },
+  "birds/terpsiphone-viridis.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell03leva/page/n279/mode/1up"
   },
   "birds/tetrao-urogallus-2.webp": {
     "pose": "ground",

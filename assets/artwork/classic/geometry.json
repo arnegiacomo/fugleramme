@@ -4499,6 +4499,18 @@
    836
   ]
  },
+ "birds/centropus-burchellii.webp": {
+  "box": [
+   0.012,
+   0.012,
+   0.986,
+   0.91
+  ],
+  "cut": [
+   941,
+   1200
+  ]
+ },
  "birds/centropus-phasianinus.webp": {
   "box": [
    0.0228,
@@ -17567,6 +17579,18 @@
    1200
   ]
  },
+ "birds/ptyonoprogne-fuligula.webp": {
+  "box": [
+   0.156,
+   0.093,
+   0.926,
+   0.7
+  ],
+  "cut": [
+   1200,
+   1051
+  ]
+ },
  "birds/ptyonoprogne-rupestris.webp": {
   "box": [
    0.26519914863867455,
@@ -18308,6 +18332,18 @@
   ],
   "cut": [
    1188,
+   1200
+  ]
+ },
+ "birds/saxicola-torquatus.webp": {
+  "box": [
+   0.292,
+   0.01,
+   0.922,
+   0.39
+  ],
+  "cut": [
+   936,
    1200
   ]
  },
@@ -20636,6 +20672,18 @@
   ],
   "cut": [
    849,
+   1200
+  ]
+ },
+ "birds/terpsiphone-viridis.webp": {
+  "box": [
+   0.012,
+   0.014,
+   0.44,
+   0.37
+  ],
+  "cut": [
+   1010,
    1200
   ]
  },
