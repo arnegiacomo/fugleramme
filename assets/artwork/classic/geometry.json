@@ -5459,18 +5459,6 @@
    1200
   ]
  },
- "birds/cisticola-fulvicapilla.webp": {
-  "box": [
-   0.0793,
-   0.1206,
-   0.9891,
-   0.8096
-  ],
-  "cut": [
-   1198,
-   1045
-  ]
- },
  "birds/cisticola-juncidis.webp": {
   "box": [
    0.4297583740404745,
@@ -5481,18 +5469,6 @@
   "cut": [
    523,
    1200
-  ]
- },
- "birds/cisticola-tinniens.webp": {
-  "box": [
-   0.012,
-   0.032,
-   0.98,
-   0.642
-  ],
-  "cut": [
-   1200,
-   1014
   ]
  },
  "birds/cistothorus-palustris.webp": {
@@ -7496,18 +7472,6 @@
   ],
   "cut": [
    701,
-   1200
-  ]
- },
- "birds/dryoscopus-cubla.webp": {
-  "box": [
-   0.078,
-   0.142,
-   0.908,
-   0.488
-  ],
-  "cut": [
-   921,
    1200
   ]
  },
@@ -12033,18 +11997,6 @@
   "cut": [
    1200,
    1022
-  ]
- },
- "birds/lophoceros-nasutus.webp": {
-  "box": [
-   0.01,
-   0.1027,
-   0.9886,
-   0.99
-  ],
-  "cut": [
-   966,
-   1198
   ]
  },
  "birds/lophodytes-cucullatus.webp": {
