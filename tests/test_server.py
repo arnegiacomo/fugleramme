@@ -704,7 +704,7 @@ def test_every_route_is_either_the_kiosk_or_behind_the_password(tmp_path, source
         None,
         Status(),
     )
-    known = set(server.FILES) | set(handler.ROUTES) | {"/detector"}  # /detector is POST-only
+    known = set(server.FILES) | set(handler.ROUTES) | {"/detector", "/mat-test"}  # POST-only
     scripts = {route for route in server.FILES if route.startswith("/admin/")}
     assert scripts and known - server.GATED - scripts == {
         "/",
@@ -849,6 +849,8 @@ def test_the_switch_opens_the_admin_without_losing_the_password(locked, tmp_path
     assert saved.require_sign_in is False
     assert saved.admin_password == PASSWORD
     assert _fetch(locked + "/admin")[0] == 200  # no session, and none wanted
+    assert _fetch(locked + "/admin", headers={"Host": "evil.com"})[0] == 401
+    assert _post(locked + "/admin", {}, {"Origin": "http://evil.com"})[0] == 403
 
     _post(locked + "/admin", {"require_sign_in": "on", "checkboxes": "require_sign_in"})
     assert _fetch(locked + "/species")[0] == 401
@@ -859,6 +861,8 @@ def test_a_switch_with_no_password_behind_it_locks_nobody_out(frame, tmp_path):
     _post(frame + "/admin", {"require_sign_in": "on", "checkboxes": "require_sign_in"})
     assert SettingsStore(tmp_path / SETTINGS).get().require_sign_in is True
     assert _fetch(frame + "/admin")[0] == 200
+    assert _fetch(frame + "/admin", headers={"Host": "evil.com"})[0] == 401
+    assert _post(frame + "/admin", {}, {"Origin": "http://evil.com"})[0] == 403
 
 
 def test_only_the_saved_password_signs_anyone_in(locked):
@@ -1035,6 +1039,101 @@ def test_a_cross_site_post_is_refused(frame, tmp_path):
     assert SettingsStore(tmp_path / SETTINGS).get().mode == "latest"
 
 
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "http://evil.com",
+        "https://evil.com",
+        "http://8.8.8.8",
+        "https://evil.tail1234.ts.net",
+        "null",
+    ],
+)
+def test_a_websites_post_over_plain_http_is_refused(frame, tmp_path, origin):
+    """A browser sends no Sec-Fetch-Site to a plain HTTP address, only Origin."""
+    for route in ("/admin", "/detector", "/mat-test", "/press"):
+        assert _post(frame + route, {"mode": "latest"}, {"Origin": origin})[0] == 403
+    assert not (tmp_path / SETTINGS).exists()
+
+
+@pytest.mark.parametrize(
+    "headers",
+    [
+        {"Origin": "http://[2001:4860::1]:8080", "Host": "[2001:4860::1]:8080"},
+        {"Origin": "http://birds.lan", "Host": "127.0.0.1:8080"},
+        {
+            "Origin": "http://100.101.102.103",
+            "Host": "127.0.0.1:8080",
+        },  # a proxy that rewrites Host
+        {
+            "Origin": "https://birds.example.com",
+            "Host": "birds.example.com",
+            "Sec-Fetch-Site": "same-origin",
+        },
+        {
+            "Origin": "https://birds.example.com",
+            "Host": "127.0.0.1:8080",
+            "Sec-Fetch-Site": "same-origin",
+        },
+    ],
+)
+def test_the_admins_own_save_is_taken(frame, tmp_path, headers):
+    assert _post(frame + "/admin", {"mode": "latest"}, headers)[0] == 303
+    assert SettingsStore(tmp_path / SETTINGS).get().mode == "latest"
+
+
+@pytest.mark.parametrize("name", ["evil.com", "birds.lan.evil.com", "evilts.net", "evilfritz.box"])
+def test_an_open_admin_does_not_answer_to_a_websites_name(frame, tmp_path, name):
+    """DNS rebinding: the site points its own name at the frame, so to a browser its
+    page and the admin are one origin."""
+    rebound = {"Host": f"{name}:8080"}
+
+    for route in sorted(server.GATED):
+        assert _fetch(frame + route, headers=rebound)[::2] == (401, server.NOT_HERE)
+        assert _post(frame + route, {"mode": "latest"}, rebound)[::2] == (401, server.NOT_HERE)
+    assert not (tmp_path / SETTINGS).exists()
+    assert _fetch(frame + "/collage.png", headers=rebound)[0] == 200  # the kiosk is open
+
+
+@pytest.mark.parametrize(
+    "host",
+    [
+        "192.168.1.50:8080",
+        "[2001:4860::1]:8080",
+        "localhost:8080",
+        "fugleramme:8080",
+        "Fugleramme.local.:8080",
+        "birds.lan",
+        "birds.home",
+        "birds.internal",
+        "birds.home.arpa",
+        "birds.localdomain",
+        "fugleramme.fritz.box:8080",
+        "fugleramme.speedport.ip:8080",
+        "fugleramme.attlocal.net:8080",
+        "fugleramme.mynetworksettings.com:8080",
+        "fugleramme.myfiosgateway.com:8080",
+        "fugleramme.mshome.net:8080",
+        "fugleramme.tail1234.ts.net:8080",
+    ],
+)
+def test_an_open_admin_answers_to_a_local_name(frame, host):
+    assert _fetch(frame + "/admin", headers={"Host": host})[0] == 200
+
+
+def test_an_open_admin_answers_to_any_name_over_https(frame):
+    headers = {"Host": "birds.example.com", "Sec-Fetch-Site": "none"}
+    assert _fetch(frame + "/admin", headers=headers)[0] == 200
+
+
+def test_a_locked_admin_answers_to_any_name(locked):
+    named = {"Host": "frame.example.com", "Origin": "http://birds.example.com"}
+    session = _signed_in(locked)
+
+    assert _fetch(locked + "/admin", headers={**named, **session})[0] == 200
+    assert _post(locked + "/admin", {"mode": "latest"}, {**named, **session})[0] == 303
+
+
 def test_an_anonymous_503_keeps_the_detector_address_to_itself(stranded):
     """/state answers strangers, and which detector this frame reads is not theirs."""
     status, _headers, body = _fetch(stranded + "/state")
@@ -1165,6 +1264,15 @@ def test_a_press_names_a_button_the_panel_has(ext_eink_panel):
     assert _post(ext_eink_panel.base + "/press", {"button": "E"})[0] == 400
 
 
+def test_a_websites_name_cannot_press_but_a_panels_own_name_can(ext_eink_panel):
+    """A browser on a rebound name sends an Origin, a panel's client does not."""
+    named = {"Host": "birds.example.com"}
+    website = {**named, "Origin": "http://birds.example.com"}
+
+    assert _post(ext_eink_panel.base + "/press", {"button": "B"}, website)[0] == 401
+    assert _post(ext_eink_panel.base + "/press", {"button": "B"}, named)[0] == 204
+
+
 def test_a_press_is_not_there_until_the_external_panel_is_switched_on(frame):
     assert _post(frame + "/press", {"button": "B"})[0] == 404
 
@@ -1227,10 +1335,12 @@ def test_a_phone_on_the_setup_hotspot_only_ever_gets_the_portal(tmp_path, source
             code, _headers, body = _fetch(base + path)
             assert code == 200
             assert b"Connect the frame to Wi-Fi" in body
-        code, _headers, body = _post(base + "/join", {"ssid": "Home", "password": "pw"})
-        assert code == 200
-        assert b"http://crow.local:8080" in body
-        assert joined == [("Home", "pw", False)]
+        for origin in ("http://captive.apple.com", "null"):
+            window = {"Host": "captive.apple.com", "Origin": origin}
+            code, _headers, body = _post(base + "/join", {"ssid": "Home", "password": "pw"}, window)
+            assert code == 200
+            assert b"http://crow.local:8080" in body
+            assert joined.pop() == ("Home", "pw", False)
 
         # Kubernetes' default pod CIDR is 10.42.0.0/24: a reverse proxy there is not a phone.
         status.wifi = None

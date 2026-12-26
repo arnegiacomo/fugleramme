@@ -37,6 +37,7 @@ from dataclasses import replace
 from datetime import datetime
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from ipaddress import ip_address
 from pathlib import Path
 from typing import ClassVar
 from urllib.parse import parse_qs, urlencode, urlparse
@@ -73,6 +74,30 @@ GATED = frozenset(
         LOGOUT,
     }
 )
+
+# Endings a home network hands out, which an open admin answers to. No website can have a
+# name under one: each is reserved, unused on the internet, or belongs to a router maker,
+# a provider, Microsoft or Tailscale.
+LOCAL_NAMES = (
+    ".local",
+    ".lan",
+    ".home",
+    ".internal",
+    ".home.arpa",
+    ".localdomain",
+    ".fritz.box",
+    ".speedport.ip",
+    ".attlocal.net",
+    ".mynetworksettings.com",
+    ".myfiosgateway.com",
+    ".mshome.net",
+    ".ts.net",
+)
+
+NOT_HERE = b"""This admin page does not ask for a password, so it does not work at this address.
+Open it at the frame's IP address instead, such as http://192.168.1.50:8080/admin
+To use this address too, open the Security tab there, tick "Require sign-in for the
+admin page", set a password and save."""
 
 COOKIE = "fugleramme_session"
 SESSION_SECONDS = 7 * 24 * 60 * 60  # a week, the session BirdNET-Go hands out
@@ -125,6 +150,30 @@ def _etag(body: bytes) -> str:
     again unchanged, and bytes remember their own hash, so the same object costs no pass
     over it."""
     return f'"{hashlib.md5(body).hexdigest()}"'
+
+
+def _name(address: str) -> str:
+    """The host in a Host or Origin header without its port, empty for none."""
+    try:
+        return (urlparse(address if "//" in address else f"//{address}").hostname or "").rstrip(".")
+    except ValueError:
+        return ""
+
+
+def _is_ip(name: str) -> bool:
+    try:
+        ip_address(name)
+    except ValueError:
+        return False
+    return True
+
+
+def _website(name: str) -> bool:
+    """Whether a site on the internet could be at this name."""
+    try:
+        return ip_address(name).is_global
+    except ValueError:
+        return "." in name and not name.endswith(LOCAL_NAMES)
 
 
 def _key(settings: Settings) -> bytes:
@@ -313,6 +362,30 @@ def make_handler(
                 return False
             return _valid(_key(settings), self._session())
 
+        def _sent_by_website(self) -> bool:
+            """Whether a page on another site sent this post to an open admin. Browsers
+            leave Sec-Fetch-Site out over plain HTTP, so there only Origin tells. One that
+            differs from Host is fine from a local http:// name: a proxy may rewrite Host.
+            An https:// one is not, since Tailscale Funnel puts websites on ts.net, nor is
+            the null a sandboxed page sends."""
+            origin = self.headers.get("Origin")
+            if store.get().admin_locked or self.headers.get("Sec-Fetch-Site") or not origin:
+                return False
+            name = _name(origin)
+            if name == _name(self.headers.get("Host", "")):
+                return False
+            return not origin.startswith("http://") or _website(name)
+
+        def _rebound(self) -> bool:
+            """Whether an open admin is asked for by a name a website could have pointed
+            at the frame (DNS rebinding), which makes the two one origin to a browser.
+            Sec-Fetch-Site means localhost or HTTPS, where the site would need a
+            certificate the frame's proxy does not have. A script cannot set it."""
+            if store.get().admin_locked or self.headers.get("Sec-Fetch-Site"):
+                return False
+            name = _name(self.headers.get("Host", ""))
+            return not _is_ip(name) and _website(name)
+
         def _session(self) -> str:
             try:
                 jar = SimpleCookie(self.headers.get("Cookie", ""))
@@ -328,6 +401,10 @@ def make_handler(
                 self._send(401, f"sign in at {BASE_PATH}{LOGIN}".encode(), "text/plain")
                 return
             self._redirect(LOGIN)
+
+        def _not_here(self):
+            # A 401, so an admin page already open reloads onto the text (`signedOut`).
+            self._send(401, NOT_HERE, "text/plain")
 
         def _redirect(self, location: str, cookie: str = ""):
             self.send_response(303)
@@ -695,6 +772,9 @@ def make_handler(
                 else:
                     self._login_page()
                 return
+            if route in GATED and self._rebound():
+                self._not_here()
+                return
             if route in GATED and not self._allowed():
                 self._ask_to_sign_in()
                 return
@@ -722,7 +802,7 @@ def make_handler(
             route = urlparse(self.path).path
             # A browser attaches Basic credentials to a cross-site POST as readily as a
             # cookie, so any page could re-point a frame whose admin is signed in.
-            # Anything sending no Sec-Fetch-Site (curl, an old browser) is let through.
+            # Anything sending neither Sec-Fetch-Site nor Origin (curl) passes here.
             if self.headers.get("Sec-Fetch-Site") == "cross-site":
                 self._send(403, b"cross-site post refused", "text/plain")
                 return
@@ -747,8 +827,18 @@ def make_handler(
             if self._on_hotspot():
                 self._portal(form)
                 return
+            # Below the portal, since a phone's sign-in window may send any Origin, and the
+            # body, since closing on an unread one can lose the answer.
+            if self._sent_by_website():
+                self._send(403, NOT_HERE, "text/plain")
+                return
             if route == LOGIN:
                 self._sign_in(form)
+                return
+            # /press too, but only from a browser: a panel's client sends no Origin, and may
+            # reach the frame by any name.
+            if (route in GATED or self.headers.get("Origin")) and self._rebound():
+                self._not_here()
                 return
             if route in GATED and not self._allowed():
                 self._ask_to_sign_in()

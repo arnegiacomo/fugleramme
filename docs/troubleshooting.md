@@ -180,6 +180,18 @@ file exists. The variables only seed a setting the file doesn't carry yet, and a
 saved file carries every one of them.
 See [Settings from environment variables](container.md#settings-from-environment-variables).
 
+## The admin page does not work on your own domain name
+
+If you open the admin page at an address like `http://birds.example.com`, it needs a
+password. Open it at `http://<ip address>:8080/admin` instead,
+[turn on sign-in with a password](operations.md#enabling-authentication-for-the-admin-page),
+and your own address should work again.
+
+Without a password, a website you visit could pretend to be your frame's address and
+change its settings.
+
+You don't need a password if you use the IP address, the `.local` hostname, a common router hostname like `birds.lan`, or `https://`.
+
 ## "Too many attempts" on the login page
 
 After five wrong passwords the frame refuses sign-ins from that address for

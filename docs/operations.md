@@ -147,6 +147,8 @@ too. Tick **The frame is behind a reverse proxy** and the frame counts per
 visitor again. Leave it off if the frame's own port is open to
 the internet as well: anyone reaching it directly can claim any address.
 
+Over plain HTTP on a domain name of your own, the admin page only works with sign-in turned on. See [Troubleshooting](troubleshooting.md#the-admin-page-does-not-work-on-your-own-domain-name).
+
 ### Under a path
 
 Fugleramme answers at the root of its address by default. To serve it under a

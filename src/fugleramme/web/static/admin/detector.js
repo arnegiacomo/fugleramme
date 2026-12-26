@@ -1,6 +1,6 @@
 // The Detector tab: the connection test, the type's own fields, and the
 // BirdWeather stations with their search.
-import {cfg, reveal, showLogos, signedOut} from "./common.js";
+import {cfg, notHere, reveal, showLogos, signedOut} from "./common.js";
 import {isDirty} from "./forms.js";
 
 const detectorForm = document.getElementById("detector");
@@ -17,14 +17,14 @@ test.addEventListener("click", async () => {
     const body = new URLSearchParams(new FormData(detectorForm));
     const answer = await fetch("detector", {method: "POST", body});
     if (signedOut(answer)) return;
-    const result = await answer.json();
+    const result = answer.status === 403 ? {text: notHere} : await answer.json();
     // "names" is a working detector holding back one thing, and "partial"
     // stations BirdWeather has only some of, so they warn rather than fail.
     outcome.className = {ok: "ok", names: "warn", partial: "warn"}[result.state] || "bad";
     outcome.textContent = result.text;
     // The row is about the detector the frame reads from, so only a test of
     // the saved values speaks for it - edited ones may never be saved.
-    if (!isDirty(detectorForm)) {
+    if (result.status && !isDirty(detectorForm)) {
       row.innerHTML = result.status;
       showLogos(row);  // a station's line carries its own
     }
