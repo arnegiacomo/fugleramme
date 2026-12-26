@@ -744,6 +744,11 @@
     "source": "Gould",
     "url": "https://www.biodiversitylibrary.org/page/48401002"
   },
+  "birds/apus-affinis.webp": {
+    "pose": "ground",
+    "source": "Dresser",
+    "url": "https://archive.org/details/historyofbirdsof14dres/page/n777/mode/1up"
+  },
   "birds/apus-apus.webp": {
     "pose": "ground",
     "source": "von Wright",
@@ -5554,6 +5559,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15110"
   },
+  "birds/microcarbo-africanus.webp": {
+    "pose": "ground",
+    "source": "Dresser",
+    "url": "https://archive.org/details/historyofbirdsof16dres/page/n237/mode/1up"
+  },
   "birds/microcarbo-melanoleucos.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -8583,6 +8593,11 @@
     "pose": "ground",
     "source": "Dresser",
     "url": "https://archive.org/details/historyofbirdsof12dres/page/n479/mode/1up"
+  },
+  "birds/telophorus-zeylonus.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell02leva/page/n105/mode/1up"
   },
   "birds/tetrao-urogallus-2.webp": {
     "pose": "ground",
