@@ -744,6 +744,11 @@
     "source": "Gould",
     "url": "https://www.biodiversitylibrary.org/page/48401002"
   },
+  "birds/apus-affinis.webp": {
+    "pose": "ground",
+    "source": "Dresser",
+    "url": "https://archive.org/details/historyofbirdsof14dres/page/n777/mode/1up"
+  },
   "birds/apus-apus.webp": {
     "pose": "ground",
     "source": "von Wright",
