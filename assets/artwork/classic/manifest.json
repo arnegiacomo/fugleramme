@@ -1874,6 +1874,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRufous_Swallow.jpg"
   },
+  "birds/centropus-burchellii.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell05leva/page/n116/mode/1up"
+  },
   "birds/centropus-phasianinus.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -1883,11 +1888,6 @@
     "pose": "branch",
     "source": "Horsfield",
     "url": "https://archive.org/details/zoologicalresear00hors/page/n509/mode/1up"
-  },
-  "birds/centropus-superciliosus.webp": {
-    "pose": "branch",
-    "source": "Levaillant",
-    "url": "https://archive.org/details/histoirenaturell05leva/page/n116/mode/1up"
   },
   "birds/cepphus-grylle-2.webp": {
     "pose": "water",

@@ -4499,6 +4499,18 @@
    836
   ]
  },
+ "birds/centropus-burchellii.webp": {
+  "box": [
+   0.012,
+   0.012,
+   0.986,
+   0.91
+  ],
+  "cut": [
+   941,
+   1200
+  ]
+ },
  "birds/centropus-phasianinus.webp": {
   "box": [
    0.0228,
@@ -4520,18 +4532,6 @@
   ],
   "cut": [
    982,
-   1200
-  ]
- },
- "birds/centropus-superciliosus.webp": {
-  "box": [
-   0.012,
-   0.012,
-   0.986,
-   0.91
-  ],
-  "cut": [
-   941,
    1200
   ]
  },
