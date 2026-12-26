@@ -154,11 +154,12 @@ def _png(img: Image.Image) -> bytes:
 def plate_png(style: Path, name: str) -> bytes:
     """The plate on the frame's own paper, at its own pixel count.
 
-    Drawn the way the page draws it: the halo is scan paper, opaque and off-tone,
-    and only looks like part of the sheet once it has been retoned and feathered
-    onto one. Exactly the cut-out's pixels and no others - the box is normalised
-    to them, so a pad or an inset here would shift every box by its width. The
-    feather bleeds off the edges instead, which is where it goes on the page too.
+    Drawn the way the page draws a scan, whatever the style's `paper_halo` says:
+    the halo is scan paper, opaque and off-tone, and only looks like part of the
+    sheet once it has been retoned and feathered onto one. Exactly the cut-out's
+    pixels and no others - the box is normalised to them, so a pad or an inset
+    here would shift every box by its width. The feather bleeds off the edges
+    instead, which is where it goes on the page too.
     """
     art = _art(style / BIRDS / name)
     canvas = paper_texture(*art.size)

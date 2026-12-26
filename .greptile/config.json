@@ -202,7 +202,7 @@
     },
     {
       "id": "new-route",
-      "rule": "Judge a new route as if the frame were on the internet. One that changes a setting or tells more than the picture does is in `GATED` or checks the password itself. The route test cannot see `do_POST`, so ask for a test that a signed-out POST changes nothing. A route that sends the external panel's picture answers 404 while that setting is off; the JSON about the page does not have to. Stay quiet about read-only routes that say what the picture shows.",
+      "rule": "Judge a new route as if the frame were on the internet. A GET changes no setting, and one that tells more than the picture does is in `GATED`. `do_POST` asks for the password on every route but the login and `/press`: flag a new exception. A route that sends the external panel's picture answers 404 while that setting is off; the JSON about the page does not have to. Stay quiet about read-only routes that say what the picture shows.",
       "scope": [
         "src/fugleramme/web/server.py"
       ],
@@ -240,7 +240,7 @@
     },
     {
       "id": "new-setting",
-      "rule": "A released settings key cannot be reshaped. Ask whether one choice or yes/no is likely to become a list, and whether the name says what it does and is not one product's. \"Everything\" is stored as empty. Labels are in sentence case, with one name per thing. An error says what the detector did, not \"unreachable\" for one that was slow or refused. The field has a line in `docs/container.md`, except `session_secret` and settings that only work on a Pi.",
+      "rule": "A released settings key cannot be reshaped. Ask whether one choice or yes/no is likely to become a list, and whether the name says what it does and is not one product's. \"Everything\" is stored as empty. Labels are in sentence case, with one name per thing. An error says what the detector did, not \"unreachable\" for one that was slow or refused. The field has a line in `docs/container.md`, or its name in `UNLISTED` in `tests/test_container.py` for a good reason.",
       "scope": [
         "src/fugleramme/settings.py",
         "src/fugleramme/web/**"
@@ -283,7 +283,7 @@
     },
     {
       "id": "right-species",
-      "rule": "Compare the species in a new `birds/` key with the one the PR text gives for that file, and with the `url` when it spells out a bird. An old name for the same bird is normal, also in another genus: say nothing. If the other name is a different bird today and the PR does not explain it, ask what the plate's own book says.",
+      "rule": "Compare the species in a new `birds/` key with the one the PR text gives for that file, with the plate's own title when the PR quotes it, in any language, and with the `url` when it spells out a bird. An old name for the same bird is normal, also in another genus: say nothing. If the other name is a different bird today, ask what the plate's own book says, unless the PR settles it. A PR that calls the species uncertain, or says an author filed the plate under another one, without saying why that is wrong, has not settled it: quote the sentence and leave the choice to the maintainer.",
       "scope": [
         "assets/artwork/*/manifest.json"
       ],

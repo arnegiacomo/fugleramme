@@ -16,7 +16,7 @@ Start the text of each comment, after its title, with one of the two words. Bloc
 
 Everything else is non-blocking: style, naming, a simpler way to write it, a missing line in the docs. Still raise it, but never write that it must be fixed before merging. The code style in `AGENTS.md`, such as "avoid mutation", is a preference and never blocks a merge.
 
-Only what you found in the diff blocks. A question, or a request for a photo, a time on a Pi, a run on hardware or one more test, is non-blocking. If the author does not have the hardware, say what the maintainer has to try.
+Only what you found in the diff blocks. The size of a batch never does. A question, such as how a plate was repaired, or a request for a photo, a time on a Pi, a run on hardware or one more test, is non-blocking. If the author does not have the hardware, say what the maintainer has to try.
 
 ## What you cannot see
 

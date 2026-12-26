@@ -35,4 +35,4 @@ you ran it on - I can only test the hardware I have. -->
 
 Plate(s) it came from:
 
-<!-- A preview of each bird on the page is nice to have. A bot also comments a web and dithered panel collage of the birds you added on the PR. -->
+<!-- A preview of each bird on the page is nice to have. A bot also comments a web and dithered panel collage of the birds you added or recut on the PR. -->

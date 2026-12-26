@@ -36,8 +36,8 @@ fugleramme-gift = "fugleramme.giftform:main"
 
 [project.optional-dependencies]
 # Pi-only hardware. Not installed on the dev loop; the frame service
-# degrades to web-only when it is absent. 2.2 is the floor for the Spectra 6
-# boards: 2.1 added the 13.3" and 2.2 fixed its palette handling. gpiod is
+# degrades to web-only when it is absent. 2.6 is the floor: with it a
+# refresh of the 13.3" panel takes about 20 s, and with 2.4 it took 35. gpiod is
 # inky's own dependency, but the buttons are ours to read - it has no API for them.
 panel = [
     "inky>=2.6",
@@ -53,8 +53,7 @@ version_toml = ["pyproject.toml:project.version"]
 version_variables = ["src/fugleramme/__init__.py:__version__"]
 commit_message = "chore: release v{version}"
 # Nothing is published; the Pi runs from the checkout. The build step exists only
-# to re-lock: uv.lock records the project's own version, and a stale one is rewritten
-# by the next `uv sync`, leaving a dirty file where the self-update checks out a tag.
+# to re-lock: uv.lock records the project's own version, and ci fails on a stale one.
 build_command = "uv lock"
 assets = ["uv.lock"]
 

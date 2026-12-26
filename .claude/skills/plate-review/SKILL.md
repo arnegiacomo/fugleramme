@@ -87,8 +87,8 @@ paper code.
   and lets the fill back into clean paper for `regrow` px. A scan whose paper is darker near
   the page edge needs a lower `paper_clean`; a narrow gape or toe gap left scan-white needs
   a larger `regrow`. `keep` polygons are the last resort.
-- **The dotted ring.** `add_bird.py` corrupts low-alpha colour when it has to shrink a
-  cut-out (it premultiplies, and so does Pillow's RGBA resize). `finish.py` avoids the step.
+- **The dotted ring.** An off colour in the soft edge prints as dots round the bird, since the
+  frame draws anything over alpha 24. `finish.py` sets that edge to the halo tone.
   `ringscan.py *.webp` counts the damage; shipped plates must read 0.
 - **Loose hand traces.** Pink ground fringes and clipped ink on a bird cut from scenery.
   Use `snap.py`; do not try to remove ground by colour, claws are the same brown.

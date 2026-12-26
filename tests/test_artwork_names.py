@@ -20,6 +20,8 @@ import re
 from dataclasses import fields
 from pathlib import Path
 
+from PIL import Image
+
 from fugleramme import taxa
 from fugleramme.names import (
     BIRDS,
@@ -112,6 +114,22 @@ def test_every_artwork_name_is_a_birdnet_label_or_exception():
     )
 
 
+def test_the_artwork_json_is_written_the_way_the_tools_write_it():
+    """A hand edit or a tool that sorts or escapes differently rewrites every other
+    plate's lines, which hides the change and conflicts with every other artwork PR."""
+    reformatted = []
+    for path in sorted(IMAGES.glob(f"*/{MANIFEST}")) + sorted(IMAGES.glob(f"*/{GEOMETRY}")):
+        text = path.read_text(encoding="utf-8")
+        indent = 2 if path.name == MANIFEST else 1
+        kept = json.dumps(json.loads(text), indent=indent, sort_keys=True, ensure_ascii=False)
+        if text != kept + "\n":
+            reformatted.append(str(path.relative_to(REPO)))
+    assert not reformatted, (
+        "sort the keys, indent manifest.json by 2 and geometry.json by 1, write letters like\n"
+        "ö as they are, and end with one newline:\n" + "\n".join(reformatted)
+    )
+
+
 def test_every_detectable_plate_has_a_body_mass():
     """A plate the detector can put on the page must have a size to draw it at.
 
@@ -139,10 +157,9 @@ def test_every_species_has_one_body_mass():
 def test_every_bird_box_names_a_plate_that_exists():
     """A box is keyed by path, and paths move.
 
-    Variants are numbered contiguously, so dropping one renumbers the rest: a
-    key left behind by a deleted or renamed plate is not merely unused data, it
-    comes back as the box of whichever bird inherited the name. The reverse is
-    fine - a plate with no box is drawn at the ratio the old code used.
+    `add_bird` hands out the first free number, so a key left behind by a deleted
+    or renamed plate can meet another plate under the same name. The next
+    test holds the reverse.
     """
     dead = [
         f"{style.name}/{key}" for style, key, _box in _bird_boxes() if not (style / key).exists()
@@ -173,7 +190,7 @@ def test_every_bird_box_is_well_formed():
     """Four coordinates in 0..1, left of right and above bottom.
 
     `sizes._box` drops an entry it cannot read, so a bad box never reaches the
-    render - the plate just falls back to the ratio the old code used. That makes
+    render - the plate just falls back to a ratio of 1.0. That makes
     it silent, which is why it is caught here instead: a box nobody can see being
     ignored is a bird quietly drawn at the wrong size for as long as it takes to
     notice.
@@ -305,8 +322,8 @@ def test_every_manifest_source_is_named_in_attribution():
     )
 
 
-# Long side of a shipped bird, in px. Plates are cut to at most 1200.
-MIN_SIDE = 600
+# Long side of a shipped plate, in px.
+MIN_SIDE, MAX_SIDE = 600, 1200
 
 # Current exceptions (plates didn't have higher scans) - consider finding alternatives
 SMALL = {
@@ -327,3 +344,14 @@ def test_every_bird_is_cut_large_enough(library):
         and (key := path.relative_to(IMAGES).as_posix()) not in SMALL
     ]
     assert not small, f"birds under {MIN_SIDE} px on their long side:\n" + "\n".join(small)
+
+
+def test_no_plate_is_larger_than_the_tools_write_it():
+    """A plate copied in past `add_bird` keeps its full size, which every frame then
+    downloads and decodes."""
+    large = [
+        f"{path.relative_to(IMAGES)}: {size} px"
+        for path in _artwork(IMAGES)
+        if (size := max(Image.open(path).size)) > MAX_SIDE
+    ]
+    assert not large, f"plates over {MAX_SIDE} px on their long side:\n" + "\n".join(large)

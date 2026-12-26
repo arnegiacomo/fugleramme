@@ -1,7 +1,7 @@
-"""Kiosk collage: full-color composite of the species seen in the lookback window.
+"""The collage: a full-color composite of the species seen in the lookback window.
 
-This is the web/kiosk view (also dithered onto the panel). It uses the source
-PNGs at full color and packs them by their silhouettes: opaque pixels never
+The kiosk shows it as it is, and the panel shows it dithered. The plates are
+packed by their silhouettes: opaque pixels never
 overlap and nothing clips off screen, but the transparent margins are free to
 overlap so birds nestle closely. Birds are sized by their real body mass
 (compressed, see sizes.py) and placed largest-first by the packer

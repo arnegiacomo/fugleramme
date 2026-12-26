@@ -1,11 +1,10 @@
 """Make the birds look printed on one continuous sheet of aged paper.
 
-The von Wright cut-outs keep a ring of the original scan paper around each
+The cut-outs keep a ring of the original scan paper around each
 subject (a "halo"), and the scans vary in tone. Rather than fight that, we lean
 into it: normalise every halo to one shared paper tone, render the page as a
 subtly textured paper of that same tone, and feather each halo's edge so the
-patch melts into the page. Done at render time so tone/texture/feather stay
-tunable (a future admin panel can expose them); the source assets are untouched.
+patch melts into the page. Done at render time, so the source assets are untouched.
 """
 
 from __future__ import annotations
@@ -16,9 +15,9 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 TARGET_PAPER = (242, 237, 226)
-# The panel has one white and no warm neutral, so a paper this close to its white
-# quantises flat - and so does any bird brighter than it. Toned off the palette
-# white, the dither stipples the page and leaves white plumage bare. See #138.
+# The panel has one white and no warm neutral, so a paper close to its white
+# quantises flat. Toned off the palette white, the dither stipples the page. See #138.
+# White plumage takes the same tone, so its outline is what sets it off (`dither._lined`).
 PANEL_PAPER = (233, 225, 202)
 # The short side of the page the feather and the ring at the cut are sized for. A smaller page
 # takes them down with it, or they cover the outline of a pale bird; a larger one keeps them.

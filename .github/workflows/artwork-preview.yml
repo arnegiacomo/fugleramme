@@ -1,4 +1,4 @@
-# Renders the plates a PR adds. A fork's token is read-only, so `artwork-preview-comment.yml` posts.
+# Renders the plates a PR adds or recuts. A fork's token is read-only, so `artwork-preview-comment.yml` posts.
 name: artwork preview
 
 on:
@@ -24,11 +24,11 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
-      - name: Render the added plates
+      - name: Render the added and recut plates
         run: |
           mkdir preview
           echo "${{ github.event.pull_request.number }}" > preview/pr
-          git diff -z --name-only --diff-filter=A HEAD^1 HEAD -- 'assets/artwork/*/birds/*' 'assets/artwork/*/perches/*' \
+          git diff -z --name-only --diff-filter=AM HEAD^1 HEAD -- 'assets/artwork/*/birds/*' 'assets/artwork/*/perches/*' \
             | xargs -0 -r uv run python tools/preview_plates.py preview
       - uses: actions/upload-artifact@v7
         with:

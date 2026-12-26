@@ -1,4 +1,4 @@
-"""What the container image ships, read back out of the Dockerfile.
+"""What the container image ships, read back out of the Dockerfile, and what its page lists.
 
 Nothing else checks the per-letter COPY ranges: a plate outside them is missing
 from the image and from nowhere else, and the frame would simply draw fewer
@@ -10,11 +10,13 @@ from __future__ import annotations
 import fnmatch
 import re
 import string
+from dataclasses import fields
 from pathlib import Path
 
 import pytest
 
 from fugleramme.names import SUFFIXES
+from fugleramme.settings import ENV_PREFIX, Settings
 
 REPO = Path(__file__).resolve().parents[1]
 DOCKERFILE = REPO / "Dockerfile"
@@ -81,6 +83,38 @@ def test_every_file_classic_keeps_beside_its_plates_lands_in_the_image():
     kept = [p for p in folder.iterdir() if p.is_file() and not p.name.startswith(".")]
     missing = [p.relative_to(REPO) for p in kept if p not in copied]
     assert not missing, f"files no COPY line reaches: {missing}"
+
+
+def test_every_file_directly_under_assets_lands_in_the_image():
+    """These are copied by name too. The v2.4 labels are only for the tools and tests."""
+    copied = _copied()
+    kept = [p for p in (REPO / "assets").iterdir() if p.is_file() and not p.name.startswith(".")]
+    missing = {p.name for p in kept if p not in copied} - {"birdnet_labels_v2.4.txt"}
+    assert not missing, f"files no COPY line reaches: {missing}"
+
+
+# Settings the container page leaves out: the frame makes the first itself, a container cannot
+# use the next three, and the rest are set on the admin page, where they are seen together.
+UNLISTED = {
+    "session_secret",
+    "auto_update",
+    "wifi_setup",
+    "hotspot_password",
+    "web_lock",
+    "margin_lock",
+    "margin_top",
+    "margin_right",
+    "margin_bottom",
+    "margin_left",
+}
+
+
+def test_the_container_page_lists_every_setting():
+    page = (REPO / "docs" / "container.md").read_text(encoding="utf-8")
+    listed = {name.lower() for name in re.findall(rf"^ +{ENV_PREFIX}(\w+):", page, re.MULTILINE)}
+    assert listed == {field.name for field in fields(Settings)} - UNLISTED, (
+        f"docs/container.md needs one {ENV_PREFIX}<NAME>: line per setting, or its name in UNLISTED"
+    )
 
 
 @pytest.mark.parametrize("letter", string.ascii_lowercase)

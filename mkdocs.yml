@@ -28,6 +28,11 @@ hooks:
   - hooks/badges.py
   - hooks/species.py
 
+# A link to a heading that was renamed is only an info line otherwise, which --strict lets by.
+validation:
+  links:
+    anchors: warn
+
 markdown_extensions:
   - tables
   - admonition

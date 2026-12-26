@@ -21,9 +21,8 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
-      # --locked fails on a lock that has drifted from pyproject.toml. The next
-      # `uv sync` would rewrite it anyway, and the dirty file then blocks the
-      # self-update's checkout - better to hear about it here.
+      # --locked fails on a lock that has drifted from pyproject.toml. A plain
+      # `uv sync`, as a Pi runs, would resolve the change on its own, at versions nobody tested.
       - run: uv sync --locked
       # No paths: ruff reads its own excludes, mypy its own file list.
       - run: uv run ruff format --check

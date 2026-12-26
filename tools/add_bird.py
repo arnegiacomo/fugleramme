@@ -199,8 +199,8 @@ def _taken(birds: Path, stem: str) -> bool:
 def next_name(key: str, birds: Path) -> str:
     """The species' next free filename: "<key>.webp", then "-2", "-3", ...
 
-    Numbering has no gaps - `names.variants_for` walks them in order and the
-    curation sheet renumbers a species whole - so the first free number is the one.
+    A number a dropped plate left is handed out again. `names.variants_for` does not
+    mind a gap.
     """
     if not _taken(birds, key):
         return f"{key}{SUFFIX}"
@@ -215,8 +215,8 @@ def write_plate(img: Image.Image, dest: Path) -> None:
 
     Alpha is lossless, so the cut-out - the part that took the work - survives
     exactly. The RGB under it goes to q90: a sixth of PNG's size, for a
-    difference that does not reach the rendered page. The curation sheet writes
-    plates through here too, so a style cannot end up half one and half another.
+    difference that does not reach the rendered page. `add_border.py` writes
+    its pieces through here too.
     """
     img.save(dest, format="WEBP", quality=90, alpha_quality=100, method=6)
 
