@@ -27,6 +27,7 @@ hooks:
   - hooks/callouts.py
   - hooks/badges.py
   - hooks/species.py
+  - hooks/perches.py
 
 markdown_extensions:
   - tables
@@ -57,4 +58,5 @@ nav:
     - Troubleshooting: troubleshooting.md
   - Birds:
     - Species coverage: species.md
+    - Perches: perches.md
     - Adding artwork: adding-artwork.md
