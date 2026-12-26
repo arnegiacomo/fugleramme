@@ -634,11 +634,6 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRed-throated_Pipit.jpg"
   },
-  "birds/anthus-cinnamomeus.webp": {
-    "pose": "ground",
-    "source": "Levaillant",
-    "url": "https://archive.org/details/histoirenaturell04leva/page/n236/mode/1up"
-  },
   "birds/anthus-hodgsoni.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -5565,7 +5560,7 @@
     "url": "https://digital.lib.ku.edu/ku-gould/15110"
   },
   "birds/microcarbo-africanus.webp": {
-    "pose": "branch",
+    "pose": "ground",
     "source": "Dresser",
     "url": "https://archive.org/details/historyofbirdsof16dres/page/n237/mode/1up"
   },
