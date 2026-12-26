@@ -60,8 +60,9 @@ REQUEST_TIMEOUT = 15
 HTML = "text/html; charset=utf-8"
 JSON = "application/json"
 
-# What a password covers (#52). The kiosk stays open whatever is set: it is the
-# product, and the demo page and the container's healthcheck read it as strangers.
+# What a password covers on a GET (#52); on a POST, `do_POST` decides. The kiosk stays
+# open whatever is set: it is the product, and the demo page and the container's
+# healthcheck read it as strangers.
 GATED = frozenset(
     {
         "/admin",
@@ -835,12 +836,14 @@ def make_handler(
             if route == LOGIN:
                 self._sign_in(form)
                 return
+            # Every other post is the admin's, so a new one is closed unless opened here.
+            gated = route != "/press"
             # /press too, but only from a browser: a panel's client sends no Origin, and may
             # reach the frame by any name.
-            if (route in GATED or self.headers.get("Origin")) and self._rebound():
+            if (gated or self.headers.get("Origin")) and self._rebound():
                 self._not_here()
                 return
-            if route in GATED and not self._allowed():
+            if gated and not self._allowed():
                 self._ask_to_sign_in()
                 return
             if route == LOGOUT:

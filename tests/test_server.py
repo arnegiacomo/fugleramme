@@ -728,6 +728,13 @@ def test_every_route_is_either_the_kiosk_or_behind_the_password(tmp_path, source
     }
 
 
+def test_a_post_route_nobody_listed_is_behind_the_password(locked):
+    """`do_POST` is a chain of ifs, so the test above cannot see a route added to it. An
+    unknown one stands in: closed to a stranger, and only then not found."""
+    assert _post(locked + "/new-route", {})[0] == 401
+    assert _post(locked + "/new-route", {}, _signed_in(locked))[0] == 404
+
+
 def test_a_password_sends_a_browser_to_the_login_page(locked):
     """The frame's own page, never the browser's credential prompt: the door has
     to look like the product it opens."""
@@ -1091,6 +1098,7 @@ def test_an_open_admin_does_not_answer_to_a_websites_name(frame, tmp_path, name)
     for route in sorted(server.GATED):
         assert _fetch(frame + route, headers=rebound)[::2] == (401, server.NOT_HERE)
         assert _post(frame + route, {"mode": "latest"}, rebound)[::2] == (401, server.NOT_HERE)
+    assert _post(frame + "/new-route", {}, rebound)[0] == 401  # nor for a post nobody listed
     assert not (tmp_path / SETTINGS).exists()
     assert _fetch(frame + "/collage.png", headers=rebound)[0] == 200  # the kiosk is open
 
