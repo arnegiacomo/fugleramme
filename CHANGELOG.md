@@ -2,6 +2,170 @@
 
 <!-- version list -->
 
+## v1.3.0 (2026-12-26)
+
+### Bug Fixes
+
+- Accept an address without http:// in the installer
+  ([`b36852f`](https://github.com/arnegiacomo/fugleramme/commit/b36852f857f11664d6d8f8dc6515d6e54d95d74c))
+
+- Ask again for a page picture that failed to load
+  ([`25f50f2`](https://github.com/arnegiacomo/fugleramme/commit/25f50f2171716b2299b9594c99f0acceaa28cb30))
+
+- Back up the detections before run.sh upgrades BirdNET-Go
+  ([`fe1a351`](https://github.com/arnegiacomo/fugleramme/commit/fe1a351b4c200854c57ff23542bc0443ce38c04e))
+
+- Check where admin requests come from
+  ([`2338c8b`](https://github.com/arnegiacomo/fugleramme/commit/2338c8bbcbc727ec643b3dad008ba3eb2dae1c9e))
+
+- Include active mat test margin in panel and kiosk state keys
+  ([#497](https://github.com/arnegiacomo/fugleramme/pull/497),
+  [`b42b326`](https://github.com/arnegiacomo/fugleramme/commit/b42b326e66a6d1c80586475ef7d989c15c981e9e))
+
+- Keep a frame's ports when the installer is run again
+  ([`05f441e`](https://github.com/arnegiacomo/fugleramme/commit/05f441e96f2e95fc4a426cc1d14fbba5d3d8e756))
+
+- Keep birds off a border's corner ink, not the whole corner square
+  ([`1ee3397`](https://github.com/arnegiacomo/fugleramme/commit/1ee3397ac8ee9ba4c62a138cd52284865c25e94b))
+
+- Keep the birds on the web page during Wi-Fi setup while online
+  ([`dd98390`](https://github.com/arnegiacomo/fugleramme/commit/dd98390fd8f9565de0f205dc3704e6f6b560e2fc))
+
+- Keep the copy of the detections from before BirdNET-Go's last upgrade
+  ([`981ccc5`](https://github.com/arnegiacomo/fugleramme/commit/981ccc53aaa0f9adecf253d5e6b51ea8e7d5f062))
+
+- Keep working with a mistyped detector address
+  ([`634df7d`](https://github.com/arnegiacomo/fugleramme/commit/634df7d658e2cb8d05752d128e88bd635417457e))
+
+- Let the installer keep a BirdNET-Go the frame no longer reads
+  ([`37f07b5`](https://github.com/arnegiacomo/fugleramme/commit/37f07b565f060070fd907402eb2e4f9d110158ca))
+
+- Round a border's corners for no more paper than their ink needs
+  ([`cc75bd8`](https://github.com/arnegiacomo/fugleramme/commit/cc75bd8577cd88d90d03581e1f07a7020c11a283))
+
+- Say in the installer when the frame keeps reading another BirdNET-Go
+  ([`279e81f`](https://github.com/arnegiacomo/fugleramme/commit/279e81f79a749e32800b6569951ba946577f7bcb))
+
+- Start with a mistyped BirdWeather station
+  ([`f7e7cca`](https://github.com/arnegiacomo/fugleramme/commit/f7e7cca902d3afb28132e0f7504ba3be1bb54206))
+
+- Start with a settings file that is not UTF-8, found by @erendrake in #299
+  ([`ec2deea`](https://github.com/arnegiacomo/fugleramme/commit/ec2deead98269d771264419a3d59632f067c4eff))
+
+- Start with the default when a number in settings.json is too large
+  ([`897f237`](https://github.com/arnegiacomo/fugleramme/commit/897f23777097180b72c30d6e033d450bac6ee300))
+
+- Wait once, not once per question, for a detector that never answers
+  ([`af66b2e`](https://github.com/arnegiacomo/fugleramme/commit/af66b2e6f31436fb397c56add3f034652988aa7b))
+
+- **render**: #487 dither green artwork against the green ink
+  ([#496](https://github.com/arnegiacomo/fugleramme/pull/496),
+  [`40e80dd`](https://github.com/arnegiacomo/fugleramme/commit/40e80dd17f94fbcbd2ef156444bd713b1e54113a))
+
+- **render**: #487 keep faintly green greys on the plain dither
+  ([#496](https://github.com/arnegiacomo/fugleramme/pull/496),
+  [`40e80dd`](https://github.com/arnegiacomo/fugleramme/commit/40e80dd17f94fbcbd2ef156444bd713b1e54113a))
+
+- **render**: Keep the outlines of white birds on small pages
+  ([`c642c7f`](https://github.com/arnegiacomo/fugleramme/commit/c642c7f1e21e287087a0afd96f9c029fed5f3ae2))
+
+### Chores
+
+- Add review rules for Greptile and agents
+  ([`691cfce`](https://github.com/arnegiacomo/fugleramme/commit/691cfce660c8aef72f08a2078b1a114bb660f1bd))
+
+- Add tools/hitboxes.py to draw the packer's footprints over the preview
+  ([`a8cf822`](https://github.com/arnegiacomo/fugleramme/commit/a8cf822908e262985dff9958e1e0e5fe79b5aa5b))
+
+- Attach the classic artwork as a zip to every release
+  ([`b6457a0`](https://github.com/arnegiacomo/fugleramme/commit/b6457a01950bf0a324e8b0b1f57757dd0ecd0236))
+
+- Test the installer in CI
+  ([`45286ab`](https://github.com/arnegiacomo/fugleramme/commit/45286aba69b1dcfed82bc87122bd4bc9a49968b7))
+
+- **assets**: #193 add Furnarius rufus ([#499](https://github.com/arnegiacomo/fugleramme/pull/499),
+  [`b10d04d`](https://github.com/arnegiacomo/fugleramme/commit/b10d04de392a25df57e9271f35ca9cb2fedb32b5))
+
+- **assets**: Add 14 perches for the regions with few
+  ([`5540dbc`](https://github.com/arnegiacomo/fugleramme/commit/5540dbce5a4ee45ca19afc2c35243e3f1385668a))
+
+- **assets**: Add 25 Australian birds
+  ([`2b9d909`](https://github.com/arnegiacomo/fugleramme/commit/2b9d909b6ae671e132dbae7c3f0fe228184bccbd))
+
+- **assets**: Add 25 Australian birds
+  ([`b2e90e8`](https://github.com/arnegiacomo/fugleramme/commit/b2e90e83972dcb2b18538237ac8b7c83f2b4cc50))
+
+- **assets**: Add 4 South African birds ([#505](https://github.com/arnegiacomo/fugleramme/pull/505),
+  [`7624a0b`](https://github.com/arnegiacomo/fugleramme/commit/7624a0bf92cc00fd302648ef1d0b13ff6f6e6216))
+
+- **assets**: Add 4 South African birds ([#494](https://github.com/arnegiacomo/fugleramme/pull/494),
+  [`26365e2`](https://github.com/arnegiacomo/fugleramme/commit/26365e284de810a883e5dc60d229a40620f5ab74))
+
+- **assets**: Add Melozone aberti ([#492](https://github.com/arnegiacomo/fugleramme/pull/492),
+  [`84307d7`](https://github.com/arnegiacomo/fugleramme/commit/84307d762bd59b6206449bcab8261cb10cb9d09b))
+
+- **assets**: Add Southern House Wren ([#506](https://github.com/arnegiacomo/fugleramme/pull/506),
+  [`9a30079`](https://github.com/arnegiacomo/fugleramme/commit/9a300790ab8f69628c85771a7807d352a1764edd))
+
+- **assets**: Write artwork sources by name in the manifests
+  ([`b2af2a2`](https://github.com/arnegiacomo/fugleramme/commit/b2af2a21b38dcaaf4777d6e0019d46c28c57a272))
+
+- **tools**: Keep accented names intact when adding a border
+  ([`ec8bd65`](https://github.com/arnegiacomo/fugleramme/commit/ec8bd65c733cc72a297200992df4c6c77cf5c200))
+
+- **tools**: Keep accented names intact when writing the manifest
+  ([#500](https://github.com/arnegiacomo/fugleramme/pull/500),
+  [`fbd9136`](https://github.com/arnegiacomo/fugleramme/commit/fbd9136db02c1ead99e558324ba0d45d1086d50d))
+
+- **tools**: Test the manifest encoding as Windows reads it
+  ([#500](https://github.com/arnegiacomo/fugleramme/pull/500),
+  [`fbd9136`](https://github.com/arnegiacomo/fugleramme/commit/fbd9136db02c1ead99e558324ba0d45d1086d50d))
+
+### Documentation
+
+- Correct and extend the agent files
+  ([`cd4e4df`](https://github.com/arnegiacomo/fugleramme/commit/cd4e4dfb5d18458ac8f44ff107be184ca2350cfc))
+
+- Correct the manual and fill in what people ask about
+  ([`e3cfd2c`](https://github.com/arnegiacomo/fugleramme/commit/e3cfd2c9ade5b86e9c7164c1fbdfc4b354d609d8))
+
+- Fix the update by hand, and the pi-test sudo rule
+  ([`0b6bd01`](https://github.com/arnegiacomo/fugleramme/commit/0b6bd01ab3c2ff488b1ec425731dd7ce3f8479bf))
+
+- Say that an update by hand leaves BirdNET-Go as it is
+  ([`122f69c`](https://github.com/arnegiacomo/fugleramme/commit/122f69c4c0852d7f1d772eef417a257ae20357a9))
+
+- Say to fix a broken settings file before the next save
+  ([`c486be4`](https://github.com/arnegiacomo/fugleramme/commit/c486be434df43fd8518558c033480a94e8704c55))
+
+- Show the 7.3" insert with a Pi 3A+ beside the Pi 5
+  ([`180dbab`](https://github.com/arnegiacomo/fugleramme/commit/180dbabbd5fa6c7c440f712b65fd53bab11441f4))
+
+- Update the contributing guide and the forms
+  ([`dc633f1`](https://github.com/arnegiacomo/fugleramme/commit/dc633f1270da645c813fc15009b1ef147e54c075))
+
+- **showcase**: Add a frame in Engadine, shared by @suranyami in #146
+  ([`aa4fdfe`](https://github.com/arnegiacomo/fugleramme/commit/aa4fdfe4c8e4ee6513c71837eef4ab3d82937791))
+
+### Features
+
+- #490 add /collage.json, and new and credit for each bird
+  ([`37ba5c5`](https://github.com/arnegiacomo/fugleramme/commit/37ba5c533899a116c02a09b8676fa2f1f48be1c1))
+
+- #490 credit the perch and border in /frame.json and /collage.json
+  ([`d3056f5`](https://github.com/arnegiacomo/fugleramme/commit/d3056f58ccdb8c7ac154792403f56d753bf5a12e))
+
+- #490 number the birds without listing their names
+  ([`0d54773`](https://github.com/arnegiacomo/fugleramme/commit/0d547733b4a2d2b84a1db2fa7cba45162485cecc))
+
+- #490 serve the birds on the page as JSON
+  ([#493](https://github.com/arnegiacomo/fugleramme/pull/493),
+  [`2ea584f`](https://github.com/arnegiacomo/fugleramme/commit/2ea584f074946eeb3d4f8b53a1962d20c110e13a))
+
+- **render**: #463 let a style draw its images without the paper halo
+  ([`f858b55`](https://github.com/arnegiacomo/fugleramme/commit/f858b55f3a52a62c2d6dd72ba91ce4790e72daf9))
+
+
 ## v1.2.0 (2026-12-20)
 
 ### Bug Fixes
