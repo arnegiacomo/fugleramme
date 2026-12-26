@@ -2274,10 +2274,20 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14572"
   },
+  "birds/cisticola-fulvicapilla.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://www.e-rara.ch/i3f/v20/11525505/full/full/0/default.jpg"
+  },
   "birds/cisticola-juncidis.webp": {
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIFan-tail_Warbler.jpg"
+  },
+  "birds/cisticola-tinniens.webp": {
+    "pose": "branch",
+    "source": "Smith",
+    "url": "https://archive.org/details/illustrationsofz19220smit/page/n101/mode/1up"
   },
   "birds/cistothorus-palustris.webp": {
     "pose": "branch",
@@ -3113,6 +3123,11 @@
     "pose": "branch",
     "source": "Fuertes",
     "url": "https://commons.wikimedia.org/wiki/Category:Birds_of_New_York_(1912)#/media/File:Annual_report_(1912)_(18243151539).jpg"
+  },
+  "birds/dryoscopus-cubla.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://www.e-rara.ch/i3f/v20/11304127/full/full/0/default.jpg"
   },
   "birds/ducula-spilorrhoa.webp": {
     "pose": "branch",
@@ -4998,6 +5013,11 @@
     "pose": "branch",
     "source": "Temminck",
     "url": "https://archive.org/details/Nouveaurecueild3Temm/page/n479/mode/1up"
+  },
+  "birds/lophoceros-nasutus.webp": {
+    "pose": "ground",
+    "source": "Elliot",
+    "url": "https://archive.org/details/monographBucero00Elli/page/n251/mode/1up"
   },
   "birds/lophodytes-cucullatus.webp": {
     "pose": "water",
