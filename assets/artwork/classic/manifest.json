@@ -8599,6 +8599,11 @@
     "source": "Dresser",
     "url": "https://archive.org/details/historyofbirdsof12dres/page/n479/mode/1up"
   },
+  "birds/telophorus-zeylonus.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell02leva/page/n105/mode/1up"
+  },
   "birds/tetrao-urogallus-2.webp": {
     "pose": "ground",
     "source": "von Wright",
