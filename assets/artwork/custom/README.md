@@ -11,7 +11,11 @@ it - one style is active at a time.
 - If your images are clean cut-outs with no paper or similar around the bird, add a
   `style.json` next to `birds/` containing `{"paper_halo": false}`. You add it
   because the frame otherwise might recolour pale feathers to the page colour
-  (meant for the paper left around scanned illustrations). With the file, each
-  image is drawn exactly as it is.
+  (meant for the paper left around scanned illustrations). With it set to
+  `false`, each image is drawn exactly as it is.
+- To change the space between birds, add `"spacing"` to `style.json`, a whole number from -8 to 60:
+  - `0`: birds can touch (default)
+  - `14`: a small gap, good for clean cut-outs
+  - `-2`: birds overlap slightly, good for scans with paper around the bird (`classic` uses this)
 - Every shared image needs a `manifest.json` entry naming its source, and an
   `ATTRIBUTION.md` entry describing that source and its terms, as `classic/` has.

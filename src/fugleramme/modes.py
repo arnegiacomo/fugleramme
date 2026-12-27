@@ -534,12 +534,10 @@ def state_key(ctx: Context) -> tuple:
     kiosk polls to know the picture changed."""
     mode = mode_of(ctx.mode)
     page = mode.key(ctx)
-    hints = style_rendering(ctx.images_dir / ctx.style)
+    spec = style_spec(ctx.images_dir / ctx.style)
     return (
         ctx.mode,
         ctx.style,
-        hints.paper_halo,
-        hints.padding if mode.windowed and any(page) else None,
         # The region only picks the perch, and an empty page is the only one drawing it.
         None if any(page) else ctx.perch_regions,
         ctx.resolution,
@@ -551,13 +549,14 @@ def state_key(ctx: Context) -> tuple:
         (ctx.name_key, ctx.name_key_first) if mode.windowed else None,
         # The plate keeps its own floor of paper, so a nudge under it must not repaint.
         ctx.margin if mode.windowed else ctx.birds_margin(PLATE_MARGIN),
+        spec.spacing,
         ctx.namer.key,
         # Each bird's plate is picked again overnight, so the page redraws then.
         ctx.day,
         _marked(ctx),
         page,
         # Only for a style without a paper halo, so every other frame keeps its key.
-        *(() if style_spec(ctx.images_dir / ctx.style).paper_halo else ("no halo",)),
+        *(() if spec.paper_halo else ("no halo",)),
         # The same for the key's names being left out.
         *(("no key names",) if ctx.name_key_hidden and mode.windowed else ()),
         # Last, and only with a border, so a frame without one keeps the key it had.

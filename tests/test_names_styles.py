@@ -328,6 +328,25 @@ def test_a_half_written_style_spec_is_read_again(tmp_path):
     assert not style_spec(tmp_path).paper_halo
 
 
+def test_a_style_spec_gives_its_spacing(tmp_path):
+    assert style_spec(tmp_path).spacing == 0
+    for i, wanted in enumerate((-8, -2, 0, 14, 60)):
+        folder = tmp_path / str(i)
+        folder.mkdir()
+        (folder / STYLE_SPEC).write_text(json.dumps({"spacing": wanted}))
+        assert style_spec(folder).spacing == wanted
+
+
+def test_a_spacing_the_frame_cannot_use_counts_as_zero(tmp_path):
+    for i, text in enumerate(("true", "-9", "61", "1.5", '"14"', "null")):
+        folder = tmp_path / str(i)
+        folder.mkdir()
+        (folder / STYLE_SPEC).write_text('{"paper_halo":false,"spacing":' + text + "}")
+        spec = style_spec(folder)
+        assert spec.spacing == 0
+        assert not spec.paper_halo  # the rest of the file still counts
+
+
 def test_perches_filter_by_region_with_fallback(tmp_path):
     _make(tmp_path, "classic", "turdus-merula")
     perches = tmp_path / "classic" / PERCHES
