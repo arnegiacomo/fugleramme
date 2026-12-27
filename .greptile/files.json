@@ -41,7 +41,7 @@
         "src/fugleramme/status.py",
         "src/fugleramme/web/server.py",
         "examples/inky/**",
-        "docs/screens.md"
+        "docs/dev/endpoints.md"
       ]
     },
     {

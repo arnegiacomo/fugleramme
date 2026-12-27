@@ -63,3 +63,5 @@ nav:
   - Birds:
     - Species coverage: species.md
     - Adding artwork: adding-artwork.md
+  - For developers:
+    - Endpoints: dev/endpoints.md

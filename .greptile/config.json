@@ -218,7 +218,7 @@
     },
     {
       "id": "client-contract",
-      "rule": "Devices nobody can update read these. In `/frame.json` and `/collage.json`, flag a field renamed, removed or given another meaning, a list whose items have only translated names, one of the two changed alone, and a new field missing from `docs/screens.md`. In `/frame.e6`, flag a changed byte, length or turn for an existing size. Every answer to a panel's client carries `_client_headers`.",
+      "rule": "Devices nobody can update read these. In `/frame.json` and `/collage.json`, flag a field renamed, removed or given another meaning, a list whose items have only translated names, one of the two changed alone, and a new field missing from `docs/dev/endpoints.md`. In `/frame.e6`, flag a changed byte, length or turn for an existing size. Every answer to a panel's client carries `_client_headers`.",
       "scope": [
         "src/fugleramme/e6.py",
         "src/fugleramme/status.py",

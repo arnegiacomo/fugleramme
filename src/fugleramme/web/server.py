@@ -230,7 +230,8 @@ def _art_json(art: modes.Art | None) -> dict[str, object] | None:
 
 
 def _listing_json(listing: modes.Listing) -> bytes:
-    """Promised to outside programs: a field may be added here, never renamed or removed."""
+    """Promised to outside programs: a field may be added here, but
+    not renamed or removed within a major version."""
     birds = [
         {
             "number": bird.number,

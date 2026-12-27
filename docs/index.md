@@ -50,6 +50,7 @@ Bug reports and suggestions are very welcome on
 - **[Species coverage](species.md)** - searchable list of currently supported species
 - **[Adding artwork](adding-artwork.md)** - cutting a bird the frame can't draw yet
 - **[Troubleshooting](troubleshooting.md)** - symptom to cause
+- **[Endpoints](dev/endpoints.md)** - endpoint documentation for integrating your own or external programs with Fugleramme
 
 > [!NOTE]
 > These docs are written from macOS. Everything on the Pi itself is the same

@@ -187,13 +187,7 @@ A colour screen driven by another device can fetch the web page from `http://<ho
 
 Turn off **Lock to panel** on the admin page and set **Resolution** and **Aspect** to fit your screen.
 
-A program that checks often does not have to re-download the same picture twice: the response has an `ETag` header, and a request that sends it back as `If-None-Match` gets `304` and no picture until the page actually changes.
-
-While the detectors are unreachable the frame keeps sending its last page, and answers `503` only if it has none yet.
-
-`/collage.json` returns what's on the page as JSON, see [JSON endpoints](#json-endpoints).
-
-Programs for such screens live in [fugleramme/clients](https://github.com/fugleramme/clients).
+Programs for such screens live in [fugleramme/clients](https://github.com/fugleramme/clients). Making your own? See [Endpoints](dev/endpoints.md).
 
 ## On an external e-ink panel
 
@@ -214,8 +208,6 @@ another device to render its content:
   or the 7.5" Spectra 6 panel of a
   [Bigme F7 Pro](https://store.bigme.vip/products/bigme-7-3f7-pro-smart-digital-color-e-ink-photo-frame)
   photo frame.
-- `/frame.json` returns what's on the page as JSON, see
-  [JSON endpoints](#json-endpoints).
 
 > [!IMPORTANT]
 > Like the kiosk, `/frame.e6`, `/frame.png` and `/frame.json` need no sign-in: anyone who can
@@ -233,30 +225,6 @@ Choose your panel size under **External panel size**. **Rotation**, **Margin** a
 
 Several panels can share one Fugleramme as long as they share size and rotation. If not, run one for each.
 
-Every response from `/frame.e6`, `/frame.png` and `/frame.json`, errors included, has these headers:
-
-| Header | Example | For |
-| --- | --- | --- |
-| `Fugleramme-Rotation` | `90` | The **Rotation**, to draw stuff the right way up |
-| `Fugleramme-Time` | `2026-11-21T22:15:03+01:00` | The frame's local time, e.g. for quiet window |
-
-### Buttons
-
-An external panel's buttons work just like the [frame's own](operations.md#buttons), through a form `POST` to `/press`:
-
-```bash
-curl -X POST http://<host>.local:8080/press -d button=A -d password=<admin password>
-```
-
-- `button` - `A`, `B`, `C` or `D` (there is no 5 second hold for the Wi-Fi setup)
-- `password` - only needed if the admin page requires sign-in
-
-Responses: `204` on success, `400` for an unknown button, `401` for a wrong or missing password, `429` after too many attempts (wait 15 minutes), and `404` if **External e-ink panel** is not enabled.
-
-The frame needs a few seconds to draw the new page after a button-press. If your program fetches it right away, it might get the old one, so retry every 2-3 seconds until it changes, or fetch on a delay. Give up after 30 seconds, since not every press changes the page.
-
-The password is sent unencrypted over plain HTTP. If the frame is reachable from the internet or an unsafe network, serve it over HTTPS [behind a reverse proxy](operations.md#behind-a-reverse-proxy).
-
 ### Inky example code
 
 [`examples/inky/main.py`](https://github.com/arnegiacomo/fugleramme/blob/main/examples/inky/main.py)
@@ -264,7 +232,7 @@ is a Python program for a Pi with an Inky Impression, acting as a client of a
 remote Fugleramme. It checks `/frame.png` every 5 seconds and downloads it only
 if it has changed. If the frame can't be reached, the panel keeps showing its
 last page. The panel's buttons trigger the corresponding actions on the remote
-frame via [`/press`](#buttons).
+frame via [`/press`](dev/endpoints.md#buttons).
 
 Tick **External e-ink panel** on the frame's admin page and set **External panel size** to match your panel, then on the Pi with the Inky, one command:
 
@@ -284,98 +252,17 @@ panel with a Pi Zero 2 W.
 Programs for other devices, like a battery-powered XIAO EE02 or EE04 driving an
 e-ink panel, live in [fugleramme/clients](https://github.com/fugleramme/clients).
 They are made and maintained by the community, each with its own install
-instructions. Got Fugleramme running on something new? Add your program there!
+instructions. Making your own? See [Endpoints](dev/endpoints.md). Got Fugleramme running on something new? Add your program there!
 
 ![Collage on a framed Spectra 6 13.3" eInk display](assets/spectra-13_3.jpg)
 
 ### E6 file format
 
-The E6 file format is not an official standard. It simply consists of a stream
-of ink values, one pixel at a time. Upon request, a microcontroller downloads
-the stream and uses it directly to program its connected e-ink panel.
-
-To avoid programming corrupted data or pixels laid out for a different screen
-size (i.e., when the configuration does not match the e-ink panel), a header
-with all relevant configuration details is sent ahead of the payload. If the
-header's configuration does not match the microcontroller's, the payload is
-discarded.
-
-The header is 20 bytes long, little-endian, and is followed directly by the
-pixel data.
-
-| Offset | Size | Field |
-| --- | --- | --- |
-| 0 | 4 | `E6F1` |
-| 4 | 2 | Version, `1` |
-| 6 | 1 | Encoding, `1` (the colour codes below) |
-| 7 | 1 | Poll minutes, from **Panel refresh** |
-| 8 | 2 | Width, `1200` on the 13.3", `1024` on the 7.5", `800` on the 7.3" |
-| 10 | 2 | Height, `1600` on the 13.3", `600` on the 7.5", `480` on the 7.3" |
-| 12 | 4 | Length of the pixels, `960000` on the 13.3", `307200` on the 7.5", `192000` on the 7.3" |
-| 16 | 4 | CRC-32 of the pixels |
-
-The pixels are already oriented the way the panel's controllers read them, so
-a client only needs to stream them. Two pixels to a byte, the left one in the
-high half; black `0`, white `1`, yellow `2`, red `3`, blue `5`, green `6`. The
-13.3" panel has two controllers, one per half: the first 480000 bytes are the
-left half of every row, top to bottom, for the first controller, and the rest
-are the right halves for the second. The 7.3" panel has one, which takes every
-row in turn, top to bottom. The 7.5" panel has two, side by side, each
-512×600: every row in turn, top to bottom, is 256 bytes for the left
-controller followed by 256 bytes for the right. With a different Inky
-connected, the file carries that panel's page, which its width and height
-reveal, so check them.
-
-The response carries an `ETag`; send it back as `If-None-Match` and an
-unchanged page responds with `304` and nothing to download. It has no poll minutes either, so keep the last value. `404` means the
-setting is off or the panel size is not 7.3", 7.5" or 13.3", and `503` that
-the frame has not drawn a page yet.
+Want to read `/frame.e6` in your own program? See [Endpoints](dev/endpoints.md#e6-file-format).
 
 ## JSON endpoints
 
-Return what's on the page as JSON, e.g. to show the names on a second screen or in Home Assistant:
-
-- `/frame.json` - what's in `/frame.png`. (Needs an Inky or **External e-ink panel** enabled, otherwise returns `404`)
-- `/collage.json` - what's in `/collage.png`. (Always available)
-
-These are [two separate pictures](#two-pictures), and may not show the same birds at the same time. Use the one that matches your shown medium.
-
-```json
-{
-  "birds": [
-    {
-      "number": 1,
-      "names": ["Spettmeis", "Eurasian Nuthatch"],
-      "scientific_name": "Sitta europaea",
-      "new": true,
-      "credit": {"name": "von Wright", "url": "https://commons.wikimedia.org/wiki/File:..."}
-    }
-  ],
-  "perch": null,
-  "border": {
-    "credit": {"name": "Warby", "url": "https://commons.wikimedia.org/wiki/File:..."}
-  }
-}
-```
-
-Each bird has:
-
-- `number` - the number next to the bird, or `null` if bird names or **Numbered key** are off (and in the single-bird modes)
-- `names` - the primary language first, then the second language (if set and different)
-- `scientific_name` - the scientific name, unaffected by language settings (use this as a consistent identifier)
-- `new` - `true` if the bird was heard for the first time in the last 24 hours
-- `credit` - the source of the artwork and a link to it, or `null` if unknown (`url` can also be `null`)
-
-The rest of the page:
-
-- `perch` - the source of the perch shown when there are no birds, otherwise `null`
-- `border` - the source of the border, or `null` if **Border** is **None**
-
-If the source is unknown, `credit` is `null` here too.
-
-More fields may be added, but these won't be renamed or removed.
-
-No sign-in needed. Both endpoints have an `ETag` like the images, and return `503` until the first page is drawn.
+Want to show the names on a second screen or in Home Assistant? See [Endpoints](dev/endpoints.md#json-endpoints-collagejson-and-framejson).
 
 ## As a desktop wallpaper and/or screensaver (MacOs)
 

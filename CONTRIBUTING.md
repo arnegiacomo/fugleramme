@@ -152,8 +152,7 @@ Then, for the style folder it lands in:
 
 ## Docs
 
-`docs/` is the manual for someone building and living with a frame. Internals
-and mechanism don't belong there.
+`docs/` is the manual for someone building and living with a frame. Internals and mechanism go under `docs/dev/`.
 
 The install guide is written from macOS. If you set yours up from Linux or
 Windows, a PR extending it is very welcome.
