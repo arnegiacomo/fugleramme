@@ -4,6 +4,7 @@ that read the whole library."""
 
 from __future__ import annotations
 
+import os
 import signal
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -49,6 +50,22 @@ def _decode(path: Path) -> Plate:
     )
 
 
+@pytest.fixture
+def windows_encoding(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Text read or written with no encoding named is cp1252, as on Windows.
+    CI is Linux, where leaving it out is UTF-8 and nothing shows."""
+    read, write = Path.read_text, Path.write_text
+
+    def read_text(self, encoding=None, *args, **kwargs):
+        return read(self, encoding or "cp1252", *args, **kwargs)
+
+    def write_text(self, data, encoding=None, *args, **kwargs):
+        return write(self, data, encoding or "cp1252", *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", read_text)
+    monkeypatch.setattr(Path, "write_text", write_text)
+
+
 @pytest.fixture(scope="session")
 def library() -> dict[Path, Plate]:
     """Every shipped plate, decoded once.
@@ -87,6 +104,13 @@ def _no_panel(monkeypatch):
     """On a Pi with the frame stopped, `service.run` would find the real panel and
     draw every test's page on the glass."""
     monkeypatch.setattr(service, "init_panel", lambda: None)
+
+
+@pytest.fixture(autouse=True)
+def _no_disk_sync(monkeypatch):
+    """Gift mode ends with one. It flushes every disk on the machine, and hangs on a busy
+    network drive."""
+    monkeypatch.setattr(os, "sync", lambda: None)
 
 
 @pytest.fixture(autouse=True)

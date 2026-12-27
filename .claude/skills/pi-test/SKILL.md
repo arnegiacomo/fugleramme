@@ -24,7 +24,8 @@ bash .claude/skills/pi-test/scripts/pi.sh release v0.28.0 # back on a release
 `deploy` sends tracked files only: `git add` a new file first. Its output ends with the
 frame's log; read it. The page is at the printed URL, and the panel takes up to a minute to
 redraw. If `sudo -n` is refused, the user adds once, in a real terminal:
-`echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/systemctl" | sudo tee /etc/sudoers.d/fugleramme`.
+`echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/systemctl" | sudo tee /etc/sudoers.d/fugleramme-dev`.
+Not `fugleramme`: `install.sh` owns that file, and the Wi-Fi setup needs its rule.
 
 ## A test page on the glass
 

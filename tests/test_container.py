@@ -1,4 +1,4 @@
-"""What the container image ships, read back out of the Dockerfile.
+"""What the container image ships, read back out of the Dockerfile, and what its page lists.
 
 Nothing else checks the per-letter COPY ranges: a plate outside them is missing
 from the image and from nowhere else, and the frame would simply draw fewer
@@ -10,11 +10,13 @@ from __future__ import annotations
 import fnmatch
 import re
 import string
+from dataclasses import fields
 from pathlib import Path
 
 import pytest
 
 from fugleramme.names import SUFFIXES
+from fugleramme.settings import ENV_PREFIX, Settings
 
 REPO = Path(__file__).resolve().parents[1]
 DOCKERFILE = REPO / "Dockerfile"
@@ -55,16 +57,64 @@ def _matched(pattern: str) -> list[Path]:
 
 
 def _plates() -> list[Path]:
-    """Every image the frame would draw. Off names.SUFFIXES like the rest of the
-    artwork guards, so a format the frame learns to read is one the image ships."""
-    artwork = REPO / "assets" / "artwork"
-    return sorted(p for suffix in SUFFIXES for p in artwork.rglob(f"*{suffix}"))
+    """Every image the frame would draw, birds, perches and borders. Off names.SUFFIXES like
+    the rest of the artwork guards, so a format the frame learns to read is one the image ships."""
+    assets = REPO / "assets"
+    return sorted(p for suffix in SUFFIXES for p in assets.rglob(f"*{suffix}"))
+
+
+def _copied() -> set[Path]:
+    """Every repo file some COPY line pulls into the image."""
+    return {p for source in _sources() for p in _matched(source)}
 
 
 def test_every_shipped_plate_lands_in_the_image():
-    copied = {p for source in _sources() for p in _matched(source)}
+    copied = _copied()
     missing = [p.relative_to(REPO) for p in _plates() if p not in copied]
     assert not missing, f"artwork no COPY line reaches: {missing}"
+
+
+def test_every_file_classic_keeps_beside_its_plates_lands_in_the_image():
+    """The files beside classic's plates are copied by name, so one added to the folder is
+    missing from the image and from nowhere else. Hidden files are the machine's, not the
+    style's."""
+    copied = _copied()
+    folder = REPO / "assets/artwork/classic"
+    kept = [p for p in folder.iterdir() if p.is_file() and not p.name.startswith(".")]
+    missing = [p.relative_to(REPO) for p in kept if p not in copied]
+    assert not missing, f"files no COPY line reaches: {missing}"
+
+
+def test_every_file_directly_under_assets_lands_in_the_image():
+    """These are copied by name too. The v2.4 labels are only for the tools and tests."""
+    copied = _copied()
+    kept = [p for p in (REPO / "assets").iterdir() if p.is_file() and not p.name.startswith(".")]
+    missing = {p.name for p in kept if p not in copied} - {"birdnet_labels_v2.4.txt"}
+    assert not missing, f"files no COPY line reaches: {missing}"
+
+
+# Settings the container page leaves out: the frame makes the first itself, a container cannot
+# use the next three, and the rest are set on the admin page, where they are seen together.
+UNLISTED = {
+    "session_secret",
+    "auto_update",
+    "wifi_setup",
+    "hotspot_password",
+    "web_lock",
+    "margin_lock",
+    "margin_top",
+    "margin_right",
+    "margin_bottom",
+    "margin_left",
+}
+
+
+def test_the_container_page_lists_every_setting():
+    page = (REPO / "docs" / "container.md").read_text(encoding="utf-8")
+    listed = {name.lower() for name in re.findall(rf"^ +{ENV_PREFIX}(\w+):", page, re.MULTILINE)}
+    assert listed == {field.name for field in fields(Settings)} - UNLISTED, (
+        f"docs/container.md needs one {ENV_PREFIX}<NAME>: line per setting, or its name in UNLISTED"
+    )
 
 
 @pytest.mark.parametrize("letter", string.ascii_lowercase)

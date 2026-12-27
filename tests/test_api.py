@@ -14,6 +14,7 @@ import time as systime
 from collections import Counter
 from datetime import UTC, datetime, time, timedelta
 from types import SimpleNamespace
+from urllib.error import URLError
 from urllib.request import urlopen
 
 import pytest
@@ -418,6 +419,64 @@ def test_a_station_slow_to_answer_is_not_called_unreachable():
         with pytest.raises(Unavailable, match="did not answer within 0.2s") as raised:
             ApiSource(url, timeout=0.2).species_since(0)
     assert "unreachable" not in str(raised.value)
+
+
+@pytest.mark.parametrize("hold", [0, 900])  # 900 s asks no `_newest` first
+def test_a_silent_station_costs_one_timeout_for_every_question(monkeypatch, hold):
+    """The admin asks for birds and languages both, and it is where a wrong address
+    is corrected."""
+    now = _clock(monkeypatch)
+    asked = []
+
+    def hang(request, timeout):
+        asked.append(request.full_url)
+        now[0] += timeout
+        raise URLError(TimeoutError())
+
+    detections = ApiSource("http://detector.invalid", timeout=30, hold=lambda: hold)
+    monkeypatch.setattr(detections, "_opener", SimpleNamespace(open=hang))
+    questions = [
+        lambda: detections.species_since(WINDOW),
+        detections.life_list,
+        lambda: detections.request("/settings/locales"),
+    ]
+    for ask in questions:
+        with pytest.raises(Unavailable, match="did not answer"):
+            ask()
+        now[0] += api._TTL
+    assert len(asked) == 1
+
+    now[0] += 30
+    with pytest.raises(Unavailable):
+        detections.life_list()
+    assert len(asked) == 2
+
+
+def test_a_question_that_times_out_stops_the_others_only_after_a_silence(detector, monkeypatch):
+    """The all-time summary of a large station can take longer than the timeout."""
+    url, _httpd = detector()
+    now = _clock(monkeypatch)
+    detections = ApiSource(url, timeout=30)
+    answer = detections._opener.open
+
+    def slow(request, timeout):
+        if "summary" in request.full_url:
+            now[0] += timeout
+            raise URLError(TimeoutError())
+        return answer(request, timeout=timeout)
+
+    monkeypatch.setattr(detections, "_opener", SimpleNamespace(open=slow))
+    feed, summary = "/detections/recent", "/analytics/species/summary"
+    detections.request(feed)
+    now[0] += 29
+    with pytest.raises(Unavailable):
+        detections.request(summary)
+    detections.request(feed)
+
+    now[0] += 31
+    for path in (summary, feed):
+        with pytest.raises(Unavailable):
+            detections.request(path)
 
 
 def test_a_private_detector_needs_credentials(source):

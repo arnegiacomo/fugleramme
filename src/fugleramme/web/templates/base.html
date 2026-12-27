@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{# Under a proxy's Referrer-Policy: no-referrer a form posts Origin: null, which an open frame refuses. #}
+<meta name="referrer" content="same-origin">
 <title>Fugleramme admin</title>
 <link rel="icon" type="image/png" href="{{ root }}favicon.png">
 <link rel="stylesheet" href="{{ root }}admin.css?v={{ version }}">

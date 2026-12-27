@@ -225,6 +225,10 @@ form.settings { flex: 0 0 23rem; min-width: 0; }
 /* Beside the form, so the preview stays in sight while the form scrolls; a long
    species list scrolls within it. */
 aside.side { flex: 1; min-width: 0; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+/* A scrollbar may be hidden until used, so a list that runs on fades out at the foot.
+   The strip is the column's last block: at the end of the list it lies under it. */
+aside.side::after { content: ""; display: block; position: sticky; bottom: 0; height: 2rem;
+                    background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 /* Flex, so the script can order the edges as the frame hangs. */
 #margin-edges { display: flex; flex-direction: column; }
 #margin-edges label { margin-bottom: 0.75rem; }
@@ -367,6 +371,7 @@ form.login .note { margin-top: 1.5rem; }
   /* The preview above the form, the species list under it. */
   .cols { flex-direction: column; align-items: stretch; gap: 0; }
   aside.side { display: contents; }
+  aside.side::after { display: none; }
   .preview { order: -1; }
   form.settings { flex: none; width: 100%; }
   dl.status { grid-template-columns: auto 1fr; gap: 0.35rem 0.9rem; }

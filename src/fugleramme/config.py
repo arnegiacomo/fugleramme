@@ -40,7 +40,11 @@ PANEL_SIZES: dict[str, tuple[int, int]] = {
     "7.3": (800, 480),
     "7.5": (1024, 600),
     "13.3": (1600, 1200),
+    "13.3-portrait": (1600, 1200),
 }
+
+# Sizes whose /frame.png is portrait. The page is the landscape size's.
+PORTRAIT_PANELS = frozenset({"13.3-portrait"})
 
 # Nothing picked: the external panel takes this frame's Inky's size, as it did
 # before there was a pick, else the 13.3".

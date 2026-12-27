@@ -116,14 +116,15 @@ A folder with `crops.js` and no `birds.js` yet opens on `crop.html`.
 uv run python plate.py crop <bird>/spec.json          # crop.png and a gridded overview
 uv run python plate.py cut  <bird>/spec.json          # cut.png and check.jpg on a loud ground
 uv run python finish.py <bird>/cut.png final.png      # downscale, halo-tone the soft edge, deepen a faded scan
-uv run python ../add_bird.py final.png --style classic --key <key> --source <src> --url <plate> --pose <pose>
+uv run python ../add_bird.py final.png --style classic --key <key> --source <name> --url <plate> --pose <pose>
 ```
 
 `spec.json` is the whole interface: `scan`, `box` in scan px, `paper_min`, a `seed` inside the
 bird, then per-plate hints in crop px - `remove` polygons over branches and neighbours, `discs`
 to round a cut branch end, `gaps` to tone enclosed paper to the page, `keep` to stop the paper
 flood walking into white plumage, and `outline` for a bird on painted ground (follow it with
-`snap.py`, which pulls a loose trace onto the ink edge). `fade` takes `[polygon, px]` pairs: inside
+`snap.py`, which pulls a loose trace onto the ink edge). `cut` measures the paper round the bird and
+corrects a yellowed scan; `balance`, the paper colour as `[r, g, b]`, overrides that. `fade` takes `[polygon, px]` pairs: inside
 each polygon the bird's edge fades into the page over about `2*px` instead of being sliced, for
 plumage the artist blurred into a painted ground.
 

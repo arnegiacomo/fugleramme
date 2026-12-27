@@ -109,6 +109,8 @@ check the ID and that the station is public. If Fugleramme runs
 BirdNET-Go for you, `docker ps` should show it. If it answers but finds no
 birds, that's BirdNET-Go's side - open its own page and check the mic.
 
+"Credentials rejected", but the password is right? If BirdNET-Go's base URL starts with `https://`, the frame needs the `https://` address too.
+
 The frame holds its last page while the detector is away rather than wiping the
 glass, so a short outage looks like nothing happening at all.
 
@@ -152,7 +154,7 @@ then logs each request to BirdNET-Go and how long it took.
 ## Only scientific/latin bird names are available
 
 BirdNET-Go keeps its settings behind a password even when detections are public, and the species names come from those settings. Set the
-password on the Detector tab. (OIDC not supported yet)
+password on the Detector tab. (OIDC not supported yet - turn on Basic Authentication in BirdNET-Go as well, and use that password)
 
 ## Locked out of the admin page
 
@@ -164,7 +166,7 @@ nano ~/fugleramme/detector/data/settings.json   # "admin_password": "a-new-one"
 ```
 
 The frame reads the file as you save it (no restart needed). Keep it valid
-JSON: a broken file is ignored, and after a restart the admin page is open.
+JSON: a broken file is ignored, and after a restart the admin page is open. (Fix it before you press a button on the frame or save on the admin page, since both replace the file)
 
 In the container the file is `/data/settings.json` in the volume, so edit it
 from inside:
@@ -177,6 +179,18 @@ Changing `FUGLERAMME_ADMIN_PASSWORD` in the compose file does nothing once that
 file exists. The variables only seed a setting the file doesn't carry yet, and a
 saved file carries every one of them.
 See [Settings from environment variables](container.md#settings-from-environment-variables).
+
+## The admin page does not work on your own domain name
+
+If you open the admin page at an address like `http://birds.example.com`, it needs a
+password. Open it at `http://<ip address>:8080/admin` instead,
+[turn on sign-in with a password](operations.md#enabling-authentication-for-the-admin-page),
+and your own address should work again.
+
+Without a password, a website you visit could pretend to be your frame's address and
+change its settings.
+
+You don't need a password if you use the IP address, the `.local` hostname, a common router hostname like `birds.lan`, or `https://`.
 
 ## "Too many attempts" on the login page
 

@@ -61,11 +61,14 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
         config_path=tmp_path / "settings.json",
     )
     ticks: list[bytes] = []
+    status = Status()
+    listing_at_first: list[modes.Listing | None] = []
 
     def sleep(seconds):
         now[0] += seconds
         ticks.append(config.output_path.read_bytes())
         if len(ticks) == 1:
+            listing_at_first.append(status.listing)
             httpd.shutdown()  # BirdNET-Go goes down between two ticks
             httpd.server_close()
         if len(ticks) == 3:
@@ -73,7 +76,8 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
 
     with (
         patch.object(service.updates, "available", return_value=None),
-        patch.object(service.modes, "render", side_effect=modes.render) as render,
+        patch.object(service, "Status", return_value=status),
+        patch.object(service.modes, "page", side_effect=modes.page) as render,
         patch.object(service.time, "sleep", sleep),
         pytest.raises(_Stop),
     ):
@@ -83,6 +87,7 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
     assert render.call_count == 1  # and did not draw an empty page over it
     assert len(set(ticks)) == 1  # and the file they would have written it to is untouched
     assert np.asarray(Image.open(config.output_path)).std() > 0.5  # birds, not bare paper
+    assert status.listing == listing_at_first[0] and listing_at_first[0] is not None
 
 
 def test_a_render_error_holds_the_page_instead_of_ending_the_service(
@@ -106,7 +111,7 @@ def test_a_render_error_holds_the_page_instead_of_ending_the_service(
     # to give render 2 a reason; renders 3 and 4 happen only because a failed render
     # leaves last_key stale, which is the behaviour under test.
     failing = {2: OSError("truncated plate"), 3: OSError("truncated plate"), 4: OSError("no font")}
-    real_render = modes.render  # patched below, so the wrapper must not look it up again
+    real_render = modes.page  # patched below, so the wrapper must not look it up again
     renders = 0
     ticks = 0
     on_glass: list[bytes] = []
@@ -131,7 +136,7 @@ def test_a_render_error_holds_the_page_instead_of_ending_the_service(
 
     with (
         patch.object(service.updates, "available", return_value=None),
-        patch.object(service.modes, "render", render),
+        patch.object(service.modes, "page", render),
         patch.object(service.time, "sleep", sleep),
         pytest.raises(_Stop),
     ):
@@ -149,6 +154,13 @@ def test_a_render_error_holds_the_page_instead_of_ending_the_service(
     assert failed[0].getMessage().endswith("(OSError: truncated plate)")
     assert failed[1].getMessage().endswith("(OSError: no font)")
     assert "Rendering recovered" in messages
+
+
+def test_a_launch_address_is_read_like_one_typed_on_the_admin_page(tmp_path):
+    """An older install's unit can carry an address without http://."""
+    config = Config(tmp_path, "pi.local:8080", tmp_path / "f.png", "", 0, tmp_path / "s.json")
+    store, _source = service.detector(config)
+    assert store.get().detector_url == "http://pi.local:8080"
 
 
 def test_the_configured_detector_is_rebuilt_only_when_the_settings_name_another(tmp_path, detector):
@@ -256,7 +268,7 @@ def test_the_refresh_floor_paces_the_birds_but_never_a_saved_setting(
 
     with (
         patch.object(service.updates, "available", return_value=None),
-        patch.object(service.modes, "render", side_effect=modes.render) as render,
+        patch.object(service.modes, "page", side_effect=modes.page) as render,
         patch.object(service.time, "sleep", sleep),
         pytest.raises(_Stop),
     ):
@@ -297,7 +309,7 @@ def test_signing_in_does_not_let_the_birds_past_the_refresh_floor(
 
     with (
         patch.object(service.updates, "available", return_value=None),
-        patch.object(service.modes, "render", side_effect=modes.render) as render,
+        patch.object(service.modes, "page", side_effect=modes.page) as render,
         patch.object(service.time, "sleep", sleep),
         pytest.raises(_Stop),
     ):
@@ -366,7 +378,7 @@ def test_with_the_e6_page_on_the_loop_hands_over_a_page_at_the_external_panel_s_
         patch.object(service, "init_panel", return_value=panel),
         patch.object(service.buttons, "watch"),
         patch.object(service, "Status", status),
-        patch.object(service.modes, "render", side_effect=modes.render) as render,
+        patch.object(service.modes, "page", side_effect=modes.page) as render,
         patch.object(service.time, "sleep", sleep),
         pytest.raises(_Stop),
     ):
@@ -499,3 +511,92 @@ def test_a_margin_test_paints_the_glass_and_goes_past_the_floor_both_ways(
     assert page.getpixel((400, 10)) != black and back.getpixel((400, 10)) != black
     assert framed[1] is framed[0]  # the test was not handed to /frame.e6
     assert status.mat_test is None
+
+
+@pytest.mark.parametrize("mode", ["latest", "arrival"])
+def test_a_margin_test_under_the_plate_floor_repaints_on_every_nudge(
+    tmp_path, images, detector, mode
+):
+    """In plate modes, margins under 8% still paint a wider black band during a mat test."""
+    url, _httpd = detector(count=4, seed=0)
+    config = Config(
+        images_dir=images,
+        detector_url=url,
+        output_path=tmp_path / "frame.png",
+        host="127.0.0.1",
+        port=0,
+        config_path=tmp_path / "settings.json",
+    )
+    store = SettingsStore(config.config_path, Settings(detector_url=url))
+    store.update(mode=mode, refresh_minutes=10)
+    status = Status()
+    pushed: list[Image.Image] = []
+    panel = SimpleNamespace(
+        resolution=(800, 480), driver="", push=lambda image, _rotation: pushed.append(image)
+    )
+    ticks = 0
+
+    def sleep(_seconds):
+        nonlocal ticks
+        ticks += 1
+        if ticks == 1:
+            status.mat_test = MatTest(2, (2, 2, 2, 2), service.time.monotonic() + 60)
+        if ticks == 2:
+            status.mat_test = MatTest(6, (6, 6, 6, 6), service.time.monotonic() + 60)
+        if ticks == 3:
+            raise _Stop
+
+    with (
+        patch.object(service.updates, "available", return_value=None),
+        patch.object(service, "init_panel", return_value=panel),
+        patch.object(service.buttons, "watch"),
+        patch.object(service, "Status", return_value=status),
+        patch.object(service.time, "sleep", sleep),
+        pytest.raises(_Stop),
+    ):
+        service.run(config)
+
+    assert len(pushed) == 3
+    black = 0
+    # 2% of 480 is 10px, 6% is 29px: y=20 sits inside the 6% band and outside the 2% band.
+    assert pushed[1].getpixel((400, 20)) != black
+    assert pushed[2].getpixel((400, 20)) == black
+
+
+def test_the_loop_keeps_the_external_panel_s_listing(tmp_path, images, detector):
+    url, _httpd = detector(count=4, seed=0)
+    config = Config(
+        images_dir=images,
+        detector_url=url,
+        output_path=tmp_path / "frame.png",
+        host="127.0.0.1",
+        port=0,
+        config_path=tmp_path / "settings.json",
+    )
+    store = SettingsStore(config.config_path, Settings(detector_url=url))
+    store.update(external_panel=True, external_panel_size="13.3")
+    status = Status()
+    panel = SimpleNamespace(resolution=(800, 480), driver="", push=lambda image, _rotation: None)
+
+    def page(ctx):
+        width, height = ctx.resolution
+        return Image.new("RGB", (width, height), (200, 200, 200)), modes.Listing(
+            (modes.Bird(1, (f"{width}x{height}",), "", False, None),)
+        )
+
+    def sleep(_seconds):
+        raise _Stop
+
+    with (
+        patch.object(service.updates, "available", return_value=None),
+        patch.object(service, "init_panel", return_value=panel),
+        patch.object(service.buttons, "watch"),
+        patch.object(service, "Status", return_value=status),
+        patch.object(service.modes, "page", side_effect=page) as pages,
+        patch.object(service.time, "sleep", sleep),
+        pytest.raises(_Stop),
+    ):
+        service.run(config)
+
+    assert pages.call_count == 2
+    assert status.listing == modes.Listing((modes.Bird(1, ("1600x1200",), "", False, None),))

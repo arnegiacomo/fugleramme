@@ -79,6 +79,7 @@ class Splash:
     title: str
     notes: tuple[str, ...]
     birds: tuple[str, ...]  # scientific names
+    names: bool = True  # False: no labels and no key, whatever the frame's own setting
 
 
 # -- the place, its timezone and the birds' names -----------------------------

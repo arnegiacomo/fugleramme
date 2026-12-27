@@ -43,11 +43,13 @@ To update by hand, using the version shown in the admin page:
 ```bash
 ssh <user>@<host>.local
 cd ~/fugleramme
-git fetch --tags
-git checkout <version>
-uv sync
+git fetch --depth 1 origin tag <version>
+git checkout --force <version>
+uv sync --extra panel
 sudo systemctl restart fugleramme-frame
 ```
+
+(This doesn't update BirdNET-Go - the button in the admin page does however)
 
 ## Re-running the install
 
@@ -81,8 +83,10 @@ admin page. Updates never touch either.
 
 The admin page's Detector tab has the address (`http://` is assumed if you
 leave it out), and a password for an instance with Basic Authentication
-configured (OIDC not supported yet). Saving takes effect straight away (no
+configured (OIDC not supported yet, see [the workaround](troubleshooting.md#only-scientificlatin-bird-names-are-available)). Saving takes effect straight away (no
 restart). **Test connection** lets you check before saving the changes.
+
+If you change the address, type the password again. (The frame only sends a saved password to the address it was originally saved with.)
 
 The frame reads detections only. Everything about how birds are detected stays
 in BirdNET-Go's own settings.
@@ -94,7 +98,7 @@ example behind a reverse proxy, put it under **Public address**. Only the links
 use it; the frame keeps reading detections from **Address**.
 
 If Fugleramme was running a BirdNET-Go of its own and you move the frame to
-another instance for good, re-run `./install.sh` and answer 2 or 3. It offers to stop
+another instance for good, set the new address on the Detector tab first. Then re-run `./install.sh` and answer 2 or 3. It offers to stop
 the old container and hand the port back, so updates stop pulling an image
  and you stop the running container. Your detections stay in `detector/data` either way. Changing only the address on the admin page leaves the old container running, which is what you want if you plan to point back in the future.
 
@@ -127,7 +131,7 @@ By default anyone who can reach Fugleramme can change its settings, so turn this
 Security tab, tick **Require sign-in for the admin page**, set a password and
 **Save**. The page then asks you to sign in. You stay signed in for a week, and
 changing the password signs everyone out. The kiosk is always public. An
-external panel's buttons then need the password too, see [Screens](screens.md).
+external panel's buttons then need the password too, see [Endpoints](dev/endpoints.md#buttons).
 
 If you forget the password, set a new one in [the settings file](troubleshooting.md#locked-out-of-the-admin-page).
 
@@ -142,6 +146,8 @@ visitor has the same IP, so a stranger's guesses would block you
 too. Tick **The frame is behind a reverse proxy** and the frame counts per
 visitor again. Leave it off if the frame's own port is open to
 the internet as well: anyone reaching it directly can claim any address.
+
+Over plain HTTP on a domain name of your own, the admin page only works with sign-in turned on. See [Troubleshooting](troubleshooting.md#the-admin-page-does-not-work-on-your-own-domain-name).
 
 ### Under a path
 

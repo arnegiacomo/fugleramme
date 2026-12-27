@@ -17,14 +17,16 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 from PIL import Image, ImageDraw, ImageFilter
+
+from fugleramme.render.paper import INK_ALPHA
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import add_bird
 
 PAPER = (0xF0, 0xEC, 0xE5)
-DRAWN = 24  # render.paper.process_sprite: `opaque = alpha > 24`
 
 
 def _disc(path: Path, size: int, margin: int) -> Path:
@@ -41,7 +43,7 @@ def _disc(path: Path, size: int, margin: int) -> Path:
 def test_shrinking_keeps_the_soft_edge_its_colour(tmp_path: Path) -> None:
     out = np.asarray(add_bird.prepare(_disc(tmp_path / "disc.png", 2400, 200))).astype(int)
     alpha, rgb = out[..., 3], out[..., :3]
-    edge = (alpha > DRAWN) & (alpha < 255)
+    edge = (alpha > INK_ALPHA) & (alpha < 255)
     assert edge.sum() > 1000, "the disc lost its soft edge, so this test checks nothing"
     off = np.abs(rgb - np.array(PAPER)).max(axis=2)
     assert off[edge].max() <= 1, (
@@ -98,3 +100,20 @@ def test_forget_box_is_a_no_op_for_a_style_that_keeps_no_boxes(tmp_path: Path) -
     (style / add_bird.BIRDS).mkdir(parents=True)
     add_bird.forget_box(style, "anything.webp")
     assert not (style / add_bird.GEOMETRY).exists()
+
+
+@pytest.mark.usefixtures("windows_encoding")
+def test_record_keeps_accented_sources_readable(tmp_path: Path) -> None:
+    path = tmp_path / add_bird.MANIFEST
+    path.write_text('{"birds/keep.webp": {"source": "Grönvold"}}\n', encoding="utf-8")
+    add_bird.record(tmp_path, "new.webp", {"source": "Grönvold"})
+    assert path.read_text(encoding="utf-8").count('"Grönvold"') == 2
+
+
+@pytest.mark.usefixtures("windows_encoding")
+def test_an_accented_source_is_found_in_the_attribution(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / add_bird.ATTRIBUTION).write_text("**Grönvold** - terms\n", encoding="utf-8")
+    add_bird.check_attribution(tmp_path, "Grönvold")
+    assert capsys.readouterr().out == ""

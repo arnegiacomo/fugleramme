@@ -187,6 +187,7 @@ class Gift:
     notes: tuple[str, ...] = ()
     title: str = TITLE
     count: int = gift.BIRDS  # how many of the most recorded, when the giver names none
+    names: bool = True  # the birds carry their names on the picture
 
 
 def _common(sci: str) -> str:
@@ -214,10 +215,13 @@ class Questions:
     _recorded: dict[gift.Place, list[str]] = field(default_factory=dict)
 
     def steps(self) -> list[tuple[str, Callable[[Gift], Gift]]]:
-        """In the order asked, and numbered so in the summary."""
+        """In the order asked, and numbered so in the summary. A frame that shows no names
+        has none to leave off the picture."""
+        names = [("Names", self.names)] if self.frame.settings.show_names else []
         return [
             ("Location", self.place),
             ("Birds", self.birds),
+            *names,
             ("Message", self.notes),
             ("Title", self.title),
         ]
@@ -316,6 +320,15 @@ class Questions:
             default = _common(g.birds[len(picked)]) if len(picked) < len(g.birds) else ""
         return replace(g, birds=tuple(dict.fromkeys(picked)))
 
+    def names(self, g: Gift) -> Gift:
+        question(
+            self.io,
+            "Names",
+            "Show the birds' names on the picture? Leaving them off changes the picture only: "
+            "the frame shows them as usual afterwards.",
+        )
+        return replace(g, names=yes_or_no(self.io, g.names))
+
     def notes(self, g: Gift) -> Gift:
         question(
             self.io,
@@ -357,7 +370,7 @@ class Questions:
 
     def splash(self, g: Gift) -> gift.Splash:
         birds = g.birds or gift.top_birds(self.recorded(g), self.frame.drawable, g.count)
-        return gift.Splash(g.title, g.notes, birds)
+        return gift.Splash(g.title, g.notes, birds, g.names)
 
 
 Draw = Callable[[gift.Splash], None]
@@ -368,6 +381,7 @@ def _summary(io: Io, q: Questions, g: Gift, shown: gift.Splash, error: str) -> N
         "Location": ", ".join(part for part in (g.place.label if g.place else "", g.zone) if part),
         "Birds": ", ".join(map(_common, g.birds))
         or f"the {g.count} most common near {_near(g)} this month",
+        "Names": "shown" if g.names else "left off",
         "Message": " / ".join(g.notes) or "none",
         "Title": g.title,
     }
@@ -529,10 +543,10 @@ def _page(frame: Frame, shown: gift.Splash, textured: bool) -> Image.Image:
         font_key=settings.label_font,
         label_size=settings.label_size,
         label_text=name_of.label,
-        show_names=settings.show_names,
+        show_names=settings.show_names and shown.names,
         textured=textured,
         layout=settings.layout,
-        name_key=settings.name_key,
+        name_key=settings.name_key and shown.names,
         name_key_first=settings.name_key_first,
     )
 

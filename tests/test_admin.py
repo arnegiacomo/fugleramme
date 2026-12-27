@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import asdict
 from urllib.parse import urljoin, urlsplit
 
 import pytest
@@ -13,13 +14,15 @@ from markupsafe import escape
 from PIL import features
 
 from fugleramme import fake, languages, modes
+from fugleramme.api import probe
 from fugleramme.birdweather import BirdWeatherSource
 from fugleramme.config import BIRDNET_PORT, DEFAULT_DETECTOR_URL, REPO_ROOT
 from fugleramme.languages import namer
+from fugleramme.render.collage import NO_LIMIT
 from fugleramme.settings import MARGIN_CEILING, Settings, SettingsStore, merged
 from fugleramme.source import BIRDNET_GO, BIRDWEATHER, NEEDS_PASSWORD
 from fugleramme.status import Status
-from fugleramme.web import LOGIN, STATIC_DIR, admin, server
+from fugleramme.web import LOGIN, STATIC_DIR, admin, hostinfo, server
 
 PANEL = (1600, 1200)
 
@@ -124,7 +127,7 @@ def test_the_config_blob_carries_everything_the_script_reads(tmp_path, source):
 def test_a_species_with_no_artwork_is_marked_rather_than_dropped(tmp_path):
     name_of = namer("sci", "", tmp_path)
     html = admin.species_html(
-        [("Pica pica", "gould", ""), ("Corvus cornix", None, "")], name_of, None
+        [("Pica pica", "Gould", ""), ("Corvus cornix", None, "")], name_of, None
     )
     assert html.count("<li") == 2
     assert 'class="noart"' in html and "Corvus cornix" in html
@@ -179,15 +182,15 @@ def _detector_tab(without: list[tuple[str, int]]) -> str:
 
 def test_a_plate_with_a_citation_links_to_it(tmp_path):
     name_of = namer("sci", "", tmp_path)
-    linked = admin.species_html([("Pica pica", "gould", "https://example.org/a")], name_of, None)
+    linked = admin.species_html([("Pica pica", "Gould", "https://example.org/a")], name_of, None)
     assert '<a href="https://example.org/a" target="_blank" rel="noopener">Gould</a>' in linked
-    assert "href" not in admin.species_html([("Pica pica", "gould", "")], name_of, None)
+    assert "href" not in admin.species_html([("Pica pica", "Gould", "")], name_of, None)
 
 
 def test_every_species_name_carries_its_scientific_name_for_the_birdnet_link(tmp_path):
     name_of = namer("sci", "", tmp_path)
     html = admin.species_html(
-        [("Pica pica", "gould", ""), ("Corvus cornix", None, "")], name_of, None
+        [("Pica pica", "Gould", ""), ("Corvus cornix", None, "")], name_of, None
     )
     assert html.count('data-species="') == 2
     assert 'data-species="Corvus cornix"' in html
@@ -328,6 +331,23 @@ def test_saving_the_form_untouched_leaves_the_password_standing(tmp_path):
     assert store.update(**admin.form_changes(form)).detector_password == "hunter2"
 
 
+def test_saving_another_address_drops_the_password_saved_for_the_old_one(tmp_path):
+    store = SettingsStore(tmp_path / "s.json")
+    store.update(detector_url="http://pi:8090", detector_password="hunter2")
+
+    def saved(**fields: str) -> Settings:
+        form = {name: [value] for name, value in fields.items()}
+        return merged(store.get(), **admin.repointed(admin.form_changes(form), store.get()))
+
+    moved = saved(detector_url="http://elsewhere:8090", detector_password=admin.PASSWORD_SET)
+    assert moved.detector_password == ""
+    assert saved(detector_url="http://elsewhere:8090").detector_password == ""
+    retyped = saved(detector_url="http://elsewhere:8090", detector_password="sparrow")
+    assert retyped.detector_password == "sparrow"
+    assert saved(detector_url="pi:8090/").detector_password == "hunter2"
+    assert saved(margin="40").detector_password == "hunter2"
+
+
 def test_the_collage_fields_render_and_a_plate_mode_save_leaves_the_layout_alone(tmp_path, source):
     page = _page(tmp_path, source())
     assert f'name="margin" min="0" max="{MARGIN_CEILING}"' in page and 'name="layout"' in page
@@ -409,6 +429,7 @@ def test_the_external_panel_size_is_offered_while_the_external_panel_is_ticked(t
     assert offered in page
     assert '<option value="5.7" selected>5.7&#34; (600×448)</option>' in page
     assert '<option value="7.5">7.5&#34; (1024×600)</option>' in page
+    assert '<option value="13.3-portrait">13.3&#34; (1200×1600)</option>' in page
     assert _config(page)["panelSizes"]["7.5"] == [1024, 600]
     assert _config(page)["panelSizes"]["13.3"] == [1600, 1200]  # the preview follows the pick
     assert offered in _page(tmp_path, source(), detected=True, external_panel=True)
@@ -529,6 +550,29 @@ def test_the_connection_test_reads_the_stored_password_behind_the_placeholder(de
     url, _httpd = detector(password="hunter2")
     settings = Settings(detector_url=url, detector_password="hunter2")
     assert admin.connection({"detector_password": [admin.PASSWORD_SET]}, settings)["state"] == "ok"
+
+
+def test_the_connection_test_keeps_the_stored_password_from_another_address(detector):
+    """The stored password was saved for the stored address. Tested against a
+    typed one, whoever can post the form could have the frame log in to a host
+    of theirs with it."""
+    url, _httpd = detector(password="hunter2")
+    settings = Settings(detector_url="http://pi:8090", detector_password="hunter2")
+
+    def try_(**fields: str) -> str:
+        form = {name: [value] for name, value in fields.items()}
+        return admin.connection(form, settings)["state"]
+
+    assert try_(detector_url=url) == "auth"
+    assert try_(detector_url=url, detector_password=admin.PASSWORD_SET) == "auth"
+    assert try_(detector_url=url, detector_password="hunter2") == "ok"
+
+
+def test_the_stored_password_stands_for_its_own_address_however_it_is_typed(detector):
+    url, _httpd = detector(password="hunter2")
+    settings = Settings(detector_url=url, detector_password="hunter2")
+    typed = url.removeprefix("http://") + "/"
+    assert admin.connection({"detector_url": [typed]}, settings)["state"] == "ok"
 
 
 def test_the_connection_test_answers_in_the_status_row_s_words_too(detector):
@@ -713,6 +757,20 @@ def test_a_station_is_saved_as_its_page_however_it_is_typed(typed, saved):
 )
 def test_an_address_its_type_s_field_cannot_hold_is_refused(field, typed, kind):
     assert admin.refused(admin.form_changes({field: [typed]})) == kind
+
+
+@pytest.mark.parametrize(
+    "typed",
+    ["http://127.0.0.1:80x", "http://[x"],
+)
+def test_a_mistyped_address_is_unreachable_and_stays_to_be_put_right(typed):
+    """It must not raise: the admin page is the only way back from it."""
+    changes = admin.form_changes({"detector_url": [typed]})
+    assert admin.refused(changes) == ""
+    assert merged(Settings(), **changes).detector_url == typed
+    assert admin.birdnet_link(typed)[0] == typed
+    assert probe(typed)[0] == "unreachable"
+    assert hostinfo._probe_detector(typed) == ("down", "")
 
 
 def test_the_station_rows_are_saved_as_one_list():
@@ -1049,3 +1107,17 @@ def test_the_wifi_setup_is_offered_only_on_the_pis_own_service(tmp_path, monkeyp
     offered = field(Settings(hotspot_password="birdsbirds"), ready)
     assert 'name="hotspot_password" value="birdsbirds"' in offered
     assert "Join Fugleramme-A215 to use it" in offered
+
+
+@pytest.mark.parametrize("place", ["", "first", "hidden"])
+def test_the_key_s_menu_shows_the_place_it_saved(tmp_path, source, place):
+    before = Settings(
+        name_key=True, name_key_first=True, name_key_hidden=True, species_limit=NO_LIMIT
+    )
+    saved = merged(before, **admin.form_changes({"name_key_place": [place]}))
+    page = _page(tmp_path, source(), **asdict(saved))
+    menu = re.search(r'<select name="name_key_place".*?</select>', page, re.DOTALL).group()
+    assert re.findall(r'value="(\w*)" selected', menu) == [place]
+    cap = re.search(r'<p class="note" id="key-cap"[^>]*>', page).group()
+    assert ("hidden" in cap) is (place == "hidden")  # no list, so no cap to tell of
+    assert admin.form_changes({"mode": ["latest"]}) == {"mode": "latest"}  # not posted, not touched

@@ -58,9 +58,11 @@ jobs:
           platforms: ${{ matrix.platform }}
           labels: ${{ steps.meta.outputs.labels }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
-          cache-from: type=gha,scope=${{ matrix.arch }}
+          # In the registry, not `type=gha`: a release builds on its own tag ref, and
+          # an Actions cache written on one tag cannot be read from the next.
+          cache-from: type=registry,ref=${{ env.IMAGE }}:buildcache-${{ matrix.arch }}
           # A failed cache write once failed the whole build and left `latest` a release behind.
-          cache-to: type=gha,mode=max,scope=${{ matrix.arch }},ignore-error=true
+          cache-to: type=registry,ref=${{ env.IMAGE }}:buildcache-${{ matrix.arch }},mode=max,ignore-error=true
       - name: Export the digest
         run: |
           mkdir -p /tmp/digests

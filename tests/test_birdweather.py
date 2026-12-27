@@ -65,6 +65,11 @@ def _asked(source: BirdWeatherSource) -> list:
     ]
 
 
+def test_a_station_address_with_a_mistyped_port_is_unreachable():
+    with pytest.raises(Unavailable):
+        BirdWeatherSource("http://127.0.0.1:80x/stations/1").about()
+
+
 def test_a_station_that_will_not_answer_raises(station):
     for call in _asked(station(down=True)):
         with pytest.raises(Unavailable) as raised:

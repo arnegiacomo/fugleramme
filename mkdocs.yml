@@ -28,9 +28,15 @@ hooks:
   - hooks/badges.py
   - hooks/species.py
 
+# A link to a heading that was renamed is only an info line otherwise, which --strict lets by.
+validation:
+  links:
+    anchors: warn
+
 markdown_extensions:
   - tables
   - admonition
+  - md_in_html
   - pymdownx.highlight
   - pymdownx.superfences
 
@@ -57,3 +63,6 @@ nav:
   - Birds:
     - Species coverage: species.md
     - Adding artwork: adding-artwork.md
+  - For developers:
+    - Endpoints: dev/endpoints.md
+    - Architecture and design: dev/architecture.md

@@ -29,6 +29,7 @@ import time
 from collections import Counter
 from collections.abc import Callable, Iterable
 from datetime import UTC, date, datetime, time as clock, timedelta
+from http.client import HTTPException
 from itertools import count
 from typing import Any, NamedTuple
 from urllib.error import HTTPError, URLError
@@ -159,7 +160,7 @@ def _post(endpoint: str, query: str, timeout: float, **variables: Any) -> dict:
         if error.code == 404:
             raise NoSuchStation("BirdWeather has no such station") from error
         raise Unavailable(f"BirdWeather answered {error.code}") from error
-    except (URLError, OSError) as error:
+    except (URLError, OSError, HTTPException) as error:
         # Slow is not unreachable: that would send the reader to check a fine network.
         if isinstance(error.reason if isinstance(error, URLError) else error, TimeoutError):
             raise Unavailable(f"BirdWeather did not answer within {timeout:g}s") from error

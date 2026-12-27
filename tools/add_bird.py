@@ -50,7 +50,7 @@ from fugleramme.names import (
     canonical,
     manifest,
     normalize,
-    style_rendering,
+    style_spec,
 )
 from fugleramme.render.paper import PAD, paper_texture, process_sprite
 from fugleramme.render.sizes import GEOMETRY
@@ -199,8 +199,8 @@ def _taken(birds: Path, stem: str) -> bool:
 def next_name(key: str, birds: Path) -> str:
     """The species' next free filename: "<key>.webp", then "-2", "-3", ...
 
-    Numbering has no gaps - `names.variants_for` walks them in order and the
-    curation sheet renumbers a species whole - so the first free number is the one.
+    A number a dropped plate left is handed out again. `names.variants_for` does not
+    mind a gap.
     """
     if not _taken(birds, key):
         return f"{key}{SUFFIX}"
@@ -215,8 +215,8 @@ def write_plate(img: Image.Image, dest: Path) -> None:
 
     Alpha is lossless, so the cut-out - the part that took the work - survives
     exactly. The RGB under it goes to q90: a sixth of PNG's size, for a
-    difference that does not reach the rendered page. The curation sheet writes
-    plates through here too, so a style cannot end up half one and half another.
+    difference that does not reach the rendered page. `add_border.py` writes
+    its pieces through here too.
     """
     img.save(dest, format="WEBP", quality=90, alpha_quality=100, method=6)
 
@@ -342,11 +342,13 @@ def choose_pose() -> str:
 
 def check_attribution(style: Path, source: str) -> None:
     """ATTRIBUTION.md is prose about terms, so it is written by hand - but a source
-    key naming no section there shows the reader nothing, so say when that happens."""
+    with no entry there shows the reader nothing, so say when that happens."""
     path = style / ATTRIBUTION
-    text = path.read_text().lower() if path.exists() else ""
-    if source.lower() not in text:
-        print(f"  ! {source} is not named in {style.name}/{ATTRIBUTION} - add its terms by hand")
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    if f"**{source}** - " not in text:
+        print(
+            f"  ! no entry in {style.name}/{ATTRIBUTION} starts with **{source}** - add its terms"
+        )
 
 
 def record(style: Path, filename: str, entry: dict[str, str]) -> None:
@@ -355,7 +357,8 @@ def record(style: Path, filename: str, entry: dict[str, str]) -> None:
     listed = {**manifest(style), f"{BIRDS}/{filename}": entry}
     path = style / MANIFEST
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(listed, indent=2, sort_keys=True) + "\n")
+    text = json.dumps(listed, indent=2, sort_keys=True, ensure_ascii=False)
+    tmp.write_text(text + "\n", encoding="utf-8")
     os.replace(tmp, path)
 
 
@@ -430,7 +433,11 @@ def main() -> None:
     parser.add_argument(
         "--key", default="", help="filename stem outright, for a hybrid or an exception"
     )
-    parser.add_argument("--source", default="", help="manifest source key; asked for if omitted")
+    parser.add_argument(
+        "--source",
+        default="",
+        help="as its ATTRIBUTION.md entry starts, e.g. Gould; asked for if omitted",
+    )
     parser.add_argument("--url", default="", help="manifest link to the plate")
     parser.add_argument(
         "--pose",
@@ -479,7 +486,7 @@ def main() -> None:
     # Written on a dry run too: the point of the preview is deciding whether to
     # keep the cut-out, and it lands wherever you point it, not in the style.
     if args.preview:
-        preview(img, args.preview, paper_halo=style_rendering(style).paper_halo)
+        preview(img, args.preview, paper_halo=style_spec(style).paper_halo)
         print(f"  preview: {args.preview}")
 
     if args.dry_run:

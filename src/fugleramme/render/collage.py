@@ -1,7 +1,7 @@
-"""Kiosk collage: full-color composite of the species seen in the lookback window.
+"""The collage: a full-color composite of the species seen in the lookback window.
 
-This is the web/kiosk view (also dithered onto the panel). It uses the source
-PNGs at full color and packs them by their silhouettes: opaque pixels never
+The kiosk shows it as it is, and the panel shows it dithered. The plates are
+packed by their silhouettes: opaque pixels never
 overlap and nothing clips off screen, but the transparent margins are free to
 overlap so birds nestle closely. Birds are sized by their real body mass
 (compressed, see sizes.py) and placed largest-first by the packer
@@ -31,14 +31,15 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, ParamSpec
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from ..names import canonical, drawable_keys, image_for, normalize, rendering_for
+from ..names import canonical, drawable_keys, image_for, normalize, spec_of
 from ..source import Source
 from . import fonts, packing
+from .border import KeepOut
 from .page import (
     MIN_LABEL_PX,
     NEW,
@@ -190,15 +191,23 @@ class _Sprite:
     label_w: int = 0  # the reserved box; the redrawn name is centred in it
 
 
-def _center(placed, width: int, height: int):
-    """Shift the packed cluster so its bounding box is centred on the canvas."""
+def _center(placed, width: int, height: int, taken: np.ndarray | None = None):
+    """Shift the packed cluster so its bounding box is centred on the canvas, or as far
+    towards that as it goes without putting a bird on `taken` paper."""
     xs0 = min(x for _, x, _ in placed)
     ys0 = min(y for _, _, y in placed)
     xs1 = max(x + s.mask.shape[1] for s, x, _ in placed)
     ys1 = max(y + s.mask.shape[0] for s, _, y in placed)
     dx = (width - (xs1 - xs0)) // 2 - xs0
     dy = (height - (ys1 - ys0)) // 2 - ys0
-    return [(sprite, x + dx, y + dy) for sprite, x, y in placed]
+    for part in (1.0, 0.75, 0.5, 0.25):
+        moved = [(sprite, x + round(dx * part), y + round(dy * part)) for sprite, x, y in placed]
+        if taken is None or not any(
+            (taken[y : y + s.mask.shape[0], x : x + s.mask.shape[1]] & s.mask).any()
+            for s, x, y in moved
+        ):
+            return moved
+    return placed
 
 
 def _with_label(
@@ -263,8 +272,7 @@ def _layout(
     padding: tuple[int, ...],
     mask_of: _Mask = text_room,
     pin: _Pin | None = None,
-    *,
-    tight: bool = False,
+    taken: np.ndarray | None = None,
 ):
     """Shrink the set until every bird, name included, fits, then bisect back
     toward the size that failed, for as many steps as the layout affords.
@@ -329,10 +337,10 @@ def _layout(
         if crowded:
             return None
         anchor = _at(held(px).art_at, 1, centre_at) if pin else None
-        placed = chosen.pack(sprites, width, height, anchor)
+        placed = chosen.pack(sprites, width, height, anchor, taken)
         if placed is None:
             return None
-        return (placed if pin else _center(placed, width, height)), px
+        return (placed if pin else _center(placed, width, height, taken)), px
 
     fit = None
     failed = None  # the smallest size that did not fit, if any did
@@ -391,6 +399,7 @@ def _placements(
     margin: Edges,
     mask_of: _Mask,
     spotlight: str | None = None,
+    keep_out: KeepOut | None = None,
 ) -> tuple[tuple[_Placed, ...], int]:
     """Pack the page, or return the cached packing. A kiosk locked to the panel
     packs identically to it - only `scale` and the paper differ - so whichever
@@ -436,21 +445,12 @@ def _placements(
             pin = _Pin(index, round(share * min(box)), centre)
             order = [index, *order]
         args = (names, alphas, order, weights, flips, base, *box)
+        taken = keep_out.mask((width, height))[y0:y1, x0:x1] if keep_out else None
 
-        placed, used_px = _layout(
-            *args, font_key, name_px, label_text, layout, padding, mask_of, pin
-        )
-        if placed is None and any(padding):
-            # Give up extra space before giving up names or birds on a crowded page.
-            # Keep the full silhouette even when the gap goes.
-            placed, used_px = _layout(
-                *args, font_key, name_px, label_text, layout, padding, mask_of, pin, tight=True
-            )
+        placed, used_px = _layout(*args, font_key, name_px, label_text, layout, mask_of, pin, taken)
         if placed is None and font_key:  # birds beat blank paper
             log.warning("No layout fits %d species with names at %dx%d", len(names), *box)
-            placed, used_px = _layout(
-                *args, None, name_px, label_text, layout, padding, mask_of, pin, tight=True
-            )
+            placed, used_px = _layout(*args, None, name_px, label_text, layout, mask_of, pin, taken)
 
         result = (
             tuple(
@@ -473,7 +473,7 @@ def _placements(
         return result
 
 
-def render_collage(
+def render_collage_page(
     entries: list[tuple[str, Path | None]],
     resolution: tuple[int, int] = DEFAULT_RESOLUTION,
     show_names: bool = True,
@@ -488,9 +488,15 @@ def render_collage(
     spotlight: str | None = None,
     glass: int | None = None,
     name_key_first: bool = False,
-) -> Image.Image:
+    keep_out: KeepOut | None = None,
+    perch_margin: Edges = NO_MARGIN,
+    day: int | None = None,
+    name_key_hidden: bool = False,
+) -> tuple[Image.Image, tuple[str, ...]]:
     """Composite the given (name, image) entries into a tightly packed collage.
 
+    Also returns the scientific names in the order the key numbers them, or name
+    order when the page has no key.
     textured: paper grain for the web, flat paper for the panel, whose dither
     would otherwise turn the grain into noise. It also picks the label ink.
     label_text: scientific name -> what the label reads; str leaves it alone.
@@ -501,16 +507,20 @@ def render_collage(
     spotlight: the entry drawn large in the middle, the rest packed round it.
     glass: the short side of the screen the page is for, if not this output's.
     name_key_first: the key left of the birds or above them, not right or below.
+    keep_out: the paper the birds keep off in the page's corners.
+    perch_margin: the paper the empty-page perch keeps inside, where that leaves it less room.
+    day: which perch an empty page draws; today's if not given.
+    name_key_hidden: number the birds without listing the names.
     """
     canvas = blank(resolution, textured)
 
     kept = [(name, path) for name, path in entries if path is not None]
     if not kept:
-        draw_perch(canvas, perches, day_ordinal(), textured)
-        return canvas
+        draw_perch(canvas, perches, day_ordinal() if day is None else day, textured, perch_margin)
+        return canvas, ()
     glass = glass or min(resolution)
     if show_names and name_key:
-        _draw_keyed(
+        order = _draw_keyed(
             canvas,
             kept,
             textured,
@@ -522,8 +532,10 @@ def render_collage(
             glass,
             spotlight,
             name_key_first,
+            name_key_hidden,
+            keep_out,
         )
-        return canvas
+        return canvas, order
 
     # Pack pixels from here down; `scale` takes them to the output.
     scale = min(resolution) / _PACK_SHORT
@@ -544,6 +556,7 @@ def render_collage(
         _with_second(text_room, _PACK_SHORT, glass),
         spotlight,
         glass,
+        keep_out,
     )
     # Names last: halos feather past the collision mask, so a name drawn inline
     # with the birds would be washed over by the next neighbour.
@@ -553,7 +566,23 @@ def render_collage(
         held = names.index(spotlight) if spotlight in names else None
         mask_of = _with_second(text_mask, min(resolution), glass)
         _stamp_labels(canvas, placed, texts, font, scale, (0, 0), textured, mask_of, held)
-    return canvas
+    return canvas, tuple(name for name, _ in kept)
+
+
+_P = ParamSpec("_P")
+
+
+def _image_only(
+    draw: Callable[_P, tuple[Image.Image, tuple[str, ...]]],
+) -> Callable[_P, Image.Image]:
+    def image(*args: _P.args, **kwargs: _P.kwargs) -> Image.Image:
+        return draw(*args, **kwargs)[0]
+
+    return image
+
+
+# For callers that need no birds list. Typed as `render_collage_page` is.
+render_collage = _image_only(render_collage_page)
 
 
 def _with_second(draw: Callable[..., Image.Image], short: int, glass: int) -> _Mask:
@@ -578,6 +607,7 @@ def _draw_birds(
     mask_of: _Mask = text_room,
     spotlight: str | None = None,
     glass: int = _PACK_SHORT,
+    keep_out: KeepOut | None = None,
 ) -> tuple[tuple[_Placed, ...], int]:
     """Pack the birds into a `pack` box and draw them at `origin`, `scale`
     times larger, labels reserved but not drawn. Returns the placements and
@@ -601,6 +631,7 @@ def _draw_birds(
         margin,
         spotlight,
         glass,  # how small a second language may get
+        keep_out,  # the paper the birds keep off in the corners
     )
     placed, used_px = _placements(
         key,
@@ -616,13 +647,21 @@ def _draw_birds(
         margin,
         mask_of,
         spotlight,
+        keep_out,
     )
 
     for p in placed:
-        art = _scaled(trim(kept[p.index][1]), max(1, round(p.dim * scale)), flips[p.index])
+        path = kept[p.index][1]
+        art = _scaled(trim(path), max(1, round(p.dim * scale)), flips[p.index])
         at = _at(p.at, scale, origin)
         corner = (at[0] - PAD, at[1] - PAD)
-        proc = process_sprite(art, corner, textured=textured, paper_halo=styles[p.index].paper_halo)
+        proc = process_sprite(
+            art,
+            corner,
+            textured=textured,
+            paper_halo=spec_of(path).paper_halo,
+            short=min(canvas.size),
+        )
         canvas.paste(proc, corner, proc)
     return placed, used_px
 
@@ -781,16 +820,22 @@ def _draw_keyed(
     glass: int,
     spotlight: str | None = None,
     key_first: bool = False,
-) -> None:
-    """The birds with a number each, and their names in a key. The key is fitted
-    in pack pixels like the birds, so every output of one page gets one layout."""
+    key_hidden: bool = False,
+    keep_out: KeepOut | None = None,
+) -> tuple[str, ...]:
+    """The birds with a number each, and their names in a key unless it is hidden. The
+    key is fitted in pack pixels like the birds, so every output of one page gets one layout.
+    Returns the scientific names in the number order it drew."""
     w, h = canvas.size
     scale = min(w, h) / _PACK_SHORT
     pw, ph = round(w / scale), round(h / scale)
     texts = [label_text(name).split("\n") for name, _ in kept]
-    key, (bx0, by0, bx1, by1) = _fit_key(
-        texts, font_key, label_px(pw, ph, label_size), margin.window((pw, ph)), glass, key_first
-    )
+    key, (bx0, by0, bx1, by1), edges = None, (0, 0, pw, ph), margin
+    if not key_hidden:
+        key, (bx0, by0, bx1, by1) = _fit_key(
+            texts, font_key, label_px(pw, ph, label_size), margin.window((pw, ph)), glass, key_first
+        )
+        edges = NO_MARGIN
 
     # Numbering waits on the pack, so every bird reserves room for any number.
     count = len(kept)
@@ -806,16 +851,20 @@ def _draw_keyed(
         label_px(pw, ph, label_size),
         lambda _: f"1-{count}",  # only the cache key reads this
         layout,
-        NO_MARGIN,
+        edges,
         _figures_box(count),
         spotlight,
+        keep_out=keep_out,
     )
     held = next((i for i, (name, _) in enumerate(kept) if name == spotlight), None)
     order = _numbered(placed, bx1 - bx0, by1 - by0, held)
+    names = tuple(kept[p.index][0] for p in order)
     if used_px:
         font = fonts.load(font_key, max(1, round(used_px * scale)))
         numbers = {p.index: str(n) for n, p in enumerate(order, 1)}
         _stamp_labels(canvas, order, numbers, font, scale, origin, textured, figures_mask, held)
+    if key is None:
+        return names
 
     pad = max(1, round(key.px * scale))  # also room for the italic's overhang, cropped off below
     font = fonts.load(font_key, pad)
@@ -844,6 +893,7 @@ def _draw_keyed(
     else:
         at = (left if key_first else right - ink.width, (ay0 + ay1 - ink.height) // 2)
     stamp(canvas, ink, at, textured)
+    return names
 
 
 def _at(at: tuple[int, int], scale: float, origin: tuple[int, int] = (0, 0)) -> tuple[int, int]:

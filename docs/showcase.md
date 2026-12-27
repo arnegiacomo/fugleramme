@@ -120,6 +120,12 @@ Frames people have running around the world. Click one to open it.
       <figcaption>Port Pirie, SA, Australia <small>fugleramme.hamishwest.xyz</small></figcaption>
     </a>
   </figure>
+  <figure>
+    <a href="https://fugleramme.suranyami.com/">
+      <img src="https://fugleramme.suranyami.com/collage.png" alt="The frame in Engadine, New South Wales, Australia" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
+      <figcaption>Engadine, NSW, Australia <small>fugleramme.suranyami.com</small></figcaption>
+    </a>
+  </figure>
 </div>
 
 Running one yourself and want to share with others? Post the link in

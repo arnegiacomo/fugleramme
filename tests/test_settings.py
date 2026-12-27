@@ -67,6 +67,13 @@ def test_invalid_values_fall_back_to_defaults(tmp_path):
     assert settings.lookback_hours == 24
 
 
+def test_a_number_too_large_to_convert_falls_back_to_the_default(tmp_path):
+    path = tmp_path / "settings.json"
+    whole = ("refresh_minutes", "margin", "margin_top", "species_limit", "rotation")
+    path.write_text(json.dumps(dict.fromkeys(whole, float("inf")) | {"lookback_hours": 10**400}))
+    assert SettingsStore(path).get() == Settings()
+
+
 def test_a_broken_hand_edit_is_held_and_said_out_loud(tmp_path, caplog):
     """Silently, this costs every setting on the next restart - the admin's own
     password with it - and the journal is the only place anyone would see why."""
@@ -82,6 +89,21 @@ def test_a_broken_hand_edit_is_held_and_said_out_loud(tmp_path, caplog):
 
     assert len(caplog.records) == 1
     assert "not valid JSON" in caplog.text
+
+
+def test_a_file_saved_in_another_encoding_is_held_the_same_way(tmp_path, caplog):
+    path = tmp_path / "settings.json"
+    store = SettingsStore(path)
+    store.update(rotation=90)
+
+    path.write_bytes('{"admin_password": "blåmeis"}'.encode("latin-1"))
+    with caplog.at_level(logging.WARNING, logger="fugleramme.settings"):
+        assert store.get().rotation == 90
+        for _ in range(5):
+            store.get()
+    assert len(caplog.records) == 1
+
+    assert SettingsStore(path).get() == Settings()  # and the frame still starts
 
 
 def test_a_file_that_is_json_but_not_settings_is_held_the_same_way(tmp_path, caplog):
@@ -426,6 +448,7 @@ def test_several_stations_are_one_list_and_one_from_before_is_as_it_was(tmp_path
         ",".join(str(n) for n in range(1, 7)),  # more than the frame reads
         "31086, http://127.0.0.1:8090/stations/1",  # asked as one, so on one site
         "31086, http://pi.local:8090",
+        "https://[31086",  # urlsplit raises on it, which kept the frame from starting
     ):
         path.write_text(json.dumps({"detector_station": bad}))
         assert SettingsStore(path).get().detector_station == ""
@@ -545,6 +568,8 @@ def test_the_panel_size_follows_the_inky_until_another_is_saved(tmp_path):
     assert SettingsStore(path).get().external_panel_size == "7.3"
     path.write_text(json.dumps({"external_panel_size": "7.5"}))
     assert SettingsStore(path).get().external_panel_size == "7.5"
+    path.write_text(json.dumps({"external_panel_size": "13.3-portrait"}))
+    assert SettingsStore(path).get().external_panel_size == "13.3-portrait"
     for nonsense in ("8", "1600x1200", None, ["13.3"]):
         path.write_text(json.dumps({"external_panel_size": nonsense}))
         assert SettingsStore(path).get().external_panel_size == SAME_AS_INKY

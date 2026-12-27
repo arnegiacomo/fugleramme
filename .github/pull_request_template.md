@@ -12,26 +12,23 @@ the issue number if there is one:
 
 
 
-<!-- If it touches the panel, the buttons or the install scripts, say what you
-ran it on - I can only test the hardware I have. -->
+<!-- A few lines is enough. Add before and after pictures if the page looks different.
+If it touches the panel, the buttons or the install scripts, say which Pi and panel
+you ran it on - I can only test the hardware I have. -->
 
 ## Checks
 
-- [ ] `uv run ruff format && uv run ruff check && uv run mypy && uv run pytest -q`
+- [ ] `uv run ruff format && uv run ruff check && uv run mypy && uv run pytest -q` (only artwork? You can leave these to CI)
 - [ ] `uv.lock` committed, if `pyproject.toml` changed
 
 <!-- ─────────────  ARTWORK ONLY - delete this section otherwise  ───────────── -->
 
 ## Artwork
 
-- [ ] Many birds? - split a bigger batch into several PRs
-- [ ] Cut from a real plate and retouched with conventional tools ([Artwork](../CONTRIBUTING.md#artwork)); any generative fill is described below
-- [ ] Licensing is public domain or compatible with the style folder's own terms
-- [ ] Added with `tools/add_bird.py`, halo per [Adding artwork](../docs/adding-artwork.md)
-- [ ] Shipped as WebP - `add_bird.py` writes it, whatever you hand it
-- [ ] `manifest.json` entry per file; `ATTRIBUTION.md` entry and manifest key if the source is new
-- [ ] `geometry.json` entry per file, boxing the main bird alone - not the perch, the ground or a second bird
+- [ ] Cut from a real plate, and any repair is described below ([guidelines](../CONTRIBUTING.md#artwork))
+- [ ] Public domain, or a licence that fits the style
+- [ ] Looked at every bird, next to the original scan
 
 Plate(s) it came from:
 
-<!-- A preview of each bird on the page is nice to have. A bot also comments a web and dithered panel collage of the birds you added on the PR. -->
+<!-- Mention it if you're unsure about the species or have adjusted the colours. A preview of each bird on the page is nice to have. A bot also comments a web and dithered panel collage of the birds you added or recut on the PR. -->

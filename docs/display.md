@@ -78,6 +78,17 @@ packed around it. Default is **off**.
 
 ![A large Common Kingfisher in the middle of the collage](assets/spotlight.jpg)
 
+### Border
+
+A wooden frame or a festive/decorative border round the birds. Choose one under **Border** in the Artwork section (default **None**).
+
+| Golden oak | Holly |
+| :---: | :---: |
+| ![Summer birds in a golden oak frame](assets/border-golden-oak.jpg) | ![Winter birds with a holly border round them](assets/border-holly.jpg) |
+
+The border goes at the edge, and the margin is between it and the
+birds. Alternatively you can put the border on the inside of the margin, e.g. if you want a decorative border on the inside of a picture mat on an e-ink display.
+
 ### Labels
 
 **Show species names** turns the labels on and off, same as **B** on the panel.
@@ -88,7 +99,7 @@ are drawn, is in [Languages](languages.md).
 
 **Typeface** and **size** apply to every label.
 
-**Numbered key** (collage only) gives each bird a number and lists the names to the right in landscape, or below them in portrait, like a poster. (40 birds max, or whatever **Species on the page** is set to.) The menu beside it moves the list to the left in landscape, or above the birds in portrait.
+**Numbered key** (collage only) gives each bird a number and lists the names to the right in landscape, or below them in portrait, like a poster. (40 birds max, or whatever **Species on the page** is set to.) The menu beside it moves the list to the left in landscape, or above the birds in portrait. Pick **Not shown** to only draw the numbers, e.g. if you show the names on another screen with the [JSON endpoints](dev/endpoints.md#json-endpoints-collagejson-and-framejson). (The 40 bird max won't apply here)
 
 A bird the station has never heard before gets a star (★) after its name for its first 24 hours.
 

@@ -12,6 +12,7 @@ from datetime import UTC, datetime
 
 from PIL import Image
 
+from .modes import Listing
 from .settings import Settings
 from .wifi import State as WifiState
 
@@ -57,6 +58,8 @@ class Status:
     rendered_at: datetime | None = None
     # For /frame.e6.
     frame: Frame | None = None
+    # For /frame.json: what the page shows, None until the loop draws a page.
+    listing: Listing | None = None
     push_error: str | None = None
     # Update state: the admin view writes `requested`, the loop does the work.
     update_available: str | None = None
@@ -78,6 +81,7 @@ class Status:
             self.mat_test = test = None
         return test
 
-    def rendered(self, frame: Frame) -> None:
+    def rendered(self, frame: Frame, listing: Listing) -> None:
         self.rendered_at = _now()
         self.frame = frame
+        self.listing = listing

@@ -181,6 +181,14 @@ adds its own mat - with an e-ink panel beside it, turn off **Uniform** first, so
 Photos by Conrad Jackson, from
 [Fugleramme for Samsung Frame TV](https://github.com/arnegiacomo/fugleramme/discussions/145).
 
+## On an external colour screen
+
+A colour screen driven by another device can fetch the web page from `http://<host>.local:8080/collage.png` and draw it. Like the kiosk, it needs no sign-in.
+
+Turn off **Lock to panel** on the admin page and set **Resolution** and **Aspect** to fit your screen.
+
+Programs for such screens live in [fugleramme/clients](https://github.com/fugleramme/clients). Making your own? See [Endpoints](dev/endpoints.md).
+
 ## On an external e-ink panel
 
 Fugleramme provides image data endpoints which allow an e-ink panel driven by
@@ -202,10 +210,10 @@ another device to render its content:
   photo frame.
 
 > [!IMPORTANT]
-> Like the kiosk, `/frame.e6` and `/frame.png` need no sign-in: anyone who can
+> Like the kiosk, `/frame.e6`, `/frame.png` and `/frame.json` need no sign-in: anyone who can
 > reach the frame can read them.
 
-To activate these endpoints, enable **External e-ink panel** on the admin page,
+To activate `/frame.png` and `/frame.e6`, enable **External e-ink panel** on the admin page,
 under **Frame**. Fugleramme then serves the pages as
 `http://<host>.local:8080/frame.png` and `http://<host>.local:8080/frame.e6`,
 already dithered and rotated as necessary.
@@ -213,27 +221,9 @@ already dithered and rotated as necessary.
 Choose your panel size under **External panel size**. **Rotation**, **Margin** and
 **Panel refresh** all apply to it. Until you choose one, it gets the same as the Inky connected to this frame, or a 13.3" page if there is none.
 
-Every response from `/frame.e6` and `/frame.png`, errors included, has these headers:
+**External panel size** and **Rotation** are separate choices: the first is the width × height your panel takes, the second is how the frame actually hangs. If the panel refuses the image, the size is likely wrong. If it shows sideways, check the size first, then Rotation.
 
-| Header | Example | For |
-| --- | --- | --- |
-| `Fugleramme-Rotation` | `90` | The **Rotation**, to draw stuff the right way up |
-| `Fugleramme-Time` | `2026-11-21T22:15:03+01:00` | The frame's local time, e.g. for quiet window |
-
-### Buttons
-
-An external panel's buttons work just like the [frame's own](operations.md#buttons), through a form `POST` to `/press`:
-
-```bash
-curl -X POST http://<host>.local:8080/press -d button=A -d password=<admin password>
-```
-
-- `button` - `A`, `B`, `C` or `D` (there is no 5 second hold for the Wi-Fi setup)
-- `password` - only needed if the admin page requires sign-in
-
-Responses: `204` on success, `400` for an unknown button, `401` for a wrong or missing password, `429` after too many attempts, and `404` if **External e-ink panel** is not enabled.
-
-The password is sent unencrypted over plain HTTP. If the frame is reachable from the internet or an unsafe network, serve it over HTTPS [behind a reverse proxy](operations.md#behind-a-reverse-proxy).
+Several panels can share one Fugleramme as long as they share size and rotation. If not, run one for each.
 
 ### Inky example code
 
@@ -242,7 +232,7 @@ is a Python program for a Pi with an Inky Impression, acting as a client of a
 remote Fugleramme. It checks `/frame.png` every 5 seconds and downloads it only
 if it has changed. If the frame can't be reached, the panel keeps showing its
 last page. The panel's buttons trigger the corresponding actions on the remote
-frame via [`/press`](#buttons).
+frame via [`/press`](dev/endpoints.md#buttons).
 
 Tick **External e-ink panel** on the frame's admin page and set **External panel size** to match your panel, then on the Pi with the Inky, one command:
 
@@ -262,52 +252,17 @@ panel with a Pi Zero 2 W.
 Programs for other devices, like a battery-powered XIAO EE02 or EE04 driving an
 e-ink panel, live in [fugleramme/clients](https://github.com/fugleramme/clients).
 They are made and maintained by the community, each with its own install
-instructions. Got Fugleramme running on something new? Add your program there!
+instructions. Making your own? See [Endpoints](dev/endpoints.md). Got Fugleramme running on something new? Add your program there!
 
 ![Collage on a framed Spectra 6 13.3" eInk display](assets/spectra-13_3.jpg)
 
 ### E6 file format
 
-The E6 file format is not an official standard. It simply consists of a stream
-of ink values, one pixel at a time. Upon request, a microcontroller downloads
-the stream and uses it directly to program its connected e-ink panel.
+Want to read `/frame.e6` in your own program? See [Endpoints](dev/endpoints.md#e6-file-format).
 
-To avoid programming corrupted data or pixels laid out for a different screen
-size (i.e., when the configuration does not match the e-ink panel), a header
-with all relevant configuration details is sent ahead of the payload. If the
-header's configuration does not match the microcontroller's, the payload is
-discarded.
+## JSON endpoints
 
-The header is 20 bytes long, little-endian, and is followed directly by the
-pixel data.
-
-| Offset | Size | Field |
-| --- | --- | --- |
-| 0 | 4 | `E6F1` |
-| 4 | 2 | Version, `1` |
-| 6 | 1 | Encoding, `1` (the colour codes below) |
-| 7 | 1 | Poll minutes, from **Panel refresh** |
-| 8 | 2 | Width, `1200` on the 13.3", `1024` on the 7.5", `800` on the 7.3" |
-| 10 | 2 | Height, `1600` on the 13.3", `600` on the 7.5", `480` on the 7.3" |
-| 12 | 4 | Length of the pixels, `960000` on the 13.3", `307200` on the 7.5", `192000` on the 7.3" |
-| 16 | 4 | CRC-32 of the pixels |
-
-The pixels are already oriented the way the panel's controllers read them, so
-a client only needs to stream them. Two pixels to a byte, the left one in the
-high half; black `0`, white `1`, yellow `2`, red `3`, blue `5`, green `6`. The
-13.3" panel has two controllers, one per half: the first 480000 bytes are the
-left half of every row, top to bottom, for the first controller, and the rest
-are the right halves for the second. The 7.3" panel has one, which takes every
-row in turn, top to bottom. The 7.5" panel has two, side by side, each
-512×600: every row in turn, top to bottom, is 256 bytes for the left
-controller followed by 256 bytes for the right. With a different Inky
-connected, the file carries that panel's page, which its width and height
-reveal, so check them.
-
-The response carries an `ETag`; send it back as `If-None-Match` and an
-unchanged page responds with `304` and nothing to download. `404` means the
-setting is off or the panel size is not 7.3", 7.5" or 13.3", and `503` that
-the frame has not drawn a page yet.
+Want to show the names on a second screen or in Home Assistant? See [Endpoints](dev/endpoints.md#json-endpoints-collagejson-and-framejson).
 
 ## As a desktop wallpaper and/or screensaver (MacOs)
 
@@ -335,7 +290,7 @@ Not set fugleramme up yourself yet? Point it at a demo, `https://fugleramme.arne
 
 Run this to disable:
 ```Bash
-sh examples/wallpaper-macos.sh --remove
+curl -fsSL https://raw.githubusercontent.com/arnegiacomo/fugleramme/main/examples/wallpaper-macos.sh | sh -s -- --remove
 ```
 
 ![The collage on the lock screen of a MacBook](assets/macos-lock-screen.jpg)

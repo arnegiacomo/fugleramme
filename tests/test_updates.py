@@ -15,7 +15,7 @@ import threading
 import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
-from unittest.mock import DEFAULT, patch
+from unittest.mock import DEFAULT, Mock, patch
 
 import pytest
 from markupsafe import escape
@@ -307,6 +307,8 @@ def _converged(tmp_path, **patches):
     tells the update this is an appliance and not somebody's dev tree."""
     (tmp_path / "detector").mkdir(exist_ok=True)
     (tmp_path / "detector" / ".env").write_text("BIRDNET_UID=1000\n")
+    (tmp_path / "detector" / "docker-compose.yml").write_text("    image: birdnet-go:20261122\n")
+    patches = {"_detector_image": lambda compose: "birdnet-go:20260823", **patches}
     return patch.multiple(updates, REPO_ROOT=tmp_path, **patches)
 
 
@@ -318,6 +320,7 @@ def test_the_detector_is_brought_onto_the_pin_the_release_carries(tmp_path):
     command = patched["_run"].call_args.args[0]
     assert command[:2] == ["docker", "compose"] and command[-2:] == ["up", "-d"]
     assert str(tmp_path / "detector" / ".env") in command  # UID/GID/ALSA_CARD
+    assert str(tmp_path / "detector" / "docker-compose.yml") in command
     # No --force-recreate: an unchanged pin must not bounce a working detector.
     assert "--force-recreate" not in command
 
@@ -342,6 +345,50 @@ def test_the_container_is_left_alone_when_the_backup_fails(tmp_path):
     fall back on, the old container is the safe place to stay."""
     with _converged(tmp_path, _run=DEFAULT, _backup_db=DEFAULT) as patched:
         patched["_backup_db"].side_effect = sqlite3.OperationalError("disk full")
+        updates._converge_detector()
+    assert not patched["_run"].called
+
+
+@pytest.mark.parametrize(
+    ("image", "copied"),
+    [
+        ("birdnet-go:20260823", True),
+        ("birdnet-go:nightly-20261122", False),
+        ("birdnet-go:20261122", False),
+        ("birdnet-go:20270101", False),  # going back a release: the copy is what to go back to
+        ("birdnet-go:latest", True),
+        ("birdnet-go:20261122\nbirdnet-go:20260823", True),
+        ("", True),
+    ],
+)
+def test_the_backup_is_only_replaced_when_a_migration_is_coming(tmp_path, image, copied):
+    with _converged(tmp_path, _backup_db=DEFAULT) as patched:
+        updates.back_up_detections(image)
+    assert patched["_backup_db"].called is copied
+
+
+def test_run_sh_calls_the_backup_by_a_name_that_exists():
+    assert "updates.back_up_detections(" in _run_sh()
+
+
+def test_the_pin_in_the_compose_file_is_one_the_backup_can_read():
+    """Otherwise every update copies, and replaces the copy from before the last migration."""
+    image = re.search(r"image: (\S+)", updates._compose_file().read_text()).group(1)
+    with patch.object(updates, "_backup_db") as backup:
+        updates.back_up_detections(image)
+    assert not backup.called
+
+
+def test_the_detectors_image_is_asked_of_docker_and_a_hung_one_stops_the_swap(tmp_path):
+    answer = subprocess.CompletedProcess([], 0, stdout="birdnet-go:20261122\n")
+    with patch.object(updates.subprocess, "run", return_value=answer) as run:
+        assert updates._detector_image(["docker", "compose"]) == "birdnet-go:20261122"
+    # -a: a container stopped after a failed migration still says what it ran.
+    assert run.call_args.args[0][2:] == ["ps", "-a", "--format", "{{.Image}}"]
+    assert run.call_args.kwargs["timeout"]
+
+    hung = Mock(side_effect=subprocess.TimeoutExpired("docker", 60))
+    with _converged(tmp_path, _run=DEFAULT, _backup_db=DEFAULT, _detector_image=hung) as patched:
         updates._converge_detector()
     assert not patched["_run"].called
 

@@ -4,11 +4,14 @@ would freeze the frame."""
 
 from __future__ import annotations
 
+import json
 import os
+import shutil
 import sys
 from dataclasses import replace
 from datetime import datetime, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pytest
@@ -17,13 +20,17 @@ from PIL import Image, ImageDraw, features
 from fugleramme import fake, modes
 from fugleramme.api import ApiSource
 from fugleramme.languages import NONE, STATION, Namer, namer, numeric
-from fugleramme.names import normalize
+from fugleramme.names import borders_dir, image_for, normalize
+from fugleramme.render import collage
+from fugleramme.render.border import load as load_border
 from fugleramme.render.collage import KEY_LIMIT, NO_LIMIT
-from fugleramme.render.page import NEW, NO_MARGIN
+from fugleramme.render.page import NEW, Edges
 from fugleramme.render.paper import PANEL_PAPER
-from fugleramme.render.plate import effective_margin, render_plate
+from fugleramme.render.plate import PLATE_MARGIN, render_plate
 from fugleramme.settings import MARGIN_CEILING, Settings
+from fugleramme.source import Unavailable
 
+BORDERS = borders_dir(Path(__file__).resolve().parents[1] / "assets" / "artwork")
 NOW = datetime.now().astimezone()
 BLACKBIRD, TIT = "Turdus merula", "Parus major"
 ROBIN = "Erithacus rubecula"
@@ -272,7 +279,7 @@ def test_a_plate_keeps_to_its_window_and_its_own_floor_on_each_edge(tmp_path, im
     edges = {"margin_lock": False, "margin_top": MARGIN_CEILING, "margin_right": 0}
     ctx = _ctx(detections, images, tmp_path, "latest", panel=True, margin=0, **edges)
     page = np.asarray(modes.render(ctx)).copy()
-    x0, y0, x1, y1 = effective_margin(ctx.margin).window((400, 300))
+    x0, y0, x1, y1 = ctx.birds_margin(PLATE_MARGIN).window((400, 300))
     assert (x0, y0, x1, y1) == (24, 75, 376, 276)
     page[y0:y1, x0:x1] = PANEL_PAPER
     assert (page == PANEL_PAPER).all()
@@ -286,7 +293,7 @@ def test_a_long_plate_caption_shrinks_into_its_window(tmp_path, images):
     page = np.asarray(
         render_plate(art, name, "14:05", size, textured=False, label_size="xlarge")
     ).copy()
-    x0, _, x1, _ = effective_margin(NO_MARGIN).window(size)
+    x0, _, x1, _ = Edges.even(PLATE_MARGIN).window(size)
     page[:, x0:x1] = PANEL_PAPER
     assert (page == PANEL_PAPER).all()
 
@@ -325,28 +332,24 @@ def test_a_numbered_key_caps_the_page(tmp_path, images, source):
     assert limit(name_key=True, species_limit=NO_LIMIT) == KEY_LIMIT
     assert limit(name_key=True, species_limit=12) == 12
     assert limit(name_key=True, show_names=False, species_limit=NO_LIMIT) == NO_LIMIT
+    # The cap is for the list of names, so a page that leaves it out has none.
+    assert limit(name_key=True, name_key_hidden=True, species_limit=NO_LIMIT) == NO_LIMIT
 
 
 def test_the_numbered_key_moves_only_the_collage(tmp_path, images, source):
     detections = source(rows=[_row(1, BLACKBIRD, 1)])
+
+    def key(mode, **settings):
+        return modes.state_key(_ctx(detections, images, tmp_path, mode, **settings))
+
     for mode, moves in (("collage", True), ("latest", False)):
-        keys = [
-            modes.state_key(_ctx(detections, images, tmp_path, mode, name_key=on))
-            for on in (False, True)
-        ]
-        assert (keys[0] != keys[1]) is moves
-        sides = [
-            modes.state_key(
-                _ctx(detections, images, tmp_path, mode, name_key=True, name_key_first=first)
-            )
-            for first in (False, True)
-        ]
-        assert (sides[0] != sides[1]) is moves
-    assert modes.state_key(
-        _ctx(detections, images, tmp_path, "collage", name_key=False, name_key_first=False)
-    ) == modes.state_key(
-        _ctx(detections, images, tmp_path, "collage", name_key=False, name_key_first=True)
-    )
+        off, right = key(mode, name_key=False), key(mode, name_key=True)
+        left = key(mode, name_key=True, name_key_first=True)
+        hidden = key(mode, name_key=True, name_key_hidden=True)
+        assert len({off, right, left, hidden}) == (4 if moves else 1)
+        # No list, so no side for it, and no key, so nothing to hide.
+        assert key(mode, name_key=True, name_key_first=True, name_key_hidden=True) == hidden
+        assert key(mode, name_key=False, name_key_first=True, name_key_hidden=True) == off
 
 
 def test_the_spotlight_puts_the_latest_bird_on_a_limited_page(tmp_path, images, source):
@@ -375,7 +378,7 @@ def test_a_bird_first_heard_today_is_marked_on_every_page(tmp_path, images, sour
     detections = source(rows=[_row(2, TIT, 1), _row(1, BLACKBIRD, 30)])
     for mode in modes.MODES:
         ctx = _ctx(detections, images, tmp_path, mode)
-        label = modes._labeller(ctx)
+        label = modes._labeller(ctx, modes._newcomers(ctx))
         assert label(TIT).endswith(NEW) and not label(BLACKBIRD).endswith(NEW)
         assert modes.state_key(ctx) != modes.state_key(
             _ctx(detections, images, tmp_path, mode, show_names=False)
@@ -397,7 +400,7 @@ def test_a_new_bird_with_no_artwork_leaves_the_page_alone(tmp_path, images, dete
 def test_no_mark_without_names(tmp_path, images, source):
     detections = source(rows=[_row(1, TIT, 1)])
     ctx = _ctx(detections, images, tmp_path, "collage", show_names=False)
-    assert not modes._labeller(ctx)(TIT).endswith(NEW)
+    assert modes._marked(ctx) == ()  # or the page would redraw for a mark it does not show
 
 
 def test_a_name_no_face_here_can_draw_reads_as_the_scientific_one(
@@ -415,35 +418,268 @@ def test_a_name_no_face_here_can_draw_reads_as_the_scientific_one(
         namer=Namer(STATION, NONE, {STATION: {TIT: arabic}}, (), "ar"),
     )
 
-    assert modes._labeller(ctx)(TIT) == TIT
+    assert modes._labeller(ctx, modes._newcomers(ctx))(TIT) == TIT
     assert ctx.namer.date(NOW, modes._drawable(ctx)) == numeric(NOW, clock=False)
     assert "Arabic can't be drawn here" in caplog.text
 
     monkeypatch.setattr(features, "check", lambda name: name == "raqm" or check(name))
-    assert modes._labeller(ctx)(TIT) == arabic
+    assert modes._labeller(ctx, modes._newcomers(ctx))(TIT) == arabic
 
 
-def test_changing_the_halo_hint_refreshes_the_cached_page(tmp_path, images, source):
+def test_a_style_that_keeps_its_halo_keeps_its_key(tmp_path, images, source):
+    ctx = _ctx(source(rows=[]), images, tmp_path, "latest")
+    before = modes.state_key(ctx)
+    (images / "classic/style.json").write_text('{"paper_halo":true}')
+    assert modes.state_key(ctx) == before
+
+
+def test_opting_out_of_the_halo_redraws_the_page(tmp_path, images, source):
     perch = Image.new("RGBA", (120, 120))
     ImageDraw.Draw(perch).ellipse((0, 0, 119, 119), fill=(190, 192, 194, 255))
     perch.save(images / "classic/perches/twig.png")
     ctx = _ctx(source(rows=[]), images, tmp_path, "latest")
     before = modes.state_key(ctx)
     png = modes.png_bytes(ctx)
-    descriptor = images / "classic/artwork.json"
-    descriptor.write_text('{"rendering":{"paper_halo":false}}')
+    spec = images / "classic/style.json"
+    spec.write_text('{"paper_halo":false}')
     assert modes.state_key(ctx) != before
     assert modes.png_bytes(ctx) != png
-    descriptor.unlink()
+    spec.unlink()
     assert modes.state_key(ctx) == before
 
 
+@pytest.mark.parametrize(
+    ("primary", "secondary", "names", "expected"),
+    [
+        (
+            "en",
+            "de",
+            {"en": {BLACKBIRD: "Common Blackbird"}, "de": {BLACKBIRD: "Amsel"}},
+            ("Common Blackbird", "Amsel"),
+        ),
+        ("en", NONE, {"en": {BLACKBIRD: "Common Blackbird"}}, ("Common Blackbird",)),
+        (
+            "en",
+            "de",
+            {"en": {BLACKBIRD: "Common Blackbird"}, "de": {}},
+            ("Common Blackbird", BLACKBIRD),
+        ),
+    ],
+)
+def test_the_page_s_birds_carry_the_language_names(
+    tmp_path, images, source, primary, secondary, names, expected
+):
+    ctx = replace(
+        _ctx(source(rows=[_row(1, BLACKBIRD, 1)]), images, tmp_path, "collage", name_key=True),
+        namer=Namer(primary, secondary, names, ()),
+    )
+    birds = modes.page(ctx)[1].birds
+    assert birds == ((1, expected, BLACKBIRD, True, None),)
+
+
+@pytest.mark.parametrize("hidden", [False, True])
+def test_a_numbered_page_takes_its_numbers_from_the_drawn_order(tmp_path, images, source, hidden):
+    _draw(images, ROBIN)
+    detections = source(rows=[_row(3, BLACKBIRD, 0), _row(2, TIT, 1), _row(1, ROBIN, 2)])
+    ctx = _ctx(
+        detections,
+        images,
+        tmp_path,
+        "collage",
+        name_key=True,
+        name_key_hidden=hidden,
+        spotlight=True,
+    )
+    drawn: list[dict[int, str]] = []
+    real = collage._stamp_labels
+
+    def spy(canvas, placed, texts, *args, **kwargs):
+        drawn.append(dict(texts))
+        return real(canvas, placed, texts, *args, **kwargs)
+
+    with patch.object(collage, "_stamp_labels", side_effect=spy):
+        birds = modes.page(ctx)[1].birds
+
+    selected = modes._selected(ctx)
+    assert selected == sorted((BLACKBIRD, TIT, ROBIN))  # index -> name
+    assert len(drawn) == 1
+    numbers = {name: int(drawn[0][i]) for i, name in enumerate(selected)}
+    assert numbers[BLACKBIRD] == 1  # spotlit first
+    ordered = sorted(numbers, key=numbers.get)
+    assert ordered != selected  # unlike name order
+    assert birds == tuple((numbers[name], (name,), name, True, None) for name in ordered)
+
+
+@pytest.mark.parametrize("overrides", [{"name_key": False}, {"show_names": False}])
+def test_an_unnumbered_page_has_null_numbers_and_name_order(tmp_path, images, source, overrides):
+    detections = source(rows=[_row(2, BLACKBIRD, 0), _row(1, TIT, 1)])
+    birds = modes.page(_ctx(detections, images, tmp_path, "collage", **overrides))[1].birds
+    assert birds == (
+        (None, (TIT,), TIT, True, None),
+        (None, (BLACKBIRD,), BLACKBIRD, True, None),
+    )
+
+
+@pytest.mark.parametrize("show_names", [True, False])
+def test_a_bird_is_new_for_a_day_whether_names_are_on_or_not(tmp_path, images, source, show_names):
+    rows = [_row(2, BLACKBIRD, 1), _row(1, TIT, 25)]
+    ctx = _ctx(source(rows=rows), images, tmp_path, "collage", show_names=show_names)
+    birds = modes.page(replace(ctx, lookback_hours=48))[1].birds
+    assert {bird.scientific_name: bird.new for bird in birds} == {BLACKBIRD: True, TIT: False}
+
+
+def _gone() -> list:
+    raise Unavailable("timed out")
+
+
+def test_a_failing_life_list_does_not_hold_back_a_page_without_names(
+    tmp_path, images, source, monkeypatch
+):
+    detections = source(rows=[_row(1, BLACKBIRD, 1)])
+    monkeypatch.setattr(detections, "life_list", _gone)
+    birds = modes.page(_ctx(detections, images, tmp_path, "collage", show_names=False))[1].birds
+    assert [(bird.scientific_name, bird.new) for bird in birds] == [(BLACKBIRD, False)]
+
+
 @pytest.mark.parametrize("mode", list(modes.MODES))
-def test_style_padding_only_refreshes_a_collage_with_birds(tmp_path, images, source, mode):
-    full = _ctx(source(rows=[_row(1, TIT, 1)]), images, tmp_path, mode)
-    empty = _ctx(source(rows=[]), images, tmp_path, mode)
-    before = modes.state_key(full)
-    perch = modes.state_key(empty)
-    (images / "classic/artwork.json").write_text('{"rendering":{"padding":14}}')
-    assert (modes.state_key(full) != before) == (mode == "collage")
-    assert modes.state_key(empty) == perch
+def test_a_failing_life_list_holds_back_a_page_with_names(
+    tmp_path, images, source, monkeypatch, mode
+):
+    """Drawn without it, the page would lose its marks."""
+    detections = source(rows=[_row(1, BLACKBIRD, 1)])
+    monkeypatch.setattr(detections, "life_list", _gone)
+    with pytest.raises(Unavailable):
+        modes.page(_ctx(detections, images, tmp_path, mode))
+
+
+@pytest.mark.parametrize(
+    ("mode", "drawing"), [("collage", "render_collage_page"), ("latest", "render_plate")]
+)
+def test_a_detector_gone_during_the_drawing_does_not_cost_the_page(
+    tmp_path, images, source, monkeypatch, mode, drawing
+):
+    detections = source(rows=[_row(1, BLACKBIRD, 1)])
+    draw = getattr(modes, drawing)
+
+    def drawn(*args, **kwargs):
+        monkeypatch.setattr(detections, "life_list", _gone)
+        return draw(*args, **kwargs)
+
+    monkeypatch.setattr(modes, drawing, drawn)
+    birds = modes.page(_ctx(detections, images, tmp_path, mode))[1].birds
+    assert [bird.new for bird in birds] == [True]
+
+
+def test_a_bird_heard_during_a_slow_life_list_waits_for_the_next_page(
+    tmp_path, images, source, monkeypatch
+):
+    """The page's key was taken without it, so drawing it now would draw the same page twice."""
+    rows = [_row(1, BLACKBIRD, 1)]
+    detections = source(rows=rows)
+    life_list = detections.life_list
+
+    def slow():
+        _heard(detections, rows, _row(2, TIT, 0))
+        return life_list()
+
+    monkeypatch.setattr(detections, "life_list", slow)
+    birds = modes.page(_ctx(detections, images, tmp_path, "collage", show_names=False))[1].birds
+    assert [bird.scientific_name for bird in birds] == [BLACKBIRD]
+
+
+@pytest.mark.parametrize("mode", list(modes.MODES))
+def test_the_mark_reaches_the_picture(tmp_path, images, source, monkeypatch, mode):
+    ctx = _ctx(source(rows=[_row(1, BLACKBIRD, 1)]), images, tmp_path, mode)
+    marked = modes.render(ctx).tobytes()
+    monkeypatch.setattr(modes, "NEW_HOURS", 0)
+    assert modes.render(ctx).tobytes() != marked
+
+
+def test_the_credit_is_for_the_variant_the_page_draws(tmp_path, images, source):
+    style = images / "classic"
+    Image.new("RGBA", (120, 90), (40, 40, 40, 255)).save(style / "birds" / "turdus-merula-2.png")
+    credited = {"turdus-merula.png": "Gould", "turdus-merula-2.png": "Dresser"}
+    (style / "manifest.json").write_text(
+        json.dumps({f"birds/{file}": {"source": name} for file, name in credited.items()})
+    )
+    ctx = _ctx(source(rows=[_row(1, BLACKBIRD, 1)]), images, tmp_path, "latest")
+    seen = set()
+    for day in range(ctx.day, ctx.day + 8):
+        drawn = image_for(BLACKBIRD, images, "classic", day)
+        (bird,) = modes.page(replace(ctx, day=day))[1].birds
+        assert bird.credit == (credited[drawn.name], None)
+        seen.add(drawn.name)
+    assert seen == set(credited)
+
+
+def test_a_bird_is_credited_as_its_plate_is_recorded(tmp_path, images, source):
+    _draw(images, ROBIN)
+    url = "https://example.org/plate"
+    (images / "classic" / "manifest.json").write_text(
+        json.dumps(
+            {
+                "birds/turdus-merula.png": {"source": "von Wright", "url": url},
+                "birds/parus-major.png": {"source": "Gould"},
+            }
+        )
+    )
+    rows = [_row(3, BLACKBIRD, 0), _row(2, TIT, 1), _row(1, ROBIN, 2)]
+    birds = modes.page(_ctx(source(rows=rows), images, tmp_path, "collage"))[1].birds
+    assert {bird.scientific_name: bird.credit for bird in birds} == {
+        BLACKBIRD: ("von Wright", url),
+        TIT: ("Gould", None),
+        ROBIN: None,
+    }
+
+
+@pytest.mark.parametrize("mode", ["latest", "arrival"])
+def test_the_single_bird_pages_have_no_number(tmp_path, images, source, mode):
+    birds = modes.page(_ctx(source(rows=[_row(1, BLACKBIRD, 1)]), images, tmp_path, mode))[1].birds
+    assert birds == ((None, (BLACKBIRD,), BLACKBIRD, True, None),)
+
+
+@pytest.mark.parametrize("mode", list(modes.MODES))
+def test_an_empty_page_lists_the_perch_it_draws(tmp_path, images, source, mode):
+    style = images / "classic"
+    Image.new("RGBA", (80, 20), (20, 20, 20, 255)).save(style / "perches" / "oak.png")
+    url = "https://example.org/oak"
+    (style / "manifest.json").write_text(
+        json.dumps({"perches/oak.png": {"source": "Palmstruch", "url": url, "region": "europe"}})
+    )
+    ctx = _ctx(source(rows=[]), images, tmp_path, mode)
+    perches = set()
+    for day in (ctx.day, ctx.day + 1):
+        picture, listing = modes.page(replace(ctx, day=day))
+        oak_picture, oak = modes.page(replace(ctx, day=day, perch_regions=("europe",)))
+        assert listing.birds == () and oak.perch == (("Palmstruch", url),)
+        assert (picture == oak_picture) == (listing.perch == oak.perch)
+        perches.add(listing.perch)
+    assert perches == {oak.perch, (None,)}
+
+
+@pytest.mark.parametrize("mode", list(modes.MODES))
+def test_a_page_with_birds_lists_no_perch(tmp_path, images, source, mode):
+    _, listing = modes.page(_ctx(source(rows=[_row(1, BLACKBIRD, 1)]), images, tmp_path, mode))
+    assert listing.birds and listing.perch is None
+
+
+def test_an_empty_page_of_a_style_with_no_perches_lists_none(tmp_path, images, source):
+    (images / "classic" / "perches" / "twig.png").unlink()
+    _, listing = modes.page(_ctx(source(rows=[]), images, tmp_path, "collage"))
+    assert listing == modes.Listing()
+
+
+@pytest.mark.parametrize("rows", [[], [_row(1, BLACKBIRD, 1)]])
+def test_the_border_is_listed_with_its_credit_if_one_is_recorded(tmp_path, images, source, rows):
+    ctx = _ctx(source(rows=rows), images, tmp_path, "collage")
+    assert modes.page(ctx)[1].border is None
+
+    shipped = BORDERS / "holly"
+    record = json.loads((BORDERS / "manifest.json").read_text())["holly"]
+    _, listing = modes.page(replace(ctx, border=load_border(shipped)))
+    assert listing.border == ((record["source"], record["url"]),)
+
+    own = tmp_path / "borders" / "own"
+    shutil.copytree(shipped, own)
+    _, listing = modes.page(replace(ctx, border=load_border(own)))
+    assert listing.border == (None,)

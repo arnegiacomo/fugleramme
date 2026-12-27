@@ -36,8 +36,9 @@
 
 {# The kiosk's info panel (/info). The collage gets a row per bird, most heard
    first, and names its ranking once the limit is reached; a single-bird page
-   has no table, and its heading is the bird. #}
-{% macro info(heading, ranked, notes, rows, artwork, terms) -%}
+   has no table, and its heading is the bird. The border's maker comes last,
+   and the footer links the terms of the style and of the borders. #}
+{% macro info(heading, ranked, notes, rows, artwork, terms, border) -%}
 <h2>{{ heading }}{% if ranked %} <span>({{ ranked }})</span>{% endif %}</h2>
 {% for note in notes if note %}
 <p>{{ note }}</p>
@@ -53,8 +54,11 @@
 {% endfor %}
 </table>
 {% endif %}
+{% if border %}
+<p class="border">Border by {{ credit(*border) }}</p>
+{% endif %}
 {% if terms %}
-<footer><a href="{{ terms[1] }}" target="_blank" rel="noopener">{{ terms[0] }}</a></footer>
+<footer>{% for label, url in terms %}{% if not loop.first %} · {% endif %}<a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>{% endfor %}</footer>
 {% endif %}
 {%- endmacro %}
 

@@ -25,7 +25,7 @@ from .config import (
 from .languages import namer
 from .panel import init_panel
 from .service import detector, run
-from .source import Unavailable
+from .source import Source, Unavailable
 
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -57,6 +57,26 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def preview_context(config: Config) -> tuple[modes.Context, Source]:
+    """What `--preview` renders: the panel's page from the settings file and the detector it
+    names, and that detector to close afterwards."""
+    store, source = detector(config)
+    settings = store.get()
+    panel = init_panel()
+    data_dir = config.config_path.parent
+    name_of = namer(settings.primary_language, settings.secondary_language, data_dir)
+    ctx = modes.context(
+        source,
+        config.images_dir,
+        settings,
+        name_of,
+        replace(settings, web_lock=True).web_size(panel.resolution if panel else None),
+        panel=panel is not None,
+        glass=min(panel.resolution) if panel else None,
+    )
+    return ctx, source
+
+
 def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
     config = Config(
@@ -69,20 +89,7 @@ def main(argv: list[str] | None = None) -> None:
     )
 
     if args.preview:
-        store, source = detector(config)
-        settings = store.get()
-        panel = init_panel()
-        data_dir = config.config_path.parent
-        name_of = namer(settings.primary_language, settings.secondary_language, data_dir)
-        ctx = modes.context(
-            source,
-            config.images_dir,
-            settings,
-            name_of,
-            replace(settings, web_lock=True).web_size(panel.resolution if panel else None),
-            panel=panel is not None,
-            glass=min(panel.resolution) if panel else None,
-        )
+        ctx, source = preview_context(config)
         try:
             page = modes.render(ctx)
         except Unavailable as exc:

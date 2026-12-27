@@ -3,12 +3,13 @@
 The filename check replaces a hand-maintained mapping: every bird must use a
 name on the bird label list or be an explicit exception. The manifest check ensures
 every shipped bird and perch names the work it came from, and that the work it names
-is one ATTRIBUTION.md actually describes - a manifest key is only a word until
+is one ATTRIBUTION.md actually describes - a source is only a name until
 something maps it to terms and a licence. It also holds every bird to a pose and
 every perch to a region. The bird box checks hold geometry.json
 and the plates to each other, both ways: the boxes are hand-made data the collage
 scales by, and a wrong one comes out as a bird drawn at the wrong size rather than
-as an error.
+as an error. The style spec checks hold each shipped style.json to every key the
+frame reads, and classic's to the values no file would give.
 """
 
 from __future__ import annotations
@@ -16,7 +17,10 @@ from __future__ import annotations
 import csv
 import json
 import re
+from dataclasses import fields
 from pathlib import Path
+
+from PIL import Image
 
 from fugleramme import taxa
 from fugleramme.names import (
@@ -25,8 +29,11 @@ from fugleramme.names import (
     PERCH_REGIONS,
     PERCHES,
     POSES,
+    STYLE_SPEC,
     SUFFIXES,
+    StyleSpec,
     normalize,
+    style_spec,
 )
 from fugleramme.render.sizes import GEOMETRY, SIZES
 
@@ -107,6 +114,22 @@ def test_every_artwork_name_is_a_birdnet_label_or_exception():
     )
 
 
+def test_the_artwork_json_is_written_the_way_the_tools_write_it():
+    """A hand edit or a tool that sorts or escapes differently rewrites every other
+    plate's lines, which hides the change and conflicts with every other artwork PR."""
+    reformatted = []
+    for path in sorted(IMAGES.glob(f"*/{MANIFEST}")) + sorted(IMAGES.glob(f"*/{GEOMETRY}")):
+        text = path.read_text(encoding="utf-8")
+        indent = 2 if path.name == MANIFEST else 1
+        kept = json.dumps(json.loads(text), indent=indent, sort_keys=True, ensure_ascii=False)
+        if text != kept + "\n":
+            reformatted.append(str(path.relative_to(REPO)))
+    assert not reformatted, (
+        "sort the keys, indent manifest.json by 2 and geometry.json by 1, write letters like\n"
+        "ö as they are, and end with one newline:\n" + "\n".join(reformatted)
+    )
+
+
 def test_every_detectable_plate_has_a_body_mass():
     """A plate the detector can put on the page must have a size to draw it at.
 
@@ -134,10 +157,9 @@ def test_every_species_has_one_body_mass():
 def test_every_bird_box_names_a_plate_that_exists():
     """A box is keyed by path, and paths move.
 
-    Variants are numbered contiguously, so dropping one renumbers the rest: a
-    key left behind by a deleted or renamed plate is not merely unused data, it
-    comes back as the box of whichever bird inherited the name. The reverse is
-    fine - a plate with no box is drawn at the ratio the old code used.
+    `add_bird` hands out the first free number, so a key left behind by a deleted
+    or renamed plate can meet another plate under the same name. The next
+    test holds the reverse.
     """
     dead = [
         f"{style.name}/{key}" for style, key, _box in _bird_boxes() if not (style / key).exists()
@@ -168,7 +190,7 @@ def test_every_bird_box_is_well_formed():
     """Four coordinates in 0..1, left of right and above bottom.
 
     `sizes._box` drops an entry it cannot read, so a bad box never reaches the
-    render - the plate just falls back to the ratio the old code used. That makes
+    render - the plate just falls back to a ratio of 1.0. That makes
     it silent, which is why it is caught here instead: a box nobody can see being
     ignored is a bird quietly drawn at the wrong size for as long as it takes to
     notice.
@@ -210,6 +232,20 @@ def test_every_bird_box_was_drawn_on_the_plate_it_is_filed_under(library):
         if tuple(cut) != plate.size:
             stale.append(f"{style.name}/{key}: boxed at {tuple(cut)}, plate is {plate.size}")
     assert not stale, "bird boxes drawn on a crop that has since moved:\n" + "\n".join(stale)
+
+
+def test_every_shipped_style_spec_names_every_key():
+    """Each key the frame reads is on show in a shipped folder, so a key the frame
+    learns has to be written here too."""
+    known = {field.name for field in fields(StyleSpec)}
+    for style in sorted(path for path in IMAGES.iterdir() if _artwork(path)):
+        assert set(json.loads((style / STYLE_SPEC).read_text())) == known, style.name
+
+
+def test_classic_keeps_the_values_no_style_spec_would_give():
+    """An updated frame reads this file where it read none, so a value that differs
+    repaints every panel and changes how classic draws."""
+    assert style_spec(IMAGES / "classic") == StyleSpec()
 
 
 def test_every_artwork_image_has_attribution():
@@ -263,12 +299,11 @@ def test_every_shipped_bird_names_a_known_pose():
 
 
 def test_every_manifest_source_is_named_in_attribution():
-    """A source key has to resolve to terms someone wrote down.
+    """A source has to resolve to terms someone wrote down.
 
-    `source_of` hands the admin page the manifest's key and nothing more, so a
-    key with no ATTRIBUTION.md entry ships artwork whose licence is recorded
-    nowhere. Entries name their key as inline code (``Manifest key: `gould` ``),
-    since the prose heading is for humans and does not match the key by rule.
+    The info panel shows the manifest's source as it is written, so one with no
+    ATTRIBUTION.md entry ships artwork whose licence is recorded nowhere. An entry
+    starts with its source in bold, spelled the same (``**Gould** - ``).
     """
     orphans = []
     for style in sorted(path for path in IMAGES.iterdir() if path.is_dir()):
@@ -277,7 +312,7 @@ def test_every_manifest_source_is_named_in_attribution():
             continue
         credits = style / ATTRIBUTION
         text = credits.read_text() if credits.exists() else ""
-        named = set(re.findall(r"`([^`]+)`", text))
+        named = set(re.findall(r"^\*\*(.+?)\*\* - ", text, re.MULTILINE))
         for entry in json.loads(path.read_text()).values():
             source = entry.get("source") if isinstance(entry, dict) else None
             if isinstance(source, str) and source.strip() and source not in named:
@@ -287,8 +322,8 @@ def test_every_manifest_source_is_named_in_attribution():
     )
 
 
-# Long side of a shipped bird, in px. Plates are cut to at most 1200.
-MIN_SIDE = 600
+# Long side of a shipped plate, in px.
+MIN_SIDE, MAX_SIDE = 600, 1200
 
 # Current exceptions (plates didn't have higher scans) - consider finding alternatives
 SMALL = {
@@ -309,3 +344,14 @@ def test_every_bird_is_cut_large_enough(library):
         and (key := path.relative_to(IMAGES).as_posix()) not in SMALL
     ]
     assert not small, f"birds under {MIN_SIDE} px on their long side:\n" + "\n".join(small)
+
+
+def test_no_plate_is_larger_than_the_tools_write_it():
+    """A plate copied in past `add_bird` keeps its full size, which every frame then
+    downloads and decodes."""
+    large = [
+        f"{path.relative_to(IMAGES)}: {size} px"
+        for path in _artwork(IMAGES)
+        if (size := max(Image.open(path).size)) > MAX_SIDE
+    ]
+    assert not large, f"plates over {MAX_SIDE} px on their long side:\n" + "\n".join(large)

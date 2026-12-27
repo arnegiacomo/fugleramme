@@ -85,7 +85,9 @@ next_free() {  # $1 = first to try
   echo "$1"  # nothing free nearby, so fail loudly on the one that was asked for
 }
 
-ask_port() {  # $1 = prompt, $2 = default
+# $3 marks the default as this frame's own from an earlier install: the frame itself
+# is using it, so checking it would move a working frame to another port.
+ask_port() {  # $1 = prompt, $2 = default, $3 = "own"
   local port held
   while true; do
     port="$(ask "$1" "$2")"
@@ -94,6 +96,7 @@ ask_port() {  # $1 = prompt, $2 = default
       unattended && { next_free "$2"; return 0; }
       continue
     fi
+    [[ "${3:-}" == own && "$port" == "$2" ]] && { echo "$port"; return 0; }
     held="$(listener "$port")" || { echo "$port"; return 0; }
     echo "   port $port is already in use by $held" >&2
     unattended && { next_free "$port"; return 0; }
@@ -113,6 +116,15 @@ probe_detector() {  # $1 = base URL
   echo "   later from http://<this pi>:$FRAME_PORT/admin"
 }
 
+# Whether the admin page has saved a detector other than $DETECTOR_URL. run.sh passes
+# that one as a launch default, which a saved one beats.
+reads_another() {
+  local saved="$REPO_DIR/detector/data/settings.json"
+  [[ -f "$saved" ]] || return 1
+  grep -qF '"detector_kind": "birdweather"' "$saved" && return 0
+  grep -qF '"detector_url": ' "$saved" && ! grep -qF "\"detector_url\": \"$DETECTOR_URL\"" "$saved"
+}
+
 # Asked before anything is installed: option 1 needs docker and a mic, the
 # others need neither.
 choose_detector() {
@@ -125,6 +137,8 @@ choose_detector() {
   fi
   local default=1 choice="" birdweather=0
   [[ $DETECTOR_MODE == external ]] && default=3
+  # Installed before frame.env, so its own BirdNET-Go's address is not in one.
+  [[ -z $DETECTOR_URL && -f "$REPO_DIR/detector/.env" ]] && DETECTOR_URL="http://127.0.0.1:$BIRDNET_PORT"
   if unattended; then
     choice=$default
   else
@@ -141,6 +155,7 @@ EOF
     2) DETECTOR_MODE=external
        DETECTOR_URL="$(ask "its address" "${DETECTOR_URL:-http://127.0.0.1:8080}")" ;;
     3) DETECTOR_MODE=external
+       [[ $default == 1 ]] && DETECTOR_URL=""  # this Pi's own, not another machine's
        DETECTOR_URL="$(ask "its address" "${DETECTOR_URL:-http://birdnet.local:8080}")" ;;
     # The frame still wants an address; it is kept for a switch back to BirdNET-Go.
     4) DETECTOR_MODE=external birdweather=1
@@ -148,23 +163,36 @@ EOF
     *) DETECTOR_MODE=bundled ;;
   esac
 
-  FRAME_PORT="$(ask_port "port for the frame's web interface" "$FRAME_PORT")"
+  local own_frame="" own_birdnet=""
+  systemctl is-active --quiet fugleramme-frame 2>/dev/null && own_frame=own
+  [[ -f "$REPO_DIR/detector/.env" ]] && own_birdnet=own
+  FRAME_PORT="$(ask_port "port for the frame's web interface" "$FRAME_PORT" "$own_frame")"
   if [[ $DETECTOR_MODE == bundled ]]; then
-    BIRDNET_PORT="$(ask_port "port to run BirdNET-Go on" "$BIRDNET_PORT")"
+    BIRDNET_PORT="$(ask_port "port to run BirdNET-Go on" "$BIRDNET_PORT" "$own_birdnet")"
     DETECTOR_URL="http://127.0.0.1:$BIRDNET_PORT"
   else
     DETECTOR_URL="${DETECTOR_URL%/}"
+    [[ $DETECTOR_URL == *://* ]] || DETECTOR_URL="http://$DETECTOR_URL"
     if [[ $birdweather == 1 ]]; then
       echo "   pick the station on http://<this pi>:$FRAME_PORT/admin, Detector tab"
     else
       probe_detector "$DETECTOR_URL"
     fi
-    # A container from a previous bundled install keeps running on its own and
-    # keeps detector/.env, which is what makes the self-update converge it.
-    if [[ -f "$REPO_DIR/detector/.env" ]]; then
-      echo "   this Pi still runs a BirdNET-Go of its own on port $BIRDNET_PORT"
-      confirm "   stop it and leave the frame reading $DETECTOR_URL?" && DROP_BUNDLED=1
-    fi
+  fi
+  if [[ $birdweather == 0 ]] && reads_another; then
+    echo "   the frame keeps reading the detector saved on its admin page. To read"
+    echo "   $DETECTOR_URL, choose BirdNET-Go and enter it there:"
+    echo "   http://<this pi>:$FRAME_PORT/admin, Detector tab"
+  fi
+  # A container from a previous bundled install keeps running on its own and keeps
+  # detector/.env, which is what makes the self-update converge it. Only a person
+  # stops it: with -y it was kept on purpose by an earlier answer.
+  if [[ $DETECTOR_MODE == external && -f "$REPO_DIR/detector/.env" ]] && ! unattended &&
+     [[ $birdweather == 1 || $DETECTOR_URL != "http://127.0.0.1:$BIRDNET_PORT" ]]; then
+    echo "   this Pi still runs a BirdNET-Go of its own on port $BIRDNET_PORT."
+    echo "   Keep it if the frame still reads it."
+    # An `if`, not `&&`: as the last command, a "no" would end the script (set -e).
+    if confirm "   stop it?"; then DROP_BUNDLED=1; fi
   fi
 }
 

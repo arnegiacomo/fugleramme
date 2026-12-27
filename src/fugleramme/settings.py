@@ -149,6 +149,11 @@ class Settings:
     style: str = ""
     # Regions separated by commas whose perches an empty page draws (#433); empty is all of them.
     perch_regions: str = ""
+    # The border drawn round the page, a folder under assets/borders; empty is none. A name
+    # that no longer exists draws none either.
+    border: str = ""
+    # Draw the border inside the margin, for a mat that covers the glass's edge.
+    border_inside: bool = False
     # How the collage packs its birds; a plate has one bird and ignores it.
     layout: str = DEFAULT_LAYOUT
     # The collage with the latest bird drawn large in the middle (#185).
@@ -159,6 +164,8 @@ class Settings:
     name_key: bool = False
     # The key left of the birds, or above them on a portrait page, not right or below.
     name_key_first: bool = False
+    # Only the numbers, for a page whose names are shown somewhere else (#490).
+    name_key_hidden: bool = False
     # Species-name languages: BirdNET-Go dictionary locales, resolved
     # against its API at render time like `sources`.
     primary_language: str = SCIENTIFIC
@@ -257,7 +264,7 @@ class Settings:
 def _as_int(value, default: int, lo: int, hi: int) -> int:
     try:
         return max(lo, min(hi, int(value)))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):  # OverflowError: JSON's Infinity
         return default
 
 
@@ -265,7 +272,7 @@ def _as_edge(value, default: int | None) -> int | None:
     """Like `_as_int`, but the default may be None."""
     try:
         return max(0, min(MARGIN_CEILING, int(value)))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return default
 
 
@@ -274,7 +281,7 @@ def _as_hours(value, default: float) -> float:
     the settings file reads as plain hours."""
     try:
         hours = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return default
     if hours == TODAY:
         return TODAY
@@ -375,7 +382,7 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
     d = base or _DEFAULTS
     try:
         rotation = int(raw.get("rotation", d.rotation))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         rotation = d.rotation
     rotation = _one_of(rotation, ROTATIONS, d.rotation)
     return Settings(
@@ -409,12 +416,15 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
         ranking=_one_of(str(raw.get("ranking", d.ranking)), RANKINGS, d.ranking),
         style=_style(raw, d.style),
         perch_regions=_perch_regions(raw.get("perch_regions"), d.perch_regions),
+        border=_text(raw.get("border"), d.border),
+        border_inside=_as_bool(raw.get("border_inside"), d.border_inside),
         layout=_one_of(str(raw.get("layout", d.layout)), LAYOUTS, d.layout),
         spotlight=_as_bool(raw.get("spotlight"), d.spotlight),
         auto_update=_as_bool(raw.get("auto_update"), d.auto_update),
         show_names=_as_bool(raw.get("show_names"), d.show_names),
         name_key=_as_bool(raw.get("name_key"), d.name_key),
         name_key_first=_as_bool(raw.get("name_key_first"), d.name_key_first),
+        name_key_hidden=_as_bool(raw.get("name_key_hidden"), d.name_key_hidden),
         # A primary language is required: an empty pick means the scientific name.
         primary_language=_language(raw.get("primary_language"), d.primary_language) or SCIENTIFIC,
         secondary_language=_language(raw.get("secondary_language"), d.secondary_language),
@@ -505,13 +515,13 @@ class SettingsStore:
 
     def _load(self) -> None:
         try:
-            text = self.path.read_text()
+            data = self.path.read_bytes()
             self._seen = self._stamp()  # recorded first, so a bad file warns once
         except OSError:
             return  # missing: a fresh frame, or one whose file went away
         try:
-            raw = json.loads(text)
-        except json.JSONDecodeError as error:
+            raw = json.loads(data)
+        except ValueError as error:  # bad JSON, or bytes that are not UTF-8
             # Unsaid, a hand edit that broke the file takes every setting with it on
             # the next restart, the admin's own password included.
             log.warning("Ignoring %s, it is not valid JSON: %s", self.path, error)

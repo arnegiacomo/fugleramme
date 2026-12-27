@@ -353,6 +353,9 @@ class Setup:
     def join(self, ssid: str, password: str, hidden: bool) -> None:
         self._requests.put(_Join(ssid, password, hidden))
 
+    def online(self) -> bool:
+        return self._nm.online()
+
     def _set(self, **changes) -> None:
         self.state = replace(self.state, **changes)
         self._publish(self.state)

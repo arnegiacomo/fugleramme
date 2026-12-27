@@ -24,6 +24,7 @@ from ..config import (
     DOCS_URL,
     NEW_ISSUE_URL,
     PANEL_SIZES,
+    PORTRAIT_PANELS,
     REPO_HTTPS_URL,
     SAME_AS_INKY,
     WEB_ASPECTS,
@@ -43,8 +44,10 @@ from ..languages import (
 )
 from ..modes import MODES
 from ..names import (
+    available_borders,
     available_styles,
     image_for,
+    manifest,
     normalize,
     origin_of,
     perch_regions,
@@ -101,11 +104,6 @@ _ASPECT = {0: "(landscape)", 90: "(portrait)"}
 
 ISSUE_TEMPLATE = "artwork_request.yml"
 MAX_URL = 8000  # GitHub refuses longer; past it the form opens empty
-
-# Style and plate names that don't title-case into something readable.
-_NAMES = {
-    "vonwright": "von Wright",
-}
 
 
 def _flags(**on: bool) -> Markup:
@@ -189,6 +187,9 @@ def form_changes(form: dict[str, list[str]]) -> dict:
         changes.pop("perch_regions_offered")
     for field in " ".join(form.get(CHECKBOXES, [])).split():
         changes[field] = field in form
+    if (place := changes.pop("name_key_place", None)) is not None:
+        changes["name_key_first"] = place == "first"
+        changes["name_key_hidden"] = place == "hidden"
     if changes.pop("limit_mode", None) == "all":
         changes["species_limit"] = NO_LIMIT  # the box is disabled, so it posts nothing
     changes.pop("session_secret", None)  # the cookie key is minted, never posted
@@ -197,6 +198,18 @@ def form_changes(form: dict[str, list[str]]) -> dict:
         if str(changes.get(field, "")).startswith(PASSWORD_SET):
             del changes[field]  # untouched, so the stored one stands
     return changes
+
+
+def repointed(changes: dict, settings: Settings) -> dict:
+    """`changes` without the stored BirdNET-Go password behind them when they name
+    another address and bring no password of their own. The stored one was saved
+    for the stored address: sent on to a typed one, whoever can post a form could
+    have the frame log in to a host of theirs with it."""
+    if "detector_password" in changes:
+        return changes
+    if merged(settings, **changes).detector_url == settings.detector_url:
+        return changes
+    return {**changes, "detector_password": ""}
 
 
 # The Detector form's type, as the reader knows each one.
@@ -242,7 +255,11 @@ def refused(changes: dict) -> str:
     Settings would otherwise drop the station silently, or save it as a BirdNET-Go."""
     typed = str(changes.get("detector_url", "")).strip()
     url = with_scheme(typed)
-    if typed.isdigit() or station_id(url) or urlparse(url).hostname == _BIRDWEATHER_HOST:
+    try:
+        host = urlparse(url).hostname
+    except ValueError:  # "http://[x"
+        host = None
+    if typed.isdigit() or station_id(url) or host == _BIRDWEATHER_HOST:
         return BIRDNET_GO
     if station_fault(station_pages(str(changes.get("detector_station", "")))):
         return BIRDWEATHER
@@ -259,7 +276,7 @@ def subjects(ctx: modes.Context) -> list[tuple[str, str | None, str]]:
             rows.append((name, None, ""))
             continue
         # Unlisted (a hand-filled style keeps no manifest): name the style itself.
-        rows.append((name, source_of(pick) or ctx.style, origin_of(pick)))
+        rows.append((name, source_of(pick) or _style_name(ctx.style), origin_of(pick)))
     return rows
 
 
@@ -269,11 +286,24 @@ def perch_credit(ctx: modes.Context) -> tuple[str, str] | None:
     perch = modes.perch(ctx)
     if perch is None:
         return None
-    return _display_name(source_of(perch) or ctx.style), origin_of(perch)
+    return source_of(perch) or _style_name(ctx.style), origin_of(perch)
 
 
-# What a shipped style is offered under, as the head of its ATTRIBUTION.md says.
+def border_credit(ctx: modes.Context) -> tuple[str, str] | None:
+    """Whose work the page's border is and where it can be seen, or None without a border
+    the borders' manifest records."""
+    if ctx.border is None:
+        return None
+    record = manifest(ctx.border.folder.parent).get(ctx.border.folder.name, {})
+    if not record.get("source"):
+        return None
+    return record["source"], record.get("url", "")
+
+
+# What a shipped style is offered under, and the borders, as the head of each
+# ATTRIBUTION.md says.
 TERMS = {"classic": "CC BY-SA 4.0"}
+BORDER_TERMS = "CC BY-SA 4.0"
 
 
 def _window(hours: float) -> str:
@@ -312,27 +342,28 @@ ABOUT = {
 
 def info(ctx: modes.Context, settings: Settings) -> str:
     """The kiosk's info panel: the birds on the page with the artwork each wears,
-    and how the page chose them. It is open to anyone the page is, so it says
-    nothing of the detector."""
+    how the page chose them, and who made the border, with the borders' terms beside
+    the style's. It is open to anyone the page is, so it says nothing of the detector."""
     drawn = [(name, source, url) for name, source, url in subjects(ctx) if source is not None]
-    terms = None
+    repo = REPO_HTTPS_URL.removesuffix(".git") + "/blob/main/assets"
+    terms = []
     if ctx.style in TERMS:
-        terms = (
-            f"{_display_name(ctx.style)} artwork, {TERMS[ctx.style]}",
-            f"{REPO_HTTPS_URL.removesuffix('.git')}/blob/main/assets/artwork/{ctx.style}/ATTRIBUTION.md",
-        )
+        label = f"{_style_name(ctx.style)} artwork, {TERMS[ctx.style]}"
+        terms.append((label, f"{repo}/artwork/{ctx.style}/ATTRIBUTION.md"))
+    border = border_credit(ctx)
+    if border:  # only a shipped border is offered under the borders' terms
+        terms.append((f"Borders, {BORDER_TERMS}", f"{repo}/borders/ATTRIBUTION.md"))
     if not modes.mode_of(ctx.mode).windowed:
         what, number = ABOUT[ctx.mode]
         if not drawn:
-            return str(_ROWS.info(what, "", [], [], perch_credit(ctx), terms))
+            return str(_ROWS.info(what, "", [], [], perch_credit(ctx), terms, border))
         name, source, url = drawn[0]
         label = ctx.namer.parts(name)[0]
-        credit = (_display_name(source), url)
-        return str(_ROWS.info(label, "", [what, number(ctx)], [], credit, terms))
+        return str(_ROWS.info(label, "", [what, number(ctx)], [], (source, url), terms, border))
     heard = by_species(ctx.source.species_since(ctx.lookback_hours))
     rows = sorted(
         (
-            (ctx.namer.parts(name)[0], _display_name(source), url, heard.get(name, 0))
+            (ctx.namer.parts(name)[0], source, url, heard.get(name, 0))
             for name, source, url in drawn
         ),
         key=lambda row: (-row[3], row[0]),
@@ -342,7 +373,8 @@ def info(ctx: modes.Context, settings: Settings) -> str:
     # Only a limit that is reached says anything about the page.
     full = ctx.species_limit != NO_LIMIT and len(rows) >= ctx.species_limit
     ranked = RANKINGS[ctx.ranking].lower() if full else ""
-    return str(_ROWS.info(heading, ranked, [], rows, None if rows else perch_credit(ctx), terms))
+    perch = None if rows else perch_credit(ctx)
+    return str(_ROWS.info(heading, ranked, [], rows, perch, terms, border))
 
 
 def missing(ctx: modes.Context) -> list[tuple[str, int]]:
@@ -375,8 +407,8 @@ def issue_url(rows: list[tuple[str, int]]) -> str:
     return filled if len(filled) <= MAX_URL else request_url()
 
 
-def _display_name(name: str) -> str:
-    return _NAMES.get(name, name.replace("-", " ").title())
+def _style_name(style: str) -> str:
+    return style.replace("-", " ").title()
 
 
 _OUTAGES = {
@@ -472,11 +504,8 @@ def _status_row(settings: Settings, reading: bool, names_failure: str) -> tuple[
 def _species_rows(
     species: list[tuple[str, str | None, str]], name_of: Namer
 ) -> list[tuple[str, str, str | None, str]]:
-    """`subjects` as rows.species lists them: the plate by its display name."""
-    return [
-        (name, name_of.inline(name), None if source is None else _display_name(source), url)
-        for name, source, url in species
-    ]
+    """`subjects` as rows.species lists them."""
+    return [(name, name_of.inline(name), source, url) for name, source, url in species]
 
 
 def species_html(
@@ -565,9 +594,12 @@ def birdnet_link(url: str, kind: str = BIRDNET_GO, public_url: str = "") -> tupl
         return (station_pages(url) or [BIRDWEATHER_SITE])[0], None
     if public_url:
         return public_url, None
-    parsed = urlparse(url)
-    if parsed.hostname in _LOOPBACK:
-        return url, parsed.port or BIRDNET_PORT
+    try:
+        parsed = urlparse(url)
+        if parsed.hostname in _LOOPBACK:
+            return url, parsed.port or BIRDNET_PORT
+    except ValueError:  # mistyped, and this page is where it is put right
+        pass
     return url, None
 
 
@@ -599,7 +631,7 @@ def connection(form: dict[str, list[str]], settings: Settings) -> dict:
     if wrong:
         short, said = refusal(wrong, str(changes.get("detector_station", "")))
         return {"state": "refused", "text": said, "status": str(_ROWS.state("bad", short))}
-    tried = merged(settings, **changes)
+    tried = merged(settings, **repointed(changes, settings))
     kind, url = tried.detector_kind, tried.detector_address
     if not url:
         row = _ROWS.state("bad", NO_STATION)
@@ -676,7 +708,10 @@ def display_tab(
         lookbacks=_lookbacks(settings),
         limited=limited,
         count=count,
-        capped=settings.show_names and settings.name_key and not (limited and count <= KEY_LIMIT),
+        capped=settings.show_names
+        and settings.name_key
+        and not settings.name_key_hidden
+        and not (limited and count <= KEY_LIMIT),
         rankings=list(RANKINGS.items()),
         layouts=[(key, layout.label) for key, layout in LAYOUTS.items()],
         layout_hint="\n\n".join(f"{layout.label}: {layout.blurb}" for layout in LAYOUTS.values()),
@@ -687,18 +722,30 @@ def display_tab(
         face_note=said.get(settings.primary_language) or said.get(settings.secondary_language, ""),
         fonts=[(key, font[0]) for key, font in FONTS.items()],
         label_sizes=[(key, size[0]) for key, size in LABEL_SIZES.items()],
-        styles=[(style, _display_name(style)) for style in available_styles(ctx.images_dir)],
+        styles=[(style, _style_name(style)) for style in available_styles(ctx.images_dir)],
         style=ctx.style,
         perch_regions=regions,
         picked_regions=settings.perch_regions.split(", ") if settings.perch_regions else [],
         perch_total=len(perches_for(ctx.images_dir, ctx.style)),
+        borders=[
+            (name, name.replace("-", " ").capitalize())
+            for name in available_borders(ctx.images_dir)
+        ],
     )
+
+
+def _size_label(size: str) -> str:
+    """A panel size as the menu shows it."""
+    w, h = PANEL_SIZES[size]
+    if size in PORTRAIT_PANELS:
+        return f'{size.removesuffix("-portrait")}" ({h}×{w})'
+    return f'{size}" ({w}×{h})'
 
 
 def frame_tab(settings: Settings, panel_size: tuple[int, int], detected: bool) -> Markup:
     """The Frame tab."""
     attached = _attached(settings, panel_size, detected)
-    sizes = {size: '{}" ({}×{})'.format(size, *PANEL_SIZES[size]) for size in PANEL_SIZES}
+    sizes = {size: _size_label(size) for size in PANEL_SIZES}
     if detected:
         sizes = {SAME_AS_INKY: "Same as this frame's Inky", **sizes}
     picked = (

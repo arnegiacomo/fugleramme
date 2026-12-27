@@ -42,7 +42,11 @@ _BAND = 64
 
 # The lines in pale plumage, see `_lined`. Lengths are px on a page `_LINE_PAGE` on its short side.
 _LINE_PAGE = 1200
-_LINE_GAIN = 3  # times as far under its surroundings
+# A line drawn smaller comes out fainter, so a smaller page deepens it more: a gain for each of
+# these short sides, and a page in between takes one in between. The cap stays, or the lines of
+# a bird drawn large turn black.
+_LINE_PAGES = (480, _LINE_PAGE)
+_LINE_GAIN = (5, 3)  # times as far under its surroundings
 _LINE_CAP = 60  # levels, the most one pixel is darkened
 _LINE_ROUND = 6  # sigma of the surroundings a line is measured against
 _PALE = 20  # levels under the paper, on its darkest channel, that still count as pale
@@ -56,16 +60,46 @@ PALETTE_6 = [
     for sat, desat in zip(_SATURATED, _DESATURATED, strict=True)
 ]
 
+# The green ink is far darker than PALETTE_6's green, so against that, green plumage and leaves
+# dither brown or grey (#487). Against the ink's own colour everywhere, greys and browns take
+# green instead. So only clearly green artwork dithers against it: hue yellow-green to teal,
+# on PIL's 0-255 scale, more saturated than the yellow-green cast grey plumage is scanned
+# with, and bright enough to be more than a dark shadow. Olive takes only some of it, or it
+# comes out as green as a leaf: from the first hue to the full one, a rising share of the pixels.
+_GREEN_INK = [*PALETTE_6[:5], _SATURATED[5]]
+_GREEN_HUE = (36, 120)
+_GREEN_FULL = 48
+_GREEN_SAT = 97
+_GREEN_VAL = 31
 
-def _palette_image() -> Image.Image:
+
+def _palette_image(colours: list[tuple[int, ...]] = PALETTE_6) -> Image.Image:
     pal = Image.new("P", (1, 1))
     flat: list[int] = []
-    for colour in PALETTE_6:
+    for colour in colours:
         flat += list(colour)
     # Pad with black, already index 0, so the palette still reads as 6 unique colors.
-    flat += [0, 0, 0] * (256 - len(PALETTE_6))
+    flat += [0, 0, 0] * (256 - len(colours))
     pal.putpalette(flat)
     return pal
+
+
+def _green_from(height: int, width: int) -> np.ndarray:
+    """The hue each pixel counts as green from, spread evenly between `_GREEN_HUE`'s first and
+    `_GREEN_FULL` by interleaved gradient noise (Jimenez, 2014), the same on every render."""
+    x = 0.06711056 * np.arange(width)
+    steps = _GREEN_FULL - _GREEN_HUE[0] + 1
+    out = np.empty((height, width), np.uint8)
+    for top in range(0, height, _BAND):
+        y = 0.00583715 * np.arange(top, min(top + _BAND, height))[:, None]
+        out[top : top + _BAND] = _GREEN_HUE[0] + steps * (52.9829189 * ((x + y) % 1) % 1)
+    return out
+
+
+def _green(image: Image.Image) -> np.ndarray:
+    hue, sat, val = np.moveaxis(np.asarray(image.convert("HSV")), -1, 0)
+    first = _green_from(*hue.shape)
+    return (hue >= first) & (hue <= _GREEN_HUE[1]) & (sat >= _GREEN_SAT) & (val >= _GREEN_VAL)
 
 
 def _boost(rgb: np.ndarray, lift: np.ndarray | float = _LIFT) -> np.ndarray:
@@ -83,7 +117,9 @@ def _lined(rgb: np.ndarray, paper: np.ndarray) -> np.ndarray:
     surrounds it is taken `_LINE_GAIN` times as far under, in and just round an area
     that is mostly pale. The flat paper and anything already dark are not touched."""
     height, width = rgb.shape[:2]
-    scale = min(height, width) / _LINE_PAGE
+    short = min(height, width)
+    scale = short / _LINE_PAGE
+    gain = np.interp(short, _LINE_PAGES, _LINE_GAIN)
     bands = [slice(top, top + _BAND) for top in range(0, height, _BAND)]
     grey = np.empty((height, width), np.uint8)
     pale = np.empty((height, width), np.uint8)
@@ -100,7 +136,7 @@ def _lined(rgb: np.ndarray, paper: np.ndarray) -> np.ndarray:
     out = np.empty_like(rgb)
     for rows in bands:
         tone = grey[rows].astype(np.float64)  # uint8 would wrap in the sums below
-        depth = np.minimum(_LINE_GAIN * np.maximum(around[rows] - tone, 0), _LINE_CAP)
+        depth = np.minimum(gain * np.maximum(around[rows] - tone, 0), _LINE_CAP)
         faint = np.clip((_PALE_END + tone - paper.mean()) / (_PALE_END - _PALE), 0, 1)
         drop = np.rint(depth * np.minimum(near[rows] * (4 / 255), 1) * faint * drawn[rows])
         for c in range(3):
@@ -131,7 +167,18 @@ def _pop(image: Image.Image) -> Image.Image:
 
 def dither(image: Image.Image) -> Image.Image:
     """Quantize an RGB image to the 6-color panel palette (returns mode "P")."""
-    return _pop(image).quantize(palette=_palette_image(), dither=Image.Dither.FLOYDSTEINBERG)
+    popped = _pop(image)
+    page = popped.quantize(palette=_palette_image(), dither=Image.Dither.FLOYDSTEINBERG)
+    green = _green(popped)
+    if not green.any():
+        return page
+    greener = popped.quantize(
+        palette=_palette_image(_GREEN_INK), dither=Image.Dither.FLOYDSTEINBERG
+    )
+    # The indices mean the same inks in both, so the page keeps PALETTE_6 for the driver's remap.
+    blend = Image.fromarray(np.where(green, np.asarray(greener), np.asarray(page)).astype(np.uint8))
+    blend.putpalette(page.getpalette() or [])
+    return blend
 
 
 def monochrome(image: Image.Image) -> Image.Image:

@@ -169,24 +169,41 @@ def _converge_detector(progress: Progress | None = None) -> None:
     env_file = REPO_ROOT / "detector" / ".env"
     if not env_file.exists():
         return  # run.sh writes it, so this is a dev checkout, not an appliance
+    compose = ["docker", "compose", "--env-file", str(env_file), "-f", str(_compose_file())]
     try:
-        _backup_db(progress)
-        _run(
-            [
-                "docker",
-                "compose",
-                "--env-file",
-                str(env_file),
-                "-f",
-                str(REPO_ROOT / "detector" / "docker-compose.yml"),
-                "up",
-                "-d",
-            ],
-            "Updating the detector",
-            progress,
-        )
-    except (RuntimeError, OSError, sqlite3.Error) as exc:
+        back_up_detections(_detector_image(compose), progress)
+        _run([*compose, "up", "-d"], "Updating the detector", progress)
+    except (RuntimeError, OSError, sqlite3.Error, subprocess.TimeoutExpired) as exc:
         log.warning("Detector left on its current image: %s", exc)
+
+
+def _compose_file() -> Path:
+    return REPO_ROOT / "detector" / "docker-compose.yml"
+
+
+def _detector_image(compose: list[str]) -> str:
+    """The image the container was made from, stopped or not; "" when unknown."""
+    return subprocess.run(
+        [*compose, "ps", "-a", "--format", "{{.Image}}"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        env=_env(),
+        check=False,
+        timeout=60,
+    ).stdout.strip()
+
+
+def back_up_detections(image: str, progress: Progress | None = None) -> None:
+    """Copy the database before the pinned BirdNET-Go migrates it. Not when the
+    container's `image` is that one or a newer one: nothing is about to migrate, and
+    the copy would replace the one from before the last migration. Upstream's tags
+    end in a date; an image without one is copied for. `run.sh` calls this too."""
+    ran = re.fullmatch(r"\S*[:-](\d{8})", image)
+    pinned = re.search(r"image: \S*[:-](\d{8})$", _compose_file().read_text(), re.MULTILINE)
+    if ran and pinned and ran[1] >= pinned[1]:
+        return
+    _backup_db(progress)
 
 
 def _backup_db(progress: Progress | None = None) -> None:

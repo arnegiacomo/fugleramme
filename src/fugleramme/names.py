@@ -25,7 +25,8 @@ may wear a different one each day (`image_for`).
 Each style folder carries its own ATTRIBUTION.md naming the works it draws on,
 and a manifest.json giving each single file the work it was cut from
 (`source_of`) and a link to the plate itself (`origin_of`). A style filled by
-hand has no manifest and simply has no provenance to show.
+hand has no manifest and simply has no provenance to show. A style may also
+carry a style.json saying what its artwork is (`style_spec`).
 """
 
 from __future__ import annotations
@@ -38,14 +39,19 @@ import time
 from collections import Counter
 from collections.abc import Collection
 from dataclasses import dataclass
-from functools import lru_cache
 from pathlib import Path
 
 from .config import REPO_ROOT
 
 BIRDS = "birds"
 PERCHES = "perches"
-MANIFEST = "manifest.json"  # "<file>.webp" -> {"source", "url"}, plus "pose" or "region"
+# Beside the styles' folder, and no style's own: any border goes round any style.
+BORDERS = "borders"
+BORDER_SPEC = "border.json"  # what makes a folder under borders/ a border
+STYLE_SPEC = "style.json"  # what a style says of its own artwork, beside birds/ and perches/
+# A style's "<file>.webp" -> {"source", "url"} plus "pose" or "region"; a border's folder
+# name -> {"source", "url"}.
+MANIFEST = "manifest.json"
 ALIASES = REPO_ROOT / "assets" / "birdnet_aliases.json"
 
 # Where a perch's plant is native, as its manifest "region" names it (#433), in
@@ -189,6 +195,19 @@ def available_styles(images_dir: Path) -> list[str]:
         return []
 
 
+def borders_dir(images_dir: Path) -> Path:
+    return images_dir.parent / BORDERS
+
+
+def available_borders(images_dir: Path) -> list[str]:
+    """The borders that can be drawn round the page, by folder name, sorted."""
+    try:
+        folders = sorted(d for d in borders_dir(images_dir).iterdir() if d.is_dir())
+    except OSError:
+        return []
+    return [d.name for d in folders if (d / BORDER_SPEC).exists()]
+
+
 def resolve(requested: str, images_dir: Path) -> str:
     """The style folder to draw from: the requested one if it still exists, else
     the first available (a mis-click or a renamed folder must never blank the
@@ -314,7 +333,7 @@ def _rendering(descriptor: Path, mtime: int) -> Rendering:
 
 
 def manifest(folder: Path) -> dict[str, dict[str, str]]:
-    """A style folder's provenance record, or {} if it keeps none.
+    """A style's or the borders' provenance record, or {} if it keeps none.
 
     Cached on the file's mtime: the admin page asks for one line of it per
     subject, and re-reading the whole record that often is pointless work.
@@ -328,13 +347,13 @@ def manifest(folder: Path) -> dict[str, dict[str, str]]:
     if cached is not None and cached[0] == mtime:
         return cached[1]
     try:
-        loaded = json.loads(path.read_text())
+        loaded = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
     if not isinstance(loaded, dict):
         return {}
     record = {
-        str(key): {str(field): str(text) for field, text in value.items()}
+        str(key): {str(field): str(text) for field, text in value.items() if text is not None}
         for key, value in loaded.items()
         if isinstance(value, dict)
     }
@@ -356,8 +375,8 @@ def record_of(path: Path) -> dict[str, str]:
 
 
 def source_of(path: Path) -> str:
-    """The work an image was cut from ("gould"), or "" if it is unlisted. This is
-    the key ATTRIBUTION.md maps to terms, so it is what the admin page shows."""
+    """The work an image was cut from ("Gould"), or "" if it is unlisted. Shown as it
+    is written, and the name ATTRIBUTION.md starts its entry with."""
     return record_of(path).get("source", "")
 
 
@@ -371,3 +390,46 @@ def origin_of(path: Path) -> str:
 def region_of(path: Path) -> str:
     """The region a perch is native to, or "" when it names none."""
     return record_of(path).get("region", "")
+
+
+@dataclass(frozen=True)
+class StyleSpec:
+    """What a style's style.json says of its artwork. With no file it is a style of scans."""
+
+    # False for clean cut-outs: no ring of scan paper round the bird.
+    paper_halo: bool = True
+
+
+_specs: dict[Path, tuple[float, StyleSpec]] = {}
+
+
+def style_spec(folder: Path) -> StyleSpec:
+    """A style folder's spec, or a style of scans if it keeps none.
+
+    Cached on the file's mtime like `manifest`, since `state_key` asks on every poll.
+    A file that cannot be read, or is not a JSON object, is not cached: it may be
+    half written. An unknown key is ignored.
+    """
+    path = folder / STYLE_SPEC
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        return StyleSpec()
+    cached = _specs.get(path)
+    if cached is not None and cached[0] == mtime:
+        return cached[1]
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return StyleSpec()
+    if not isinstance(loaded, dict):
+        return StyleSpec()
+    # Only a literal false opts out: 0, "false" or null keep the halo.
+    spec = StyleSpec(paper_halo=loaded.get("paper_halo") is not False)
+    _specs[path] = (mtime, spec)
+    return spec
+
+
+def spec_of(path: Path) -> StyleSpec:
+    """The spec of the style a plate in birds/ or perches/ belongs to."""
+    return style_spec(path.parent.parent)

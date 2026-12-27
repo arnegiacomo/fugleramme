@@ -14,7 +14,7 @@ from typing import NamedTuple
 
 from PIL import Image, ImageDraw, ImageFont
 
-from ..names import rendering_for
+from ..names import spec_of
 from . import fonts
 from .paper import PAD, PANEL_PAPER, paper_texture, process_sprite
 
@@ -286,9 +286,14 @@ def perch_of(perches: Sequence[Path], day: int) -> Path | None:
 
 
 def draw_perch(
-    canvas: Image.Image, perches: Sequence[Path], day: int, textured: bool = True
+    canvas: Image.Image,
+    perches: Sequence[Path],
+    day: int,
+    textured: bool = True,
+    margin: Edges = NO_MARGIN,
 ) -> None:
-    """Nothing to show: a single empty perch, centered on the paper page."""
+    """Nothing to show: a single empty perch, centred on the paper inside `margin` and no
+    bigger than that paper."""
     path = perch_of(perches, day)
     if path is None:
         return
@@ -296,10 +301,15 @@ def draw_perch(
     if (day // len(perches)) % 2:  # mirrored on the second lap, so it cycles twice as far
         perch = perch.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     target = int(min(canvas.width, canvas.height) * _PERCH_FILL)
-    fitted = fit(perch, (target, target))
-    origin = ((canvas.width - fitted.width) // 2 - PAD, (canvas.height - fitted.height) // 2 - PAD)
+    x0, y0, x1, y1 = margin.window(canvas.size)
+    fitted = fit(perch, (min(target, x1 - x0), min(target, y1 - y0)))
+    origin = (x0 + (x1 - x0 - fitted.width) // 2 - PAD, y0 + (y1 - y0 - fitted.height) // 2 - PAD)
     proc = process_sprite(
-        fitted, origin, textured=textured, paper_halo=rendering_for(path).paper_halo
+        fitted,
+        origin,
+        textured=textured,
+        paper_halo=spec_of(path).paper_halo,
+        short=min(canvas.size),
     )
     canvas.paste(proc, origin, proc)
 

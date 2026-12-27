@@ -18,11 +18,11 @@ No. Without one, the frame can use a public BirdWeather station instead - your o
 
 ## Which Raspberry Pi?
 
-A Pi 5 for the full build, because BirdNET-Go classifies around the clock. For a frame that only draws, any 40-pin Pi does - a Pi 4 and a Pi Zero 2 W are both officially supported, and people are running them. (The Zero takes a little longer to render a collage, about 25 seconds for 20 birds). See [Frame only](hardware.md#frame-only-external-or-existing-birdnet-go).
+A Pi 5 for the full build, because BirdNET-Go classifies around the clock. For a frame that only draws, any 40-pin Pi does - a Pi 4, a Pi 3A+ and a Pi Zero 2 W are all officially supported. The smaller boards take a little longer to draw a collage, see [Supported hardware](hardware.md#supported-hardware).
 
 ## Can I use a smaller or a different Inky?
 
-Yes. Other Inky Impressions work and fugleramme reads the resolution automatically. You lose size and sharpness, and below 13.3" the birds get small fast - so cap how many birds land on the page, under [Species on the page](display.md#species-on-the-page-collage-only). See [Alternatives](hardware.md#alternatives).
+Yes. The Spectra 6 Inky Impressions work and fugleramme reads the resolution automatically. The older 7-colour ones are untested. You lose size and sharpness, and below 13.3" the birds get small fast - so cap how many birds land on the page, under [Species on the page](display.md#species-on-the-page-collage-only). See [Supported hardware](hardware.md#supported-hardware).
 
 ## What does it cost?
 
@@ -52,7 +52,7 @@ The species names come in any of BirdNET-Go's 40+ species languages, or BirdWeat
 
 ## Why isn't a bird I heard on the page?
 
-Three possibilities, in the order worth checking:
+Four possibilities, in the order worth checking:
 
 - **There is no artwork for it.** The admin page greys the species out with "no art", and the Detector tab counts all birds your station has heard without art. See [Adding artwork](adding-artwork.md).
 
@@ -67,6 +67,12 @@ Three possibilities, in the order worth checking:
   ```
 
 - **BirdNET-Go never recorded it.** Open its dashboard on `:8090` (or the station's page on BirdWeather). If it isn't there either, it's a detection question rather than a frame one.
+
+- **There wasn't room.** The collage shows at most 40 birds by default (configurable), see [Species on the page](display.md#species-on-the-page-collage-only). It also only shows birds heard within the [lookback window](display.md#lookback-window-collage-only).
+
+## When do I get a newly added bird or feature?
+
+New birds and features land on the main branch on GitHub first, and reach your frame with the next release (with no fixed release schedule - I cut releases by hand). Once it's out, press **Install** on the admin page's System tab, or toggle on *Install new releases automatically* and the frame does it for you. See [Updates](operations.md#updates).
 
 ## I'm getting birds that can't possibly be here
 
@@ -92,7 +98,7 @@ No. Every bird is cut from a plate drawn by a real person, and retouched with co
 
 ## Can I use my own images?
 
-Yes. Drop them in `assets/artwork/custom/` on your own frame and they are picked up, named for the scientific name BirdNET-Go uses. Nothing is checked there - it's your frame, put what you like on it.
+Yes. Put them in `assets/artwork/custom/birds/` on your own frame, named for the scientific name BirdNET-Go uses (e.g. `turdus-merula.webp`), and pick **Custom** on the admin page. Then only the assets in that folder show up. Nothing is checked there - it's your frame, put what you like on it.
 
 Artwork meant for the repo has a higher bar - see [Artwork](https://github.com/arnegiacomo/fugleramme/blob/main/CONTRIBUTING.md#artwork).
 

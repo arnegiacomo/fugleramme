@@ -37,13 +37,14 @@ from dataclasses import replace
 from datetime import datetime
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from ipaddress import ip_address
 from pathlib import Path
 from typing import ClassVar
 from urllib.parse import parse_qs, urlencode, urlparse
 
 from .. import __version__, buttons, e6, modes, updates, wifi
 from ..languages import namer
-from ..panel import Panel, resolution_of, to_glass
+from ..panel import Panel, external_turn, resolution_of, to_glass
 from ..render.fonts import FONTS_DIR, TITLE_CUT
 from ..render.page import banded
 from ..render.paper import paper_tile
@@ -59,8 +60,9 @@ REQUEST_TIMEOUT = 15
 HTML = "text/html; charset=utf-8"
 JSON = "application/json"
 
-# What a password covers (#52). The kiosk stays open whatever is set: it is the
-# product, and the demo page and the container's healthcheck read it as strangers.
+# What a password covers on a GET (#52); on a POST, `do_POST` decides. The kiosk stays
+# open whatever is set: it is the product, and the demo page and the container's
+# healthcheck read it as strangers.
 GATED = frozenset(
     {
         "/admin",
@@ -73,6 +75,30 @@ GATED = frozenset(
         LOGOUT,
     }
 )
+
+# Endings a home network hands out, which an open admin answers to. No website can have a
+# name under one: each is reserved, unused on the internet, or belongs to a router maker,
+# a provider, Microsoft or Tailscale.
+LOCAL_NAMES = (
+    ".local",
+    ".lan",
+    ".home",
+    ".internal",
+    ".home.arpa",
+    ".localdomain",
+    ".fritz.box",
+    ".speedport.ip",
+    ".attlocal.net",
+    ".mynetworksettings.com",
+    ".myfiosgateway.com",
+    ".mshome.net",
+    ".ts.net",
+)
+
+NOT_HERE = b"""This admin page does not ask for a password, so it does not work at this address.
+Open it at the frame's IP address instead, such as http://192.168.1.50:8080/admin
+To use this address too, open the Security tab there, tick "Require sign-in for the
+admin page", set a password and save."""
 
 COOKIE = "fugleramme_session"
 SESSION_SECONDS = 7 * 24 * 60 * 60  # a week, the session BirdNET-Go hands out
@@ -127,6 +153,30 @@ def _etag(body: bytes) -> str:
     return f'"{hashlib.md5(body).hexdigest()}"'
 
 
+def _name(address: str) -> str:
+    """The host in a Host or Origin header without its port, empty for none."""
+    try:
+        return (urlparse(address if "//" in address else f"//{address}").hostname or "").rstrip(".")
+    except ValueError:
+        return ""
+
+
+def _is_ip(name: str) -> bool:
+    try:
+        ip_address(name)
+    except ValueError:
+        return False
+    return True
+
+
+def _website(name: str) -> bool:
+    """Whether a site on the internet could be at this name."""
+    try:
+        return ip_address(name).is_global
+    except ValueError:
+        return "." in name and not name.endswith(LOCAL_NAMES)
+
+
 def _key(settings: Settings) -> bytes:
     """What the session cookie is signed with: the stored secret mixed with the
     password, so changing the password ends every session signed under the old one."""
@@ -162,12 +212,38 @@ def _set_cookie(value: str, seconds: int) -> str:
     return f"{COOKIE}={value}; Max-Age={seconds}; Path={BASE_PATH or '/'}; HttpOnly; SameSite=Lax"
 
 
-def _banded_png(ctx: modes.Context) -> bytes:
+def _banded_page(ctx: modes.Context) -> tuple[bytes, modes.Listing]:
     """The kiosk's page under a margin test, rendered past the page cache so the band
     never lands in it."""
     buffer = io.BytesIO()
-    banded(modes.render(ctx).convert("RGB"), ctx.margin, (0, 0, 0)).save(buffer, format="PNG")
-    return buffer.getvalue()
+    image, listing = modes.page(ctx)
+    banded(image.convert("RGB"), ctx.margin, (0, 0, 0)).save(buffer, format="PNG")
+    return buffer.getvalue(), listing
+
+
+def _credit_json(credit: modes.Credit | None) -> dict[str, object] | None:
+    return credit and {"name": credit.name, "url": credit.url}
+
+
+def _art_json(art: modes.Art | None) -> dict[str, object] | None:
+    return art and {"credit": _credit_json(art.credit)}
+
+
+def _listing_json(listing: modes.Listing) -> bytes:
+    """Promised to outside programs: a field may be added here, but
+    not renamed or removed within a major version."""
+    birds = [
+        {
+            "number": bird.number,
+            "names": bird.names,
+            "scientific_name": bird.scientific_name,
+            "new": bird.new,
+            "credit": _credit_json(bird.credit),
+        }
+        for bird in listing.birds
+    ]
+    page = {"birds": birds, "perch": _art_json(listing.perch), "border": _art_json(listing.border)}
+    return json.dumps(page, ensure_ascii=False).encode()
 
 
 def make_handler(
@@ -187,13 +263,13 @@ def make_handler(
 
     # Held across requests: an outage must not blank every viewer at once. Tied
     # to the detector that drew it, since another station's birds are not ours.
-    last_page: bytes | None = None
+    last_page: tuple[bytes, modes.Listing] | None = None
     last_from = ""
     # The panel page last packed for /frame.e6, the poll it carried, and the frame
     # it was packed from.
     packed: tuple[Frame, int, bytes] | None = None
-    # The same for /frame.png, which carries no poll.
-    pictured: tuple[Frame, bytes] | None = None
+    # The same for /frame.png, with how far it was turned in place of the poll.
+    pictured: tuple[Frame, int, bytes] | None = None
     # The kiosk polls every few seconds, so one warning per failed request would
     # never stop. Say it once, and again on recovery.
     unreachable = False
@@ -288,6 +364,30 @@ def make_handler(
                 return False
             return _valid(_key(settings), self._session())
 
+        def _sent_by_website(self) -> bool:
+            """Whether a page on another site sent this post to an open admin. Browsers
+            leave Sec-Fetch-Site out over plain HTTP, so there only Origin tells. One that
+            differs from Host is fine from a local http:// name: a proxy may rewrite Host.
+            An https:// one is not, since Tailscale Funnel puts websites on ts.net, nor is
+            the null a sandboxed page sends."""
+            origin = self.headers.get("Origin")
+            if store.get().admin_locked or self.headers.get("Sec-Fetch-Site") or not origin:
+                return False
+            name = _name(origin)
+            if name == _name(self.headers.get("Host", "")):
+                return False
+            return not origin.startswith("http://") or _website(name)
+
+        def _rebound(self) -> bool:
+            """Whether an open admin is asked for by a name a website could have pointed
+            at the frame (DNS rebinding), which makes the two one origin to a browser.
+            Sec-Fetch-Site means localhost or HTTPS, where the site would need a
+            certificate the frame's proxy does not have. A script cannot set it."""
+            if store.get().admin_locked or self.headers.get("Sec-Fetch-Site"):
+                return False
+            name = _name(self.headers.get("Host", ""))
+            return not _is_ip(name) and _website(name)
+
         def _session(self) -> str:
             try:
                 jar = SimpleCookie(self.headers.get("Cookie", ""))
@@ -303,6 +403,10 @@ def make_handler(
                 self._send(401, f"sign in at {BASE_PATH}{LOGIN}".encode(), "text/plain")
                 return
             self._redirect(LOGIN)
+
+        def _not_here(self):
+            # A 401, so an admin page already open reloads onto the text (`signedOut`).
+            self._send(401, NOT_HERE, "text/plain")
 
         def _redirect(self, location: str, cookie: str = ""):
             self.send_response(303)
@@ -451,12 +555,17 @@ def make_handler(
             return merged(store.get(), **admin.form_changes(self._query()))
 
         def _setup_shown(self) -> wifi.State | None:
-            """The hotspot's state while the setup screen stands in for the page (#308). The
-            frame is offline then, so only a browser on the Pi itself or over USB sees it."""
+            """The hotspot's state while the setup screen stands in for the page (#308): only
+            on a frame that is offline. Online, the page keeps the birds and the setup screen
+            is the panel's alone. Asked afresh each time, since a cable or a join can change
+            it while the hotspot is up."""
             state = status.wifi
-            return state if state is not None and state.up else None
+            if state is None or not state.up or (setup is not None and setup.online()):
+                return None
+            return state
 
-        def _page_png(self):
+        def _web_page(self) -> tuple[bytes, modes.Listing]:
+            """The web page as PNG, and what it shows."""
             nonlocal last_page, last_from
             shown = self._setup_shown()
             if shown is not None:
@@ -466,20 +575,25 @@ def make_handler(
                 )
                 buffer = io.BytesIO()
                 page.save(buffer, format="PNG")
-                self._send_cached(buffer.getvalue(), "image/png")
-                return
+                return buffer.getvalue(), modes.Listing()
             if source.base_url != last_from:
                 last_page, last_from = None, source.base_url
             test = status.testing()
             try:
                 ctx = self._context(under_test(store.get(), test))
-                last_page = modes.png_bytes(ctx) if test is None else _banded_png(ctx)
+                last_page = modes.png_page(ctx) if test is None else _banded_page(ctx)
             except Unavailable as exc:
                 if last_page is None:
                     raise
                 self.degraded = True
                 note(f"Detector unavailable, serving the last kiosk page ({exc})", True)
-            self._send_cached(last_page, "image/png")
+            return last_page
+
+        def _page_png(self):
+            self._send_cached(self._web_page()[0], "image/png")
+
+        def _page_json(self):
+            self._send_cached(_listing_json(self._web_page()[1]), JSON)
 
         def _preview_png(self):
             # The panel's page where there is one, else the kiosk's.
@@ -522,24 +636,34 @@ def make_handler(
             self._send_cached(packed[2], "application/octet-stream", self._client_headers())
 
         def _frame_png(self):
-            # For a panel driven through inky: in the panel's native orientation, so it
-            # can be pushed through set_image without rotating.
+            # In the panel's own orientation, so it can be shown without rotating.
             nonlocal pictured
             frame = self._external_frame()
             if frame is None:
                 return
-            if pictured is None or pictured[0] is not frame:
+            turn = external_turn(store.get().external_panel_size, frame[1])
+            if pictured is None or pictured[0] is not frame or pictured[1] != turn:
                 buffer = io.BytesIO()
-                to_glass(*frame).save(buffer, format="PNG")
-                pictured = (frame, buffer.getvalue())
-            self._send_cached(pictured[1], "image/png", self._client_headers())
+                to_glass(frame[0], turn).save(buffer, format="PNG")
+                pictured = (frame, turn, buffer.getvalue())
+            self._send_cached(pictured[2], "image/png", self._client_headers())
+
+        def _frame_json(self):
+            if glass(store.get()) is None:
+                self._send(404, b"not found", "text/plain", self._client_headers())
+                return
+            listing = status.listing
+            if listing is None:
+                self._send(503, b"no page rendered yet", "text/plain", self._client_headers())
+                return
+            self._send_cached(_listing_json(listing), JSON, self._client_headers())
 
         def _state(self):
             # Cheap enough to poll: one grouped query, no render.
             settings = store.get()
             shown = self._setup_shown()
-            key = (
-                (
+            if shown is not None:
+                key: tuple = (
                     "wifi",
                     shown.name,
                     shown.password,
@@ -547,12 +671,13 @@ def make_handler(
                     settings.web_size(glass(settings)),
                     settings.margin,
                 )
-                if shown is not None
-                else (
-                    modes.state_key(self._context(under_test(settings, status.testing()))),
-                    status.mat_test is not None,
+            else:
+                test = status.testing()
+                ctx = self._context(under_test(settings, test))
+                key = (
+                    modes.state_key(ctx),
+                    ctx.margin if test is not None else None,
                 )
-            )
             token = modes.token(key)
             self._send(200, json.dumps({"token": token}).encode(), JSON)
 
@@ -622,6 +747,8 @@ def make_handler(
 
         ROUTES: ClassVar[dict] = {
             "/collage.png": _page_png,
+            "/collage.json": _page_json,
+            "/frame.json": _frame_json,
             "/frame.e6": _e6,
             "/frame.png": _frame_png,
             "/preview.png": _preview_png,
@@ -646,6 +773,9 @@ def make_handler(
                     self._redirect("/admin")  # signed in, or nothing to sign in to
                 else:
                     self._login_page()
+                return
+            if route in GATED and self._rebound():
+                self._not_here()
                 return
             if route in GATED and not self._allowed():
                 self._ask_to_sign_in()
@@ -674,7 +804,7 @@ def make_handler(
             route = urlparse(self.path).path
             # A browser attaches Basic credentials to a cross-site POST as readily as a
             # cookie, so any page could re-point a frame whose admin is signed in.
-            # Anything sending no Sec-Fetch-Site (curl, an old browser) is let through.
+            # Anything sending neither Sec-Fetch-Site nor Origin (curl) passes here.
             if self.headers.get("Sec-Fetch-Site") == "cross-site":
                 self._send(403, b"cross-site post refused", "text/plain")
                 return
@@ -699,10 +829,22 @@ def make_handler(
             if self._on_hotspot():
                 self._portal(form)
                 return
+            # Below the portal, since a phone's sign-in window may send any Origin, and the
+            # body, since closing on an unread one can lose the answer.
+            if self._sent_by_website():
+                self._send(403, NOT_HERE, "text/plain")
+                return
             if route == LOGIN:
                 self._sign_in(form)
                 return
-            if route in GATED and not self._allowed():
+            # Every other post is the admin's, so a new one is closed unless opened here.
+            gated = route != "/press"
+            # /press too, but only from a browser: a panel's client sends no Origin, and may
+            # reach the frame by any name.
+            if (gated or self.headers.get("Origin")) and self._rebound():
+                self._not_here()
+                return
+            if gated and not self._allowed():
                 self._ask_to_sign_in()
                 return
             if route == LOGOUT:
@@ -766,7 +908,7 @@ def make_handler(
                 # Without this the old password, set back, would revive the cookies it signed.
                 if password is not None and password != store.get().admin_password:
                     changes["session_secret"] = secrets.token_urlsafe(32)
-                store.update(**changes)
+                store.update(**admin.repointed(changes, store.get()))
                 status.mat_test = None
             self._redirect("/admin")
 

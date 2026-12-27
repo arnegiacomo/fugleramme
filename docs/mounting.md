@@ -53,7 +53,7 @@ paper inside the passepartout, so the birds never touch the edges. (Adjust as yo
 
 ## 7.3" in a RÖDALM 13x18
 
-The [Inky Impression 7.3"](https://shop.pimoroni.com/discount/ARNE?redirect=/products/inky-impression)
+The [Inky Impression 7.3"](https://shop.pimoroni.com/discount/ARNE?redirect=/products/inky-impression%3Fvariant%3D55186435244411)
 fits an IKEA [RÖDALM 13x18](https://www.ikea.com/gb/en/p/roedalm-frame-oak-effect-10566390/)
 with a printed
 [insert](https://github.com/arnegiacomo/fugleramme/blob/main/examples/3d/inky-impression-7.3-rodalm-insert.stl)
@@ -67,7 +67,9 @@ The frame's included passepartout fits the 7.3" panel as it is.
 > The 13x18 frame doesn't leave enough room for the mic's USB cable. Cut a hole or a
 > notch in the frame, so it fits.
 
-![The 7.3" panel and the Pi in the printed insert, inside a RÖDALM 13x18, seen from the back](assets/inky-7.3-insert.jpg)
+| With a Pi 5 | With a Pi 3A+ |
+| :---: | :---: |
+| ![The 7.3" panel and a Pi 5 in the printed insert, inside a RÖDALM 13x18, seen from the back](assets/inky-7.3-insert.jpg) | ![The 7.3" panel and a Pi 3A+ in the printed insert, inside a RÖDALM 13x18, seen from the back, with a second insert lying beside it](assets/inky-7.3-insert-pi-3a.webp) |
 
 ## Airflow
 

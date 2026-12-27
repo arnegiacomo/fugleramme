@@ -37,11 +37,11 @@
   {% if names_failure %}
   <p class="note bad">{{ fix("No languages: " ~ names_failure) }}</p>
   {% endif %}
-  {# The side is a bool in the settings: the empty value reads as off.
-     settings.js names the two for a portrait page. #}
+  {# Two bools in the settings. settings.js names the two sides for a portrait page. #}
   <div class="sub" id="name-key"><div class="src">
-    {% call checkbox("name_key", settings.name_key, declared=true) %}Numbered key {{ hint("Number the birds and list their names in a key, like a poster. Shows at most %d birds, and the list's text shrinks to fit when there are many." % KEY_LIMIT) }}{% endcall %}
-    <select name="name_key_first" aria-label="Where the key goes">{{ options([("", "Right"), ("on", "Left")], "on" if settings.name_key_first else "") }}</select>
+    {% call checkbox("name_key", settings.name_key, declared=true) %}Numbered key {{ hint("Number the birds and list their names in a key, like a poster. The list has at most %d birds, and its text shrinks to fit when there are many." % KEY_LIMIT) }}{% endcall %}
+    <select name="name_key_place" aria-label="Where the names go">{{ options([("", "Right"), ("first", "Left"), ("hidden", "Not shown")], "hidden" if settings.name_key_hidden else "first" if settings.name_key_first else "") }}</select>
+    {{ hint("Where the list of names goes.\n\nNot shown: the birds keep their numbers, but no names appear.") }}
   </div></div>
   <label class="sub"><small>Language</small>
     <select name="primary_language">{{ options(languages, settings.primary_language) }}</select></label>
@@ -62,6 +62,12 @@
 <div class="card">
   <h2>Artwork</h2>
   {{ radios("style", styles, style) }}
+  {% if borders %}
+  <label><span>Border {{ hint("Drawn round the page.") }}</span>
+    <select name="border"><option value="">None</option>{{ options(borders, settings.border) }}</select></label>
+  {% set framed = settings.border in borders|map(attribute=0) %}
+  <div class="sub{% if not framed %} off{% endif %}" id="border-inside">{% call checkbox("border_inside", settings.border_inside, disabled=not framed, declared=true) %}Inside the margin {{ hint("On: the border is drawn inside the margin. Off: the border is drawn at the edge, and the margin is inside it.") }}{% endcall %}</div>
+  {% endif %}
   {% if perch_regions %}
   {# Nothing saved is every region, so every box starts ticked. settings.js counts the plants. #}
   <div class="field" id="perches"><span>Perches {{ hint("Plants drawn when no birds have been heard, by the region they are native to.") }}</span>

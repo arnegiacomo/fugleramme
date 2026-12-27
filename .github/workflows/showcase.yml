@@ -24,11 +24,13 @@ jobs:
       # A locked frame answers a non-browser request to /admin with a 401 and an
       # open one with a 200. Anything else is a proxy that keeps /admin to itself,
       # or a frame that is down. HEAD, so an open admin's page is never loaded.
+      # Sec-Fetch-Site as a browser sends it: without it an open frame refuses a
+      # domain name, and would pass for a locked one.
       - run: |
           open=0
           for url in $(grep -o '<a href="[^"]*"' docs/showcase.md | cut -d'"' -f2); do
             admin="$(echo "$url" | cut -d/ -f1-3)/admin"
-            code=$(curl -sI -o /dev/null -m 20 -w '%{http_code}' -H 'Accept: application/json' "$admin" || true)
+            code=$(curl -sI -o /dev/null -m 20 -w '%{http_code}' -H 'Accept: application/json' -H 'Sec-Fetch-Site: none' "$admin" || true)
             echo "$code $admin"
             if [ "$code" = 200 ]; then
               echo "::error file=docs/showcase.md::$admin is open. Set an admin password on the frame before listing it."

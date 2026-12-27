@@ -137,6 +137,16 @@ sync_python() {
   uv sync --directory "$REPO_ROOT" --extra panel || uv sync --directory "$REPO_ROOT"
 }
 
+# Python decides whether to copy, as in the self-update. Only this script can reach
+# docker through sudo, so it asks which image the container has, stopped or not.
+backup_detections() {
+  local image
+  image="$(docker_compose --env-file "$REPO_ROOT/detector/.env" \
+    -f "$REPO_ROOT/detector/docker-compose.yml" ps -a --format '{{.Image}}' 2>/dev/null)" || image=""
+  uv run --directory "$REPO_ROOT" --no-sync python -c \
+    "import sys; from fugleramme import updates; updates.back_up_detections(sys.argv[1])" "$image"
+}
+
 converge_detector() {
   if [[ $SKIP_MIC_CHECK == 1 ]]; then
     echo "==> mic pre-flight (skipped)"
@@ -153,6 +163,11 @@ converge_detector() {
   # force-recreate so a changed config.yaml or .env reloads. Started even under
   # --no-start: restart:unless-stopped only revives a container that was running.
   write_env
+  if ! backup_detections; then
+    echo "   could not back up the detections (error above), so BirdNET-Go was not started"
+    echo "   or updated. Fix that and run ./run.sh again"
+    return 0
+  fi
   docker_compose --env-file "$REPO_ROOT/detector/.env" \
     -f "$REPO_ROOT/detector/docker-compose.yml" up -d --force-recreate
 }
