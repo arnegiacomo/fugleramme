@@ -349,10 +349,20 @@
     "source": "Smith",
     "url": "https://archive.org/details/illustrationsofz19220smit/page/n51/mode/1up"
   },
+  "birds/ammodramus-savannarum-2.webp": {
+    "pose": "branch",
+    "source": "Fuertes",
+    "url": "https://archive.org/details/birdloreas12nati/page/n15/mode/1up"
+  },
   "birds/ammodramus-savannarum.webp": {
     "pose": "branch",
     "source": "Fuertes",
     "url": "https://archive.org/details/annualreport6631912newy/page/n706/mode/1up"
+  },
+  "birds/ammospiza-leconteii.webp": {
+    "pose": "ground",
+    "source": "Fuertes",
+    "url": "https://archive.org/details/birdloreas12nati/page/n15/mode/1up"
   },
   "birds/amphispiza-bilineata.webp": {
     "pose": "branch",
@@ -1888,6 +1898,21 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRufous_Swallow.jpg"
+  },
+  "birds/centronyx-bairdii.webp": {
+    "pose": "branch",
+    "source": "Fuertes",
+    "url": "https://archive.org/details/birdloreas12nati/page/n15/mode/1up"
+  },
+  "birds/centronyx-henslowii-2.webp": {
+    "pose": "branch",
+    "source": "Fuertes",
+    "url": "https://archive.org/details/birdloreas12nati/page/n15/mode/1up"
+  },
+  "birds/centronyx-henslowii.webp": {
+    "pose": "ground",
+    "source": "Audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:70_Henslow%27s_Bunting.jpg"
   },
   "birds/centropus-burchellii.webp": {
     "pose": "branch",
