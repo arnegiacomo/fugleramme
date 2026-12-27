@@ -14,6 +14,7 @@ from fugleramme.names import (
     MANIFEST,
     PERCHES,
     STYLE_SPEC,
+    StyleSpec,
     available_styles,
     drawable_keys,
     image_for,
@@ -326,6 +327,17 @@ def test_a_half_written_style_spec_is_read_again(tmp_path):
     spec.write_text('{"paper_halo":false}')
     os.utime(spec, (stamp, stamp))
     assert not style_spec(tmp_path).paper_halo
+
+
+@pytest.mark.parametrize(
+    ("text", "wanted"),
+    [("-8", -8), ("60", 60)] + [(text, 0) for text in ("true", "-9", "61", "1.5", '"14"', "null")],
+)
+def test_only_a_whole_number_in_range_counts_as_spacing(tmp_path, text, wanted):
+    assert style_spec(tmp_path).spacing == 0
+    (tmp_path / STYLE_SPEC).write_text('{"paper_halo":false,"spacing":' + text + "}")
+    # The rest of the file still counts.
+    assert style_spec(tmp_path) == StyleSpec(paper_halo=False, spacing=wanted)
 
 
 def test_perches_filter_by_region_with_fallback(tmp_path):

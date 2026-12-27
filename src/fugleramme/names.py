@@ -48,6 +48,7 @@ PERCHES = "perches"
 BORDERS = "borders"
 BORDER_SPEC = "border.json"  # what makes a folder under borders/ a border
 STYLE_SPEC = "style.json"  # what a style says of its own artwork, beside birds/ and perches/
+SPACING = range(-8, 61)  # the spacing a style.json may ask for; anything else counts as 0
 # A style's "<file>.webp" -> {"source", "url"} plus "pose" or "region"; a border's folder
 # name -> {"source", "url"}.
 MANIFEST = "manifest.json"
@@ -352,6 +353,9 @@ class StyleSpec:
 
     # False for clean cut-outs: no ring of scan paper round the bird.
     paper_halo: bool = True
+    # How far the packer pushes each bird's outline out, in pixels of a page 1200 on its
+    # short side. Below zero it pulls the outline in, so birds tuck into each other's halos.
+    spacing: int = 0
 
 
 _specs: dict[Path, tuple[float, StyleSpec]] = {}
@@ -378,8 +382,13 @@ def style_spec(folder: Path) -> StyleSpec:
         return StyleSpec()
     if not isinstance(loaded, dict):
         return StyleSpec()
-    # Only a literal false opts out: 0, "false" or null keep the halo.
-    spec = StyleSpec(paper_halo=loaded.get("paper_halo") is not False)
+    spacing = loaded.get("spacing")
+    spec = StyleSpec(
+        # Only a literal false opts out: 0, "false" or null keep the halo.
+        paper_halo=loaded.get("paper_halo") is not False,
+        # type, not isinstance: JSON true is an int to Python.
+        spacing=spacing if type(spacing) is int and spacing in SPACING else 0,
+    )
     _specs[path] = (mtime, spec)
     return spec
 

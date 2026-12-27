@@ -9,7 +9,7 @@ every perch to a region. The bird box checks hold geometry.json
 and the plates to each other, both ways: the boxes are hand-made data the collage
 scales by, and a wrong one comes out as a bird drawn at the wrong size rather than
 as an error. The style spec checks hold each shipped style.json to every key the
-frame reads, and classic's to the values no file would give.
+frame reads, and classic's to the values it drew with before it had one.
 """
 
 from __future__ import annotations
@@ -242,10 +242,10 @@ def test_every_shipped_style_spec_names_every_key():
         assert set(json.loads((style / STYLE_SPEC).read_text())) == known, style.name
 
 
-def test_classic_keeps_the_values_no_style_spec_would_give():
-    """An updated frame reads this file where it read none, so a value that differs
-    repaints every panel and changes how classic draws."""
-    assert style_spec(IMAGES / "classic") == StyleSpec()
+def test_classic_keeps_the_values_it_drew_with_before_it_had_a_style_spec():
+    """An updated frame reads these where the frame once had them built in, so a value
+    that differs repaints every panel and changes how classic draws."""
+    assert style_spec(IMAGES / "classic") == StyleSpec(paper_halo=True, spacing=-2)
 
 
 def test_every_artwork_image_has_attribution():

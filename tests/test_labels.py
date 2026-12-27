@@ -250,14 +250,15 @@ def test_packing_never_overlaps_a_label():
 def test_a_bird_thinner_than_the_erosion_still_reserves_its_body():
     band = Image.new("L", (24, 16), 0)
     band.paste(255, (0, 7, 24, 10))  # three rows: gone under an erosion of two
-    assert collage._footprint(band).any()
+    assert collage._footprint(band, 2).any()
 
 
-def test_the_footprint_matches_a_min_filter():
+@pytest.mark.parametrize("tuck", [0, 2, 5])
+def test_the_footprint_matches_a_min_filter(tuck):
     solid = np.random.default_rng(0).random((60, 80)) > 0.03
     alpha = Image.fromarray(solid.astype(np.uint8) * 255)
-    expected = np.asarray(alpha.filter(ImageFilter.MinFilter(collage._OVERLAP_PX * 2 + 1)))
-    assert np.array_equal(collage._footprint(alpha), expected > 0)
+    expected = np.asarray(alpha.filter(ImageFilter.MinFilter(tuck * 2 + 1)))
+    assert np.array_equal(collage._footprint(alpha, tuck), expected > 0)
 
 
 def test_sprite_without_a_label_is_just_the_bird():

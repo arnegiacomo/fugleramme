@@ -433,6 +433,13 @@ def test_a_style_that_keeps_its_halo_keeps_its_key(tmp_path, images, source):
     assert modes.state_key(ctx) == before
 
 
+def test_changing_the_spacing_redraws_the_page(tmp_path, images, source):
+    ctx = _ctx(source(rows=[_row(1, TIT, 1)]), images, tmp_path, "collage")
+    before = modes.state_key(ctx)
+    (images / "classic/style.json").write_text('{"spacing":14}')
+    assert modes.state_key(ctx) != before
+
+
 def test_opting_out_of_the_halo_redraws_the_page(tmp_path, images, source):
     perch = Image.new("RGBA", (120, 120))
     ImageDraw.Draw(perch).ellipse((0, 0, 119, 119), fill=(190, 192, 194, 255))

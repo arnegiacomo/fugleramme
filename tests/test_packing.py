@@ -19,7 +19,7 @@ from PIL import Image, UnidentifiedImageError
 from fugleramme.render import collage, packing
 from fugleramme.render.collage import _Sprite, render_collage
 from fugleramme.render.packing import LAYOUTS
-from fugleramme.render.page import trim
+from fugleramme.render.page import Edges, trim
 
 
 def _sprites(count: int = 8) -> list[_Sprite]:
@@ -98,8 +98,8 @@ def packs(monkeypatch):
     made: list[int] = []
     footprint = collage._footprint
 
-    def weighed(alpha):
-        mask = footprint(alpha)
+    def weighed(alpha, tuck):
+        mask = footprint(alpha, tuck)
         made.append(int(mask.sum()))
         return mask
 
@@ -281,3 +281,91 @@ def test_a_plate_that_will_not_open_says_which_file(tmp_path):
     with pytest.raises(UnidentifiedImageError) as caught:
         trim(junk)
     assert any(str(junk) in note for note in caught.value.__notes__)
+
+
+def _style(tmp_path: Path, spec: str) -> Path:
+    """A style of one plate, a dark square on a thin leg, and its style.json."""
+    path = tmp_path / "birds" / "example.png"
+    path.parent.mkdir()
+    bird = Image.new("RGBA", (80, 80))
+    bird.paste("black", (10, 0, 70, 60))
+    bird.paste("black", (39, 60, 41, 80))
+    bird.save(path)
+    (tmp_path / "style.json").write_text(spec)
+    return path
+
+
+@pytest.mark.parametrize(
+    ("spacing", "count", "layout"),
+    # At 0, a footprint still pulled in would let these birds overlap.
+    # Only the spiral packs close enough to show it.
+    [(0, 24, "spiral"), *((14, 12, layout) for layout in sorted(LAYOUTS))],
+)
+def test_spacing_keeps_that_much_paper_clear_round_each_bird(tmp_path, spacing, count, layout):
+    path = _style(tmp_path, f'{{"spacing":{spacing}}}')
+    entries = [(f"Bird {i}", path) for i in range(count)]
+    render_collage(entries, (1200, 1200), layout=layout, show_names=False)
+    ((placed, _),) = collage._layouts.values()
+    alpha = trim(path).getchannel("A")
+    taken = np.zeros((1200 + 2 * spacing, 1200 + 2 * spacing), dtype=bool)
+    for p in placed:
+        art = collage._scaled(alpha, p.dim, collage._flip(entries[p.index][0]))
+        # Each keeps the spacing clear, so two stand twice that apart.
+        grown = collage._grow(np.asarray(art) > collage._ALPHA_CUTOFF, spacing)
+        x, y = p.at
+        area = taken[y : y + grown.shape[0], x : x + grown.shape[1]]
+        assert not (area & grown).any()
+        area |= grown
+
+
+def test_a_negative_spacing_lets_birds_tuck_into_each_other(tmp_path):
+    path = _style(tmp_path, '{"spacing":-5}')
+    entries = [("Bird 0", path), ("Bird 1", path)]
+    with (
+        patch.object(collage, "_footprint", wraps=collage._footprint) as footprint,
+        patch.object(collage, "_spaced", wraps=collage._spaced) as spaced,
+    ):
+        render_collage(entries, (800, 600), show_names=False)
+        assert not spaced.called
+        render_collage(entries, (800, 600), show_names=False, spotlight="Bird 0")
+    assert {call.args[1] for call in footprint.call_args_list} == {5}
+
+
+def test_changing_the_spacing_packs_the_page_again(tmp_path):
+    path = _style(tmp_path, '{"spacing":0}')
+    entries = [(f"Bird {i}", path) for i in range(6)]
+    render_collage(entries, (800, 600), show_names=False)
+    spec = tmp_path / "style.json"
+    spec.write_text('{"spacing":14}')
+    os.utime(spec, (0, spec.stat().st_mtime + 1))
+    with patch.object(collage, "_layout", wraps=collage._layout) as layout:
+        render_collage(entries, (800, 600), show_names=False)
+        render_collage(entries, (800, 600), show_names=False)
+    assert layout.call_count == 1
+
+
+@pytest.mark.parametrize("spacing", [14, 45])
+def test_spotlight_keeps_the_wider_of_its_own_gap_and_the_spacing(tmp_path, spacing):
+    path = _style(tmp_path, f'{{"spacing":{spacing}}}')
+    entries = [(f"Bird {i}", path) for i in range(4)]
+    with patch.object(collage, "_spaced", wraps=collage._spaced) as spaced:
+        render_collage(entries, (800, 600), spotlight="Bird 0")
+    calls = [call.args for call in spaced.call_args_list]
+    assert {sprite.index for sprite, _ in calls} == {0, 1, 2, 3}
+    for sprite, gap in calls:
+        assert sprite.label_at is not None  # the gap goes round the name too
+        own = round(sprite.dim * collage.SPOTLIGHT_GAP) if sprite.index == 0 else 0
+        assert gap == max(spacing, own)
+
+
+def test_a_page_too_full_for_the_spacing_still_draws_the_birds(tmp_path, caplog):
+    """Twenty birds at spacing 60 need more paper than the margin leaves at any size."""
+    path = _style(tmp_path, '{"spacing":60}')
+    entries = [(f"Bird {i}", path) for i in range(20)]
+    with patch.object(collage, "_layout", wraps=collage._layout) as layout:
+        render_collage(entries, (600, 600), margin=Edges.even(0.3))
+    assert [call.args[-1] for call in layout.call_args_list] == [60, 60, 0]
+    ((placed, _),) = collage._layouts.values()
+    assert len(placed) == 20
+    assert all(p.label_at is None for p in placed)
+    assert "20 species with spacing 60" in caplog.text
