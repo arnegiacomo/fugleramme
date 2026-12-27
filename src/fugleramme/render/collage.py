@@ -120,8 +120,6 @@ def _footprint(alpha: Image.Image, tuck: int) -> np.ndarray:
     """Opaque area as a bool array (True = keep clear), eroded by `tuck` so birds nestle
     into each other's (invisible on paper) halos. Their bodies still can't."""
     solid = np.asarray(alpha) > _ALPHA_CUTOFF
-    if not tuck:
-        return solid
     height, width = solid.shape
     # Eroded by a square: its rows, then its columns. The edge repeats outward, so a
     # bird that runs off its plate keeps its footprint up to the edge.
@@ -623,7 +621,7 @@ def _draw_birds(
     flips = [_flip(name) for name in names]
     labels = tuple(label_text(name) for name in names) if font_key else None
     # One style to a page, so the first plate's spec is every plate's.
-    spacing = spec_of(kept[0][1]).spacing if kept else 0
+    spacing = spec_of(kept[0][1]).spacing
     key = (
         spacing,
         tuple((name, str(path)) for name, path in kept),
