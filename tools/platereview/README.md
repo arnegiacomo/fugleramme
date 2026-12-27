@@ -47,8 +47,9 @@ halo's own paper tone. They give four states, and every pixel is in exactly one:
 - **blue** - drawn on, and the plate no longer shows it. Grass, a branch, a neighbouring
   bird. Also anything the halo painted over, which hides ink just as effectively as cutting
   it. This is most of what a good cut does, and should look like the thing you meant to lose.
-- **red** - the plate shows a pixel the scan never drew on. A hole in the bird, or page left
-  inside the silhouette. Between legs and a perch it is a declared gap.
+- **red** - the plate shows a pixel the scan never drew on. Page left inside the silhouette, such
+  as a gap between legs and a perch that was not declared. A declared gap is halo tone and stays
+  grey.
 - **plain** - drawn on and still shown: the bird, in its own colours.
 - **grey** - blank on both sides. The page round the bird, where nothing happened.
 
@@ -104,10 +105,11 @@ and a cut, and a bird at this stage has neither.
 
 ```bash
 ./review.sh                    # serve the one review folder beside this script, and open it
-./review.sh review-demo 9000   # a named folder, a named port
+./review.sh <review> 9000      # a named folder, a named port
 ```
 
-Or just open `index.html` in the folder. The script is for when a browser refuses `file://`.
+Or just open `index.html` in the folder, but mode 4 then stays empty in Chrome, which
+does not let a page from disk read its images.
 A folder with `crops.js` and no `birds.js` yet opens on `crop.html`.
 
 ## Cutting a bird
@@ -116,16 +118,16 @@ A folder with `crops.js` and no `birds.js` yet opens on `crop.html`.
 uv run python plate.py crop <bird>/spec.json          # crop.png and a gridded overview
 uv run python plate.py cut  <bird>/spec.json          # cut.png and check.jpg on a loud ground
 uv run python finish.py <bird>/cut.png final.png      # downscale, halo-tone the soft edge, deepen a faded scan
-uv run python ../add_bird.py final.png --style classic --key <key> --source <name> --url <plate> --pose <pose>
 ```
 
 `spec.json` is the whole interface: `scan`, `box` in scan px, `paper_min`, a `seed` inside the
 bird, then per-plate hints in crop px - `remove` polygons over branches and neighbours, `discs`
-to round a cut branch end, `gaps` to tone enclosed paper to the page, `keep` to stop the paper
-flood walking into white plumage, and `outline` for a bird on painted ground (follow it with
-`snap.py`, which pulls a loose trace onto the ink edge). `cut` measures the paper round the bird and
-corrects a yellowed scan; `balance`, the paper colour as `[r, g, b]`, overrides that. `fade` takes `[polygon, px]` pairs: inside
-each polygon the bird's edge fades into the page over about `2*px` instead of being sliced, for
+to keep the paper flood out of a pale branch at its cut, `gaps` to tone enclosed paper to the page,
+`keep` to stop the paper flood walking into white plumage, and `outline` for a bird on painted ground
+(follow it with `snap.py`, which pulls a loose trace onto the ink edge) or a halftone plate (without
+`snap.py`). `cut` measures the paper round the bird and corrects a yellowed scan; `balance`, the
+paper colour as `[r, g, b]`, overrides that. `fade` takes `[polygon, px]` pairs: inside each polygon
+the bird's edge fades into the page over about `2*px` instead of being sliced, for
 plumage the artist blurred into a painted ground.
 
 **Watch the pixel count.** `cut` prints how many pixels the bird came to. Record it for a cut
@@ -141,12 +143,16 @@ uv run python build.py <review>       # plates.json in, birds.js and img/ out
 uv run python build.py <review> heron # rebuild one bird, the rest keep their images
 ```
 
-`plates.json` lists `id`, `name`, `pr`, and paths to the shipped `plate`, the `scan` crop and
-the `cut`.
+`plates.json` lists `id`, `name`, `pr`, and paths to the `plate`, the `scan` crop and the `cut`.
+`plate` is `final.png` until the plate is added, and the shipped WebP after. To recut an added
+plate, set it back to `final.png` first, or the page shows the old one. Add a plate once it has
+passed the review:
+
+```bash
+uv run python ../add_bird.py final.png --style classic --key <key> --source <name> --url <plate> --pose <pose>
+```
 
 ## The rest
 
 - `ringscan.py *.webp` counts dark pixels under a soft edge. A shipped plate must read 0.
 - `overlay.py` draws a trace on the crop, for editing an `outline` with the shape visible.
-- `review-demo/` is a worked example: two plates from PR #135, both the ones the maintainer
-  sent back. Built review folders are gitignored, so rebuild it rather than expecting images.

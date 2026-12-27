@@ -49,4 +49,4 @@ Covers the `web/` package.
 - The info panel credits a border after the birds or the perch, by surname like a plate, and adds the borders' terms beside the style's in its footer, both only for a border the borders' manifest records.
 - One save bar serves every tab (`forms.js`), and the access form is posted last: a new admin password ends the session, and nothing after it would be let in.
 - The admin is used from a remote browser against a headless Pi. Do not design flows around `file://` URLs, opening a browser on the server, or other local-GUI assumptions.
-- **Admin text is for someone who was given the frame.** Say what is wrong and the one thing to do about it, with one name per thing. A setting sits on the tab of what it configures. Two or more real choices are a menu that names them, not a second checkbox.
+- **Admin text is for someone who was given the frame.** Say what is wrong and the one thing to do about it, with one name per thing. A setting sits on the tab of what it configures. Two or more real choices are a menu that names them, not a second checkbox. The network the frame makes is the "hotspot", and the feature is "Wi-Fi setup".

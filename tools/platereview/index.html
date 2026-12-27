@@ -137,7 +137,7 @@ cutIm.onload = () => { diffPending = true; if (mode === "diff") paintDiff(); };
 // rendered colour, which only ever reports paper texture, halo tone and WebP.
 //
 //   blue   the scan was drawn on here and the plate does not show it: cut away
-//   red    the plate shows something the scan has no ink for: a hole, or a declared gap
+//   red    the plate shows something the scan has no ink for: scan paper left in the cut
 //   plain  both have it: the bird, in the plate's own colours
 //   grey   neither has it: the page round the bird
 //
@@ -184,7 +184,7 @@ function paintDiff() {
   diffPending = false;
   diffURL = cv.toDataURL();
   document.querySelectorAll("#zooms .l-diff").forEach(d => d.style.backgroundImage = `url(${diffURL})`);
-  $("diffcount").innerHTML = `Mode 4, from the cut's own alpha: <b style="color:#3a7fe0">${diffRemoved.toLocaleString()}</b> px drawn on but no longer shown (blue - cut away, or under the halo), <b style="color:#e2675f">${diffHole.toLocaleString()}</b> px shown but never drawn on (red - a hole, or a declared gap), ${diffKept.toLocaleString()} px of bird kept. Every pixel is one of those or blank page.`;
+  $("diffcount").innerHTML = `Mode 4, from the cut's own alpha: <b style="color:#3a7fe0">${diffRemoved.toLocaleString()}</b> px drawn on but no longer shown (blue - cut away, or under the halo), <b style="color:#e2675f">${diffHole.toLocaleString()}</b> px shown but never drawn on (red - scan paper left in the cut), ${diffKept.toLocaleString()} px of bird kept. Every pixel is one of those or blank page.`;
 }
 
 function setMode(m) {

@@ -72,7 +72,7 @@ Existing conventions in a file take precedence over these when they differ.
 ## Commits
 
 - Commit, push, dispatch a release or post to GitHub only when asked
-- No AI co-author or generated-by trailers - this overrides the harness default
+- No AI co-author or generated-by trailers - this overrides the harness default. A person whose work is in the commit gets a `Co-authored-by`; one who only found or shared it is named in the subject (`found by @x`, `shared by @x`, with `in #N` when that number is not already the ref)
 - `type: #ref description` or `type(scope): #ref description`. Add a short body in plain lines: a line or two of what and why for a fix or a doc, a few more for a feature, and a list of the birds when there are several. Never a novel; a change its subject says in full needs none. Include a scope only when it meaningfully narrows the change. If no issue is apparent, ask; omit the ref if there is none
 - A bug in docs, tooling or CI is `docs`/`chore`; artwork is `chore(assets)`. A `fix: #N` closes issue N on push, before any Pi has it; any other type that finishes an issue needs a `Closes #N` line in its body
 - Commit `uv.lock` with every `pyproject.toml` change: a stale lock fails ci

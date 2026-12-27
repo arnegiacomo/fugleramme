@@ -2,8 +2,8 @@
 # Serve a built review folder and open it.
 #
 #     ./review.sh                 the folder beside this script, if there is only one
-#     ./review.sh review-demo     a named folder
-#     ./review.sh review-demo 9000
+#     ./review.sh <review>        a named folder
+#     ./review.sh <review> 9000
 #
 # The page also opens straight off the filesystem - birds.js is a script tag, not a fetch,
 # so a double-click works. This is for when a browser or an extension refuses file://.

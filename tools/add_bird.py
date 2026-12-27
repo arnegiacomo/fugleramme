@@ -451,7 +451,7 @@ def main() -> None:
         "--dry-run", action="store_true", help="say what would happen, leave the style alone"
     )
     parser.add_argument(
-        "--no-box", action="store_true", help="skip the box editor; the plate sizes as a whole"
+        "--no-box", action="store_true", help="skip the box editor; the proposed box is kept"
     )
     parser.add_argument(
         "--no-detect", action="store_true", help="do not propose a box; start from the whole plate"

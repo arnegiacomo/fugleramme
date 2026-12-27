@@ -309,7 +309,7 @@
     },
     {
       "id": "disclosed-choices",
-      "rule": "Read what the PR says about each plate and quote the sentence you mean. Ask for a change when a signature, plate number or scale mark was kept, or the box leaves out all of the legs, bill or tail and the missing part could become the box's longest side, which is what sizes the bird. Ask for the reason, if it gives none, when wash or paper stays between leaves, or a mate, young, a perch, ground or a painted scene was cut away. Flag an AI-upscaled or AI-restored scan, and a generative fill that is not described or covers more than a small spot of damage. Ask how a repair was done if it does not say. Stay quiet about levels, white balance, SAM or rembg masks, and a hidden or guessed edge it explains.",
+      "rule": "Read what the PR says about each plate and quote the sentence you mean. Ask for a change when a signature, plate number or scale mark was kept, or the box leaves out all of the legs, bill or tail and the missing part could become the box's longest side, which is what sizes the bird. Ask for the reason, if it gives none, when a mate, young, a perch, ground or a painted scene was cut away. Flag an AI-upscaled or AI-restored scan, and a generative fill that is not described or covers more than a small spot of damage. Ask how a repair was done if it does not say. Stay quiet about levels, white balance, SAM or rembg masks, and a hidden or guessed edge it explains.",
       "scope": [
         "assets/artwork/**"
       ],
