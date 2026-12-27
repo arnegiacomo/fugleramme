@@ -10,7 +10,7 @@ This is a one-person project, but issues and PRs are very welcome - fixes, docs 
 
 Never opened a PR before? [First Contributions](https://github.com/firstcontributions/first-contributions) walks through it step by step, and the [good first issues](https://github.com/arnegiacomo/fugleramme/labels/good%20first%20issue) are a good place to start. I'll add a few from time to time. Want to take one on? Comment on it first, so nobody else picks the same issue as you.
 
-The one thing worth asking about first is a big feature or change - start it in Discussions so you don't spend a weekend on something that's already half-designed or deliberately out of scope.
+The one thing worth asking about first is a big feature or change - start it in Discussions so you don't spend a weekend on something that's already half-designed or deliberately out of scope. [Architecture and design](docs/dev/architecture.md) explains how Fugleramme works, and what I aim for.
 
 Everyone taking part in the project agrees to follow the [code of conduct](CODE_OF_CONDUCT.md).
 

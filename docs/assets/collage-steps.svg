@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 951.5 121.5" width="951.5" height="121.5" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" fill="#2b2b2b">
+  <title id="title">How the collage is drawn</title>
+  <desc id="desc">The birds are sized by body mass, packed with their names, the largest first, blended into the paper and given a border. The web gets the result in full colour and e-ink in six colours.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0,0 10,5 0,10 Z" fill="#808080"/></marker></defs>
+  <g fill="none" stroke="#808080" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M 150.75,60.75 h 49"/>
+    <path d="M 350.75,60.75 h 49"/>
+    <path d="M 550.75,60.75 h 49"/>
+    <path d="M 750.75,60.75 h 25 v -35 h 24"/>
+    <path d="M 750.75,60.75 h 25 v 35 h 24"/>
+  </g>
+  <g stroke="#555555" stroke-width="1.5">
+    <rect x="0.75" y="35.75" width="150" height="50" rx="6" fill="#ffffff"/>
+    <rect x="200.75" y="35.75" width="150" height="50" rx="6" fill="#ffffff"/>
+    <rect x="400.75" y="35.75" width="150" height="50" rx="6" fill="#ffffff"/>
+    <rect x="600.75" y="35.75" width="150" height="50" rx="6" fill="#ffffff"/>
+    <rect x="800.75" y="0.75" width="150" height="50" rx="6" fill="#f3ebdd"/>
+    <rect x="800.75" y="70.75" width="150" height="50" rx="6" fill="#e9efe6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="75.75" y="56.75">Size birds by</text>
+    <text x="75.75" y="74.75">body mass</text>
+    <text x="275.75" y="56.75">Pack with names,</text>
+    <text x="275.75" y="74.75">largest first</text>
+    <text x="475.75" y="56.75">Blend into</text>
+    <text x="475.75" y="74.75">the paper</text>
+    <text x="675.75" y="56.75">Add the</text>
+    <text x="675.75" y="74.75">border</text>
+    <text x="875.75" y="21.75">Web:</text>
+    <text x="875.75" y="39.75">full colour</text>
+    <text x="875.75" y="91.75">E-ink:</text>
+    <text x="875.75" y="109.75">six colours</text>
+  </g>
+</svg>

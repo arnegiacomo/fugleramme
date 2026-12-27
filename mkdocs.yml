@@ -65,3 +65,4 @@ nav:
     - Adding artwork: adding-artwork.md
   - For developers:
     - Endpoints: dev/endpoints.md
+    - Architecture and design: dev/architecture.md

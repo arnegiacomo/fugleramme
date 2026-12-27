@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 951.5 285.5" width="951.5" height="285.5" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" fill="#2b2b2b">
+  <title id="title">The parts of an installation</title>
+  <desc id="desc">A USB or RTSP mic feeds BirdNET-Go. Fugleramme gets the birds from BirdNET-Go or BirdWeather, and shows them on a tablet, phone or computer, a TV or HDMI screen, an Inky e-ink panel, an external e-ink panel, or in your own program.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0,0 10,5 0,10 Z" fill="#808080"/></marker></defs>
+  <g fill="none" stroke="#808080" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M 200.75,82.75 h 25 v 30 h 24"/>
+    <path d="M 200.75,142.75 h 25 v -30 h 24"/>
+    <path d="M 450.75,112.75 h 25 v 30 h 24"/>
+    <path d="M 450.75,172.75 h 25 v -30 h 24" stroke-dasharray="4 3"/>
+    <path d="M 700.75,142.75 h 25 V 22.75 h 24"/>
+    <path d="M 700.75,142.75 h 25 V 82.75 h 24"/>
+    <path d="M 700.75,142.75 h 49"/>
+    <path d="M 700.75,142.75 h 25 V 202.75 h 24"/>
+    <path d="M 700.75,142.75 h 25 V 262.75 h 24"/>
+  </g>
+  <g stroke="#555555" stroke-width="1.5">
+    <rect x="0.75" y="60.75" width="200" height="44" rx="6" fill="#ffffff"/>
+    <rect x="0.75" y="120.75" width="200" height="44" rx="6" fill="#ffffff"/>
+    <rect x="250.75" y="90.75" width="200" height="44" rx="6" fill="#ffffff"/>
+    <rect x="250.75" y="150.75" width="200" height="44" rx="6" fill="#ffffff"/>
+    <rect x="500.75" y="120.75" width="200" height="44" rx="6" fill="#ffffff"/>
+    <rect x="750.75" y="0.75" width="200" height="44" rx="6" fill="#f3ebdd"/>
+    <rect x="750.75" y="60.75" width="200" height="44" rx="6" fill="#f3ebdd"/>
+    <rect x="750.75" y="120.75" width="200" height="44" rx="6" fill="#e9efe6"/>
+    <rect x="750.75" y="180.75" width="200" height="44" rx="6" fill="#e9efe6"/>
+    <rect x="750.75" y="240.75" width="200" height="44" rx="6" fill="#ffffff"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="100.75" y="87.75">USB mic</text>
+    <text x="100.75" y="147.75">RTSP mic</text>
+    <text x="350.75" y="117.75">BirdNET-Go</text>
+    <text x="350.75" y="177.75">or BirdWeather</text>
+    <text x="600.75" y="147.75">Fugleramme</text>
+    <text x="850.75" y="27.75">Tablet, phone or computer</text>
+    <text x="850.75" y="87.75">TV or HDMI screen</text>
+    <text x="850.75" y="147.75">Inky e-ink panel</text>
+    <text x="850.75" y="207.75">External e-ink panel</text>
+    <text x="850.75" y="267.75">Your own program</text>
+  </g>
+</svg>
