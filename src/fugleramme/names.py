@@ -51,8 +51,8 @@ BORDERS = "borders"
 BORDER_SPEC = "border.json"  # what makes a folder under borders/ a border
 STYLE_SPEC = "style.json"  # what a style says of its own artwork, beside birds/ and perches/
 SPACING = range(-8, 61)  # the spacing a style.json may ask for; anything else counts as 0
-# A style's "<file>.webp" -> {"source", "url"} plus "pose" or "region"; a border's folder
-# name -> {"source", "url"}.
+# A style's "<file>.webp" -> {"source", "url"} plus "pose" or "region", and a pack's own
+# "licence" and "licence_url"; a border's folder name -> {"source", "url"}.
 MANIFEST = "manifest.json"
 ALIASES = REPO_ROOT / "assets" / "birdnet_aliases.json"
 
@@ -324,6 +324,14 @@ def manifest(folder: Path) -> dict[str, dict[str, str]]:
     return record
 
 
+def _web_address(value: object) -> str:
+    """`value` when it is an http(s) address, else "". A pack's files are not ours, and a
+    page linking to a `javascript:` address would run it."""
+    if isinstance(value, str) and value.lower().startswith(("http://", "https://")):
+        return value
+    return ""
+
+
 def record_of(path: Path) -> dict[str, str]:
     """An image's manifest entry, from the nearest record at or above it.
 
@@ -345,9 +353,16 @@ def source_of(path: Path) -> str:
 
 def origin_of(path: Path) -> str:
     """Where the plate an image was cut from can be seen - a citation URL, or ""
-    when the manifest has none. Not every plate has one: a scan with no page to
-    point at, or a file added by hand, keeps its work without a link."""
-    return record_of(path).get("url", "")
+    when the manifest has none that is a web address. Not every plate has one: a scan
+    with no page to point at, or a file added by hand, keeps its work without a link."""
+    return _web_address(record_of(path).get("url"))
+
+
+def licence_of(path: Path) -> tuple[str, str]:
+    """The licence an image is under and the web address of its text, each "" when the
+    manifest gives none. `classic` has none: one licence covers the whole style."""
+    record = record_of(path)
+    return record.get("licence", ""), _web_address(record.get("licence_url"))
 
 
 def region_of(path: Path) -> str:
@@ -364,6 +379,10 @@ class StyleSpec:
     # How far the packer pushes each bird's outline out, in pixels of a page 1200 on its
     # short side. Below zero it pulls the outline in, so birds tuck into each other's halos.
     spacing: int = 0
+    # What the style is offered under, as the info panel prints it after the style's name.
+    terms: str = ""
+    # The page about the style: its credits, its terms and where to ask for a bird.
+    url: str = ""
 
 
 _specs: dict[Path, tuple[float, StyleSpec]] = {}
@@ -390,12 +409,14 @@ def style_spec(folder: Path) -> StyleSpec:
         return StyleSpec()
     if not isinstance(loaded, dict):
         return StyleSpec()
-    spacing = loaded.get("spacing")
+    spacing, terms = loaded.get("spacing"), loaded.get("terms")
     spec = StyleSpec(
         # Only a literal false opts out: 0, "false" or null keep the halo.
         paper_halo=loaded.get("paper_halo") is not False,
         # type, not isinstance: JSON true is an int to Python.
         spacing=spacing if type(spacing) is int and spacing in SPACING else 0,
+        terms=terms if isinstance(terms, str) else "",
+        url=_web_address(loaded.get("url")),
     )
     _specs[path] = (mtime, spec)
     return spec

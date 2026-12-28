@@ -19,6 +19,7 @@ from fugleramme.names import (
     available_styles,
     drawable_keys,
     image_for,
+    licence_of,
     origin_of,
     perch_regions,
     perches_for,
@@ -264,6 +265,35 @@ def test_an_entry_may_carry_a_source_and_no_url(tmp_path, entry):
     _manifest(tmp_path, "classic", {"birds/turdus-merula.png": entry})
     assert source_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == "Gould"
     assert origin_of(tmp_path / "classic" / BIRDS / "turdus-merula.png") == ""
+
+
+@pytest.mark.parametrize(
+    ("address", "kept"),
+    [
+        ("http://example.org", True),
+        ("HTTPS://example.org", True),
+        ("javascript:alert(1)", False),
+        ("//example.org", False),
+        ("LICENSE.md", False),
+        (None, False),
+    ],
+)
+def test_only_a_web_address_becomes_a_link(tmp_path, address, kept):
+    """A pack's files are not ours, and each of these ends up as a link on a page."""
+    _make(tmp_path, "photo", "turdus-merula")
+    entry = {"source": "Jo", "url": address, "licence": "CC0 1.0", "licence_url": address}
+    _manifest(tmp_path, "photo", {"birds/turdus-merula.png": entry})
+    (tmp_path / "photo" / STYLE_SPEC).write_text(json.dumps({"url": address}))
+    bird = tmp_path / "photo" / BIRDS / "turdus-merula.png"
+    link = address if kept else ""
+    assert origin_of(bird) == link
+    assert licence_of(bird) == ("CC0 1.0", link)
+    assert style_spec(tmp_path / "photo").url == link
+
+
+def test_terms_that_are_not_text_are_none(tmp_path):
+    (tmp_path / STYLE_SPEC).write_text('{"paper_halo":false,"terms":["CC0"]}')
+    assert style_spec(tmp_path) == StyleSpec(paper_halo=False)
 
 
 def test_a_style_with_no_manifest_resolves_cleanly(tmp_path):

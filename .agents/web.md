@@ -34,6 +34,7 @@ Covers the `web/` package.
 - BirdWeather's stations are a row each, all posting `detector_station`, which `admin.form_changes` joins with commas the way settings hold them. `detector.js` adds and removes rows and fires `input`, since the dirty check would not see a removed row otherwise.
 - **Find stations…** is a `dialog` that only fills the rows. Its field has no `name`, so nothing of it posts. The places are Photon's, since Nominatim's usage policy forbids search-as-you-type.
 - The detectors' favicons are loaded by the browser at runtime (`LOGOS` in `common.js`): they are other projects' brand marks, so the repo holds no copy.
+- **Without art** links to the Missing bird form, filled in, for `classic` alone (`admin.missing_link`): this repo cannot add birds to another style. Another style links to its `url`, and one without gets only the count and Copy. The check is on the name, since a pack may be installed in `assets/artwork/` too.
 
 ## The web pages are files (`web/templates/`, `web/static/`)
 
@@ -46,7 +47,7 @@ Covers the `web/` package.
 - **Saving one field leaves the others as they were.** A browser posts neither an unticked box nor a disabled field, so a checkbox is `declared` in the form, and a script that disables a control disables its declaration too (`dim`, `reveal`): the stored value then stands. A select whose saved value may no longer be a choice offers it anyway (`_lookbacks`, `_language_options`), or the next save replaces it. Border does not: a border that is gone is saved as none.
 - The Perches boxes post the ticked regions plus `perch_regions_offered`, the regions the style has a perch for. `admin.form_changes` saves every box ticked, or none, as `""`, never as the list: a region a later release adds then reaches every frame that has not narrowed its perches.
 - The Artwork card's **Border** select lists `names.available_borders` in sentence case, after None. **Inside the margin** is dimmed, declaration included, unless the saved border still exists (the template) or the form's select names one (`syncBorder`), so a save with no border keeps the stored `border_inside`.
-- The info panel credits a border after the birds or the perch, by surname like a plate, and adds the borders' terms beside the style's in its footer, both only for a border the borders' manifest records.
+- The info panel credits a border after the birds or the perch, as its manifest writes it, and adds the borders' terms beside the style's in its footer, both only for a border the borders' manifest records. The style's are `terms` and `url` in its `style.json`, `classic`'s included, and a style with neither gets no line.
 - One save bar serves every tab (`forms.js`), and the access form is posted last: a new admin password ends the session, and nothing after it would be let in.
 - The admin is used from a remote browser against a headless Pi. Do not design flows around `file://` URLs, opening a browser on the server, or other local-GUI assumptions.
 - **Admin text is for someone who was given the frame.** Say what is wrong and the one thing to do about it, with one name per thing. A setting sits on the tab of what it configures. Two or more real choices are a menu that names them, not a second checkbox. The network the frame makes is the "hotspot", and the feature is "Wi-Fi setup".

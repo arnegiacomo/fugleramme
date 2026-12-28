@@ -142,6 +142,11 @@ class Context:
         """The active style's folder, None when there is no artwork at all."""
         return self.styles.get(self.style)
 
+    @property
+    def style_spec(self) -> StyleSpec:
+        """What the active style's style.json says of it."""
+        return style_spec(self.style_dir) if self.style_dir else StyleSpec()
+
     def perches(self):
         return perches_for(self.style_dir, self.perch_regions)
 
@@ -543,7 +548,7 @@ def state_key(ctx: Context) -> tuple:
     kiosk polls to know the picture changed."""
     mode = mode_of(ctx.mode)
     page = mode.key(ctx)
-    spec = style_spec(ctx.style_dir) if ctx.style_dir else StyleSpec()
+    spec = ctx.style_spec
     return (
         ctx.mode,
         ctx.style,

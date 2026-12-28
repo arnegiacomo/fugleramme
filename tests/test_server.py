@@ -785,7 +785,6 @@ def test_the_info_panel_lists_the_birds_on_the_page_most_heard_first(tmp_path, s
             ("Turdus merula", "2"),
             ("Parus major", "1"),
         ]
-        assert "ATTRIBUTION.md" in html and "CC BY-SA 4.0" in html
 
 
 def test_the_info_panel_of_an_empty_page_credits_its_perch(tmp_path, source):

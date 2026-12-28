@@ -256,13 +256,15 @@ aside.side::after { content: ""; display: block; position: sticky; bottom: 0; he
 ul.species { list-style: none; padding: 0; margin: 0;
              display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, max-content));
              justify-content: start; gap: 0.15rem 2.5rem; }
-ul.species li { padding: 0.1rem 0; }
+/* One line each: a wrapped credit leaves a hole in the column beside it. The info panel has it whole. */
+ul.species li { padding: 0.1rem 0; display: flex; align-items: baseline; gap: 0.25em; white-space: nowrap; overflow: hidden; }
+ul.species small { overflow: hidden; text-overflow: ellipsis; }
 ul.species li.noart, ul.species li.noart small, ul.species li.empty { color: var(--muted); }
 ul.species a { color: inherit; text-decoration-color: var(--line-strong); }
 ul.species a[data-species] { text-decoration: none; }
 ul.species a:hover { color: var(--accent); text-decoration: underline; text-decoration-color: currentColor; }
 /* An empty list because something is wrong, not because no bird has called yet. */
-ul.species li.problem { color: var(--bad); }
+ul.species li.problem { color: var(--bad); display: block; white-space: normal; }
 
 /* The preview's stand-in once it has scrolled out of sight, and the whole of it on a tap. */
 .thumb { position: fixed; right: 1rem; bottom: 1rem; z-index: 3; width: min(32vw, 9rem); padding: 0; overflow: hidden;

@@ -19,8 +19,8 @@ Everything below is there to help you, so use what you need. Not perfect? Open t
 
 ## Find what is missing
 
-The admin page's Detector tab counts every bird your station has heard without art, and opens a Missing bird issue
-with the list pre-filled or copies it. If you like logs: `journalctl -u fugleramme-frame | grep "No artwork"` lists the ones it skipped recently.
+The admin page's Detector tab counts every bird your station has heard without art. You can copy the list or, with the Classic style, open a Missing bird issue
+with it pre-filled. If you like logs: `journalctl -u fugleramme-frame | grep "No artwork"` lists the ones it skipped recently.
 
 ## Source an image
 

@@ -23,6 +23,7 @@ from pathlib import Path
 from PIL import Image
 
 from fugleramme import taxa
+from fugleramme.config import REPO_HTTPS_URL
 from fugleramme.names import (
     BIRDS,
     MANIFEST,
@@ -245,7 +246,12 @@ def test_every_shipped_style_spec_names_every_key():
 def test_classic_keeps_the_values_it_drew_with_before_it_had_a_style_spec():
     """An updated frame reads these where the frame once had them built in, so a value
     that differs repaints every panel and changes how classic draws."""
-    assert style_spec(IMAGES / "classic") == StyleSpec(paper_halo=True, spacing=-2)
+    assert style_spec(IMAGES / "classic") == StyleSpec(
+        paper_halo=True,
+        spacing=-2,
+        terms="CC BY-SA 4.0",
+        url=f"{REPO_HTTPS_URL.removesuffix('.git')}/blob/main/assets/artwork/classic/ATTRIBUTION.md",
+    )
 
 
 def test_every_artwork_image_has_attribution():

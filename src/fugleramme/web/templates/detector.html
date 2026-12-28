@@ -18,7 +18,7 @@
       {%- if outage %}{{ outage }}
       {%- elif not missing %}none
       {%- else %}
-      {%- set count = missing|length %}{{ count }} bird{{ "" if count == 1 else "s" }} <button type="button" class="copy" data-copy="{{ missing_text }}">Copy</button> · <a href="{{ issue_url }}" target="_blank" rel="noopener">Create GitHub issue</a>
+      {%- set count = missing|length %}{{ count }} bird{{ "" if count == 1 else "s" }} <button type="button" class="copy" data-copy="{{ missing_text }}">Copy</button>{% if link %} · <a href="{{ link[1] }}" target="_blank" rel="noopener">{{ link[0] }}</a>{% endif %}
       {%- endif -%}
     </dd>
   </dl>
