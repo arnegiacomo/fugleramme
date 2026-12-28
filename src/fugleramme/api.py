@@ -478,7 +478,7 @@ class ApiSource:
         before reaching the cutoff and the count would be short."""
         since = datetime.now(UTC) - timedelta(hours=hours)
         heard = self.recent(_WINDOW_SCAN)
-        oldest = min((d.detected_at for d in heard), default=since)
+        oldest = min((d.detected_at for d in heard), default=datetime.now(UTC))
         if oldest > since and len(self._feed(_WINDOW_SCAN)) >= _WINDOW_SCAN:
             log.warning("The %d newest detections do not reach %gh back", _WINDOW_SCAN, hours)
             return None

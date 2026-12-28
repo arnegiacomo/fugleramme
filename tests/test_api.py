@@ -603,6 +603,20 @@ def test_a_window_the_feed_cannot_reach_falls_back_to_the_summary(detector, monk
         assert not caplog.text
 
 
+def test_a_full_feed_of_bats_falls_back_to_the_summary(detector, caplog):
+    now = datetime.now().astimezone()
+    rows = [
+        _row(api._WINDOW_SCAN + 1 - i, now - timedelta(seconds=i), "Pipistrellus pipistrellus")
+        for i in range(api._WINDOW_SCAN)
+    ]
+    rows.append(_row(1, now - timedelta(hours=1), BLACKBIRD))
+    url, _httpd = detector(rows=rows)
+
+    with caplog.at_level(logging.WARNING):
+        assert ApiSource(url).species_since(WINDOW) == [(BLACKBIRD, 1)]
+    assert "do not reach" in caplog.text
+
+
 def test_an_unreachable_detector_is_only_asked_once_a_tick(detector, monkeypatch):
     """A hostname that will not resolve costs a DNS timeout per call, and one
     admin page makes five. The TTL has to hold the failure, not just the answer."""
