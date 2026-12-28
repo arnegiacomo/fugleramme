@@ -185,7 +185,7 @@ def main(argv: list[str] | None = None) -> None:
     if pack is None:
         raise SystemExit(
             f"Nothing packed: the {ctx.mode} page has no collage of birds on it, "
-            f"with the artwork in {config.images_dir}"
+            f"with the artwork in {ctx.style_dir or config.images_dir}"
         )
     overlay(page, pack).save(args.out)
     print(f"hitboxes written to {args.out}")

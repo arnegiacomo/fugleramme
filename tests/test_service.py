@@ -90,6 +90,31 @@ def test_the_loop_holds_its_last_page_when_the_detector_goes_away(
     assert status.listing == listing_at_first[0] and listing_at_first[0] is not None
 
 
+def test_the_loop_draws_a_style_from_the_data_folder(tmp_path, images, detector):
+    url, _httpd = detector(count=5, seed=0)
+    data = tmp_path / "data"
+    birds = data / "artwork" / "photo" / "birds"
+    birds.mkdir(parents=True)
+    Image.new("RGBA", (120, 90), (40, 40, 40, 255)).save(birds / "turdus-merula.png")
+    (data / "settings.json").write_text('{"style": "photo"}')
+    config = Config(
+        images_dir=images,
+        detector_url=url,
+        output_path=tmp_path / "frame.png",
+        host="127.0.0.1",
+        port=0,
+        config_path=data / "settings.json",
+    )
+    with (
+        patch.object(service.updates, "available", return_value=None),
+        patch.object(service.modes, "page", side_effect=modes.page) as render,
+        patch.object(service.time, "sleep", side_effect=_Stop),
+        pytest.raises(_Stop),
+    ):
+        service.run(config)
+    assert render.call_args.args[0].style_dir == data / "artwork" / "photo"
+
+
 def test_a_render_error_holds_the_page_instead_of_ending_the_service(
     tmp_path, images, detector, monkeypatch, caplog
 ):

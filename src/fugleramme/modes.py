@@ -29,7 +29,9 @@ from PIL import Image, ImageOps
 from . import wifi
 from .languages import STATION, Drawable, Namer, english_name, station_locale
 from .names import (
+    StyleSpec,
     available_borders,
+    available_styles,
     borders_dir,
     drawable_keys,
     image_for,
@@ -109,6 +111,7 @@ class Context:
     mode: str
     source: Source
     images_dir: Path
+    styles: dict[str, Path]  # every style there is, and its folder
     style: str
     perch_regions: tuple[str, ...]  # () for every perch
     day: int  # which variant each bird wears (`image_for`)
@@ -134,8 +137,13 @@ class Context:
     # size (a kiosk locked to the panel): how small a second language may get.
     glass: int | None = None
 
+    @property
+    def style_dir(self) -> Path | None:
+        """The active style's folder, None when there is no artwork at all."""
+        return self.styles.get(self.style)
+
     def perches(self):
-        return perches_for(self.images_dir, self.style, self.perch_regions)
+        return perches_for(self.style_dir, self.perch_regions)
 
     def border_at(self) -> Edges:
         """Where the border's outer edge sits: the page's edge, or inside the margin."""
@@ -183,12 +191,13 @@ class Context:
     def drawable(self):
         """Species keys this style can draw. One listing, not a search per name:
         the plate modes ask it of the whole life list on every poll."""
-        return drawable_keys(self.images_dir, self.style)
+        return drawable_keys(self.style_dir)
 
 
 def context(
     source: Source,
     images_dir: Path,
+    data_dir: Path,
     settings: Settings,
     namer: Namer,
     resolution: tuple[int, int],
@@ -200,11 +209,13 @@ def context(
     `glass`: the short side of the screen it is for, if not `resolution`'s."""
     keyed = settings.show_names and settings.name_key
     listed = keyed and not settings.name_key_hidden
+    styles = available_styles(images_dir, data_dir)
     return Context(
         mode=settings.mode,
         source=source,
         images_dir=images_dir,
-        style=resolve(settings.style, images_dir),
+        styles=styles,
+        style=resolve(settings.style, styles),
         day=day_ordinal(),
         namer=namer,
         resolution=resolution,
@@ -300,7 +311,7 @@ def _plate(
     new: frozenset[str] = frozenset(),
 ) -> Image.Image:
     return render_plate(
-        image_for(name, ctx.images_dir, ctx.style, ctx.day) if name else None,
+        image_for(name, ctx.style_dir, ctx.day) if name else None,
         _labeller(ctx, new)(name) if name else "",
         note,
         ctx.resolution,
@@ -330,8 +341,7 @@ def _selected(ctx: Context, keys: set[str] | None = None) -> list[str]:
     caller that already listed the style hands `keys` over."""
     return selected_species(
         ctx.source,
-        ctx.images_dir,
-        ctx.style,
+        ctx.style_dir,
         ctx.lookback_hours,
         ctx.species_limit,
         ctx.ranking,
@@ -364,7 +374,7 @@ def _birds(ctx: Context, names: tuple[str, ...], numbered: bool, new: frozenset[
             ctx.namer.parts(name, drawable),
             name,
             name in new,
-            _credit(image_for(name, ctx.images_dir, ctx.style, ctx.day)),
+            _credit(image_for(name, ctx.style_dir, ctx.day)),
         )
         for n, name in enumerate(names, 1)
     )
@@ -374,8 +384,7 @@ def _collage_page(ctx: Context) -> tuple[Image.Image, Birds]:
     spotlit = _spotlit(ctx)
     entries = gather_entries(
         ctx.source,
-        ctx.images_dir,
-        ctx.style,
+        ctx.style_dir,
         ctx.day,
         ctx.lookback_hours,
         ctx.species_limit,
@@ -534,7 +543,7 @@ def state_key(ctx: Context) -> tuple:
     kiosk polls to know the picture changed."""
     mode = mode_of(ctx.mode)
     page = mode.key(ctx)
-    spec = style_spec(ctx.images_dir / ctx.style)
+    spec = style_spec(ctx.style_dir) if ctx.style_dir else StyleSpec()
     return (
         ctx.mode,
         ctx.style,

@@ -492,6 +492,7 @@ def _ctx(source, artwork, mode="collage", **settings):
     return modes.context(
         source,
         artwork,
+        artwork,
         Settings(mode=mode, **settings),
         namer("sci", "", artwork),
         (400, 300),
@@ -819,6 +820,7 @@ def test_a_plate_repaints_whenever_its_page_moves(source, artwork):
         ctx = modes.context(
             detections,
             artwork,
+            artwork,
             Settings(mode="latest", border="walnut", margin_lock=False, margin_bottom=bottom),
             namer("sci", "", artwork),
             (400, 300),
@@ -886,7 +888,13 @@ def test_a_whole_page_keeps_its_birds_off_the_border(
         name_key_hidden=keyed == "hidden",
     )
     ctx = modes.context(
-        source(rows=rows), artwork, settings, namer("sci", "", artwork), size, textured=False
+        source(rows=rows),
+        artwork,
+        artwork,
+        settings,
+        namer("sci", "", artwork),
+        size,
+        textured=False,
     )
     unframed = np.asarray(modes.mode_of(mode).page(ctx)[0]) != PANEL_PAPER
     framed = np.asarray(modes.render(ctx))

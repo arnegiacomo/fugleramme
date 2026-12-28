@@ -6,6 +6,7 @@ from dataclasses import replace
 from functools import partial
 
 import pytest
+from PIL import Image
 
 from fugleramme import gift, giftform
 from fugleramme.config import REPO_ROOT
@@ -15,7 +16,7 @@ from fugleramme.settings import Settings
 
 COLUMBUS = gift.Place("Columbus, Ohio, United States", 39.96, -82.99, "US")
 RECORDED = ["Turdus migratorius", "Not avis", "Cardinalis cardinalis", "Zenaida macroura"]
-DRAWABLE = drawable_keys(REPO_ROOT / "assets" / "artwork", "classic")
+DRAWABLE = drawable_keys(REPO_ROOT / "assets" / "artwork" / "classic")
 ENTER = None  # takes what is offered
 
 
@@ -247,6 +248,21 @@ def test_the_names_can_be_left_off_the_picture_alone(frame, monkeypatch):
         giftform._page(keyed, shown, textured=True)
     assert [(a["show_names"], a["name_key"]) for a in asked] == [(True, True), (False, False)]
     assert keyed.settings.show_names  # the frame's own setting is not the picture's
+
+
+def test_the_picture_is_drawn_in_a_style_from_the_data_folder(tmp_path, monkeypatch):
+    birds = tmp_path / "artwork" / "photo" / "birds"
+    birds.mkdir(parents=True)
+    Image.new("RGBA", (120, 90), (40, 40, 40, 255)).save(birds / "turdus-merula.png")
+    (tmp_path / "settings.json").write_text('{"style": "photo"}')
+    paths = gift.Paths(data=tmp_path, detector=tmp_path / "detector")
+    here = giftform.Frame.here(paths, None)
+    assert here.drawable == {"turdus-merula"}
+
+    drawn: list[tuple] = []
+    monkeypatch.setattr(giftform, "splash", lambda entries, *_a, **_k: drawn.extend(entries))
+    giftform._page(here, gift.Splash("", (), ("Turdus merula",)), textured=True)
+    assert drawn == [("Turdus merula", birds / "turdus-merula.png")]
 
 
 def test_a_frame_that_shows_no_names_is_not_asked_about_them(frame):

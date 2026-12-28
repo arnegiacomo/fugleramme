@@ -94,6 +94,7 @@ def _ctx(source, images, tmp_path, mode, panel=False, **overrides):
     return modes.context(
         source,
         images,
+        tmp_path,
         settings,
         namer("sci", "", tmp_path),
         (400, 300),
@@ -433,6 +434,30 @@ def test_a_style_that_keeps_its_halo_keeps_its_key(tmp_path, images, source):
     assert modes.state_key(ctx) == before
 
 
+def test_a_style_in_the_data_folder_is_drawn_until_it_is_gone(tmp_path, images, source):
+    pack = tmp_path / "artwork" / "photo"
+    (pack / "birds").mkdir(parents=True)
+    Image.new("RGBA", (120, 90), (40, 40, 40, 255)).save(pack / "birds" / "turdus-merula.png")
+    (pack / "manifest.json").write_text('{"birds/turdus-merula.png": {"source": "A photographer"}}')
+
+    def ctx(mode="collage"):
+        detections = source(rows=[_row(1, BLACKBIRD, 1)])
+        return _ctx(detections, images, tmp_path, mode, style="photo")
+
+    with patch.object(modes, "render_plate", wraps=render_plate) as plate:
+        modes.render(ctx("latest"))
+    assert plate.call_args.args[0] == pack / "birds" / "turdus-merula.png"
+
+    (bird,) = modes.page(ctx())[1].birds
+    assert bird.credit == ("A photographer", None)
+    before = modes.state_key(ctx())
+    (pack / "style.json").write_text('{"spacing": 14}')
+    assert modes.state_key(ctx()) != before
+
+    shutil.rmtree(pack)
+    assert ctx().style == "classic"
+
+
 def test_changing_the_spacing_redraws_the_page(tmp_path, images, source):
     ctx = _ctx(source(rows=[_row(1, TIT, 1)]), images, tmp_path, "collage")
     before = modes.state_key(ctx)
@@ -612,7 +637,7 @@ def test_the_credit_is_for_the_variant_the_page_draws(tmp_path, images, source):
     ctx = _ctx(source(rows=[_row(1, BLACKBIRD, 1)]), images, tmp_path, "latest")
     seen = set()
     for day in range(ctx.day, ctx.day + 8):
-        drawn = image_for(BLACKBIRD, images, "classic", day)
+        drawn = image_for(BLACKBIRD, images / "classic", day)
         (bird,) = modes.page(replace(ctx, day=day))[1].birds
         assert bird.credit == (credited[drawn.name], None)
         seen.add(drawn.name)

@@ -34,6 +34,7 @@ def _page(
     ctx = modes.context(
         source,
         tmp_path,
+        tmp_path,
         settings,
         namer("sci", "", tmp_path),
         settings.web_size(PANEL if detected else None),

@@ -48,6 +48,7 @@ Bug reports and suggestions are very welcome on
 - **[Operations](operations.md)** - buttons, updates, ports and authentication
 - **[Container](container.md)** - running Fugleramme with Docker
 - **[Species coverage](species.md)** - searchable list of currently supported species
+- **[Other artwork styles](artwork-styles.md)** - using your own images
 - **[Adding artwork](adding-artwork.md)** - cutting a bird the frame can't draw yet
 - **[Troubleshooting](troubleshooting.md)** - symptom to cause
 - **[Endpoints](dev/endpoints.md)** - endpoint documentation for integrating your own or external programs with Fugleramme

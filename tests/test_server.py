@@ -1263,6 +1263,13 @@ def test_a_signed_out_post_saves_nothing(locked, tmp_path):
     assert SettingsStore(tmp_path / SETTINGS).get().mode == "latest"
 
 
+def test_the_admin_offers_the_styles_in_the_data_folder(frame, tmp_path):
+    birds = tmp_path / "artwork" / "photo" / "birds"  # beside the settings file
+    birds.mkdir(parents=True)
+    (birds / "turdus-merula.png").write_bytes(b"x")
+    assert b'name="style" value="photo"' in _fetch(frame + "/admin")[2]
+
+
 def test_a_press_from_another_machine_is_the_button_s_settings_write(ext_eink_panel):
     assert _post(ext_eink_panel.base + "/press", {"button": "B"})[0] == 204
     assert ext_eink_panel.store.get().show_names is False

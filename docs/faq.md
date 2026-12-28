@@ -98,9 +98,7 @@ No. Every bird is cut from a plate drawn by a real person, and retouched with co
 
 ## Can I use my own images?
 
-Yes. Put them in `assets/artwork/custom/birds/` on your own frame, named for the scientific name BirdNET-Go uses (e.g. `turdus-merula.webp`), and pick **Custom** on the admin page. Then only the assets in that folder show up. Nothing is checked there - it's your frame, put what you like on it.
-
-Artwork meant for the repo has a higher bar - see [Artwork](https://github.com/arnegiacomo/fugleramme/blob/main/CONTRIBUTING.md#artwork).
+Yes. It's your frame, so put whatever you like on it. You can also add artwork other people have made. See [Other artwork styles](artwork-styles.md).
 
 ## Can I point it at a BirdNET-Go I already run?
 

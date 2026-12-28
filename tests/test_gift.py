@@ -15,7 +15,7 @@ from fugleramme.render.page import Edges
 from fugleramme.source import Unavailable
 
 TEMPLATE = (REPO_ROOT / "detector" / "config" / "config.yaml.template").read_text()
-DRAWABLE = drawable_keys(REPO_ROOT / "assets" / "artwork", "classic")
+DRAWABLE = drawable_keys(REPO_ROOT / "assets" / "artwork" / "classic")
 COLUMBUS = gift.Place("Columbus, Ohio", 39.96, -82.99)
 
 

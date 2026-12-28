@@ -924,8 +924,7 @@ def by_species(counts: Iterable[tuple[str, int]]) -> dict[str, int]:
 
 def selected_species(
     source: Source,
-    images_dir: Path,
-    style: str,
+    style_dir: Path | None,
     hours: float = 24,
     limit: int = NO_LIMIT,
     ranking: str = DEFAULT_RANKING,
@@ -944,7 +943,7 @@ def selected_species(
     never takes one of the places. `keys` is that listing, already paid for.
     """
     if keys is None:
-        keys = drawable_keys(images_dir, style)
+        keys = drawable_keys(style_dir)
     heard = by_species(source.species_since(hours))
     counted = [(name, n) for name, n in heard.items() if normalize(name) in keys]
     if limit == NO_LIMIT:
@@ -965,8 +964,7 @@ def selected_species(
 
 def gather_entries(
     source: Source,
-    images_dir: Path,
-    style: str,
+    style_dir: Path | None,
     day: int,
     hours: float = 24,
     limit: int = NO_LIMIT,
@@ -976,8 +974,6 @@ def gather_entries(
     """The page's species paired with the artwork each is wearing. The None only
     stands for a file that vanished between `selected_species` and here."""
     return [
-        (name, image_for(name, images_dir, style, day))
-        for name in selected_species(
-            source, images_dir, style, hours, limit, ranking, spotlight=spotlight
-        )
+        (name, image_for(name, style_dir, day))
+        for name in selected_species(source, style_dir, hours, limit, ranking, spotlight=spotlight)
     ]

@@ -126,8 +126,6 @@ artist/source names are searched interactively. It uses `fzf` if available. Attr
 Export from your editor in whatever format suits you and the tool re-encodes the asset as WebP.
 Transparency is kept, and the file becomes about a sixth the size of the same image as PNG (keep repo and container image smaller).
 
-PNG are still supported. Drop one into your own `custom/` folder and the frame picks it up. WebP is only a rule for artwork committed to the repo.
-
 It supports dry-running:
 
 ```bash

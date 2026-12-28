@@ -542,6 +542,7 @@ def make_handler(
             return modes.context(
                 source,
                 images_dir,
+                store.path.parent,
                 settings,
                 namer(settings.primary_language, settings.secondary_language, store.path.parent),
                 settings.web_size(attached),

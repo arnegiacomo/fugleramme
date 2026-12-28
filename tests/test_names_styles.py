@@ -11,6 +11,7 @@ import pytest
 
 from fugleramme.names import (
     BIRDS,
+    INSTALLED,
     MANIFEST,
     PERCHES,
     STYLE_SPEC,
@@ -39,53 +40,71 @@ def test_available_styles_lists_only_folders(tmp_path):
     _make(tmp_path, "classic", "turdus-merula")
     _make(tmp_path, "custom", "turdus-merula")
     (tmp_path / "ATTRIBUTION.md").write_text("x")
-    assert available_styles(tmp_path) == ["classic", "custom"]
+    assert list(available_styles(tmp_path, tmp_path / "data")) == ["classic", "custom"]
 
 
 def test_an_empty_style_is_not_offered(tmp_path):
     # A `custom/` waiting to be filled must not be selectable - it would blank the frame.
+    data = tmp_path / "data"
     _make(tmp_path, "classic", "turdus-merula")
     (tmp_path / "custom").mkdir()
     (tmp_path / "custom" / "README.md").write_text("drop art here")
-    assert available_styles(tmp_path) == ["classic"]
+    assert list(available_styles(tmp_path, data)) == ["classic"]
 
     # Perches alone are not a style either: there would be no birds to draw.
     (tmp_path / "custom" / PERCHES).mkdir()
     (tmp_path / "custom" / PERCHES / "birch-twig.png").write_bytes(b"x")
-    assert available_styles(tmp_path) == ["classic"]
+    assert list(available_styles(tmp_path, data)) == ["classic"]
+
+    # Nor does it hide the one of that name in the data folder.
+    _make(data / INSTALLED, "custom", "corvus-corax")
+    assert available_styles(tmp_path, data)["custom"] == data / INSTALLED / "custom"
 
     _make(tmp_path, "custom", "corvus-corax")
-    assert available_styles(tmp_path) == ["classic", "custom"]
+    assert available_styles(tmp_path, data)["custom"] == tmp_path / "custom"
+
+
+def test_an_installed_style_is_never_the_default(tmp_path):
+    shipped, data = tmp_path / "shipped", tmp_path / "data"
+    _make(shipped, "classic", "turdus-merula")
+    _make(data / INSTALLED, "aquarelle", "turdus-merula")  # sorts before classic
+    _make(data / INSTALLED, "classic", "turdus-merula")
+    styles = available_styles(shipped, data)
+    assert list(styles.items()) == [
+        ("classic", shipped / "classic"),
+        ("aquarelle", data / INSTALLED / "aquarelle"),
+    ]
+    assert resolve("", styles) == "classic"
+    assert resolve("aquarelle", styles) == "aquarelle"
 
 
 def test_resolve_empty_or_stale_falls_back_to_the_first_present(tmp_path):
-    _make(tmp_path, "classic", "turdus-merula")
-    _make(tmp_path, "custom", "turdus-merula")
-    assert resolve("", tmp_path) == "classic"  # unset -> first present
-    assert resolve("ghost", tmp_path) == "classic"  # renamed away -> first present
-    assert resolve("custom", tmp_path) == "custom"  # honoured
+    styles = {"classic": tmp_path / "classic", "custom": tmp_path / "custom"}
+    assert resolve("", styles) == "classic"  # unset -> first present
+    assert resolve("ghost", styles) == "classic"  # renamed away -> first present
+    assert resolve("custom", styles) == "custom"  # honoured
 
 
-def test_resolve_is_empty_with_no_artwork_at_all(tmp_path):
-    assert resolve("classic", tmp_path) == ""
+def test_resolve_is_empty_with_no_artwork_at_all():
+    assert resolve("classic", {}) == ""
 
 
 def test_variants_are_the_styles_own_numbered_files(tmp_path):
     _make(tmp_path, "classic", "turdus-merula", "turdus-merula-2", "turdus-merula-3")
     _make(tmp_path, "custom", "turdus-merula")
-    assert [p.stem for p in variants_for("Turdus merula", tmp_path, "classic")] == [
+    assert [p.stem for p in variants_for("Turdus merula", tmp_path / "classic")] == [
         "turdus-merula",
         "turdus-merula-2",
         "turdus-merula-3",
     ]
     # No union across styles: only the active one is drawn from.
-    assert [p.stem for p in variants_for("Turdus merula", tmp_path, "custom")] == ["turdus-merula"]
-    assert variants_for("Turdus merula", tmp_path, "") == []
+    assert [p.stem for p in variants_for("Turdus merula", tmp_path / "custom")] == ["turdus-merula"]
+    assert variants_for("Turdus merula", None) == []
 
 
 def test_variants_exclude_a_hybrid_file(tmp_path):
     _make(tmp_path, "classic", "tetrao-urogallus", "tetrao-urogallus-x-lagopus-lagopus")
-    assert [p.stem for p in variants_for("Tetrao urogallus", tmp_path, "classic")] == [
+    assert [p.stem for p in variants_for("Tetrao urogallus", tmp_path / "classic")] == [
         "tetrao-urogallus"
     ]
 
@@ -95,7 +114,7 @@ def test_variants_reach_back_to_the_birdnet_label(tmp_path):
     # current name. Either spelling has to find the plate.
     _make(tmp_path, "classic", "corvus-monedula", "corvus-monedula-2")
     for reported in ("Corvus monedula", "Coloeus monedula"):
-        assert [p.stem for p in variants_for(reported, tmp_path, "classic")] == [
+        assert [p.stem for p in variants_for(reported, tmp_path / "classic")] == [
             "corvus-monedula",
             "corvus-monedula-2",
         ]
@@ -106,7 +125,7 @@ def test_variants_merge_both_spellings_when_each_has_artwork(tmp_path):
     # the label: the species wears all of them, the current name's plates first.
     _make(tmp_path, "classic", "corvus-monedula", "corvus-monedula-2", "coloeus-monedula")
     for reported in ("Corvus monedula", "Coloeus monedula"):
-        assert [p.stem for p in variants_for(reported, tmp_path, "classic")] == [
+        assert [p.stem for p in variants_for(reported, tmp_path / "classic")] == [
             "coloeus-monedula",
             "corvus-monedula",
             "corvus-monedula-2",
@@ -116,7 +135,7 @@ def test_variants_merge_both_spellings_when_each_has_artwork(tmp_path):
 def test_variants_reach_back_to_each_older_spelling(tmp_path):
     # The blue crane has two: v2.4's label, and a spelling since corrected.
     _make(tmp_path, "classic", "anthropoides-paradiseus", "grus-paradisea")
-    assert [p.stem for p in variants_for("Grus paradiseus", tmp_path, "classic")] == [
+    assert [p.stem for p in variants_for("Grus paradiseus", tmp_path / "classic")] == [
         "anthropoides-paradiseus",
         "grus-paradisea",
     ]
@@ -127,38 +146,38 @@ def test_drawable_keys_name_a_reclassified_bird_once(tmp_path):
     modes match against this one listing, and both spellings in it would let a
     station that has heard the bird under each draw it twice."""
     _make(tmp_path, "classic", "corvus-monedula", "turdus-merula")
-    assert drawable_keys(tmp_path, "classic") == {"coloeus-monedula", "turdus-merula"}
+    assert drawable_keys(tmp_path / "classic") == {"coloeus-monedula", "turdus-merula"}
 
 
 def test_a_kept_listing_is_read_again_when_the_folder_changes(tmp_path):
     _make(tmp_path, "classic", "turdus-merula")
     birds = tmp_path / "classic" / BIRDS
     os.utime(birds, (0, 1))  # long settled, so the listing is kept
-    assert drawable_keys(tmp_path, "classic") is drawable_keys(tmp_path, "classic")
+    assert drawable_keys(tmp_path / "classic") is drawable_keys(tmp_path / "classic")
 
     _make(tmp_path, "classic", "corvus-corax", "corvus-corax-2")
-    assert drawable_keys(tmp_path, "classic") == {"turdus-merula", "corvus-corax"}
-    assert len(variants_for("Corvus corax", tmp_path, "classic")) == 2
+    assert drawable_keys(tmp_path / "classic") == {"turdus-merula", "corvus-corax"}
+    assert len(variants_for("Corvus corax", tmp_path / "classic")) == 2
 
     os.utime(birds, (0, 2))
-    assert drawable_keys(tmp_path, "classic") is drawable_keys(tmp_path, "classic")
+    assert drawable_keys(tmp_path / "classic") is drawable_keys(tmp_path / "classic")
     (birds / "turdus-merula.png").unlink()
-    assert drawable_keys(tmp_path, "classic") == {"corvus-corax"}
+    assert drawable_keys(tmp_path / "classic") == {"corvus-corax"}
 
 
 def test_image_for_is_none_when_the_active_style_has_nothing(tmp_path):
     _make(tmp_path, "classic", "turdus-merula")
     _make(tmp_path, "custom", "corvus-corax")
-    assert image_for("Turdus merula", tmp_path, "classic", 0).stem == "turdus-merula"
-    assert image_for("Turdus merula", tmp_path, "custom", 0) is None
-    assert image_for("Corvus corax", tmp_path, "classic", 0) is None
-    assert image_for("Turdus merula", tmp_path, "", 0) is None
+    assert image_for("Turdus merula", tmp_path / "classic", 0).stem == "turdus-merula"
+    assert image_for("Turdus merula", tmp_path / "custom", 0) is None
+    assert image_for("Corvus corax", tmp_path / "classic", 0) is None
+    assert image_for("Turdus merula", None, 0) is None
 
 
 def test_a_bird_wears_one_variant_a_day_and_a_different_one_across_days(tmp_path):
     _make(tmp_path, "classic", "turdus-merula", "turdus-merula-2", "turdus-merula-3")
     # Pinned: hash() is salted per process, and a restart must not change the page.
-    week = [image_for("Turdus merula", tmp_path, "classic", d).stem for d in range(739000, 739006)]
+    week = [image_for("Turdus merula", tmp_path / "classic", d).stem for d in range(739000, 739006)]
     assert week == [
         "turdus-merula",
         "turdus-merula",
@@ -168,7 +187,7 @@ def test_a_bird_wears_one_variant_a_day_and_a_different_one_across_days(tmp_path
         "turdus-merula",
     ]
     days = range(739000, 739060)
-    assert len({image_for("Turdus merula", tmp_path, "classic", d) for d in days}) == 3
+    assert len({image_for("Turdus merula", tmp_path / "classic", d) for d in days}) == 3
 
 
 def test_two_birds_variants_are_not_paired_for_good(tmp_path):
@@ -178,8 +197,8 @@ def test_two_birds_variants_are_not_paired_for_good(tmp_path):
     _make(tmp_path, "classic", "corvus-corax", "corvus-corax-2", "corvus-corax-3")
     pairs = {
         (
-            image_for("Turdus merula", tmp_path, "classic", d).stem,
-            image_for("Corvus corax", tmp_path, "classic", d).stem,
+            image_for("Turdus merula", tmp_path / "classic", d).stem,
+            image_for("Corvus corax", tmp_path / "classic", d).stem,
         )
         for d in range(739000, 739060)
     }
@@ -191,16 +210,16 @@ def test_perches_come_from_the_active_style(tmp_path):
     (tmp_path / "classic" / PERCHES).mkdir()
     (tmp_path / "classic" / PERCHES / "birch-twig.png").write_bytes(b"x")
     _make(tmp_path, "custom", "turdus-merula")
-    assert [p.name for p in perches_for(tmp_path, "classic")] == ["birch-twig.png"]
+    assert [p.name for p in perches_for(tmp_path / "classic")] == ["birch-twig.png"]
     # A style with none draws none rather than borrowing the other style's hand.
-    assert perches_for(tmp_path, "custom") == []
-    assert perches_for(tmp_path, "") == []
+    assert perches_for(tmp_path / "custom") == []
+    assert perches_for(None) == []
 
 
 def test_a_perch_folder_is_not_mistaken_for_a_species(tmp_path):
     _make(tmp_path, "classic")
     (tmp_path / "classic" / PERCHES).mkdir()
-    assert variants_for("Perches", tmp_path, "classic") == []
+    assert variants_for("Perches", tmp_path / "classic") == []
 
 
 def _manifest(images_dir, style, record):
@@ -217,7 +236,7 @@ def test_provenance_comes_from_the_styles_manifest(tmp_path):
             "birds/turdus-merula-2.png": {"source": "von Wright", "url": "https://example.org/b"},
         },
     )
-    pngs = variants_for("Turdus merula", tmp_path, "classic")
+    pngs = variants_for("Turdus merula", tmp_path / "classic")
     assert [source_of(p) for p in pngs] == ["Gould", "von Wright"]
     assert [origin_of(p) for p in pngs] == ["https://example.org/a", "https://example.org/b"]
 
@@ -233,7 +252,7 @@ def test_a_perch_is_keyed_by_its_path_under_the_style(tmp_path):
         "classic",
         {"perches/birch-twig.png": {"source": "von Wright", "url": "https://example.org/p"}},
     )
-    perch = perches_for(tmp_path, "classic")[0]
+    perch = perches_for(tmp_path / "classic")[0]
     assert source_of(perch) == "von Wright"
     assert origin_of(perch) == "https://example.org/p"
 
@@ -354,12 +373,12 @@ def test_perches_filter_by_region_with_fallback(tmp_path):
             "perches/banksia.png": {"source": "curtis", "region": "oceania"},
         },
     )
-    assert [p.name for p in perches_for(tmp_path, "classic", ["oceania"])] == ["banksia.png"]
-    both = perches_for(tmp_path, "classic", ["europe", "oceania"])
-    assert both == perches_for(tmp_path, "classic")
+    assert [p.name for p in perches_for(tmp_path / "classic", ["oceania"])] == ["banksia.png"]
+    both = perches_for(tmp_path / "classic", ["europe", "oceania"])
+    assert both == perches_for(tmp_path / "classic")
     # Regions with no perch here draw them all rather than nothing.
-    assert perches_for(tmp_path, "classic", ["africa"]) == perches_for(tmp_path, "classic")
-    assert perch_regions(tmp_path, "classic") == [
+    assert perches_for(tmp_path / "classic", ["africa"]) == perches_for(tmp_path / "classic")
+    assert perch_regions(tmp_path / "classic") == [
         ("europe", "Europe", 1),
         ("oceania", "Oceania", 1),
     ]

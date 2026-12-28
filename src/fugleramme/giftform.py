@@ -40,7 +40,7 @@ from . import gift, taxa
 from .api import ApiSource
 from .config import DEFAULT_PORT, REPO_ROOT
 from .languages import namer
-from .names import drawable_keys, image_for, resolve
+from .names import available_styles, drawable_keys, image_for, resolve
 from .panel import Panel, init_panel, resolution_of
 from .render.dither import dither
 from .render.gift import TITLE, note_font, overflow, smallest_title, splash
@@ -165,7 +165,7 @@ class Frame:
     @classmethod
     def here(cls, paths: gift.Paths, panel: Panel | None) -> Frame:
         settings = SettingsStore(paths.settings, from_env()).get()
-        drawable = drawable_keys(IMAGES, resolve(settings.style, IMAGES))
+        drawable = drawable_keys(_style_dir(settings, paths.data))
         return cls(
             paths,
             settings,
@@ -529,13 +529,18 @@ def reset(
     return None
 
 
+def _style_dir(settings: Settings, data: Path) -> Path | None:
+    styles = available_styles(IMAGES, data)
+    return styles.get(resolve(settings.style, styles))
+
+
 def _page(frame: Frame, shown: gift.Splash, textured: bool) -> Image.Image:
     """The splash the way the service would draw a page: the frame's own settings."""
     settings, data = frame.settings, frame.paths.data
     name_of = namer(settings.primary_language, settings.secondary_language, data)
-    style, day = resolve(settings.style, IMAGES), day_ordinal()
+    style_dir, day = _style_dir(settings, data), day_ordinal()
     return splash(
-        [(name, image_for(name, IMAGES, style, day)) for name in shown.birds],
+        [(name, image_for(name, style_dir, day)) for name in shown.birds],
         shown.title,
         shown.notes,
         frame.size,

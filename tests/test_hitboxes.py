@@ -75,6 +75,24 @@ def _red(pixels: np.ndarray) -> np.ndarray:
     return (pixels[..., 0] - pixels[..., 1:].max(axis=2)) > 40
 
 
+def test_the_preview_draws_a_style_from_the_data_folder(tmp_path, detector):
+    url, _httpd = detector(count=5, seed=0)
+    birds = tmp_path / "artwork" / "photo" / "birds"  # beside the settings file
+    birds.mkdir(parents=True)
+    (birds / "turdus-merula.png").write_bytes(b"x")
+    config = Config(
+        images_dir=ARTWORK,
+        detector_url=url,
+        output_path=tmp_path / "out.png",
+        host=DEFAULT_HOST,
+        port=DEFAULT_PORT,
+        config_path=_settings(tmp_path, {"style": "photo"}),
+    )
+    ctx, source = cli.preview_context(config)
+    source.close()
+    assert ctx.style_dir == birds.parent
+
+
 @pytest.mark.parametrize("settings", [PLAIN, CORNERS, KEYED], ids=["plain", "corners", "keyed"])
 def test_the_page_is_the_previews_with_every_footprint_and_the_taken_paper_on_it(
     tmp_path, detector, settings

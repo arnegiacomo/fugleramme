@@ -265,6 +265,7 @@ def run(config: Config) -> None:
         ctx = modes.context(
             source,
             config.images_dir,
+            config.config_path.parent,
             under_test(settings, test),
             name_of,
             size,

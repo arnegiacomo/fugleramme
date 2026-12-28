@@ -104,7 +104,7 @@ hand-edited settings file).
 > would be undone on the next `up -d`.
 
 Use the seed values to bring a fresh frame up the way you want it, and the admin page for
-everything afterwards. To start over, delete the volume (no detections will be lost - only your settings).
+everything afterwards. To start over, delete the volume (no detections will be lost - only your settings and any artwork styles you added).
 
 Three more variables are not settings, so they apply on every start:
 `FUGLERAMME_DETECTOR_TIMEOUT` (seconds to wait for BirdNET-Go, default 30),
@@ -113,8 +113,8 @@ Three more variables are not settings, so they apply on every start:
 
 ## The volume
 
-`/data` holds the settings, the cached species names dictionaries and
-the rendered page. A bind mount instead of a named volume has to be writable by
+`/data` holds the settings, the cached species names dictionaries,
+the rendered page and any [artwork styles](artwork-styles.md) you add. A bind mount instead of a named volume has to be writable by
 uid 1000:
 
 ```bash

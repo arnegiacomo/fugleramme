@@ -46,7 +46,7 @@ def _next(current: str, options: list[str]) -> str:
     return options[index % len(options)]
 
 
-def changes_for(label: str, settings: Settings, images_dir: Path) -> dict | None:
+def changes_for(label: str, settings: Settings, styles: list[str]) -> dict | None:
     """The settings a press writes, or None if the button does nothing."""
     if label == "A":
         return {"mode": _next(settings.mode, list(MODES))}
@@ -56,14 +56,14 @@ def changes_for(label: str, settings: Settings, images_dir: Path) -> dict | None
         # settings.rotation is counter-clockwise; a press turns the picture clockwise.
         return {"rotation": (settings.rotation - 90) % 360}
     if label == "D":
-        available = available_styles(images_dir)
-        return {"style": _next(settings.style, available)} if available else None
+        return {"style": _next(settings.style, styles)} if styles else None
     return None
 
 
 def press(label: str, store: SettingsStore, images_dir: Path) -> None:
     """Apply one press, persisting it like an admin edit would."""
-    changes = changes_for(label, store.get(), images_dir)
+    styles = list(available_styles(images_dir, store.path.parent))
+    changes = changes_for(label, store.get(), styles)
     if changes is None:
         log.info("Button %s: unbound", label)
         return

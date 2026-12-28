@@ -45,7 +45,6 @@ from ..languages import (
 from ..modes import MODES
 from ..names import (
     available_borders,
-    available_styles,
     image_for,
     manifest,
     normalize,
@@ -271,7 +270,7 @@ def subjects(ctx: modes.Context) -> list[tuple[str, str | None, str]]:
     was cut from - None when it has none to draw - and the plate's citation."""
     rows: list[tuple[str, str | None, str]] = []
     for name in modes.subjects(ctx):
-        pick = image_for(name, ctx.images_dir, ctx.style, ctx.day)
+        pick = image_for(name, ctx.style_dir, ctx.day)
         if not pick:
             rows.append((name, None, ""))
             continue
@@ -699,7 +698,7 @@ def display_tab(
     limited = settings.species_limit != NO_LIMIT
     count = settings.species_limit if limited else DEFAULT_LIMIT
     said = face_notes.get(settings.label_font, {})
-    regions = perch_regions(ctx.images_dir, ctx.style)
+    regions = perch_regions(ctx.style_dir)
     return _render(
         "display.html",
         settings=settings,
@@ -722,11 +721,11 @@ def display_tab(
         face_note=said.get(settings.primary_language) or said.get(settings.secondary_language, ""),
         fonts=[(key, font[0]) for key, font in FONTS.items()],
         label_sizes=[(key, size[0]) for key, size in LABEL_SIZES.items()],
-        styles=[(style, _style_name(style)) for style in available_styles(ctx.images_dir)],
+        styles=[(style, _style_name(style)) for style in ctx.styles],
         style=ctx.style,
         perch_regions=regions,
         picked_regions=settings.perch_regions.split(", ") if settings.perch_regions else [],
-        perch_total=len(perches_for(ctx.images_dir, ctx.style)),
+        perch_total=len(perches_for(ctx.style_dir)),
         borders=[
             (name, name.replace("-", " ").capitalize())
             for name in available_borders(ctx.images_dir)

@@ -49,7 +49,7 @@ def _garden(tmp_path, count: int, drawn: int | None = None) -> list[str]:
 
 def _on_page(tmp_path, names: list[str], **kwargs) -> list[str]:
     source = _Counted({name: i + 1 for i, name in enumerate(names)})
-    return collage.selected_species(source, tmp_path, "classic", **kwargs)
+    return collage.selected_species(source, tmp_path / "classic", **kwargs)
 
 
 def test_show_all_keeps_every_species_the_window_holds(tmp_path):
@@ -81,7 +81,7 @@ def test_the_all_time_rarest_ranks_on_the_record_not_the_window(tmp_path):
     source = _Counted(lately, ever)
 
     def kept(ranking):
-        return collage.selected_species(source, tmp_path, "classic", limit=1, ranking=ranking)
+        return collage.selected_species(source, tmp_path / "classic", limit=1, ranking=ranking)
 
     assert kept(RANK_RAREST_EVER) == [names[1]]
     assert kept(RANK_RAREST) == [names[0]]  # a window tie falls back to the name
@@ -91,7 +91,7 @@ def test_the_latest_heard_keeps_the_last_birds_to_call(tmp_path):
     names = _garden(tmp_path, 6)
     source = _Counted({name: i + 1 for i, name in enumerate(names)}, newest=names[::2])
 
-    kept = collage.selected_species(source, tmp_path, "classic", limit=2, ranking=RANK_LAST_HEARD)
+    kept = collage.selected_species(source, tmp_path / "classic", limit=2, ranking=RANK_LAST_HEARD)
 
     assert kept == [names[0], names[2]]
 
@@ -126,7 +126,7 @@ def test_the_entries_carry_the_artwork_each_selected_bird_is_wearing(tmp_path):
     names = _garden(tmp_path, 6)
     source = _Counted({name: i + 1 for i, name in enumerate(names)})
 
-    entries = collage.gather_entries(source, tmp_path, "classic", 0, limit=3)
+    entries = collage.gather_entries(source, tmp_path / "classic", 0, limit=3)
 
     assert [name for name, _path in entries] == sorted(names[-3:])
     assert all(path is not None for _name, path in entries)
@@ -140,7 +140,7 @@ def test_a_reclassified_species_takes_one_place_on_the_page(tmp_path):
     birds.mkdir(parents=True)
     Image.new("RGBA", (20, 16), (30, 30, 30, 255)).save(birds / "corvus-monedula.png")
     source = _Counted({"Corvus monedula": 12, "Coloeus monedula": 3})
-    assert collage.selected_species(source, tmp_path, "classic") == ["Coloeus monedula"]
+    assert collage.selected_species(source, tmp_path / "classic") == ["Coloeus monedula"]
 
 
 def test_the_spotlit_bird_takes_a_place_ahead_of_the_ranking(tmp_path):

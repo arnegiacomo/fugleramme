@@ -68,6 +68,7 @@ def preview_context(config: Config) -> tuple[modes.Context, Source]:
     ctx = modes.context(
         source,
         config.images_dir,
+        data_dir,
         settings,
         name_of,
         replace(settings, web_lock=True).web_size(panel.resolution if panel else None),
