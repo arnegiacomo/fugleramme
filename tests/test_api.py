@@ -511,6 +511,32 @@ def _row(id_: int, at: datetime, name: str) -> fake.Detection:
     return fake.Detection(id_, at, name, 0.9, False)
 
 
+@pytest.mark.skipif(not hasattr(systime, "tzset"), reason="needs time.tzset")
+def test_a_day_window_keeps_a_bird_heard_after_midnight_in_tokyo(monkeypatch):
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 6, 1, 20, tzinfo=UTC).astimezone(tz)
+
+    heard = "2026-06-02T04:00:00+09:00"  # One hour ago in Tokyo.
+
+    def summary(start, end):
+        if start <= heard[:10] <= end:
+            return [{"scientific_name": BLACKBIRD, "count": 1, "last_heard": heard}]
+        return []
+
+    source = ApiSource("http://unused.invalid")
+    monkeypatch.setattr(source, "_summary", summary)
+    monkeypatch.setattr(api, "datetime", Clock)
+    monkeypatch.setenv("TZ", "UTC")
+    systime.tzset()
+    try:
+        assert source.species_since(24) == [(BLACKBIRD, 1)]
+    finally:
+        monkeypatch.undo()
+        systime.tzset()
+
+
 def test_a_day_window_drops_a_bird_heard_before_the_cutoff(detector):
     """The summary filters on whole dates, so its range reaches back past the
     cutoff: untrimmed, a bird last heard in the small hours of yesterday would

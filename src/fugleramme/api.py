@@ -134,12 +134,13 @@ def _time(value: str) -> datetime | None:
 
 
 def _window(hours: float) -> tuple[str, str]:
-    """The summary filters on whole dates, so a window of hours becomes the days
-    it touches. It rounds outwards: a day-long window is never short."""
+    """The summary filters on whole dates. Include tomorrow because the station
+    may already be past midnight while the frame is still on today."""
     if hours <= 0:
         return "", ""
     now = datetime.now().astimezone()
-    return (now - timedelta(hours=hours)).strftime(_DAY), now.strftime(_DAY)
+    tomorrow = now + timedelta(days=1)
+    return (now - timedelta(hours=hours)).strftime(_DAY), tomorrow.strftime(_DAY)
 
 
 def _heard_since(row: dict, since: datetime | None) -> bool:
