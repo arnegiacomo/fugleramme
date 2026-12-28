@@ -218,6 +218,8 @@ CC BY 2.0.
 
 **Ford** - original watercolours by **George Henry Ford** (1809-1876), the artist on **Andrew Smith**'s expedition into the interior of South Africa of 1834-1836. Scans from the **Historical Papers Research Archive, University of the Witwatersrand**, Johannesburg (the [A649](https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649) Robert Theodore Gunther collection). Public domain (Ford died 1876).
 
+**Lowe** - original watercolours signed **H. Lowe**, made for **Andrew Smith**'s expedition into the interior of South Africa of 1834-1836 and kept in the same album as Ford's. Scans from the **Historical Papers Research Archive, University of the Witwatersrand**, Johannesburg (the [A649](https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649) Robert Theodore Gunther collection). Public domain by age.
+
 **Hahn** - *Vögel aus Asien, Africa, America und Neuholland, in Abbildungen nach der Natur mit Beschreibungen* by **Carl Wilhelm Hahn** (1818-1836), issued in parts. Scans from the **Iconographia Zoologica** collection of the **University of Amsterdam** Special Collections (Artis Library), via the Commons category [Iconographia Zoologica](https://commons.wikimedia.org/wiki/Category:Iconographia_Zoologica). Public domain.
 
 **Barbiers** - watercolour drawings by **Pieter Barbiers** in the **Rijksmuseum**, Amsterdam, via the Commons category [Drawings of birds in the Rijksmuseum Amsterdam](https://commons.wikimedia.org/wiki/Category:Drawings_of_birds_in_the_Rijksmuseum_Amsterdam). CC0.

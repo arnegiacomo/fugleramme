@@ -7019,6 +7019,11 @@
     "source": "von Wright",
     "url": "https://commons.wikimedia.org/wiki/File:Plectrophenax_nivalis_2.jpg"
   },
+  "birds/plectropterus-gambensis.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/plegadis-falcinellus.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -7409,6 +7414,11 @@
     "source": "Gould",
     "url": "https://www.biodiversitylibrary.org/page/48285739"
   },
+  "birds/pternistis-natalensis.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/pternistis-swainsonii.webp": {
     "pose": "ground",
     "source": "Finch-Davies",
@@ -7583,6 +7593,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIBullfinch.jpg"
+  },
+  "birds/quelea-quelea.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/quiscalus-major-2.webp": {
     "pose": "branch",
@@ -9019,6 +9034,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13700"
   },
+  "birds/tricholaema-leucomelas.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/tringa-brevipes.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -9148,6 +9168,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/10905"
+  },
+  "birds/turdoides-jardineii.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/turdus-atrogularis.webp": {
     "pose": "branch",
