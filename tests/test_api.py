@@ -12,7 +12,7 @@ import logging
 import socket
 import time as systime
 from collections import Counter
-from datetime import UTC, datetime, time, timedelta
+from datetime import UTC, datetime, time, timedelta, timezone
 from types import SimpleNamespace
 from urllib.error import URLError
 from urllib.request import urlopen
@@ -164,9 +164,11 @@ def test_a_repeated_question_is_answered_without_asking_again(detector):
     assert detections.species_since(0) == first  # the TTL cache, not a second round trip
 
 
-def test_a_slow_answer_is_held_for_longer(detector, monkeypatch):
+@pytest.mark.parametrize("hours", [0, 24])
+def test_a_slow_answer_is_held_for_longer(detector, monkeypatch, hours):
     """A station that takes seconds over its all-time summary would otherwise be
-    asked for it again on every tick of the render loop."""
+    asked for it again on every tick of the render loop. A day's summary is held
+    past the newest row, which its dates are read off."""
     url, _httpd = detector()
     now = [0.0]
     monkeypatch.setattr(api, "time", SimpleNamespace(monotonic=lambda: now[0]))
@@ -181,15 +183,15 @@ def test_a_slow_answer_is_held_for_longer(detector, monkeypatch):
         raise AssertionError("asked the detector again while the slow answer was held")
 
     monkeypatch.setattr(detections, "_get", slow)
-    first = detections.species_since(0)
+    first = detections.species_since(hours)
 
-    now[0] += 50
+    now[0] += 56
     monkeypatch.setattr(detections, "_get", refuse)
-    assert detections.species_since(0) == first
+    assert detections.species_since(hours) == first
 
     now[0] += 20
     monkeypatch.setattr(detections, "_get", get)
-    assert detections.species_since(0) == first
+    assert detections.species_since(hours) == first
 
 
 def test_an_answer_past_its_time_is_forgotten(monkeypatch):
@@ -512,26 +514,50 @@ def _row(id_: int, at: datetime, name: str) -> fake.Detection:
 
 
 @pytest.mark.skipif(not hasattr(systime, "tzset"), reason="needs time.tzset")
-def test_a_day_window_keeps_a_bird_heard_after_midnight_in_tokyo(monkeypatch):
+@pytest.mark.parametrize(
+    ("frame", "station", "age"),
+    [("Etc/GMT+12", 13, 1), ("Etc/GMT-13", -12, 23)],  # POSIX signs: UTC-12 and UTC+13
+    ids=["ahead", "behind"],
+)
+def test_a_day_window_holds_whatever_day_the_station_is_on(
+    detector, monkeypatch, frame, station, age
+):
+    """The two zones are 25 hours apart, so the bird is dated outside the frame's
+    own two days at any time of day."""
+    heard = datetime.now(timezone(timedelta(hours=station))) - timedelta(hours=age)
+    url, _httpd = detector(rows=[_row(1, heard, BLACKBIRD)])
+    monkeypatch.setenv("TZ", frame)
+    systime.tzset()
+    try:
+        assert ApiSource(url).species_since(24) == [(BLACKBIRD, 1)]
+        assert ApiSource(url).last_heard(24) == [BLACKBIRD]
+    finally:
+        monkeypatch.undo()
+        systime.tzset()
+
+
+@pytest.mark.skipif(not hasattr(systime, "tzset"), reason="needs time.tzset")
+def test_a_day_window_reaches_back_over_the_hour_the_clocks_skip(detector, monkeypatch):
+    """At 00:30 in New York, the night after its clocks went forward, 24 hours
+    ago was 23:30 two dates back. The day before that is not asked for."""
+
     class Clock(datetime):
         @classmethod
         def now(cls, tz=None):
-            return cls(2026, 6, 1, 20, tzinfo=UTC).astimezone(tz)
+            return cls(2026, 3, 9, 4, 30, tzinfo=UTC).astimezone(tz)
 
-    heard = "2026-06-02T04:00:00+09:00"  # One hour ago in Tokyo.
-
-    def summary(start, end):
-        if start <= heard[:10] <= end:
-            return [{"scientific_name": BLACKBIRD, "count": 1, "last_heard": heard}]
-        return []
-
-    source = ApiSource("http://unused.invalid")
-    monkeypatch.setattr(source, "_summary", summary)
+    heard = [
+        ("2026-03-08T23:30:00-04:00", BLACKBIRD),
+        ("2026-03-07T23:45:00-05:00", TIT),
+        ("2026-03-06T23:00:00-05:00", TIT),
+    ]
+    rows = [_row(3 - i, datetime.fromisoformat(at), name) for i, (at, name) in enumerate(heard)]
+    url, _httpd = detector(rows=rows)
     monkeypatch.setattr(api, "datetime", Clock)
-    monkeypatch.setenv("TZ", "UTC")
+    monkeypatch.setenv("TZ", "America/New_York")
     systime.tzset()
     try:
-        assert source.species_since(24) == [(BLACKBIRD, 1)]
+        assert ApiSource(url).species_since(24) == [(TIT, 1), (BLACKBIRD, 1)]
     finally:
         monkeypatch.undo()
         systime.tzset()
@@ -575,7 +601,13 @@ def test_a_summary_stamped_without_an_offset_is_read_in_the_frames_zone(
 ):
     """BirdNET-Go before 20260712 stamped the summary bare. Compared against an
     aware cutoff that raised, and the service died before its first render."""
-    dated = fake.summary
+    dated, stamped = fake.summary, fake.detections
+
+    def unstamped(rows, limit=10):
+        return [
+            {key: value for key, value in row.items() if key != "timestamp"}
+            for row in stamped(rows, limit)
+        ]
 
     def bare(rows, start="", end="", limit=0):
         return [
@@ -584,6 +616,7 @@ def test_a_summary_stamped_without_an_offset_is_read_in_the_frames_zone(
         ]
 
     monkeypatch.setattr(fake, "summary", bare)
+    monkeypatch.setattr(fake, "detections", unstamped)
     heard = datetime.now().astimezone().replace(microsecond=0) - timedelta(hours=1)
     url, _httpd = detector(rows=[_row(1, heard, BLACKBIRD)])
     source = ApiSource(url)

@@ -133,16 +133,6 @@ def _time(value: str) -> datetime | None:
         return None
 
 
-def _window(hours: float) -> tuple[str, str]:
-    """The summary filters on whole dates. Include tomorrow because the station
-    may already be past midnight while the frame is still on today."""
-    if hours <= 0:
-        return "", ""
-    now = datetime.now().astimezone()
-    tomorrow = now + timedelta(days=1)
-    return (now - timedelta(hours=hours)).strftime(_DAY), tomorrow.strftime(_DAY)
-
-
 def _heard_since(row: dict, since: datetime | None) -> bool:
     """Whether a summary row falls in the window the dates only approximate.
     Upstream aggregates last_heard over the same rounded range, so a row whose
@@ -413,6 +403,34 @@ class ApiSource:
         )
         return rows[:1] if isinstance(rows, list) else [object()]
 
+    def _station_zone(self) -> tzinfo | None:
+        """The UTC offset on the station's newest row, or None, which `astimezone`
+        reads as the frame's own zone, when it has none to give. An expired row will
+        do, since the offset only changes with the clocks: a new one would cost a
+        request every few seconds while a slow summary is held."""
+        held = self._cache.get(("newest",))
+        try:
+            rows = held.value if held and isinstance(held.value, list) else self._newest()
+            return _aware(datetime.fromisoformat(rows[0]["timestamp"])).tzinfo
+        except (Unavailable, IndexError, KeyError, TypeError, ValueError):
+            return None
+
+    def _days(self, hours: float) -> list[dict]:
+        """The summary of the days a window touches, or of the whole record for 0
+        hours. It filters on the station's own dates, which can be a day behind the
+        frame's or a day ahead. So the range ends tomorrow, and starts on the earlier
+        of the station's date and the frame's. The station's alone will not do: its
+        offset is the newest row's, an hour out if the clocks changed since the
+        window began."""
+        if hours <= 0:
+            return self._summary()
+        now = datetime.now(UTC)
+        start = now - timedelta(hours=hours)
+        first = min(start.astimezone().date(), start.astimezone(self._station_zone()).date())
+        # Never left open: some BirdNET-Go before 20260321 then answer nothing (upstream #2223).
+        tomorrow = now.astimezone() + timedelta(days=1)
+        return self._summary(first.strftime(_DAY), tomorrow.strftime(_DAY))
+
     def _summary(self, start: str = "", end: str = "") -> list[dict]:
         def fetch() -> list[dict]:
             body = self._get("/analytics/species/summary", start_date=start, end_date=end)
@@ -494,13 +512,13 @@ class ApiSource:
         # shifts the ranking, never which birds reach the page.
         return _ranked(
             (row["scientific_name"], row["count"])
-            for row in self._summary(*_window(hours))
+            for row in self._days(hours)
             if _heard_since(row, since)
         )
 
     def last_heard(self, hours: float = 24) -> list[str]:
         since = datetime.now(UTC) - timedelta(hours=hours) if hours > 0 else None
-        rows = [row for row in self._summary(*_window(hours)) if _heard_since(row, since)]
+        rows = [row for row in self._days(hours) if _heard_since(row, since)]
         newest = sorted(
             rows, key=lambda row: (-_at(row.get("last_heard")).timestamp(), row["scientific_name"])
         )
