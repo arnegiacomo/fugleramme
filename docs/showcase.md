@@ -126,6 +126,12 @@ Frames people have running around the world. Click one to open it.
       <figcaption>Engadine, NSW, Australia <small>fugleramme.suranyami.com</small></figcaption>
     </a>
   </figure>
+  <figure>
+    <a href="https://birds.soderholm.app/">
+      <img src="https://birds.soderholm.app/collage.png" alt="The frame in Perth, Western Australia" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
+      <figcaption>Perth, WA, Australia <small>birds.soderholm.app</small></figcaption>
+    </a>
+  </figure>
 </div>
 
 Running one yourself and want to share with others? Post the link in
