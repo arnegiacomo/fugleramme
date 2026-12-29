@@ -229,6 +229,11 @@
     "source": "Keulemans",
     "url": "https://archive.org/details/ibis631891brit/page/n697/mode/1up"
   },
+  "birds/afrotis-afraoides.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/agapornis-roseicollis.webp": {
     "pose": "branch",
     "source": "Gordon",
@@ -339,6 +344,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVEgyptian_Goose.jpg"
   },
+  "birds/amadina-erythrocephala.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/amaurornis-phoenicurus.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -423,6 +433,11 @@
     "pose": "water",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVCommon_Teal.jpg"
+  },
+  "birds/anas-erythrorhyncha.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/anas-gracilis.webp": {
     "pose": "ground",
@@ -2108,6 +2123,11 @@
     "pose": "branch",
     "source": "Siebold",
     "url": "https://archive.org/details/faunajaponicasi4sieb/page/n282"
+  },
+  "birds/chlorophoneus-sulfureopectus.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/chondestes-grammacus-2.webp": {
     "pose": "ground",
@@ -6193,6 +6213,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://archive.org/details/BirdsAsiaJohnGoIVGoul/page/n35"
+  },
+  "birds/ortygospiza-atricollis.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/otus-manadensis.webp": {
     "pose": "branch",
