@@ -1479,6 +1479,11 @@
     "source": "Audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-372-common-buzzard.jpg"
   },
+  "birds/butorides-striata.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/butorides-virescens.webp": {
     "pose": "ground",
     "source": "DeKay",
@@ -2819,6 +2824,11 @@
     "source": "Smith",
     "url": "https://commons.wikimedia.org/wiki/File:Corythaixoides_concolor_1838.jpg"
   },
+  "birds/crithagra-atrogularis.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/crithagra-mozambica.webp": {
     "pose": "branch",
     "source": "Martinet",
@@ -3134,6 +3144,11 @@
     "source": "Levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Bessonornis_bicolor_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16300353.tif"
   },
+  "birds/dessonornis-humeralis.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/dicaeum-hirundinaceum.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -3438,6 +3453,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIReed_Bunting.jpg"
+  },
+  "birds/emberiza-tahapisi.webp": {
+    "pose": "ground",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/empidonax-alnorum-2.webp": {
     "pose": "branch",
@@ -5473,6 +5493,11 @@
     "pose": "branch",
     "source": "Pacific Railroad Reports",
     "url": "https://archive.org/details/reportsofexplora10unit/page/n646/mode/1up"
+  },
+  "birds/melaniparus-niger.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/melanitta-deglandi.webp": {
     "pose": "ground",
