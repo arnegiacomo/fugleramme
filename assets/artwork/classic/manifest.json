@@ -924,6 +924,16 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVCinereous_Shearwater.jpg"
   },
+  "birds/ardenna-pacifica.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/12932"
+  },
+  "birds/ardenna-tenuirostris.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/12940"
+  },
   "birds/ardeola-bacchus.webp": {
     "pose": "branch",
     "source": "Madarász",
@@ -1503,6 +1513,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://www.biodiversitylibrary.org/page/48400934"
+  },
+  "birds/cacatua-leadbeateri.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13888"
   },
   "birds/cacatua-sanguinea.webp": {
     "pose": "branch",
@@ -3324,6 +3339,11 @@
     "source": "Keulemans",
     "url": "https://archive.org/details/birdsaustralia3math/page/n588/mode/1up"
   },
+  "birds/egretta-picata.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13262"
+  },
   "birds/egretta-sacra.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -3659,6 +3679,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13426"
   },
+  "birds/esacus-magnirostris.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13486"
+  },
   "birds/estrilda-astrild.webp": {
     "pose": "branch",
     "source": "Keulemans",
@@ -3703,6 +3728,16 @@
     "pose": "branch",
     "source": "Martinet",
     "url": "https://commons.wikimedia.org/wiki/File:Eudynamys_horonata_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ18800311.tif"
+  },
+  "birds/eudyptula-minor-2.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/12828"
+  },
+  "birds/eudyptula-minor.webp": {
+    "pose": "water",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/12824"
   },
   "birds/euphagus-carolinus-2.webp": {
     "pose": "branch",
@@ -4149,6 +4184,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVRed-throated_Diver.jpg"
   },
+  "birds/gavicalis-versicolor.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14194"
+  },
   "birds/gavicalis-virescens.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -4223,6 +4263,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14770"
+  },
+  "birds/gerygone-magnirostris.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14774"
   },
   "birds/gerygone-mouki-2.webp": {
     "pose": "branch",
@@ -5079,6 +5124,11 @@
     "source": "Audubon",
     "url": "https://archive.org/details/birdsofamericafr07audu/page/n225/mode/1up"
   },
+  "birds/lathamus-discolor.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13708"
+  },
   "birds/leiothlypis-celata-2.webp": {
     "pose": "branch",
     "source": "Horsfall",
@@ -5654,6 +5704,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14712"
   },
+  "birds/melanodryas-vittata.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14708"
+  },
   "birds/meleagris-gallopavo.webp": {
     "pose": "ground",
     "source": "Audubon",
@@ -6029,6 +6084,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14822"
   },
+  "birds/myiagra-cyanoleuca.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14810"
+  },
   "birds/myiagra-inquieta.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -6098,6 +6158,16 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14412"
+  },
+  "birds/neophema-chrysostoma.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13748"
+  },
+  "birds/neophema-elegans.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13744"
   },
   "birds/neophron-percnopterus.webp": {
     "pose": "branch",
@@ -6374,6 +6444,11 @@
     "source": "DeKay",
     "url": "https://digitalcollections.nypl.org/items/510d47d9-76d6-a3d9-e040-e00a18064a99"
   },
+  "birds/pachycephala-olivacea.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14882"
+  },
   "birds/pachycephala-pectoralis.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -6383,6 +6458,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14906"
+  },
+  "birds/pachycephala-simplex.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14886"
   },
   "birds/pagophila-eburnea.webp": {
     "pose": "ground",
@@ -6729,6 +6809,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14716"
   },
+  "birds/petroica-rodinogaster.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14736"
+  },
   "birds/petroica-rosea.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -6838,6 +6923,11 @@
     "pose": "branch",
     "source": "Audubon",
     "url": "https://www.audubon.org/art/birds-of-america/evening-grosbeak-and-spotted-grosbeak"
+  },
+  "birds/philemon-argenticeps.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14094"
   },
   "birds/philemon-citreogularis.webp": {
     "pose": "branch",
@@ -7184,6 +7274,11 @@
     "source": "Gould",
     "url": "https://archive.org/details/birdsAustraliav5Goul/page/n115/mode/1up"
   },
+  "birds/platycercus-icterotis.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13780"
+  },
   "birds/plectorhyncha-lanceolata.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -7388,6 +7483,11 @@
     "pose": "branch",
     "source": "Fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Parus_rufescensDU1N028CA.JPG"
+  },
+  "birds/poephila-acuticauda.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14380"
   },
   "birds/polihierax-semitorquatus.webp": {
     "pose": "branch",
@@ -7648,6 +7748,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13672"
+  },
+  "birds/ptilotula-flavescens.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14166"
   },
   "birds/ptilotula-fusca.webp": {
     "pose": "branch",
@@ -8604,6 +8709,11 @@
     "source": "Siebold",
     "url": "https://commons.wikimedia.org/wiki/File:Sturnus_cineraceus_-_1833-1850_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15800089.tif"
   },
+  "birds/stagonopleura-bella.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14428"
+  },
   "birds/stagonopleura-guttata-2.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -8713,6 +8823,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVLittle_Tern.jpg"
+  },
+  "birds/sternula-nereis.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13048"
   },
   "birds/stictonetta-naevosa.webp": {
     "pose": "ground",
@@ -9048,6 +9163,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLittle_Bustard.jpg"
+  },
+  "birds/thalassarche-cauta.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13004"
   },
   "birds/thalasseus-bergii-2.webp": {
     "pose": "ground",
@@ -9639,6 +9759,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVSpur-winged_Plover.jpg"
   },
+  "birds/vanellus-tricolor.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13466"
+  },
   "birds/vanellus-vanellus-2.webp": {
     "pose": "ground",
     "source": "von Wright",
@@ -9813,6 +9938,16 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14006"
+  },
+  "birds/zosterops-luteus-2.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13998"
+  },
+  "birds/zosterops-luteus.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13998"
   },
   "birds/zosterops-simplex.webp": {
     "pose": "branch",
