@@ -17579,6 +17579,18 @@
    1200
   ]
  },
+ "birds/platalea-ajaja.webp": {
+  "box": [
+   0.092,
+   0.27,
+   0.953,
+   0.79
+  ],
+  "cut": [
+   1200,
+   958
+  ]
+ },
  "birds/platalea-leucorodia.webp": {
   "box": [
    0.11358917406106028,

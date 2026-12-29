@@ -7324,6 +7324,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14330"
   },
+  "birds/platalea-ajaja.webp": {
+    "pose": "ground",
+    "source": "Audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:321_Roseate_Spoonbill.jpg"
+  },
   "birds/platalea-leucorodia.webp": {
     "pose": "ground",
     "source": "Gould",
