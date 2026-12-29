@@ -10044,6 +10044,11 @@
     "source": "Audubon",
     "url": "https://www.audubon.org/art/birds-of-america/white-crowned-sparrow"
   },
+  "birds/zonotrichia-querula.webp": {
+    "pose": "branch",
+    "source": "Audubon",
+    "url": "https://archive.org/details/birdsofamericafr07audu/page/n469/mode/1up"
+  },
   "birds/zoothera-aurea.webp": {
     "pose": "branch",
     "source": "Gould",
