@@ -414,6 +414,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVPintail_Duck.jpg"
   },
+  "birds/anas-capensis.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/anas-castanea.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -838,6 +843,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:Aquila_Imperialis_by_John_Gould.jpg"
+  },
+  "birds/aquila-rapax.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/archilochus-alexandri-2.webp": {
     "pose": "branch",
@@ -1969,6 +1979,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRufous_Sedge_Warbler.jpg"
   },
+  "birds/cercotrichas-leucophrys.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/cereopsis-novaehollandiae.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -2478,6 +2493,11 @@
     "pose": "ground",
     "source": "Audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-76-virginian-partridge.jpg"
+  },
+  "birds/colius-colius.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/colius-striatus.webp": {
     "pose": "branch",
@@ -3648,6 +3668,11 @@
     "pose": "branch",
     "source": "Audubon",
     "url": "https://archive.org/details/birdsofamericafr07audu/page/n499/mode/1up"
+  },
+  "birds/euplectes-afer.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/euplectes-orix.webp": {
     "pose": "branch",
