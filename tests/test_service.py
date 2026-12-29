@@ -118,8 +118,8 @@ def test_the_loop_draws_a_style_from_the_data_folder(tmp_path, images, detector)
 def test_a_render_error_holds_the_page_instead_of_ending_the_service(
     tmp_path, images, detector, monkeypatch, caplog
 ):
-    """An unreadable plate raises from deep in the render. Ending the process would
-    have systemd restart it into the same file every few seconds."""
+    """A missing font raises from deep in the render. Ending the process would
+    have systemd restart it into the same error every few seconds."""
     url, _httpd = detector(count=40, seed=0)
     monkeypatch.setattr(api, "_TTL", 0)
     monkeypatch.setattr(api, "_HOLD", 0)

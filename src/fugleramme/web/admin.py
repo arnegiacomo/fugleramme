@@ -57,6 +57,7 @@ from ..names import (
 from ..render.collage import KEY_LIMIT, NO_LIMIT, RANKINGS, by_species
 from ..render.fonts import FONTS, LABEL_SIZES, face, load, needs_shaping
 from ..render.packing import LAYOUTS
+from ..render.page import opens
 from ..settings import (
     ALL_TIME,
     DEFAULT_LIMIT,
@@ -272,7 +273,7 @@ def subjects(ctx: modes.Context) -> list[tuple[str, str | None, str]]:
     rows: list[tuple[str, str | None, str]] = []
     for name in modes.subjects(ctx):
         pick = image_for(name, ctx.style_dir, ctx.day)
-        if not pick:
+        if not pick or not opens(pick):
             rows.append((name, None, ""))
             continue
         rows.append((name, *_credit(ctx, pick)))
@@ -351,7 +352,7 @@ def info(ctx: modes.Context, settings: Settings) -> str:
     how the page chose them, and who made the border, with the borders' terms beside
     the style's. It is open to anyone the page is, so it says nothing of the detector."""
     picks = [(name, image_for(name, ctx.style_dir, ctx.day)) for name in modes.subjects(ctx)]
-    drawn = [(name, art) for name, art in picks if art]
+    drawn = [(name, art) for name, art in picks if art and opens(art)]
     terms = []
     spec = ctx.style_spec
     if spec.terms or spec.url:

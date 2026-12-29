@@ -156,7 +156,8 @@ def _plate(call) -> Path:
 
 def test_a_plate_is_decoded_once_to_pack_and_once_to_draw(tmp_path):
     """Once and kept would hold every decoded plate for the whole render, and a page
-    whose layout is cached has nothing to pack."""
+    whose layout is cached has nothing to pack. The first page also finds out whether
+    each one opens (`page.opens`)."""
     entries = []
     for n in range(5):
         art = tmp_path / f"bird{n}.png"
@@ -169,8 +170,8 @@ def test_a_plate_is_decoded_once_to_pack_and_once_to_draw(tmp_path):
         render_collage(entries, (500, 400), show_names=False)
         both = Counter(_plate(call) for call in opened.call_args_list)
 
-    assert packed == {art: 2 for _name, art in entries}
-    assert both == {art: 3 for _name, art in entries}
+    assert packed == {art: 3 for _name, art in entries}
+    assert both == {art: 4 for _name, art in entries}
 
 
 def _calls(work) -> int:

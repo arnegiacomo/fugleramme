@@ -54,6 +54,7 @@ from .page import (
     flat_mode,
     label_px,
     mark_room,
+    opens,
     second_share,
     stamp,
     text_mask,
@@ -517,7 +518,7 @@ def render_collage_page(
     """
     canvas = blank(resolution, textured)
 
-    kept = [(name, path) for name, path in entries if path is not None]
+    kept = [(name, path) for name, path in entries if path is not None and opens(path)]
     if not kept:
         draw_perch(canvas, perches, day_ordinal() if day is None else day, textured, perch_margin)
         return canvas, ()

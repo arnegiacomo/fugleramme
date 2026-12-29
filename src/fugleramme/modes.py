@@ -52,7 +52,7 @@ from .render.collage import (
     render_collage_page,
     selected_species,
 )
-from .render.page import NEW, NO_MARGIN, Edges, day_ordinal, perch_of
+from .render.page import NEW, NO_MARGIN, Edges, day_ordinal, mended, opens, perch_of
 from .render.plate import PLATE_MARGIN, render_plate
 from .render.setup import setup_page
 from .source import Source, Species, Unavailable
@@ -457,6 +457,9 @@ def _latest_key(ctx: Context) -> tuple:
 
 
 def _bird_page(ctx: Context, name: str, note: str) -> tuple[Image.Image, Birds]:
+    art = image_for(name, ctx.style_dir, ctx.day)
+    if art is None or not opens(art):
+        return _plate(ctx, None), ()
     new = _newcomers(ctx)
     return _plate(ctx, name, note, new), _birds(ctx, (name,), False, new)
 
@@ -573,6 +576,7 @@ def state_key(ctx: Context) -> tuple:
         *(() if spec.paper_halo else ("no halo",)),
         # The same for the key's names being left out.
         *(("no key names",) if ctx.name_key_hidden and mode.windowed else ()),
+        *mended(),
         # Last, and only with a border, so a frame without one keeps the key it had.
         *((ctx.border.folder.name, ctx.border_inside) if ctx.border else ()),
     )

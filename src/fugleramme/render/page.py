@@ -6,9 +6,11 @@ holds forty birds or one, so the collage and the plate draw from here.
 
 from __future__ import annotations
 
+import logging
 import math
 from collections.abc import Sequence
 from datetime import date
+from functools import cache
 from pathlib import Path
 from typing import NamedTuple
 
@@ -17,6 +19,8 @@ from PIL import Image, ImageDraw, ImageFont
 from ..names import spec_of
 from . import fonts
 from .paper import PAD, PANEL_PAPER, paper_texture, process_sprite
+
+log = logging.getLogger(__name__)
 
 INK = (30, 30, 30)
 PANEL_INK = (0, 0, 0)  # exact palette black: the dither leaves it alone
@@ -82,6 +86,47 @@ def second_share(px: float, short: int, glass: int) -> float:
     and every output of a page agree on it, since it is a share of the page."""
     floor = MIN_LABEL_PX * short / glass
     return min(1.0, max(SECOND_LANGUAGE, floor / px))
+
+
+# Each image that did not open, and its mtime the first time.
+_left_out: dict[Path, int] = {}
+
+
+def _mtime(path: Path) -> int:
+    try:
+        return path.stat().st_mtime_ns
+    except OSError:
+        return 0
+
+
+def opens(path: Path) -> bool:
+    """Whether an image can be drawn. One that cannot is left off the page, or a single
+    damaged file would cost every bird on it."""
+    mtime = _mtime(path)
+    try:
+        _decoded(path, mtime)
+    except Exception as exc:
+        if path not in _left_out:
+            log.warning("Leaving out %s, which can't be opened: %s", path, exc)
+            _left_out[path] = mtime
+        return False
+    return True
+
+
+def mended() -> tuple[tuple[str, int], ...]:
+    """The images left out that have changed since, for the page's key: one may have been
+    drawn while it was still being copied, and nothing else about the page changes when
+    the copy is done."""
+    changed = ((str(path), _mtime(path), then) for path, then in list(_left_out.items()))
+    return tuple((path, now) for path, now, then in changed if now != then)
+
+
+@cache
+def _decoded(path: Path, _changed: int) -> None:
+    """Decodes the whole image, since a file cut short fails only then. Remembered once it
+    works, so a good image pays for this once."""
+    with Image.open(path) as image:
+        image.load()
 
 
 def trim(path: Path) -> Image.Image:
@@ -281,8 +326,10 @@ def day_ordinal() -> int:
 
 
 def perch_of(perches: Sequence[Path], day: int) -> Path | None:
-    """The perch an empty page draws on `day`, or None when the style has none."""
-    return perches[day % len(perches)] if perches else None
+    """The perch an empty page draws on `day`, or None when the style has none or that one
+    does not open."""
+    path = perches[day % len(perches)] if perches else None
+    return path if path and opens(path) else None
 
 
 def draw_perch(

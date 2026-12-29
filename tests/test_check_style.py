@@ -78,6 +78,8 @@ def test_a_pack_that_uses_the_whole_format_passes(pack):
 def test_a_folder_with_only_images_passes(tmp_path):
     _draw(tmp_path / BIRD)
     _draw(tmp_path / "birds" / "corvus-monedula.png")  # an older name
+    _draw(tmp_path / "birds" / "Parus major 2.webp")
+    (tmp_path / "birds" / "._turdus-merula.webp").write_bytes(b"a Mac's hidden file")
     _draw(tmp_path / "birds" / "tetrao-urogallus-x-lagopus-lagopus.webp")
     (tmp_path / "birds" / "notes.txt").touch()
     report = check_style.check(tmp_path)
@@ -88,7 +90,7 @@ def test_a_folder_with_only_images_passes(tmp_path):
     ("name", "said"),
     [
         ("turdus-merla.webp", 'Did you mean "turdus-merula"?'),
-        ("Turdus merula-2.webp", 'Did you mean "turdus-merula"?'),
+        ("turdus_merula.webp", 'Did you mean "turdus-merula"?'),
         ("turdus-merula-male.webp", 'Did you mean "turdus-merula"?'),
         ("blackbird.webp", "scientific name"),
         ("parus-major.jpg", "Save it as WebP or PNG"),
@@ -147,13 +149,6 @@ def test_a_misspelt_birds_folder_is_told_once(pack):
     (pack / "birds").rename(pack / "bird")
     [(where, message)] = check_style.check(pack).fails
     assert (where, 'Did you mean "birds"?' in message) == ("bird", True)
-
-
-def test_the_hidden_file_of_a_mac_only_fails_as_an_image(pack):
-    (pack / "birds" / "._turdus-merula.webp").write_bytes(b"mac")
-    [(where, message)] = check_style.check(pack).fails
-    assert where == "birds/._turdus-merula.webp"
-    assert "can't be opened" in message
 
 
 @pytest.mark.parametrize("name", ["style.json", "manifest.json", "geometry.json"])

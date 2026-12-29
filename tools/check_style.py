@@ -34,6 +34,7 @@ from fugleramme.names import (
     SPACING,
     STYLE_SPEC,
     SUFFIXES,
+    _shape,
     artwork_in,
     licence_of,
     normalize,
@@ -98,7 +99,7 @@ def _misspelt(given: Collection[str], known: Collection[str]) -> dict[str, str]:
 
 def _bird_meant(stem: str) -> str:
     """The bird a file name the frame does not know is most likely for, or ""."""
-    words = re.sub(r"[^a-z]+", "-", stem.lower()).strip("-").split("-")
+    words = re.sub(r"[^a-z]+", "-", stem).strip("-").split("-")
     labels = taxa.labels()
     if normalize("-".join(words[:2])) in labels:  # "turdus-merula-male"
         return "-".join(words[:2])
@@ -106,19 +107,20 @@ def _bird_meant(stem: str) -> str:
 
 
 def _check_bird_name(path: Path, where: str, report: Report) -> None:
-    named = BIRD_NAME.fullmatch(path.stem)
-    bird = re.sub(r"-\d+$", "", path.stem)
+    stem = _shape(path.stem)
+    named = BIRD_NAME.fullmatch(stem)
+    bird = re.sub(r"-\d+$", "", stem)
     # A hybrid is never detected, and nobody names a file for one by accident.
     if named and ("-x-" in bird or normalize(bird) in taxa.labels()):
         return
-    meant = _bird_meant(path.stem)
+    meant = _bird_meant(stem)
     # A real bird off the label list can be spelled much like another one on it.
     if meant and not (named and normalize(bird) in _MASS):
         report.fail(where, f'The frame never draws this name. Did you mean "{meant}"? {NUMBERS}')
     elif not named:
         report.fail(
             where,
-            "Name the file after the bird's scientific name, in lowercase with hyphens, like "
+            "Name the file after the bird's scientific name, like "
             f'"turdus-merula.webp". {NUMBERS}',
         )
     else:
@@ -132,6 +134,8 @@ def _check_images(style: Path, report: Report) -> dict[str, Look | None]:
     for folder in (style / BIRDS, style / PERCHES):
         for path in sorted(folder.rglob("*")):
             where = path.relative_to(style).as_posix()
+            if path.name.startswith("."):
+                continue  # as the frame does
             if path.parent != folder:
                 if path.suffix.lower() in IMAGES:
                     report.fail(
@@ -141,8 +145,7 @@ def _check_images(style: Path, report: Report) -> dict[str, Look | None]:
                     )
             elif path.suffix in SUFFIXES:
                 images.append(path)
-                # A Mac leaves hidden "._" files, which are not images.
-                if folder.name == BIRDS and not path.name.startswith("."):
+                if folder.name == BIRDS:
                     _check_bird_name(path, where, report)
             elif path.suffix.lower() in IMAGES:
                 report.fail(
@@ -157,12 +160,12 @@ def _check_images(style: Path, report: Report) -> dict[str, Look | None]:
     for path, look in looks.items():
         where = path.relative_to(style).as_posix()
         if path not in drawn:
-            report.warn(where, "Not used, because there is a .webp with the same name.")
+            report.warn(where, "Not used, because another image is for the same name.")
         elif look is None:
             report.fail(
                 where,
-                "This image can't be opened, or is far too large. Save it again or delete it: "
-                "the frame can't draw a page with it.",
+                "This image can't be opened, or is far too large, so the frame leaves it out. "
+                "Save it again.",
             )
         elif look.strongest <= INK_ALPHA:
             report.fail(where, "This image is fully transparent.")

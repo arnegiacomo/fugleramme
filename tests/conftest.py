@@ -17,7 +17,7 @@ from PIL import Image
 from fugleramme import fake, languages, service
 from fugleramme.api import ApiSource
 from fugleramme.names import SUFFIXES
-from fugleramme.render import collage
+from fugleramme.render import collage, page
 
 ARTWORK = Path(__file__).resolve().parents[1] / "assets" / "artwork"
 
@@ -117,6 +117,12 @@ def _no_disk_sync(monkeypatch):
 def _no_cached_layouts():
     """A module global, so one test's packing must not answer for the next."""
     collage._layouts.clear()
+
+
+@pytest.fixture(autouse=True)
+def _no_opened_images():
+    page._decoded.cache_clear()
+    page._left_out.clear()
 
 
 @pytest.fixture

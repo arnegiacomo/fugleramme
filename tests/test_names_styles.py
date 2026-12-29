@@ -16,6 +16,7 @@ from fugleramme.names import (
     PERCHES,
     STYLE_SPEC,
     StyleSpec,
+    artwork_in,
     available_styles,
     drawable_keys,
     image_for,
@@ -101,6 +102,31 @@ def test_variants_are_the_styles_own_numbered_files(tmp_path):
     # No union across styles: only the active one is drawn from.
     assert [p.stem for p in variants_for("Turdus merula", tmp_path / "custom")] == ["turdus-merula"]
     assert variants_for("Turdus merula", None) == []
+
+
+def test_a_bird_is_found_however_its_name_is_written(tmp_path):
+    """Counted and drawn alike. The tests run on Macs too, where capitals do not matter
+    on disk, so the spaces are what tell the two apart there."""
+    _make(tmp_path, "custom", "Turdus merula", "turdus merula 2", "Corvus-corax")
+    style = tmp_path / "custom"
+    assert [p.stem for p in variants_for("Turdus merula", style)] == [
+        "Turdus merula",
+        "turdus merula 2",
+    ]
+    assert [p.name for p in variants_for("Corvus corax", style)] == ["Corvus-corax.png"]
+    assert drawable_keys(style) == {"turdus-merula", "corvus-corax"}
+    # The name the format asks for wins, over a WebP too.
+    _make(tmp_path, "custom", "turdus-merula")
+    (style / "birds" / "Turdus merula.webp").write_bytes(b"x")
+    assert variants_for("Turdus merula", style)[0].name == "turdus-merula.png"
+
+
+def test_a_hidden_file_is_not_artwork(tmp_path):
+    _make(tmp_path, "custom", "turdus-merula", "._turdus-merula", "._corvus-corax")
+    (tmp_path / "custom" / PERCHES).mkdir()
+    (tmp_path / "custom" / PERCHES / "._oak.png").write_bytes(b"x")
+    assert [p.stem for p in artwork_in(tmp_path / "custom" / "birds")] == ["turdus-merula"]
+    assert perches_for(tmp_path / "custom") == []
 
 
 def test_variants_exclude_a_hybrid_file(tmp_path):

@@ -150,6 +150,7 @@ _listings: dict[Path, tuple[int, dict[str, Path], set[str]]] = {}
 
 def _listing(folder: Path) -> tuple[dict[str, Path], set[str]]:
     """A folder's artwork keyed on stem, and the species keys those stems make.
+    A stem is read in the file-key shape, so "Turdus merula.webp" is a blackbird too.
     One entry per stem: a folder holding both formats for a bird would otherwise
     draw it twice and hold it as two variants.
 
@@ -163,19 +164,15 @@ def _listing(folder: Path) -> tuple[dict[str, Path], set[str]]:
     cached = _listings.get(folder)
     if cached is not None and cached[0] == stat.st_mtime_ns:
         return cached[1], cached[2]
-    found: dict[str, Path] = {}
-    for suffix in reversed(SUFFIXES):  # preferred last: it overwrites the rest
-        for path in folder.glob(f"*{suffix}"):
-            found[path.stem] = path
+    # Not the hidden "._" files a Mac leaves beside a copied image.
+    files = [p for s in SUFFIXES for p in folder.glob(f"*{s}") if not p.name.startswith(".")]
+    # Preferred last: a file named in the file-key shape, then the first of SUFFIXES.
+    files.sort(key=lambda p: (_shape(p.stem) == p.stem, -SUFFIXES.index(p.suffix)))
+    found = {_shape(path.stem): path for path in files}
     keys = {normalize(_NUMBERED.sub("", stem)) for stem in found}
     if time.time() - stat.st_mtime > _SETTLED:
         _listings[folder] = (stat.st_mtime_ns, found, keys)
     return found, keys
-
-
-def _artwork(folder: Path, stem: str) -> Path | None:
-    """The one file a stem resolves to, in SUFFIXES order."""
-    return next((path for s in SUFFIXES if (path := folder / f"{stem}{s}").exists()), None)
 
 
 def artwork_in(folder: Path) -> list[Path]:
@@ -237,14 +234,12 @@ def variants_for(scientific_name: str, style_dir: Path | None) -> list[Path]:
     """
     if style_dir is None:
         return []
-    folder = style_dir / BIRDS
+    found, _keys = _listing(style_dir / BIRDS)
     variants: list[Path] = []
     for key in artwork_keys(scientific_name):
         numbered = re.compile(rf"{re.escape(key)}-(\d+)")
-        base = [path] if (path := _artwork(folder, key)) else []
-        rest = [
-            (m, p) for stem, p in _listing(folder)[0].items() if (m := numbered.fullmatch(stem))
-        ]
+        base = [found[key]] if key in found else []
+        rest = [(m, p) for stem, p in found.items() if (m := numbered.fullmatch(stem))]
         variants += base + [p for _m, p in sorted(rest, key=lambda mp: int(mp[0].group(1)))]
     return variants
 
@@ -253,8 +248,8 @@ def drawable_keys(style_dir: Path | None) -> set[str]:
     """Every species key the style can draw, from one directory listing.
 
     The plate modes ask this of the whole life list on every poll, and
-    variants_for costs a file lookup and a search of the listing per species - a
-    hundred of them several times a minute is real work on an SD card.
+    variants_for searches the listing once per species - a hundred of them several
+    times a minute is real work on a small Pi.
     """
     return _listing(style_dir / BIRDS)[1] if style_dir else set()
 

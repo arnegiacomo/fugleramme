@@ -220,6 +220,17 @@ def test_the_info_panel_shows_an_images_licence_after_its_artist(
     assert shown.format(artist=artist, licence=licence) in admin.info(ctx, Settings())
 
 
+@pytest.mark.parametrize("mode", ["collage", "latest"])
+def test_a_bird_whose_image_will_not_open_is_not_credited(tmp_path, source, mode):
+    ctx = _pack(tmp_path, source, entry={"source": "Jo"}, mode=mode)
+    assert "Jo" in admin.info(ctx, Settings())
+    assert ("Turdus merula", "Jo", "") in admin.subjects(ctx)
+    for image in (ctx.style_dir / "birds").iterdir():
+        image.write_bytes(b"")
+    assert "Jo" not in admin.info(ctx, Settings())
+    assert ("Turdus merula", None, "") in admin.subjects(ctx)
+
+
 def test_an_image_with_no_licence_shows_its_artist_alone(tmp_path, source):
     ctx = _pack(tmp_path, source, entry={"source": "Jo", "licence_url": CC})
     assert "<div>Jo</div>" in admin.info(ctx, Settings())

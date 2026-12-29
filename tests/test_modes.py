@@ -123,6 +123,64 @@ def test_an_empty_record_falls_back_to_the_perch(tmp_path, images, source, mode)
     assert np.asarray(page).std() > 1  # the branch, not bare paper
 
 
+def _bare(page: Image.Image) -> bool:
+    """Nothing on the panel's flat paper."""
+    return page.getcolors() == [(page.width * page.height, PANEL_PAPER)]
+
+
+def test_an_image_that_will_not_open_costs_the_page_that_bird_alone(
+    tmp_path, images, source, caplog
+):
+    birds = images / "classic" / "birds"
+    whole = (birds / "parus-major.png").read_bytes()
+    (birds / "parus-major.png").write_bytes(whole[: len(whole) // 2])
+    detections = source(rows=[_row(2, TIT, 1), _row(1, BLACKBIRD, 2)])
+
+    page, listing = modes.page(_ctx(detections, images, tmp_path, "collage"))
+    assert [bird.scientific_name for bird in listing.birds] == [BLACKBIRD]
+    assert not _bare(page)
+    assert "parus-major.png" in caplog.text
+
+    # The tit is the latest bird and the newest, so those pages have none to draw.
+    for mode in ("latest", "arrival"):
+        page, listing = modes.page(_ctx(detections, images, tmp_path, mode))
+        assert listing.birds == ()
+        assert not _bare(page)  # the branch
+
+    assert caplog.text.count("Leaving out") == 1
+
+
+def test_an_image_drawn_while_it_was_copied_comes_back_once_it_is_whole(tmp_path, images, source):
+    """And the page settles: a key that kept moving would refresh e-ink all day."""
+    tit = images / "classic" / "birds" / "parus-major.png"
+    whole = tit.read_bytes()
+    tit.write_bytes(whole[: len(whole) // 2])
+    os.utime(tit, ns=(1, 1))
+    ctx = _ctx(source(rows=[_row(1, TIT, 1)]), images, tmp_path, "latest")
+    before = modes.state_key(ctx)
+    assert modes.page(ctx)[1].birds == ()
+    assert modes.state_key(ctx) == before
+
+    tit.write_bytes(whole[: len(whole) // 2 + 5])  # further along, and still not whole
+    os.utime(tit, ns=(2, 2))
+    further = modes.state_key(ctx)
+    assert modes.page(ctx)[1].birds == ()
+    assert modes.state_key(ctx) == further
+
+    tit.write_bytes(whole)
+    after = modes.state_key(ctx)
+    assert after not in (before, further)
+    assert [bird.scientific_name for bird in modes.page(ctx)[1].birds] == [TIT]
+    assert modes.state_key(ctx) == after
+
+
+def test_a_perch_that_will_not_open_leaves_bare_paper(tmp_path, images, source):
+    (images / "classic" / "perches" / "twig.png").write_bytes(b"")
+    page, listing = modes.page(_ctx(source(rows=[]), images, tmp_path, "collage"))
+    assert _bare(page)
+    assert listing.perch is None
+
+
 def test_the_latest_bird_holds_the_page_while_the_same_bird_calls(tmp_path, images, detector):
     rows = [_row(1, BLACKBIRD, 2)]
     url, _httpd = detector(rows=rows)
