@@ -6369,6 +6369,11 @@
     "source": "Elliot",
     "url": "https://digitalcollections.nypl.org/items/c8b2f660-c6d2-012f-d2fc-58d385a7bc34"
   },
+  "birds/nyctanassa-violacea.webp": {
+    "pose": "ground",
+    "source": "Audubon",
+    "url": "https://media.audubon.org/boa_illustration/plate-336-yellow-crowned-heron.jpg"
+  },
   "birds/nycticorax-caledonicus.webp": {
     "pose": "ground",
     "source": "Gould",
