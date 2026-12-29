@@ -2809,6 +2809,16 @@
     "source": "Temminck",
     "url": "https://archive.org/details/Nouveaurecueild2Temm/page/n253/mode/1up"
   },
+  "birds/creatophora-cinerea-2.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell02leva/page/n270/mode/1up"
+  },
+  "birds/creatophora-cinerea.webp": {
+    "pose": "ground",
+    "source": "Gordon",
+    "url": "https://commons.wikimedia.org/wiki/File:Creatophora_cinerea_(Lelspreeuw),_RP-T-1914-17-273.jpg"
+  },
   "birds/crex-crex-2.webp": {
     "pose": "ground",
     "source": "von Wright",
@@ -4684,6 +4694,11 @@
     "source": "Bree",
     "url": "https://commons.wikimedia.org/wiki/File:A_history_of_the_birds_of_Europe_(Plate_47)_(8157837690).jpg"
   },
+  "birds/indicator-indicator.webp": {
+    "pose": "branch",
+    "source": "Temminck",
+    "url": "https://archive.org/details/Nouveaurecueild3Temm/page/n525/mode/1up"
+  },
   "birds/irediparra-gallinacea.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -5348,6 +5363,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://www.biodiversitylibrary.org/page/48401230"
+  },
+  "birds/malaconotus-blanchoti.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell06leva/page/n200/mode/1up"
   },
   "birds/malacorhynchus-membranaceus.webp": {
     "pose": "water",
@@ -8818,6 +8838,11 @@
     "pose": "branch",
     "source": "von Wright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00208.jpg"
+  },
+  "birds/sylvietta-rufescens.webp": {
+    "pose": "branch",
+    "source": "Levaillant",
+    "url": "https://archive.org/details/histoirenaturell03leva/page/n227/mode/1up"
   },
   "birds/symposiachrus-trivirgatus-2.webp": {
     "pose": "ground",
