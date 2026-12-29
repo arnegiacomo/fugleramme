@@ -662,6 +662,46 @@ def test_a_window_the_feed_cannot_reach_falls_back_to_the_summary(detector, monk
         assert not caplog.text
 
 
+def test_a_full_feed_of_bats_falls_back_to_the_summary(detector, caplog):
+    now = datetime.now().astimezone()
+    rows = [
+        _row(api._WINDOW_SCAN + 1 - i, now - timedelta(seconds=i), "Pipistrellus pipistrellus")
+        for i in range(api._WINDOW_SCAN)
+    ]
+    rows.append(_row(1, now - timedelta(hours=1), BLACKBIRD))
+    url, _httpd = detector(rows=rows)
+
+    with caplog.at_level(logging.WARNING):
+        assert ApiSource(url).species_since(WINDOW) == [(BLACKBIRD, 1)]
+    assert "do not reach" in caplog.text
+
+
+@pytest.mark.parametrize("birds", [[], [BLACKBIRD]], ids=["no birds", "one bird"])
+def test_a_full_feed_of_bats_that_reaches_the_cutoff_is_counted(
+    detector, monkeypatch, caplog, birds
+):
+    """The feed's oldest row says how far it reaches, not its oldest bird."""
+    now = datetime.now().astimezone()
+    names = [*birds, *["Pipistrellus pipistrellus"] * 3]
+    rows = [_row(9 - i, now - timedelta(hours=1 + 3 * i), name) for i, name in enumerate(names)]
+    url, _httpd = detector(rows=rows)
+    monkeypatch.setattr(api, "_WINDOW_SCAN", len(rows))
+
+    with caplog.at_level(logging.WARNING):
+        assert ApiSource(url).species_since(WINDOW) == [(name, 1) for name in birds]
+    assert not caplog.text
+
+
+def test_a_full_feed_ending_in_an_unreadable_row_raises(monkeypatch):
+    detections = ApiSource("http://detector.invalid")
+    monkeypatch.setattr(api, "_WINDOW_SCAN", 1)
+    monkeypatch.setattr(
+        detections, "_feed", lambda _: [{"scientificName": "Pipistrellus pipistrellus"}]
+    )
+    with pytest.raises(Unavailable, match="unreadable"):
+        detections.species_since(WINDOW)
+
+
 def test_an_unreachable_detector_is_only_asked_once_a_tick(detector, monkeypatch):
     """A hostname that will not resolve costs a DNS timeout per call, and one
     admin page makes five. The TTL has to hold the failure, not just the answer."""

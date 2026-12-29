@@ -481,8 +481,8 @@ class ApiSource:
 
     def recent(self, limit: int = 20) -> list[Detection]:
         try:
-            # Not in `_feed`: `_counted` reads the raw row count to spot a feed
-            # that ran out before reaching its cutoff.
+            # Not in `_feed`: `_counted` reads the raw row count and the last row to
+            # spot a feed that ran out before reaching its cutoff.
             return [
                 _detection(row)
                 for row in self._feed(limit)
@@ -494,11 +494,16 @@ class ApiSource:
 
     def _counted(self, hours: float) -> list[tuple[str, int]] | None:
         """A sub-day window counted off the feed, or None when the feed ran out
-        before reaching the cutoff and the count would be short."""
+        before reaching the cutoff and the count would be short. How far it reached
+        is read off its last row, bird or not."""
         since = datetime.now(UTC) - timedelta(hours=hours)
         heard = self.recent(_WINDOW_SCAN)
-        oldest = min((d.detected_at for d in heard), default=since)
-        if oldest > since and len(self._feed(_WINDOW_SCAN)) >= _WINDOW_SCAN:
+        rows = self._feed(_WINDOW_SCAN)
+        try:
+            short = len(rows) >= _WINDOW_SCAN and _detection(rows[-1]).detected_at > since
+        except (AttributeError, KeyError, TypeError, ValueError) as error:
+            raise Unavailable(f"unreadable detections: {error}") from error
+        if short:
             log.warning("The %d newest detections do not reach %gh back", _WINDOW_SCAN, hours)
             return None
         return _ranked(Counter(d.scientific_name for d in heard if d.detected_at >= since).items())
