@@ -1084,11 +1084,6 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIGoshawk.jpg"
   },
-  "birds/astur-melanoleucus.webp": {
-    "pose": "branch",
-    "source": "Ford",
-    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
-  },
   "birds/athene-cunicularia.webp": {
     "pose": "branch",
     "source": "Audubon",
@@ -1553,6 +1548,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14460"
+  },
+  "birds/calamonastes-fasciolatus.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/calamospiza-melanocorys.webp": {
     "pose": "branch",
@@ -3874,6 +3874,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIPeregrine_Falcon.jpg"
   },
+  "birds/falco-rupicoloides.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/falco-rusticolus-2.webp": {
     "pose": "branch",
     "source": "von Wright",
@@ -4063,6 +4068,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVFulmar_Petrel.jpg"
+  },
+  "birds/fulmarus-glacialoides.webp": {
+    "pose": "water",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/furnarius-rufus.webp": {
     "pose": "branch",
@@ -5924,6 +5934,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14798"
   },
+  "birds/micronisus-gabar.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/milvus-migrans.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -6189,6 +6204,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14412"
   },
+  "birds/neophedina-cincta.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/neophema-chrysostoma.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -6223,6 +6243,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVRed-crested_Duck.jpg"
+  },
+  "birds/nettapus-auritus.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/nettapus-pulchellus.webp": {
     "pose": "ground",
