@@ -1074,6 +1074,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIGoshawk.jpg"
   },
+  "birds/astur-melanoleucus.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/athene-cunicularia.webp": {
     "pose": "branch",
     "source": "Audubon",
@@ -1328,6 +1333,11 @@
     "pose": "ground",
     "source": "von Wright",
     "url": "https://commons.wikimedia.org/wiki/File:Svenska_F%C3%A5glar_(Branta_ruficollis).jpg"
+  },
+  "birds/bubalornis-niger.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/bubo-ascalaphus.webp": {
     "pose": "branch",
@@ -1985,6 +1995,11 @@
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIRufous_Sedge_Warbler.jpg"
   },
   "birds/cercotrichas-leucophrys.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
+  "birds/cercotrichas-paena.webp": {
     "pose": "branch",
     "source": "Ford",
     "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
@@ -2839,6 +2854,11 @@
     "source": "Ford",
     "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
+  "birds/crithagra-flaviventris.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/crithagra-gularis.webp": {
     "pose": "branch",
     "source": "Ford",
@@ -2938,6 +2958,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIRuppells_Warbler.jpg"
+  },
+  "birds/curruca-subcoerulea.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/curruca-undata-2.webp": {
     "pose": "branch",
@@ -5374,6 +5399,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13112"
   },
+  "birds/malcorus-pectoralis.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/malurus-assimilis.webp": {
     "pose": "branch",
     "source": "Grönvold",
@@ -6313,6 +6343,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://archive.org/details/BirdsAsiaJohnGoIVGoul/page/n35"
+  },
+  "birds/ortygornis-sephaena.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/ortygospiza-atricollis.webp": {
     "pose": "branch",
@@ -7354,6 +7389,11 @@
     "source": "Fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Parus_rufescensDU1N028CA.JPG"
   },
+  "birds/polihierax-semitorquatus.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/poliocephalus-poliocephalus.webp": {
     "pose": "water",
     "source": "Gould",
@@ -7443,6 +7483,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVSpotted_Crake.jpg"
+  },
+  "birds/prinia-flavicans.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/prinia-flaviventris.webp": {
     "pose": "branch",
@@ -9618,6 +9663,11 @@
     "pose": "branch",
     "source": "Gordon",
     "url": "https://commons.wikimedia.org/wiki/File:Vidua_macroura_(Dominikanerwida)_en_sprinkhaan,_RP-T-1914-17-282.jpg"
+  },
+  "birds/vidua-regia.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/vireo-cassinii.webp": {
     "pose": "branch",
