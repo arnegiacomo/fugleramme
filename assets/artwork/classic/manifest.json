@@ -1294,6 +1294,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCommon_Bittern.jpg"
   },
+  "birds/bradornis-mariquensis.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/branta-bernicla-2.webp": {
     "pose": "ground",
     "source": "von Wright",
@@ -1343,6 +1348,11 @@
     "pose": "ground",
     "source": "von Wright",
     "url": "https://commons.wikimedia.org/wiki/File:Svenska_F%C3%A5glar_(Branta_ruficollis).jpg"
+  },
+  "birds/brunhilda-erythronotos.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/bubalornis-niger.webp": {
     "pose": "branch",
@@ -1799,6 +1809,16 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_by_Elizabeth_Gould_for_Birds_of_Australia,_digitally_enhanced_from_rawpixel%27s_own_facsimile_book351.jpg"
   },
+  "birds/campethera-bennettii.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
+  "birds/campocolinus-coqui.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/campylorhynchus-brunneicapillus.webp": {
     "pose": "branch",
     "source": "Fuertes",
@@ -2175,6 +2195,11 @@
     "url": "https://archive.org/details/faunajaponicasi4sieb/page/n282"
   },
   "birds/chlorophoneus-sulfureopectus.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
+  "birds/chloropicus-namaquus.webp": {
     "pose": "branch",
     "source": "Ford",
     "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
@@ -5944,6 +5969,11 @@
     "source": "Swainson",
     "url": "https://commons.wikimedia.org/wiki/File:Zoological_Illustrations_Volume_III_Plate_147.jpg"
   },
+  "birds/monticola-brevipes.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/monticola-saxatilis-2.webp": {
     "pose": "ground",
     "source": "Naumann",
@@ -7728,6 +7758,16 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVPin-tailed_Sand_Grouse.jpg"
+  },
+  "birds/pterocles-burchelli.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
+  "birds/pterocles-gutturalis.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/pterocles-orientalis.webp": {
     "pose": "ground",
