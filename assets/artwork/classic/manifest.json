@@ -854,6 +854,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCommon_Heron.jpg"
   },
+  "birds/ardea-goliath.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/ardea-herodias.webp": {
     "pose": "ground",
     "source": "Audubon",
@@ -4684,6 +4689,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14922"
   },
+  "birds/lamprotornis-australis.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/lamprotornis-nitens.webp": {
     "pose": "branch",
     "source": "Levaillant",
@@ -5658,6 +5668,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIBee_Eater.jpg"
+  },
+  "birds/merops-bullockoides.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/merops-ornatus.webp": {
     "pose": "branch",
@@ -7028,6 +7043,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVGlossy_Ibis.jpg"
+  },
+  "birds/plocepasser-mahali.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/ploceus-capensis.webp": {
     "pose": "branch",
@@ -9193,6 +9213,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIISongthrushRedwing.jpg"
+  },
+  "birds/turdus-litsitsirupa.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/turdus-mandarinus.webp": {
     "pose": "branch",
