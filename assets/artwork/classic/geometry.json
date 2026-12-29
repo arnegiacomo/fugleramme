@@ -21443,6 +21443,18 @@
    716
   ]
  },
+ "birds/sternula-antillarum.webp": {
+  "box": [
+   0.013,
+   0.385,
+   0.755,
+   0.925
+  ],
+  "cut": [
+   1200,
+   1001
+  ]
+ },
  "birds/sternula-nereis.webp": {
   "box": [
    0.43283164560302567,
