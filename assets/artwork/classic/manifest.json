@@ -1809,6 +1809,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_by_Elizabeth_Gould_for_Birds_of_Australia,_digitally_enhanced_from_rawpixel%27s_own_facsimile_book351.jpg"
   },
+  "birds/campethera-bennettii-2.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/campethera-bennettii.webp": {
     "pose": "branch",
     "source": "Ford",
@@ -2883,6 +2888,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLand_Rail.jpg"
+  },
+  "birds/crinifer-concolor-2.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/crinifer-concolor.webp": {
     "pose": "branch",
@@ -4454,6 +4464,11 @@
     "source": "Audubon",
     "url": "https://www.audubon.org/art/birds-of-america/purple-finch"
   },
+  "birds/halcyon-albiventris-2.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/halcyon-albiventris.webp": {
     "pose": "branch",
     "source": "Keulemans",
@@ -5318,6 +5333,11 @@
     "pose": "branch",
     "source": "Temminck",
     "url": "https://archive.org/details/Nouveaurecueild3Temm/page/n479/mode/1up"
+  },
+  "birds/lophoceros-nasutus-2.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/lophoceros-nasutus.webp": {
     "pose": "ground",
@@ -7544,6 +7564,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14380"
   },
+  "birds/polihierax-semitorquatus-2.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/polihierax-semitorquatus.webp": {
     "pose": "branch",
     "source": "Ford",
@@ -7774,6 +7799,11 @@
     "source": "Ford",
     "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
+  "birds/pternistis-swainsonii-2.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/pternistis-swainsonii.webp": {
     "pose": "ground",
     "source": "Finch-Davies",
@@ -7784,7 +7814,17 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVPin-tailed_Sand_Grouse.jpg"
   },
+  "birds/pterocles-burchelli-2.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/pterocles-burchelli.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
+  "birds/pterocles-gutturalis-2.webp": {
     "pose": "ground",
     "source": "Ford",
     "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
@@ -8198,6 +8238,11 @@
     "pose": "branch",
     "source": "Audubon",
     "url": "https://commons.wikimedia.org/wiki/File:Robert_Havell_after_John_James_Audubon,_Arkansaw_Flycatcher,_Swallow-tailed_Flycatcher_and_Says_Flycatcher,_1837,_NGA_32500.jpg"
+  },
+  "birds/scleroptila-levaillantii.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/scolopax-minor.webp": {
     "pose": "ground",
@@ -9394,6 +9439,11 @@
     "source": "Audubon",
     "url": "https://commons.wikimedia.org/wiki/File:Robert_Havell_after_John_James_Audubon,_Ferruginous_Thrush,_1831,_NGA_32257.jpg"
   },
+  "birds/trachyphonus-vaillantii-2.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/trachyphonus-vaillantii.webp": {
     "pose": "branch",
     "source": "Keulemans",
@@ -9799,10 +9849,20 @@
     "source": "Keulemans",
     "url": "https://collections.tepapa.govt.nz/object/1891236"
   },
+  "birds/vanellus-armatus-2.webp": {
+    "pose": "ground",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/vanellus-armatus.webp": {
     "pose": "ground",
     "source": "Temminck",
     "url": "https://archive.org/details/Nouveaurecueild5Temm/page/526/mode/1up"
+  },
+  "birds/vanellus-coronatus-2.webp": {
+    "pose": "ground",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/vanellus-coronatus.webp": {
     "pose": "ground",

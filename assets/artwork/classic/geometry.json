@@ -4343,6 +4343,18 @@
    1200
   ]
  },
+ "birds/campethera-bennettii-2.webp": {
+  "box": [
+   0.087,
+   0.066,
+   0.723,
+   0.7528591569010702
+  ],
+  "cut": [
+   977,
+   1200
+  ]
+ },
  "birds/campethera-bennettii.webp": {
   "box": [
    0.135995390898087,
@@ -6921,6 +6933,18 @@
   "cut": [
    1200,
    805
+  ]
+ },
+ "birds/crinifer-concolor-2.webp": {
+  "box": [
+   0.2108711770321848,
+   0.014,
+   0.978,
+   0.8296795654296875
+  ],
+  "cut": [
+   785,
+   1200
   ]
  },
  "birds/crinifer-concolor.webp": {
@@ -10691,6 +10715,18 @@
    1200
   ]
  },
+ "birds/halcyon-albiventris-2.webp": {
+  "box": [
+   0.01,
+   0.02,
+   0.987,
+   0.982
+  ],
+  "cut": [
+   1200,
+   902
+  ]
+ },
  "birds/halcyon-albiventris.webp": {
   "box": [
    0.28225238222333354,
@@ -12765,6 +12801,18 @@
   "cut": [
    1200,
    1022
+  ]
+ },
+ "birds/lophoceros-nasutus-2.webp": {
+  "box": [
+   0.17548309186803412,
+   0.024,
+   0.987,
+   0.790500864538688
+  ],
+  "cut": [
+   1200,
+   736
   ]
  },
  "birds/lophoceros-nasutus.webp": {
@@ -18107,6 +18155,18 @@
    1200
   ]
  },
+ "birds/polihierax-semitorquatus-2.webp": {
+  "box": [
+   0.013,
+   0.014,
+   0.986,
+   0.796
+  ],
+  "cut": [
+   1200,
+   1173
+  ]
+ },
  "birds/polihierax-semitorquatus.webp": {
   "box": [
    0.07550465106964112,
@@ -18659,6 +18719,18 @@
    1200
   ]
  },
+ "birds/pternistis-swainsonii-2.webp": {
+  "box": [
+   0.133,
+   0.017,
+   0.881,
+   0.931
+  ],
+  "cut": [
+   1103,
+   1200
+  ]
+ },
  "birds/pternistis-swainsonii.webp": {
   "box": [
    0.014427737642633684,
@@ -18683,6 +18755,18 @@
    594
   ]
  },
+ "birds/pterocles-burchelli-2.webp": {
+  "box": [
+   0.015,
+   0.018,
+   0.984,
+   0.982
+  ],
+  "cut": [
+   1200,
+   1065
+  ]
+ },
  "birds/pterocles-burchelli.webp": {
   "box": [
    0.01445834667493746,
@@ -18693,6 +18777,18 @@
   "cut": [
    1200,
    983
+  ]
+ },
+ "birds/pterocles-gutturalis-2.webp": {
+  "box": [
+   0.014,
+   0.021,
+   0.855,
+   0.867
+  ],
+  "cut": [
+   1200,
+   884
   ]
  },
  "birds/pterocles-gutturalis.webp": {
@@ -19677,6 +19773,18 @@
   "cut": [
    1200,
    1051
+  ]
+ },
+ "birds/scleroptila-levaillantii.webp": {
+  "box": [
+   0.084,
+   0.017,
+   0.828,
+   0.913
+  ],
+  "cut": [
+   1106,
+   1200
   ]
  },
  "birds/scolopax-minor.webp": {
@@ -22547,6 +22655,18 @@
    1085
   ]
  },
+ "birds/trachyphonus-vaillantii-2.webp": {
+  "box": [
+   0.014,
+   0.016123321330935567,
+   0.986,
+   0.9104226285820779
+  ],
+  "cut": [
+   1117,
+   1200
+  ]
+ },
  "birds/trachyphonus-vaillantii.webp": {
   "box": [
    0.12304779756028358,
@@ -23519,6 +23639,18 @@
    747
   ]
  },
+ "birds/vanellus-armatus-2.webp": {
+  "box": [
+   0.072,
+   0.017,
+   0.964,
+   0.7960902797413073
+  ],
+  "cut": [
+   1181,
+   1170
+  ]
+ },
  "birds/vanellus-armatus.webp": {
   "box": [
    0.03748130798339844,
@@ -23528,6 +23660,18 @@
   ],
   "cut": [
    949,
+   1200
+  ]
+ },
+ "birds/vanellus-coronatus-2.webp": {
+  "box": [
+   0.017,
+   0.015,
+   0.985,
+   0.901
+  ],
+  "cut": [
+   1047,
    1200
   ]
  },
