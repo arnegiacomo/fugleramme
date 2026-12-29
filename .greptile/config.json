@@ -1,14 +1,15 @@
 {
   "strictness": 1,
+  "autoReview": [
+    "open",
+    "push"
+  ],
   "commentTypes": [
     "logic",
     "syntax",
     "style"
   ],
   "ignorePatterns": "**/*.webp\n**/*.jpg\ndocs/**/*.png\nuv.lock",
-  "confidenceScoreSection": {
-    "included": false
-  },
   "sequenceDiagramSection": {
     "included": false
   },
