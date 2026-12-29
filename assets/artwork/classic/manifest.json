@@ -2829,6 +2829,11 @@
     "source": "Ford",
     "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
+  "birds/crithagra-gularis.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/crithagra-mozambica.webp": {
     "pose": "branch",
     "source": "Martinet",
@@ -3699,6 +3704,11 @@
     "source": "Hahn",
     "url": "https://commons.wikimedia.org/wiki/File:Ploceus_oryx_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15900083.tif"
   },
+  "birds/eurocephalus-anguitimens.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/eurystomus-orientalis.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -4229,6 +4239,11 @@
     "source": "Gould",
     "url": "https://www.biodiversitylibrary.org/page/48200704"
   },
+  "birds/granatina-granatina.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/grus-grus-2.webp": {
     "pose": "ground",
     "source": "von Wright",
@@ -4263,6 +4278,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14990"
+  },
+  "birds/gymnoris-superciliaris.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/gypaetus-barbatus.webp": {
     "pose": "ground",
@@ -4323,6 +4343,11 @@
     "pose": "branch",
     "source": "Keulemans",
     "url": "https://archive.org/details/monographofalced00shar/page/n399/mode/1up"
+  },
+  "birds/halcyon-chelicuti.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/halcyon-smyrnensis-2.webp": {
     "pose": "branch",
@@ -5984,6 +6009,11 @@
     "source": "Greene",
     "url": "https://archive.org/details/ParrotscaptivitIIIGree/page/n53"
   },
+  "birds/myrmecocichla-monticola.webp": {
+    "pose": "ground",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/myzomela-obscura.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -6773,6 +6803,16 @@
     "pose": "branch",
     "source": "Brodtmann",
     "url": "https://archive.org/details/naturgeschichte2schia/page/n82"
+  },
+  "birds/philetairus-socius.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
+  "birds/phoeniconaias-minor.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/phoenicopterus-roseus.webp": {
     "pose": "ground",
@@ -9263,6 +9303,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/10905"
+  },
+  "birds/turdoides-bicolor.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/turdoides-jardineii.webp": {
     "pose": "branch",
