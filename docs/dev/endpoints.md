@@ -2,7 +2,10 @@
 
 Endpoint documentation for integrating your own or external programs with Fugleramme. Check [fugleramme/clients](https://github.com/fugleramme/clients) first, there might already be one for your device.
 
-These endpoints might be added to, but not meaningfully changed or removed within a major version. After that, whatever gets replaced is unsupported and may be changed or removed. Anything not listed here (like `/state`, `/info`, `/species` or `/health`) can change in any release.
+These endpoints might be added to, but not meaningfully changed or removed within a major version. After that, whatever gets replaced is unsupported and may be changed or removed.
+
+> [!WARNING]
+> Anything not listed here (like `/state`, `/info`, `/species` or `/health`) can change in any release.
 
 | Endpoint | Returns/does | Requires |
 | --- | --- | --- |
@@ -11,9 +14,13 @@ These endpoints might be added to, but not meaningfully changed or removed withi
 | `/frame.png` | The picture for an e-ink panel, six colour dithering (for spectra 6) | **External e-ink panel** |
 | `/frame.e6` | The same picture in our [E6 format](#e6-file-format) | **External e-ink panel** |
 | `/frame.json` | Contents of the e-ink panel, as [JSON](#json-endpoints-collagejson-and-framejson) | Any e-ink panel (Inky or external) |
+| `/status.json` | Status as [JSON](#status-statusjson) | - |
 | `/press` | Perform a [button](#buttons) press | **External e-ink panel** |
 
-For endpoints requiring **External e-ink panel**, turn it on in the admin page under **Frame**. `/press` requires a password if configured. The other endpoints don't and are open for anyone on the same network.
+For endpoints requiring **External e-ink panel**, turn it on in the admin page under **Frame**.
+
+> [!IMPORTANT]
+> `/press` and `/status.json` require a password if configured. The other endpoints don't and are open for anyone on the same network.
 
 `/collage.png` and `/frame.png` are [two separate pictures](../screens.md#two-pictures), and may not show the same contents. For e-ink, use `/frame.png` or `/frame.e6`.
 
@@ -31,12 +38,26 @@ Don't use `HEAD` to check for changes, the frame has to do the same work as for 
 
 ## Headers
 
+### Response
+
 Every response from `/frame.e6`, `/frame.png` and `/frame.json`, errors included, has these headers:
 
 | Header | Example | For |
 | --- | --- | --- |
 | `Fugleramme-Rotation` | `90` | The **Rotation** setting, in degrees. The picture is already rotated, so you only need this if you draw something yourself, like an error message or other info |
 | `Fugleramme-Time` | `2026-11-21T22:15:03+01:00` | The frame's local time, e.g. for quiet hours |
+
+### Request
+
+Your program can also send request headers whenever it fetches a picture or metadata. These can contain its battery level or other info. The frame will provide the last received values in [`/status.json`](#status-statusjson), so that other programs (like Home Assistant) can read them. They're all optional, not read by Fugleramme itself, and don't change the endpoint responses.
+
+[![An external e-ink panel fetches /frame.e6 with its battery level in a header. Fugleramme shows it in /status.json, where Home Assistant reads it](../assets/client-headers.svg)](../assets/client-headers.svg)
+
+| Header | Example | For |
+| --- | --- | --- |
+| `Fugleramme-Client-Name` | `kitchen` | Telling your devices apart (without it, address is used) |
+| `Fugleramme-Client-Battery` | `3.92` | The battery level, in volts |
+| `Fugleramme-Client-...` | - | Anything else you want to show, e.g. `Fugleramme-Client-Last-Error` (up to 20 headers, 100 characters each) |
 
 ## Buttons
 
@@ -59,7 +80,8 @@ curl -X POST http://<host>.local:8080/press -d button=A --data-urlencode 'passwo
 
 The frame needs a few seconds to draw the new page, so you might get the old one if you fetch it right away. (Not every press changes the page either)
 
-If the frame is reachable from the internet, use HTTPS [behind a reverse proxy](../operations.md#behind-a-reverse-proxy) to protect your password.
+> [!NOTE]
+> If the frame is reachable from the internet, use HTTPS [behind a reverse proxy](../operations.md#behind-a-reverse-proxy) to protect your password.
 
 ## JSON endpoints (collage.json and frame.json)
 
@@ -93,6 +115,59 @@ The rest of the page:
 
 - `perch` - only included if not showing birds, otherwise `null`
 - `border` - the border, or `null` if not configured
+
+## Status (status.json)
+
+The frame's status (currently only the [headers](#headers) from each client)
+
+```json
+{
+  "clients": [
+    {
+      "name": "kitchen",
+      "address": "192.168.1.40",
+      "seen": "2026-12-22T22:15:03+01:00",
+      "report": {"battery": "3.92"}
+    }
+  ]
+}
+```
+
+- `name` - `null` if not sent
+- `address` - the client's IP address
+- `seen` - last time it sent any headers (Clients that stop stay in the list)
+- `report` - other headers, as text (e.g. `Fugleramme-Client-Last-Error` becomes `last_error`)
+
+> [!NOTE]
+> Only the last 10 clients are kept, and restarting the frame clears them.
+
+If the admin page requires sign-in, use the admin password (any username works). Errors are the same as for [`/press`](#buttons). [Your own domain name](../troubleshooting.md#the-admin-page-does-not-work-on-your-own-domain-name) only works with sign-in turned on.
+
+```bash
+curl -u 'admin:<admin password>' http://<host>.local:8080/status.json
+```
+
+<details markdown="1">
+<summary>Example: show battery level in Home Assistant</summary>
+
+```yaml
+sensor:
+  - platform: rest
+    name: Kitchen battery
+    resource: http://<ip address>:8080/status.json
+    authentication: basic # this and the next two only if the admin page requires sign-in
+    username: admin
+    password: '<admin password>'
+    scan_interval: 300
+    device_class: voltage
+    state_class: measurement
+    unit_of_measurement: V
+    value_template: >
+      {{ value_json.clients | selectattr('name', 'eq', 'kitchen')
+         | map(attribute='report.battery') | first | default(none) }}
+```
+
+</details>
 
 ## E6 file format
 

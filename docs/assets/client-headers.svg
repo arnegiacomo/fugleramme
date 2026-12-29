@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 951.5 61.5" width="951.5" height="61.5" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" fill="#2b2b2b">
+  <title id="title">A panel's battery level in Home Assistant</title>
+  <desc id="desc">An external e-ink panel in the kitchen fetches /frame.e6 with the header Fugleramme-Client-Battery: 3.92. Fugleramme shows it in /status.json, where Home Assistant reads it.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0,0 10,5 0,10 Z" fill="#808080"/></marker></defs>
+  <g fill="none" stroke="#808080" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M 155.75,30.75 h 34"/>
+    <path d="M 425.75,30.75 h 34"/>
+    <path d="M 570.75,30.75 h 34"/>
+    <path d="M 745.75,30.75 h 34"/>
+  </g>
+  <g stroke="#555555" stroke-width="1.5">
+    <rect x="0.75" y="0.75" width="155" height="60" rx="6" fill="#e9efe6"/>
+    <rect x="190.75" y="0.75" width="235" height="60" rx="6" fill="#e9efe6"/>
+    <rect x="460.75" y="0.75" width="110" height="60" rx="6" fill="#ffffff"/>
+    <rect x="605.75" y="0.75" width="140" height="60" rx="6" fill="#ffffff"/>
+    <rect x="780.75" y="0.75" width="170" height="60" rx="6" fill="#ffffff"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="78.25" y="26.75">External e-ink panel</text>
+    <text x="78.25" y="45.75">in the kitchen</text>
+    <text x="308.25" y="26.75">/frame.e6</text>
+    <text x="308.25" y="45.75">Fugleramme-Client-Battery: 3.92</text>
+    <text x="515.75" y="35.75">Fugleramme</text>
+    <text x="675.75" y="26.75">/status.json</text>
+    <text x="675.75" y="45.75">"battery": "3.92"</text>
+    <text x="865.75" y="26.75">Home Assistant</text>
+    <text x="865.75" y="45.75">Kitchen battery: 3.92 V</text>
+  </g>
+</svg>

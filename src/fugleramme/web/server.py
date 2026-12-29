@@ -43,6 +43,7 @@ from typing import ClassVar
 from urllib.parse import parse_qs, urlencode, urlparse
 
 from .. import __version__, buttons, e6, modes, updates, wifi
+from ..clients import Client, Clients, header_text
 from ..languages import namer
 from ..panel import Panel, external_turn, resolution_of, to_glass
 from ..render.fonts import FONTS_DIR, TITLE_CUT
@@ -72,9 +73,13 @@ GATED = frozenset(
         "/update",
         "/detector",
         "/mat-test",
+        "/status.json",
         LOGOUT,
     }
 )
+
+# The picture endpoints, where a client's report is read.
+REPORTED_AT = frozenset({"/collage.png", "/collage.json", "/frame.png", "/frame.e6", "/frame.json"})
 
 # Endings a home network hands out, which an open admin answers to. No website can have a
 # name under one: each is reserved, unused on the internet, or belongs to a router maker,
@@ -246,6 +251,21 @@ def _listing_json(listing: modes.Listing) -> bytes:
     return json.dumps(page, ensure_ascii=False).encode()
 
 
+def _clients_json(clients: list[Client]) -> bytes:
+    """Promised like `_listing_json`. What a client sent stays inside `report`, so it
+    cannot pass for the frame's own fields."""
+    listed = [
+        {
+            "name": client.name,
+            "address": client.address,
+            "seen": client.seen.isoformat(timespec="seconds"),
+            "report": client.report,
+        }
+        for client in clients
+    ]
+    return json.dumps({"clients": listed}, ensure_ascii=False).encode()
+
+
 def make_handler(
     source: Source,
     images_dir: Path,
@@ -276,6 +296,7 @@ def make_handler(
     # Failed sign-ins per client address, newest last, under `guessing`.
     attempts: dict[str, list[float]] = {}
     guessing = threading.Lock()
+    clients = Clients()
 
     def note(message: str, gone: bool) -> None:
         nonlocal unreachable
@@ -416,6 +437,17 @@ def make_handler(
             self.send_header("Content-Length", "0")
             self.end_headers()
 
+        def _basic_password(self) -> str:
+            """The password a program sends with a GET, whatever user name is beside it.
+            Never asked for with WWW-Authenticate: a browser would open its own dialog."""
+            scheme, _, encoded = self.headers.get("Authorization", "").partition(" ")
+            if scheme.lower() != "basic":
+                return ""
+            try:
+                return header_text(base64.b64decode(encoded)).partition(":")[2]
+            except ValueError:
+                return ""
+
         def _login_page(self, error: str = "", status: int = 200):
             self._send(status, admin.login_page(error).encode(), HTML, _retry_after(status))
 
@@ -424,7 +456,8 @@ def make_handler(
             if not settings.admin_locked:
                 self._redirect("/admin")  # nothing to sign in to, and no secret to mint
                 return
-            refused, code = self._password_refused(form, settings, "admin sign-in")
+            typed = form.get("password", [""])[0]
+            refused, code = self._password_refused(typed, settings, "admin sign-in")
             if refused:
                 # Written with `guessing` released: a slow reader would hold every
                 # other sign-in behind it.
@@ -445,25 +478,30 @@ def make_handler(
             settings = store.get()
             if not settings.admin_locked:
                 return "", 200
-            if not form.get("password", [""])[0]:
+            typed = form.get("password", [""])[0]
+            if not typed:
                 return "Password required.", 401  # not a guess, so not counted
-            return self._password_refused(form, settings, "press")
+            return self._password_refused(typed, settings, "press")
 
         def _password_refused(
-            self, form: dict[str, list[str]], settings: Settings, what: str
+            self, typed: str, settings: Settings, what: str, polled: bool = False
         ) -> tuple[str, int]:
             """The admin password is checked here and nowhere else: the sign-in and
-            /press post it the same way, and both are held to one limit."""
+            /press are held to one limit. A program polling `/status.json` has a count of
+            its own, which the right password does not clear: an old one would keep its
+            address signed out, and the right one would forgive every guess from there."""
             client = self._client()
-            # Bytes: compare_digest refuses a str with an "ø" in it, and the form
-            # body is UTF-8, so the owner's own password would take the door off.
-            typed = form.get("password", [""])[0].encode()
-            refused, code = self._attempt(client, typed, settings.admin_password)
+            key = f"polling {client}" if polled else client
+            # Bytes: compare_digest refuses a str with an "ø" in it, so the owner's own
+            # password would take the door off.
+            refused, code = self._attempt(key, typed.encode(), settings.admin_password, polled)
             if refused:
                 log.warning("Refused %s from %s: %s", what, client, refused)
             return refused, code
 
-        def _attempt(self, client: str, typed: bytes, password: str) -> tuple[str, int]:
+        def _attempt(
+            self, client: str, typed: bytes, password: str, polled: bool
+        ) -> tuple[str, int]:
             """Whether this guess is refused, and with what. The check and the record
             are one step: apart, guesses arriving together all read the same count
             and walk straight past the limit."""
@@ -473,13 +511,14 @@ def make_handler(
                 if not hmac.compare_digest(typed, password.encode()):
                     attempts.setdefault(client, []).append(time.time())
                     return "Wrong password.", 401
-                attempts.pop(client, None)
+                if not polled:
+                    attempts.pop(client, None)
                 return "", 200
 
         def _client(self) -> str:
-            """Who a failed sign-in is held against. Behind a proxy every request
-            arrives from the proxy, so keying on the socket would let one attacker
-            lock the owner out along with themselves."""
+            """Who a failed sign-in is held against, and whose report it is. Behind a
+            proxy every request arrives from the proxy, so keying on the socket would let
+            one attacker lock the owner out along with themselves."""
             if not store.get().behind_proxy:
                 return self.client_address[0]
             # X-Forwarded-For first: a proxy appends to it, so its last hop is always
@@ -737,6 +776,9 @@ def make_handler(
                 JSON,
             )
 
+        def _status_json(self):
+            self._send(200, _clients_json(clients.latest()), JSON)
+
         def _paper(self):
             self._send_cached(paper_png(), "image/png")
 
@@ -761,6 +803,7 @@ def make_handler(
             "/stations": _stations,
             "/admin": _admin,
             "/update": _update,
+            "/status.json": _status_json,
             "/health": _health,
         }
 
@@ -779,8 +822,16 @@ def make_handler(
                 self._not_here()
                 return
             if route in GATED and not self._allowed():
-                self._ask_to_sign_in()
-                return
+                typed = self._basic_password() if route == "/status.json" else ""
+                if not typed:
+                    self._ask_to_sign_in()
+                    return
+                refused, code = self._password_refused(typed, store.get(), "status", polled=True)
+                if refused:
+                    self._send(code, refused.encode(), "text/plain", _retry_after(code))
+                    return
+            if route in REPORTED_AT:
+                clients.note(self.headers.items(), self._client())
             if route in FILES:
                 name, content_type = FILES[route]
                 self._send_cached((STATIC_DIR / name).read_bytes(), content_type)

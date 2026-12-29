@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import hmac
 import io
@@ -889,10 +890,13 @@ def test_a_password_the_owner_can_type_signs_in(tmp_path, source):
     """Norwegian keyboards exist. compare_digest refuses a str it cannot encode,
     and the login page is the only door: a crash here locks the owner out for good."""
     store = SettingsStore(
-        tmp_path / SETTINGS, Settings(admin_password="fuglerø", require_sign_in=True)
+        tmp_path / SETTINGS, Settings(admin_password="fugle:rø", require_sign_in=True)
     )
     for base in _serve(tmp_path, source(count=40, seed=0), store=store):
-        assert _fetch(base + "/admin", headers=_signed_in(base, "fuglerø"))[0] == 200
+        assert _fetch(base + "/admin", headers=_signed_in(base, "fugle:rø"))[0] == 200
+        assert _fetch(base + "/status.json", headers=_basic("fugle:rø"))[0] == 200
+        latin = base64.b64encode("me:fugle:rø".encode("latin-1")).decode()  # Python's requests
+        assert _fetch(base + "/status.json", headers={"Authorization": f"Basic {latin}"})[0] == 200
         assert _post(base + LOGIN, {"password": "fuglera"})[0] == 401
 
 
@@ -1200,9 +1204,12 @@ def test_x_real_ip_alone_keys_the_limiter(tmp_path, source):
         guesser = {"X-Real-IP": "198.51.100.7"}
         for _ in range(server.TRIES):
             assert _post(base + LOGIN, {"password": "sparrow"}, guesser)[0] == 401
+            assert _fetch(base + "/status.json", headers=guesser | _basic("sparrow"))[0] == 401
 
         assert _post(base + LOGIN, {"password": PASSWORD}, guesser)[0] == 429
-        assert _post(base + LOGIN, {"password": PASSWORD}, {"X-Real-IP": "192.0.2.4"})[0] == 303
+        owner = {"X-Real-IP": "192.0.2.4"}
+        assert _post(base + LOGIN, {"password": PASSWORD}, owner)[0] == 303
+        assert _fetch(base + "/status.json", headers=owner | _basic(PASSWORD))[0] == 200
 
 
 def test_a_forged_address_cannot_grow_the_limiter_without_end(tmp_path, source, monkeypatch):
@@ -1511,3 +1518,77 @@ def test_no_page_script_or_manifest_names_a_path_from_the_root():
     files = [f for f in STATIC_DIR.parent.rglob("*") if f.suffix in shipped]
     assert files
     assert [f.name for f in files if absolute.search(f.read_text())] == []
+
+
+KITCHEN = {"Fugleramme-Client-Name": "kitchen", "Fugleramme-Client-Address": "10.0.0.1"}
+
+
+def _basic(password: str) -> dict:
+    return {"Authorization": "Basic " + base64.b64encode(f"me:{password}".encode()).decode()}
+
+
+@pytest.mark.parametrize(
+    "route", ["/collage.png", "/collage.json", "/frame.png", "/frame.e6", "/frame.json"]
+)
+def test_a_client_reports_with_the_request_it_already_makes(frame, route):
+    """The panel's routes are a 404 here, and the client is told of all the same."""
+    plain, reporting = _fetch(frame + route), _fetch(frame + route, headers=KITCHEN)
+    assert (plain[0], plain[2]) == (reporting[0], reporting[2])
+
+    status, headers, body = _fetch(frame + "/status.json")
+    assert (status, headers["Content-Type"]) == (200, "application/json")
+    (client,) = json.loads(body)["clients"]
+    seen = datetime.fromisoformat(client.pop("seen"))
+    assert abs(datetime.now().astimezone() - seen) < timedelta(seconds=5)
+    # What it sent stays inside `report`, never over the frame's own fields.
+    assert client == {"name": "kitchen", "address": "127.0.0.1", "report": {"address": "10.0.0.1"}}
+
+
+def test_behind_a_proxy_a_report_has_the_clients_own_address(tmp_path, source):
+    store = SettingsStore(tmp_path / SETTINGS, Settings(behind_proxy=True))
+    for base in _serve(tmp_path, source(count=40, seed=0), store=store):
+        _fetch(base + "/collage.json", headers={**KITCHEN, "X-Forwarded-For": "192.168.1.40"})
+        (client,) = json.loads(_fetch(base + "/status.json")[2])["clients"]
+        assert client["address"] == "192.168.1.40"
+
+
+def test_nothing_is_reported_elsewhere(frame):
+    _fetch(frame + "/health", headers=KITCHEN)
+    _fetch(frame + "/collage.png?battery=3.92")
+    assert json.loads(_fetch(frame + "/status.json")[2]) == {"clients": []}
+
+
+def test_the_status_of_a_locked_frame_takes_the_admin_password(locked):
+    """A program cannot hold a browser session, so it sends the password as Basic auth."""
+    url = locked + "/status.json"
+    wrong = f"Authorization: {_basic('sparrow')['Authorization']}\r\n"
+    for sent, answer in (("", b"sign in at /admin/login"), (wrong, b"Wrong password.")):
+        head, body = _raw(locked, f"GET /status.json HTTP/1.0\r\n{sent}\r\n")
+        assert "401" in head and body == answer
+        assert "WWW-Authenticate" not in head  # or a browser opens a dialog of its own
+    assert _fetch(url, headers=_basic(PASSWORD))[0] == 200
+    assert _fetch(url, headers=_signed_in(locked))[0] == 200
+    assert _fetch(locked + "/admin", headers=_basic(PASSWORD))[0] == 401  # nothing but this
+
+
+@pytest.mark.parametrize("sent", ["Basic", "Basic x", "Basic bWU6", "Bearer bWU6eA=="])
+def test_a_status_request_without_a_password_is_not_a_guess(locked, sent):
+    for _ in range(server.TRIES):
+        assert _fetch(locked + "/status.json", headers={"Authorization": sent})[0] == 401
+    assert _fetch(locked + "/status.json", headers=_basic(PASSWORD))[0] == 200
+
+
+def test_status_passwords_have_a_limit_of_their_own(locked):
+    """A program left with an old password must not keep the owner signed out, nor one
+    with the right password forgive the guesses."""
+    for _ in range(server.TRIES):
+        assert _fetch(locked + "/status.json", headers=_basic(PASSWORD))[0] == 200
+        assert _fetch(locked + "/status.json", headers=_basic("sparrow"))[0] == 401
+    status, headers, _body = _fetch(locked + "/status.json", headers=_basic(PASSWORD))
+    assert (status, headers["Retry-After"]) == (429, str(server.WINDOW))
+    assert _fetch(locked + "/admin", headers=_signed_in(locked))[0] == 200
+
+
+def test_a_client_is_heard_through_an_outage(stranded):
+    assert _fetch(stranded + "/collage.png", headers=KITCHEN)[0] == 503
+    assert len(json.loads(_fetch(stranded + "/status.json")[2])["clients"]) == 1
