@@ -109,6 +109,12 @@ Frames people have running around the world. Click one to open it.
     </a>
   </figure>
   <figure>
+    <a href="https://nalas-geschichten.de/vogelbild/">
+      <img src="https://nalas-geschichten.de/wp-content/uploads/nala-vogelbild/vogelbild.webp" alt="The frame in the Swabian Alb, Germany" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
+      <figcaption>Swabian Alb, Germany <small>nalas-geschichten.de/vogelbild</small></figcaption>
+    </a>
+  </figure>
+  <figure>
     <a href="https://www.benfieldwines.com/birds.html">
       <img src="https://www.benfieldwines.com/birds/birds.png" alt="The frame in Swanton, Ohio, USA" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Swanton, Ohio, USA <small>benfieldwines.com/birds.html</small></figcaption>
