@@ -154,20 +154,14 @@ class Context:
         """Where the border's outer edge sits: the page's edge, or inside the margin."""
         return self.margin if self.border and self.border_inside else NO_MARGIN
 
-    def birds_margin(self, floor: float = 0.0, whole: bool = False) -> Edges:
+    def birds_margin(self, floor: float = 0.0) -> Edges:
         """The paper between the page's edge and the birds, at least `floor` of it. With a
         border, that paper starts at the border's inner edge: the margin, or the default
-        margin where the margin is outside the border. `whole` clears the corner pieces
-        too, for a page that cannot pack round them: from the two short edges only, so the
-        short way across, which runs out first, keeps its room."""
+        margin where the margin is outside the border."""
         if not self.border:
             return Edges(*(max(floor, edge) for edge in self.margin))
-        side, deep = self.border.side_share, self.border.share
-        if not whole:
-            return self._past_border(Edges.even(side), floor)
-        if self.resolution[0] >= self.resolution[1]:
-            return self._past_border(Edges(side, deep, side, deep), floor)
-        return self._past_border(Edges(deep, side, deep, side), floor)
+        at, side, paper = self.border_at(), self.border.side_share, self._paper(floor)
+        return Edges(*(a + side + p for a, p in zip(at, paper, strict=True)))
 
     def keep_out(self, floor: float = 0.0) -> KeepOut | None:
         """The paper the birds keep off in the page's corners: a pieced border's corner
@@ -182,11 +176,6 @@ class Context:
         """The paper the empty-page perch keeps inside, the same in every mode. Without a
         border, none: the perch is sized to the page as it always was."""
         return self.birds_margin(PLATE_MARGIN) if self.border else NO_MARGIN
-
-    def _past_border(self, reach: Edges, floor: float) -> Edges:
-        """`reach` past where the border sits on each edge, then the paper inside it."""
-        at, paper = self.border_at(), self._paper(floor)
-        return Edges(*(a + r + p for a, r, p in zip(at, reach, paper, strict=True)))
 
     def _paper(self, floor: float) -> Edges:
         """The paper between the border and the birds on each edge, at least `floor`."""
@@ -399,7 +388,6 @@ def _collage_page(ctx: Context) -> tuple[Image.Image, Birds]:
     # After the entries, or a slow answer lets in a bird the page's key does not have. Before
     # the drawing, or a detector gone by the end of it costs the page.
     new = _newcomers(ctx)
-    listed = ctx.name_key and not ctx.name_key_hidden
     page, names = render_collage_page(
         entries,
         ctx.resolution,
@@ -410,13 +398,12 @@ def _collage_page(ctx: Context) -> tuple[Image.Image, Birds]:
         _labeller(ctx, new),
         ctx.perches(),
         ctx.layout,
-        # The key is a strip along one edge, so its page stays clear of the corners whole.
-        ctx.birds_margin(whole=listed),
+        ctx.birds_margin(),
         ctx.name_key,
         spotlit,
         ctx.glass,
         ctx.name_key_first,
-        None if listed else ctx.keep_out(),
+        ctx.keep_out(),
         ctx.perch_margin(),
         ctx.day,
         ctx.name_key_hidden,

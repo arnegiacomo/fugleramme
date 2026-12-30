@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -133,8 +134,8 @@ def test_two_shapes_that_meet_in_the_packing_meet_on_the_page():
 
 
 def test_a_borders_corners_are_drawn_as_taken(tmp_path, detector):
-    """Red, where the packer was told to keep the birds off them, and not on the numbered
-    key's page, which clears them with its margin instead."""
+    """Red, where the packer was told to keep the birds off them. Beside a numbered key the
+    birds are handed their own part of the page's corners."""
     url, _ = detector()
     page, pack = _packed(tmp_path, url, CORNERS)
     assert pack is not None and pack.keep_out is not None
@@ -147,7 +148,13 @@ def test_a_borders_corners_are_drawn_as_taken(tmp_path, detector):
     assert rounded.sum() > 1000
     assert _red(np.asarray(hitboxes.overlay(page, pack)).astype(int))[rounded].mean() > 0.95
     _, keyed = _packed(tmp_path, url, KEYED)
-    assert keyed is not None and keyed.keep_out is None
+    assert keyed is not None and keyed.keep_out is not None
+    x, y = (round(at / keyed.scale) for at in keyed.origin)
+    whole = replace(keyed.keep_out, part=None).mask(
+        tuple(round(n / keyed.scale) for n in page.size)
+    )
+    theirs = whole[y : y + keyed.box[1], x : x + keyed.box[0]]
+    assert np.array_equal(keyed.keep_out.mask(keyed.box), theirs)
 
 
 @pytest.mark.parametrize(("settings", "keyed"), [(PLAIN, False), (KEYED, True)])

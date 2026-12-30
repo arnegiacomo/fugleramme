@@ -718,6 +718,7 @@ class _Key:
     col_w: int  # one entry, gutter included
     stacked: bool  # above or below the birds, as on a portrait page, not beside them
     area: tuple[int, int, int, int]  # the page the key has, clear of the birds
+    inset: int  # how far in from the margin on its edge it sits, to clear the corners
 
 
 def _fit_key(
@@ -727,12 +728,17 @@ def _fit_key(
     box: tuple[int, int, int, int],
     glass: int | None = None,
     first: bool = False,
+    corners: np.ndarray | None = None,
+    deep: int = 0,
 ) -> tuple[_Key, tuple[int, int, int, int]]:
     """Lay the key out in pack pixels below a portrait page's birds or right of a
     landscape one's - above or left of them when it goes `first` - shrinking its
     type until it takes no more than `_KEY_SHARE` of the page. Returns the key and
     the box left for the birds. With the `glass` the page is for, a second
-    language is set at its share (`second_share`)."""
+    language is set at its share (`second_share`). `corners` is the paper the birds
+    keep off in the page's corners: the key moves in from its edge until it is clear of it,
+    or by `deep`, which clears the corner pieces themselves. A wide margin rounds that paper
+    far past them, and would leave the birds no room."""
     x0, y0, x1, y1 = box
     bw, bh = x1 - x0, y1 - y0
     stacked = bh > bw
@@ -759,20 +765,35 @@ def _fit_key(
             cols = math.ceil(len(texts) / max(1, (bh - last) // entry + 1))
         rows = math.ceil(len(texts) / cols)
         kw, kh = cols * col_w - gutter, (rows - 1) * entry + last
+        inset = 0
+        if corners is not None:
+            within = corners[y0:y1, x0:x1]
+            inset = _inset(within if stacked else within.T, kw if stacked else kh, deep, first)
         taken, room = (kh, bh) if stacked else (kw, bw)
-        if taken <= room * _KEY_SHARE or px <= MIN_LABEL_PX:
+        if taken <= (room - inset) * _KEY_SHARE or px <= MIN_LABEL_PX:
             break
         px -= 1
     if stacked:
+        y0, y1 = (y0 + inset, y1) if first else (y0, y1 - inset)
         if first:
             area, birds = (x0, y0, x1, y0 + kh), (x0, y0 + kh + gutter, x1, y1)
         else:
             area, birds = (x0, y1 - kh, x1, y1), (x0, y0, x1, y1 - kh - gutter)
-    elif first:
-        area, birds = (x0, y0, x0 + kw, y1), (x0 + kw + gutter, y0, x1, y1)
     else:
-        area, birds = (x1 - kw, y0, x1, y1), (x0, y0, x1 - kw - gutter, y1)
-    return _Key(px, rows, line, entry, num_w, space, col_w, stacked, area), birds
+        x0, x1 = (x0 + inset, x1) if first else (x0, x1 - inset)
+        if first:
+            area, birds = (x0, y0, x0 + kw, y1), (x0 + kw + gutter, y0, x1, y1)
+        else:
+            area, birds = (x1 - kw, y0, x1, y1), (x0, y0, x1 - kw - gutter, y1)
+    return _Key(px, rows, line, entry, num_w, space, col_w, stacked, area, inset), birds
+
+
+def _inset(corners: np.ndarray, long: int, deep: int, first: bool) -> int:
+    """How many rows in from its edge, the first or the last, a key `long` wide and centred
+    has to sit to clear the paper taken in the `corners`, at most `deep`."""
+    start = max(0, (corners.shape[1] - long) // 2)
+    met = corners[:, start : start + long].any(axis=1)
+    return int(np.append((met if first else met[::-1])[:deep], False).argmin())
 
 
 def _line_width(line: str, font: ImageFont.FreeTypeFont) -> float:
@@ -836,10 +857,23 @@ def _draw_keyed(
     texts = [label_text(name).split("\n") for name, _ in kept]
     key, (bx0, by0, bx1, by1), edges = None, (0, 0, pw, ph), margin
     if not key_hidden:
+        corners, deep = None, 0
+        if keep_out:
+            border = keep_out.border
+            corners = keep_out.mask((pw, ph))
+            deep = math.ceil(_PACK_SHORT * (border.share - border.side_share))
         key, (bx0, by0, bx1, by1) = _fit_key(
-            texts, font_key, label_px(pw, ph, label_size), margin.window((pw, ph)), glass, key_first
+            texts,
+            font_key,
+            label_px(pw, ph, label_size),
+            margin.window((pw, ph)),
+            glass,
+            key_first,
+            corners,
+            deep,
         )
         edges = NO_MARGIN
+        keep_out = replace(keep_out, part=((pw, ph), (bx0, by0))) if keep_out else None
 
     # Numbering waits on the pack, so every bird reserves room for any number.
     count = len(kept)
@@ -892,6 +926,8 @@ def _draw_keyed(
     # Anchored by its ink to the page edge: the metrics miss the italic's overhang.
     ink = mask.convert("L").crop(mask.getbbox())
     left, top, right, bottom = margin.window((w, h))
+    inset = math.ceil(key.inset * scale)
+    left, top, right, bottom = left + inset, top + inset, right - inset, bottom - inset
     if key.stacked:
         at = ((ax0 + ax1 - ink.width) // 2, top if key_first else bottom - ink.height)
     else:
