@@ -9,12 +9,11 @@
   </button>
   <nav id="links">
     <a href="./">Kiosk</a>
-    {#- Several stations have no page between them, so the link opens a list of them. #}
+    {#- Several stations have no page between them, so the link opens a dialog that lists them. #}
     {% if not nav_stations %}
     <a id="birdnet" href="#" title="detection &amp; stats">{{ detector_name }}</a>
     {%- else %}
-    <button type="button" class="link" popovertarget="stations" title="detection &amp; stats">{{ detector_name }}</button>
-    <div id="stations" popover>{% for page, name in nav_stations %}<a href="{{ page }}">{{ name }}</a>{% endfor %}</div>
+    <button type="button" class="link" aria-haspopup="dialog" title="detection &amp; stats">{{ detector_name }}</button>
     {%- endif %}
     <a href="{{ DOCS_URL }}" target="_blank" rel="noopener">Docs</a>
     {#- Only offered where there is a session to end. #}
@@ -22,6 +21,12 @@
     <form class="inline signout" method="post" action="{{ LOGOUT.lstrip('/') }}"><button type="submit">Sign out</button></form>
     {%- endif %}
   </nav>
+  {% if nav_stations %}
+  <dialog id="stations" autofocus aria-label="{{ detector_name }} stations">
+    <header><strong>{{ detector_name }} stations</strong><button type="button" class="close" aria-label="Close">×</button></header>
+    {% for page, name in nav_stations %}<a href="{{ page }}">{{ name }}</a>{% endfor %}
+  </dialog>
+  {% endif %}
 </header>
 <nav class="tabs" role="tablist">
   {% for key, label in [("display", "Display"), ("frame", "Frame"), ("detector", "Detector"), ("security", "Security"), ("system", "System")] %}

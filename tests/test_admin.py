@@ -958,7 +958,7 @@ def test_the_detector_tab_names_the_station_and_what_it_last_heard(tmp_path, sta
     assert "$" not in page
     row = re.search(r'<span id="detector-state">(.*?)</span></dd>', page).group(1)
     ((*named, heard),) = _lines(row)
-    assert named == [LOGO, fake.STATION_NAME, "·", f"#{fake.STATION_ID}", "·"]
+    assert named == [LOGO, fake.STATION_NAME, f"#{fake.STATION_ID}"]
     assert heard.startswith("latest detection ")
     assert f'<a href="{url}">#{fake.STATION_ID}</a>' in row
     assert "<h2>BirdWeather</h2>" in page
@@ -1058,7 +1058,7 @@ def test_a_missing_station_is_not_called_unreachable(tmp_path, station):
     )
 
     row = re.search(r'<span id="detector-state">(.*?)</span></dd>', page).group(1)
-    assert _lines(row) == [[LOGO, "", "", "#404", "·", "no such station"]]
+    assert _lines(row) == [[LOGO, "", "#404", "no such station"]]
     assert '<li class="problem">no such station. See' in page
     assert "<dd>no such station</dd>" in page  # the last detection, beside the row
 
@@ -1069,13 +1069,13 @@ def test_the_connection_test_tells_a_station_s_answers_apart(station):
 
     ok = admin.connection({}, settings)
     assert (ok["state"], ok["text"]) == ("ok", f"connected · {fake.STATION_NAME}")
-    assert _lines(ok["status"])[0][:4] == [LOGO, fake.STATION_NAME, "·", f"#{fake.STATION_ID}"]
+    assert _lines(ok["status"])[0][:3] == [LOGO, fake.STATION_NAME, f"#{fake.STATION_ID}"]
 
     other = url.replace(f"/stations/{fake.STATION_ID}", "/stations/404")
     missing = admin.connection({"detector_station": [other]}, settings)
     assert missing["state"] == "missing"
     assert missing["text"] == "BirdWeather has no station 404"
-    assert _lines(missing["status"]) == [[LOGO, "", "", "#404", "·", "no such station"]]
+    assert _lines(missing["status"]) == [[LOGO, "", "#404", "no such station"]]
 
     wrong = admin.connection({"detector_kind": [BIRDNET_GO], "detector_url": [url]}, settings)
     assert wrong["state"] == "refused"
@@ -1128,11 +1128,11 @@ LOGO = "[logo]"
 
 
 def _lines(row: str) -> list[list[str]]:
-    """A Detector row of stations as text: logo, name, ·, #ID, · and latest
-    detection a line. No cell holds a span of its own."""
+    """A Detector row of stations as text: logo, name, #ID and latest detection
+    a station. No cell holds a span of its own."""
     cells = re.findall(r"<span[^>]*>(.*?)</span>", row.removeprefix('<span class="stations">'))
     text = [LOGO if cell.startswith("<img") else re.sub(r"<[^>]+>", "", cell) for cell in cells]
-    return [text[i : i + 6] for i in range(0, len(text), 6)]
+    return [text[i : i + 4] for i in range(0, len(text), 4)]
 
 
 def _two(url: str, other: str = fake.OTHER_STATION_ID) -> str:
@@ -1166,20 +1166,22 @@ def test_the_detector_row_has_a_line_per_station(tmp_path, detector):
     )
     row = re.search(r'<span id="detector-state">(.*?)</span></dd>', page).group(1)
     ok, missing = _lines(row)
-    assert ok[:4] == [LOGO, fake.STATION_NAME, "·", f"#{fake.STATION_ID}"]
-    assert missing == [LOGO, "", "", "#404", "·", "no such station"]
+    assert ok[:3] == [LOGO, fake.STATION_NAME, f"#{fake.STATION_ID}"]
+    assert missing == [LOGO, "", "#404", "no such station"]
     assert "no such station. See" not in page  # the other station still makes the page
 
 
-def test_several_stations_are_a_list_under_the_nav_link(tmp_path, detector):
+def test_the_nav_link_opens_a_list_of_several_stations(tmp_path, detector):
     url, _httpd = detector(birdweather=True)
     stations = _two(url)
     page = _page(
         tmp_path, BirdWeatherSource(stations), detector_kind=BIRDWEATHER, detector_station=stations
     )
     assert 'id="birdnet"' not in page
-    assert 'popovertarget="stations"' in page
-    links = re.search(r'<div id="stations" popover>(.*?)</div>', page).group(1)
+    assert 'aria-haspopup="dialog"' in page
+    links = re.search(
+        r'<dialog id="stations".*?</header>\s*(.*?)\s*</dialog>', page, re.DOTALL
+    ).group(1)
     assert links == (
         f'<a href="{url}/stations/{fake.STATION_ID}">{fake.STATION_NAME}</a>'
         f'<a href="{url}/stations/{fake.OTHER_STATION_ID}">'
@@ -1201,7 +1203,7 @@ def test_the_connection_test_names_every_station(detector):
         "partial",
         f"connected · {fake.STATION_NAME}, 404: no such station",
     )
-    assert _lines(one["status"])[1] == [LOGO, "", "", "#404", "·", "no such station"]
+    assert _lines(one["status"])[1] == [LOGO, "", "#404", "no such station"]
 
 
 def test_a_station_on_birdweather_is_shown_by_its_id(tmp_path, source):

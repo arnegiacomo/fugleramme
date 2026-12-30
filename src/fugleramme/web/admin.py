@@ -490,7 +490,7 @@ def _station(page: str, about: dict[str, Any] | None) -> dict[str, Any]:
 def _stations(
     url: str, state: str, about: dict[str, dict[str, Any] | None], reading: bool
 ) -> Markup:
-    """The BirdWeather stations `url` lists, a line each. `state` and `about` are
+    """The BirdWeather stations `url` lists. `state` and `about` are
     `hostinfo.stations`'; `reading` says whether the page's own reads came back,
     which they cannot while BirdWeather has none of the stations."""
     if state == "missing":

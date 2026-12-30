@@ -65,20 +65,18 @@
 {% endif %}
 {%- endmacro %}
 
-{# A line per BirdWeather station, worded like BirdNET-Go's row: its logo, name
-   and #ID, linked to its page, and when it last heard anything, bird or not.
-   A cell each, dots included, so the lines' columns line up; the logo in a cell
-   of its own, since one that cannot load is hidden and would shift the rest. #}
+{# Two lines per BirdWeather station: its logo, name and #ID, linked to its page,
+   then when it last heard anything, bird or not. A cell each, so the columns line
+   up; the logo in a cell of its own, since one that cannot load is hidden and
+   would shift the rest. #}
 {% macro stations(lines) -%}
 <span class="stations">
 {%- for line in lines %}
 {% set tone = "bad" if line.missing else "ok" %}
 <span>{{ logo(BIRDWEATHER) }}</span>
-<span class="{{ tone }}">{{ line.name }}</span>
-<span class="{{ tone }}">{{ "·" if line.name else "" }}</span>
-<span class="{{ tone }}">{% if line.missing %}#{{ line.id }}{% else %}<a href="{{ line.page }}">#{{ line.id }}</a>{% endif %}</span>
-<span class="{{ tone }}">·</span>
-<span class="{{ tone }}">
+<span class="{{ tone }} name">{{ line.name }}</span>
+<span class="{{ tone }} id">{% if line.missing %}#{{ line.id }}{% else %}<a href="{{ line.page }}">#{{ line.id }}</a>{% endif %}</span>
+<span class="{{ tone }} heard">
 {%- if line.missing %}no such station
 {%- elif line.heard %}latest detection {{ stamp(line.heard) }}
 {%- else %}nothing heard yet

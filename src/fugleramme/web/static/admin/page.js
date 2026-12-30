@@ -79,6 +79,10 @@ menu.addEventListener("click", (e) => {
   e.stopPropagation();
   menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
 });
+// The list of several stations.
+const list = document.getElementById("stations");
+document.querySelector("#links button.link")?.addEventListener("click", () => list.showModal());
+list?.addEventListener("click", () => list.close());
 
 // A click anywhere else, or Escape, closes an open hint and the menu.
 const closeAll = () => { closeHint(); closeMenu(); };
