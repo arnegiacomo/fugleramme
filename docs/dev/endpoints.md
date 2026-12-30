@@ -45,7 +45,7 @@ Every response from `/frame.e6`, `/frame.png` and `/frame.json`, errors included
 | Header | Example | For |
 | --- | --- | --- |
 | `Fugleramme-Rotation` | `90` | The **Rotation** setting, in degrees. The picture is already rotated, so you only need this if you draw something yourself, like an error message or other info |
-| `Fugleramme-Time` | `2026-11-21T22:15:03+01:00` | The frame's local time, e.g. for quiet hours |
+| `Fugleramme-Time` | `2026-11-21T22:15:03+01:00` | The frame's local time, e.g. to sleep through the night |
 
 ### Request
 

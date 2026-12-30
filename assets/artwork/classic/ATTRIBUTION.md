@@ -32,9 +32,11 @@ the [Biodiversity Heritage Library](https://www.biodiversitylibrary.org/item/115
 and the [University of Kansas](https://digital.lib.ku.edu/ku-gould/root),
 public domain (PD-Art, PD-old-100); *The Birds of New Guinea* (1875-1888), with
 **William Hart** and **Richard Bowdler Sharpe**, Biodiversity Heritage Library scans on
-Wikimedia Commons, public domain; and *The Birds of Australia* (1840-1848),
+Wikimedia Commons and Smithsonian Libraries scans on the
+[Internet Archive](https://archive.org/details/birdsnewguineaa1goul), public domain; and *The Birds of Australia* (1840-1848)
+with its *Supplement* (1869),
 illustrated by **John and Elizabeth Gould** and **Henry Constantine Richter**,
-scans from Smithsonian Libraries via [BHL](https://www.biodiversitylibrary.org/), [University of Kansas](https://digital.lib.ku.edu/ku-gould/root), the [State Library of NSW](https://collection.sl.nsw.gov.au/record/74VK6kaN0JMg), and [Project Gutenberg / Internet Archive](https://www.gutenberg.org/ebooks/62524),
+scans from Smithsonian Libraries via [BHL](https://www.biodiversitylibrary.org/) and the [Internet Archive](https://archive.org/details/birdsAustraliasSuppGoul), [University of Kansas](https://digital.lib.ku.edu/ku-gould/root), the [State Library of NSW](https://collection.sl.nsw.gov.au/record/74VK6kaN0JMg), and [Project Gutenberg / Internet Archive](https://www.gutenberg.org/ebooks/62524),
 public domain, a scan of volume 7 from the Biblioteca Nazionale Centrale di Firenze via the
 [Internet Archive](https://archive.org/details/IT-F10098-TO01379364_Images) (plate public domain by age,
 scan tagged CC BY-NC-ND 4.0 by the library), and rawpixel's scan of the 1972 facsimile edition on
@@ -287,6 +289,8 @@ CC BY 2.0.
 **Sydney Bird Painter** - bird watercolours of 1791-1792 by the anonymous artist known as the **Sydney Bird Painter**, from an album held by the **State Library of New South Wales**, scans in the Commons category [Collection 27: Drawings of birds chiefly from Australia, 1791-1792](https://commons.wikimedia.org/wiki/Category:Collection_27:_Drawings_of_birds_chiefly_from_Australia,_1791-1792). Public domain.
 
 **Gosse** - *Illustrations of the Birds of Jamaica* by **Philip Henry Gosse** (London: John Van Voorst, 1849), plates drawn and lithographed by Gosse. Smithsonian Libraries scan via the [Internet Archive](https://archive.org/details/Illustrationsbi00Goss). Public domain.
+
+**Brooks** - original watercolours by **Allan Brooks** for *Birds of Massachusetts and Other New England States* by **Edward Howe Forbush** (1925-1929), Massachusetts Archives scans via [Digital Commonwealth](https://www.digitalcommonwealth.org/collections/commonwealth:k3569822c). No known copyright restrictions (published in the US before 1931; Brooks died 1946).
 
 **Mershon** - *The Passenger Pigeon*, edited by **W. B. Mershon** (1907), with a colour plate of the Band-tailed Pigeon by **Allan Brooks**, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mershon%27s_The_Passenger_Pigeon_(Band-tailed_Dove_illustration).jpg). Public domain (published in the US before 1929; Brooks died 1946).
 

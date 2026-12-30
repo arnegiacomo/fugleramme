@@ -19,7 +19,4 @@ All you need is images in `birds/`. The `.json` files below are optional, for ch
   - `0`: birds can touch (default)
   - `14`: a small gap, good for clean cut-outs
   - `-2`: birds overlap slightly, good for scans with paper around the bird (`classic` uses this)
-- Sharing your style? `style.json` can also have `"terms"`, a short text like `"CC BY-SA 4.0"`, and `"url"`, the page about your style. The info panel on the kiosk will show these.
-- Every shared image needs a `manifest.json` entry naming its source, and an
-  `ATTRIBUTION.md` entry describing that source and its terms, as `classic/` has. If your images
-  have different licences, add `"licence"` and `"licence_url"` to each entry.
+- Sharing your style? See [Create a style to share with others](https://arnegiacomo.dev/fugleramme/artwork-styles/#create-a-style-to-share-with-others).

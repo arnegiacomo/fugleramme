@@ -7,7 +7,9 @@ from __future__ import annotations
 import logging
 import re
 import signal
+import time
 from dataclasses import replace
+from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -15,7 +17,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from fugleramme import api, modes, service
+from fugleramme import api, modes, service, wifi
 from fugleramme.config import Config
 from fugleramme.settings import Settings, SettingsStore
 from fugleramme.status import MatTest, Status
@@ -341,6 +343,120 @@ def test_signing_in_does_not_let_the_birds_past_the_refresh_floor(
         service.run(config)
 
     assert render.call_count == 1  # the first page, and the trade still held
+
+
+@pytest.fixture
+def drawn(tmp_path, images, detector, monkeypatch):
+    """Runs the loop over (page's species, hour) ticks, with `then` called as each
+    one ends, and returns the ticks that drew a page."""
+    url, _httpd = detector(count=4, seed=0)
+    config = Config(
+        images_dir=images,
+        detector_url=url,
+        output_path=tmp_path / "frame.png",
+        host="127.0.0.1",
+        port=0,
+        config_path=tmp_path / "settings.json",
+    )
+    collage = modes.MODES["collage"]
+
+    def run(ticks, then=lambda _tick, _store, _status: None, panel=None, **settings) -> list[int]:
+        store = SettingsStore(config.config_path, Settings(detector_url=url))
+        store.update(**settings)
+        status = Status()
+        tick = 0
+        rendered: list[int] = []
+
+        def page(ctx):
+            rendered.append(tick)
+            return real_page(ctx)
+
+        def sleep(_seconds):
+            nonlocal tick
+            then(tick, store, status)
+            tick += 1
+            if tick == len(ticks):
+                raise _Stop
+
+        real_page = modes.page
+        key = replace(collage, key=lambda _ctx: (ticks[tick][0],))
+        monkeypatch.setitem(modes.MODES, "collage", key)
+        monkeypatch.setattr(service, "_hour", lambda: ticks[tick][1])
+        with (
+            patch.object(service.updates, "available", return_value=None),
+            patch.object(service, "init_panel", return_value=panel),
+            patch.object(service.buttons, "watch"),
+            patch.object(service, "Status", return_value=status),
+            patch.object(service.modes, "page", page),
+            patch.object(service.time, "sleep", sleep),
+            pytest.raises(_Stop),
+        ):
+            service.run(config)
+        return rendered
+
+    return run
+
+
+def test_quiet_hours_hold_the_birds_but_not_a_saved_setting(drawn):
+    def save(tick, store, _status):
+        if tick == 1:
+            store.update(show_names=False)
+
+    ticks = [("a", 23), ("b", 23), ("b", 2), ("c", 6), ("c", 7)]
+    # The first page, the saved setting, then the morning.
+    assert drawn(ticks, save, quiet_hours=True, quiet_start=22, quiet_end=7) == [0, 2, 4]
+
+
+@pytest.mark.skipif(not hasattr(time, "tzset"), reason="needs time.tzset")
+def test_quiet_hours_go_by_the_frames_own_clock(monkeypatch):
+    monkeypatch.setenv("TZ", "Etc/GMT-5")  # POSIX sign: UTC+5
+    time.tzset()
+    try:
+        before, hour, after = datetime.now(UTC), service._hour(), datetime.now(UTC)
+    finally:
+        monkeypatch.undo()
+        time.tzset()
+    assert hour in {(at.hour + 5) % 24 for at in (before, after)}
+
+
+def test_a_save_the_page_does_not_show_leaves_nothing_owed(drawn):
+    """Switching quiet hours on redraws nothing, so it must not wave the next bird through."""
+
+    def save(tick, store, _status):
+        if tick == 0:
+            store.update(quiet_hours=True, quiet_start=22, quiet_end=7)
+
+    assert drawn([("a", 23), ("a", 23), ("b", 23)], save) == [0]
+
+
+def test_the_page_comes_back_from_wifi_setup_inside_quiet_hours(drawn):
+    """Held, the setup screen would stay on the glass until morning."""
+
+    def hotspot(tick, _store, status):
+        status.wifi = wifi.State(available=True, up=tick == 0, name="Fugleramme-A215")
+
+    panel = SimpleNamespace(resolution=(800, 480), driver="", push=lambda _image, _rotation: None)
+    ticks = [("a", 23), ("a", 23), ("a", 23)]
+    assert drawn(ticks, hotspot, panel, quiet_hours=True, quiet_start=22, quiet_end=7) == [0, 2]
+
+
+def test_an_automatic_install_waits_for_the_quiet_hours_to_end(drawn):
+    """The restart draws the page, so installed at night it would flash the panel."""
+    autos = []
+    with patch.object(service, "_update", lambda _status, auto: autos.append(auto)):
+        drawn(
+            [("a", 23), ("a", 7)], auto_update=True, quiet_hours=True, quiet_start=22, quiet_end=7
+        )
+    assert autos == [False, True]
+
+
+def test_a_failing_page_held_overnight_is_not_logged_as_recovered(drawn, caplog):
+    caplog.set_level(logging.INFO, logger="fugleramme")
+    drew = (Image.new("RGB", (1600, 1200)), ())
+    with patch.object(modes, "page", side_effect=[drew, ValueError("bad plate")]):
+        drawn([("a", 21), ("b", 21), ("b", 22)], quiet_hours=True, quiet_start=22, quiet_end=7)
+    assert "Render failed" in caplog.text
+    assert "Rendering recovered" not in caplog.text
 
 
 def test_no_floor_is_the_shipped_default(tmp_path):
