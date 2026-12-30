@@ -5104,6 +5104,16 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVIceland_Gull.jpg"
   },
+  "birds/larus-heermanni-2.webp": {
+    "pose": "ground",
+    "source": "Cassin",
+    "url": "https://commons.wikimedia.org/wiki/File:Illustrations_of_the_birds_of_California,_Texas,_Oregon,_British_and_Russian_America_(Plate_5)_(6306530264).jpg"
+  },
+  "birds/larus-heermanni.webp": {
+    "pose": "ground",
+    "source": "Cassin",
+    "url": "https://commons.wikimedia.org/wiki/File:Illustrations_of_the_birds_of_California,_Texas,_Oregon,_British_and_Russian_America_(Plate_5)_(6306530264).jpg"
+  },
   "birds/larus-hyperboreus-2.webp": {
     "pose": "ground",
     "source": "von Wright",
@@ -5268,6 +5278,16 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14206"
+  },
+  "birds/limnodromus-griseus-2.webp": {
+    "pose": "ground",
+    "source": "Audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:335_Red-breasted_Snipe.jpg"
+  },
+  "birds/limnodromus-griseus.webp": {
+    "pose": "ground",
+    "source": "Audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:335_Red-breasted_Snipe.jpg"
   },
   "birds/limnodromus-scolopaceus.webp": {
     "pose": "ground",
@@ -6324,6 +6344,11 @@
     "source": "Wilson",
     "url": "https://archive.org/details/Wilson5896-v3"
   },
+  "birds/numenius-americanus.webp": {
+    "pose": "ground",
+    "source": "Audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:231_Long-billed_Curlew.jpg"
+  },
   "birds/numenius-arquata-2.webp": {
     "pose": "ground",
     "source": "von Wright",
@@ -7259,6 +7284,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIISiberian_Grosbeak.jpg"
   },
+  "birds/pipilo-chlorurus.webp": {
+    "pose": "branch",
+    "source": "Cassin",
+    "url": "https://commons.wikimedia.org/wiki/File:Illustrations_of_the_birds_of_California,_Texas,_Oregon,_British_and_Russian_America_(Plate_12)_(6306532124).jpg"
+  },
   "birds/pipilo-erythrophthalmus.webp": {
     "pose": "branch",
     "source": "Vieillot",
@@ -8174,6 +8204,11 @@
     "source": "Finch-Davies",
     "url": "https://commons.wikimedia.org/wiki/File:RostratulaCapensisDavies.jpg"
   },
+  "birds/salpinctes-obsoletus.webp": {
+    "pose": "branch",
+    "source": "Audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:360_I._Winter_Wren_-_2._Rock_Wren.jpg"
+  },
   "birds/saxicola-rubetra-2.webp": {
     "pose": "branch",
     "source": "von Wright",
@@ -8703,6 +8738,16 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14270"
+  },
+  "birds/sphyrapicus-ruber-2.webp": {
+    "pose": "branch",
+    "source": "Audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:416_I._Hairy_Woodpecker_-_2._Red-bellied_Woodpecker_-_3._Red-shafted_Woodpecker_-_4._Lewis%27_Woodpecker_-_5._Red-breasted_Woodpecker.jpg"
+  },
+  "birds/sphyrapicus-ruber.webp": {
+    "pose": "branch",
+    "source": "Audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:416_I._Hairy_Woodpecker_-_2._Red-bellied_Woodpecker_-_3._Red-shafted_Woodpecker_-_4._Lewis%27_Woodpecker_-_5._Red-breasted_Woodpecker.jpg"
   },
   "birds/sphyrapicus-thyroideus.webp": {
     "pose": "branch",
