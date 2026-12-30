@@ -827,7 +827,15 @@ def test_quiet_hours_are_what_the_detector_says(source, monkeypatch, status, bod
 
 @pytest.mark.parametrize(
     ("status", "body"),
-    [(200, b"{}"), (200, b"[]"), (200, b"null"), (200, b"<html>"), (502, b"<html>")],
+    [
+        (200, b"{}"),
+        (200, b"[]"),
+        (200, b"null"),
+        (200, b'{"anyActive": null}'),
+        (200, b'{"anyActive": "false"}'),
+        (200, b"<html>"),
+        (502, b"<html>"),
+    ],
 )
 def test_quiet_hours_that_cannot_be_read_raise(source, monkeypatch, status, body):
     with pytest.raises(Unavailable):

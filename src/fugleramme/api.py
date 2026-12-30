@@ -568,10 +568,11 @@ class ApiSource:
                 # An older BirdNET-Go has none (upstream #2066) or asks for a password
                 # first (#2775). Raising would hold the page for good.
                 return False
-            try:
-                return bool(_loads(body, f"GET {path}")["anyActive"])
-            except (KeyError, TypeError) as error:
-                raise Unavailable(f"unreadable quiet hours: {error}") from error
+            answer = _loads(body, f"GET {path}")
+            active = answer.get("anyActive") if isinstance(answer, dict) else None
+            if not isinstance(active, bool):
+                raise Unavailable(f"unreadable quiet hours: {active!r}")
+            return active
 
         return self._cached(("quiet",), fetch, probed=False)
 
