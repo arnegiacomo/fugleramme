@@ -254,6 +254,11 @@
     "source": "Audubon",
     "url": "https://commons.wikimedia.org/wiki/File:388_I._Nuttall%27s_Starling_-_2._Yellow-headed_Troopial_-_3._Bullock%27s_Oriole.jpg"
   },
+  "birds/agricola-infuscatus.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/ailuroedus-crassirostris.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -2089,6 +2094,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIICommon_Creeper.jpg"
   },
+  "birds/certhilauda-chuana.webp": {
+    "pose": "ground",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/ceryle-rudis.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -2364,6 +2374,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIPallasWater_Ouzel.jpg"
   },
+  "birds/cinnyris-fuscus.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/cinnyris-jugularis-2.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -2444,6 +2459,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14572"
   },
+  "birds/cisticola-fulvicapilla-2.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/cisticola-fulvicapilla.webp": {
     "pose": "branch",
     "source": "Levaillant",
@@ -2453,6 +2473,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIFan-tail_Warbler.jpg"
+  },
+  "birds/cisticola-tinniens-2.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/cisticola-tinniens.webp": {
     "pose": "branch",
@@ -3504,6 +3529,11 @@
     "source": "von Wright",
     "url": "https://commons.wikimedia.org/wiki/File:Emberiza_hortulana_2.jpg"
   },
+  "birds/emberiza-impetuani.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/emberiza-leucocephalos.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -3714,10 +3744,25 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14484"
   },
+  "birds/eremomela-usticollis.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/eremophila-alpestris.webp": {
     "pose": "ground",
     "source": "von Wright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00139.jpg"
+  },
+  "birds/eremopterix-australis.webp": {
+    "pose": "ground",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
+  "birds/eremopterix-leucotis.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/erithacus-rubecula-2.webp": {
     "pose": "branch",
@@ -6274,6 +6319,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIEgyptianVulture.jpg"
   },
+  "birds/neotis-ludwigii.webp": {
+    "pose": "ground",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/nesoptilotis-flavicollis.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -7434,6 +7484,11 @@
     "source": "Smith",
     "url": "https://commons.wikimedia.org/wiki/File:Ploceus_cucullatus_spilonotus_male_1838.jpg"
   },
+  "birds/ploceus-velatus-2.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/ploceus-velatus.webp": {
     "pose": "branch",
     "source": "Smith",
@@ -8218,6 +8273,16 @@
     "pose": "ground",
     "source": "Finch-Davies",
     "url": "https://commons.wikimedia.org/wiki/File:RostratulaCapensisDavies.jpg"
+  },
+  "birds/sarothrura-affinis.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
+  "birds/sarothrura-pulchra.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/saxicola-rubetra-2.webp": {
     "pose": "branch",
@@ -9793,6 +9858,11 @@
     "pose": "ground",
     "source": "Grönvold",
     "url": "https://commons.wikimedia.org/wiki/File:ChalcopeliaGronvold.jpg"
+  },
+  "birds/tychaedon-coryphoeus.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/tympanuchus-cupido.webp": {
     "pose": "ground",

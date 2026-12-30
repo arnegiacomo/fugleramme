@@ -611,6 +611,18 @@
    991
   ]
  },
+ "birds/agricola-infuscatus.webp": {
+  "box": [
+   0.013,
+   0.015,
+   0.987,
+   0.922
+  ],
+  "cut": [
+   1200,
+   1135
+  ]
+ },
  "birds/ailuroedus-crassirostris.webp": {
   "box": [
    0.031,
@@ -5015,6 +5027,18 @@
    891
   ]
  },
+ "birds/certhilauda-chuana.webp": {
+  "box": [
+   0.022,
+   0.017,
+   0.987,
+   0.826
+  ],
+  "cut": [
+   1200,
+   1126
+  ]
+ },
  "birds/ceryle-rudis.webp": {
   "box": [
    0.04104696432121186,
@@ -5675,6 +5699,18 @@
    814
   ]
  },
+ "birds/cinnyris-fuscus.webp": {
+  "box": [
+   0.184,
+   0.019,
+   0.683,
+   0.755
+  ],
+  "cut": [
+   1200,
+   866
+  ]
+ },
  "birds/cinnyris-jugularis-2.webp": {
   "box": [
    0.2184049079754601,
@@ -5867,6 +5903,18 @@
    1200
   ]
  },
+ "birds/cisticola-fulvicapilla-2.webp": {
+  "box": [
+   0.017,
+   0.016,
+   0.925,
+   0.583
+  ],
+  "cut": [
+   859,
+   1200
+  ]
+ },
  "birds/cisticola-fulvicapilla.webp": {
   "box": [
    0.2717,
@@ -5888,6 +5936,18 @@
   ],
   "cut": [
    523,
+   1200
+  ]
+ },
+ "birds/cisticola-tinniens-2.webp": {
+  "box": [
+   0.263,
+   0.211,
+   0.856,
+   0.668
+  ],
+  "cut": [
+   1103,
    1200
   ]
  },
@@ -8411,6 +8471,18 @@
    633
   ]
  },
+ "birds/emberiza-impetuani.webp": {
+  "box": [
+   0.018,
+   0.019,
+   0.98,
+   0.772
+  ],
+  "cut": [
+   1183,
+   1200
+  ]
+ },
  "birds/emberiza-leucocephalos.webp": {
   "box": [
    0.061157700767050883,
@@ -8915,6 +8987,18 @@
    1200
   ]
  },
+ "birds/eremomela-usticollis.webp": {
+  "box": [
+   0.014,
+   0.019,
+   0.687,
+   0.646
+  ],
+  "cut": [
+   1200,
+   958
+  ]
+ },
  "birds/eremophila-alpestris.webp": {
   "box": [
    0.06106874290511099,
@@ -8925,6 +9009,30 @@
   "cut": [
    1022,
    713
+  ]
+ },
+ "birds/eremopterix-australis.webp": {
+  "box": [
+   0.177,
+   0.026,
+   0.779,
+   0.858
+  ],
+  "cut": [
+   1200,
+   778
+  ]
+ },
+ "birds/eremopterix-leucotis.webp": {
+  "box": [
+   0.117,
+   0.023,
+   0.943,
+   0.81
+  ],
+  "cut": [
+   1200,
+   909
   ]
  },
  "birds/erithacus-rubecula-2.webp": {
@@ -15059,6 +15167,18 @@
    1200
   ]
  },
+ "birds/neotis-ludwigii.webp": {
+  "box": [
+   0.019,
+   0.017,
+   0.979,
+   0.902
+  ],
+  "cut": [
+   960,
+   1200
+  ]
+ },
  "birds/nesoptilotis-flavicollis.webp": {
   "box": [
    0.0239,
@@ -17843,6 +17963,18 @@
    624
   ]
  },
+ "birds/ploceus-velatus-2.webp": {
+  "box": [
+   0.087,
+   0.017,
+   0.985,
+   0.868
+  ],
+  "cut": [
+   1200,
+   1093
+  ]
+ },
  "birds/ploceus-velatus.webp": {
   "box": [
    0.026871111933529573,
@@ -19725,6 +19857,30 @@
   "cut": [
    1200,
    1043
+  ]
+ },
+ "birds/sarothrura-affinis.webp": {
+  "box": [
+   0.018,
+   0.019,
+   0.98,
+   0.984
+  ],
+  "cut": [
+   1165,
+   1200
+  ]
+ },
+ "birds/sarothrura-pulchra.webp": {
+  "box": [
+   0.015,
+   0.016,
+   0.987,
+   0.986
+  ],
+  "cut": [
+   1200,
+   1158
   ]
  },
  "birds/saxicola-rubetra-2.webp": {
@@ -23505,6 +23661,18 @@
   "cut": [
    1200,
    774
+  ]
+ },
+ "birds/tychaedon-coryphoeus.webp": {
+  "box": [
+   0.016,
+   0.015,
+   0.985,
+   0.708
+  ],
+  "cut": [
+   1129,
+   1200
   ]
  },
  "birds/tympanuchus-cupido.webp": {
