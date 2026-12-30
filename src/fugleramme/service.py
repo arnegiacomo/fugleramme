@@ -30,7 +30,7 @@ from .panel import Panel, external_resolution, init_panel, resolution_of
 from .render.dither import BLACK, dither, monochrome
 from .render.page import banded
 from .settings import Settings, SettingsStore, from_env
-from .source import BIRDNET_GO, Unavailable, with_scheme
+from .source import Unavailable, with_scheme
 from .status import Frame, MatTest, Status, under_test
 from .web.server import serve
 
@@ -79,12 +79,8 @@ def _due(minutes: int, last: float | None) -> bool:
 
 
 def _hour() -> int:
-    """The local hour of the day, for the quiet window."""
+    """The local hour of the day, for the quiet hours."""
     return time.localtime().tm_hour
-
-
-def _quiet(settings: Settings, source: Configured) -> bool:
-    return source.quiet() if settings.quiet_hours == BIRDNET_GO else settings.quiet(_hour())
 
 
 def _paced(settings: Settings) -> Settings:
@@ -244,7 +240,9 @@ def run(config: Config) -> None:
     render_error: str | None = None
     while True:
         settings = store.get()
-        if _update(status, settings.auto_update):
+        quiet = settings.quiet(_hour())
+        # The restart redraws the panel, so an install nobody pressed waits.
+        if _update(status, settings.auto_update and not quiet):
             return  # new code is checked out; systemd restarts us into it
         size = settings.oriented(resolution_of(panel, settings.external_panel_size))
         hotspot = status.wifi
@@ -289,7 +287,7 @@ def run(config: Config) -> None:
                 settings.rotation,
                 ctx.margin if test is not None else None,
             )
-            # The floor and the quiet window pace the birds alone; a saved setting, a
+            # The floor and the quiet hours pace the birds alone; a saved setting, a
             # button press, or a test starting or ending, goes straight through.
             paced = (_paced(settings), test)
             if key == last_key:
@@ -297,7 +295,7 @@ def run(config: Config) -> None:
                 last_settings = paced
             due = key != last_key and (
                 paced != last_settings
-                or (_due(settings.refresh_minutes, last_render) and not _quiet(settings, source))
+                or (_due(settings.refresh_minutes, last_render) and not quiet)
             )
             if due and test is not None:
                 # The glass's alone: /frame.e6 and /frame.png keep the page.
@@ -321,7 +319,7 @@ def run(config: Config) -> None:
             if unreachable:
                 log.info("Detector reachable again")
                 unreachable = False
-            if render_error:
+            if render_error and key == last_key:  # not while quiet hours hold the failing page
                 log.info("Rendering recovered")
                 render_error = None
         except Unavailable as exc:

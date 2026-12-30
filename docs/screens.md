@@ -6,7 +6,7 @@ Fugleramme serves the rendered images over HTTP, so they can show on more than t
 
 The frame draws two pictures of the same birds:
 
-- **The panel's page** is for the e-ink panel: six colours, at the panel's size and **Rotation**. It changes at most as often as [**Panel refresh**](frame.md#panel-refresh) allows, not for new birds during [**Quiet hours**](frame.md#quiet-hours), and stays up while the detectors are unreachable.
+- **The panel's page** is for the e-ink panel: six colours, at the panel's size and **Rotation**. It changes at most as often as [**Panel refresh**](frame.md#panel-refresh) allows, but not during [**Quiet hours**](frame.md#quiet-hours), and stays up while the detectors are unreachable.
 - **The web page**, at `/collage.png`, is for everything else: full colour, textured paper, at the **Resolution** you pick. It is drawn each time a screen asks for it, so **Panel refresh** does not affect it. Its shape is its own **Aspect**, or the panel's with **Lock to panel** on.
 
 The preview on the admin page is the panel's page in full colour, with the changes you have not saved yet. Without a panel it is the web page.

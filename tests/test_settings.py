@@ -382,16 +382,15 @@ def test_a_window_of_minutes_survives_the_form_and_the_file(tmp_path):
     ],
 )
 def test_quiet_hours_run_from_the_start_up_to_the_end(start, end, quiet, loud):
-    settings = Settings(quiet_hours="set", quiet_start=start, quiet_end=end)
+    settings = Settings(quiet_hours=True, quiet_start=start, quiet_end=end)
     assert all(settings.quiet(hour) for hour in quiet)
     assert not any(settings.quiet(hour) for hour in loud)
 
 
-def test_quiet_hours_are_off_unless_picked(tmp_path):
-    store = SettingsStore(tmp_path / "s.json")
-    assert store.get().quiet_hours == "off"
-    assert store.update(quiet_hours="set").quiet_hours == "set"
-    assert store.update(quiet_hours="always").quiet_hours == "off"
+def test_quiet_hours_are_the_shipped_default_off(tmp_path):
+    """A frame that updates into this keeps the behaviour it had."""
+    settings = SettingsStore(tmp_path / "s.json").get()
+    assert not any(settings.quiet(hour) for hour in range(24))
 
 
 def test_quiet_hours_clamp_to_the_day(tmp_path):

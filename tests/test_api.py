@@ -20,9 +20,8 @@ from urllib.request import urlopen
 import pytest
 
 from fugleramme import api, fake
-from fugleramme.api import ApiSource, Configured
-from fugleramme.settings import Settings, SettingsStore
-from fugleramme.source import BIRDWEATHER, Unavailable
+from fugleramme.api import ApiSource
+from fugleramme.source import Unavailable
 from fugleramme.taxa import is_bird
 
 WINDOW = 6
@@ -805,44 +804,3 @@ def test_a_reclassified_species_keeps_its_first_ever_date(source):
 def test_the_feed_reports_a_reclassified_species_under_its_current_name(source):
     heard = source(rows=_split_station(old=12, new=3))
     assert {d.scientific_name for d in heard.recent(50)} == {JACKDAW_IS}
-
-
-def _answering(source, monkeypatch, status: int, body: bytes) -> ApiSource:
-    monkeypatch.setattr(source, "request", lambda _path: (status, {}, body))
-    return source
-
-
-@pytest.mark.parametrize(
-    ("status", "body", "quiet"),
-    [
-        (200, b'{"anyActive": true}', True),
-        (200, b'{"anyActive": false}', False),
-        (404, b'{"message": "Not Found"}', False),  # from before it had quiet hours
-        (401, b"{}", False),  # or before it told them without a password
-    ],
-)
-def test_quiet_hours_are_what_the_detector_says(source, monkeypatch, status, body, quiet):
-    assert _answering(source(), monkeypatch, status, body).quiet() is quiet
-
-
-@pytest.mark.parametrize(
-    ("status", "body"),
-    [
-        (200, b"{}"),
-        (200, b"[]"),
-        (200, b"null"),
-        (200, b'{"anyActive": null}'),
-        (200, b'{"anyActive": "false"}'),
-        (200, b"<html>"),
-        (502, b"<html>"),
-    ],
-)
-def test_quiet_hours_that_cannot_be_read_raise(source, monkeypatch, status, body):
-    with pytest.raises(Unavailable):
-        _answering(source(), monkeypatch, status, body).quiet()
-
-
-def test_only_a_birdnet_go_has_quiet_hours(source, tmp_path):
-    assert source().quiet() is False  # the real answer's shape
-    store = SettingsStore(tmp_path / "s.json", Settings(detector_kind=BIRDWEATHER))
-    assert Configured(store).quiet() is False

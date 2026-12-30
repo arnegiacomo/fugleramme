@@ -404,7 +404,7 @@ def test_quiet_hours_hold_the_birds_but_not_a_saved_setting(drawn):
 
     ticks = [("a", 23), ("b", 23), ("b", 2), ("c", 6), ("c", 7)]
     # The first page, the saved setting, then the morning.
-    assert drawn(ticks, save, quiet_hours="set", quiet_start=22, quiet_end=7) == [0, 2, 4]
+    assert drawn(ticks, save, quiet_hours=True, quiet_start=22, quiet_end=7) == [0, 2, 4]
 
 
 @pytest.mark.skipif(not hasattr(time, "tzset"), reason="needs time.tzset")
@@ -424,7 +424,7 @@ def test_a_save_the_page_does_not_show_leaves_nothing_owed(drawn):
 
     def save(tick, store, _status):
         if tick == 0:
-            store.update(quiet_hours="set", quiet_start=22, quiet_end=7)
+            store.update(quiet_hours=True, quiet_start=22, quiet_end=7)
 
     assert drawn([("a", 23), ("a", 23), ("b", 23)], save) == [0]
 
@@ -437,14 +437,26 @@ def test_the_page_comes_back_from_wifi_setup_inside_quiet_hours(drawn):
 
     panel = SimpleNamespace(resolution=(800, 480), driver="", push=lambda _image, _rotation: None)
     ticks = [("a", 23), ("a", 23), ("a", 23)]
-    assert drawn(ticks, hotspot, panel, quiet_hours="set", quiet_start=22, quiet_end=7) == [0, 2]
+    assert drawn(ticks, hotspot, panel, quiet_hours=True, quiet_start=22, quiet_end=7) == [0, 2]
 
 
-def test_following_the_detector_ignores_the_frames_own_hours(drawn):
-    answers = iter([True, False])  # asked only while a bird waits
-    with patch.object(api.ApiSource, "quiet", side_effect=lambda: next(answers)):
-        ticks = [("a", 12), ("a", 12), ("b", 12), ("b", 12)]
-        assert drawn(ticks, quiet_hours="birdnet-go", quiet_start=0, quiet_end=23) == [0, 3]
+def test_an_automatic_install_waits_for_the_quiet_hours_to_end(drawn):
+    """The restart draws the page, so installed at night it would flash the panel."""
+    autos = []
+    with patch.object(service, "_update", lambda _status, auto: autos.append(auto)):
+        drawn(
+            [("a", 23), ("a", 7)], auto_update=True, quiet_hours=True, quiet_start=22, quiet_end=7
+        )
+    assert autos == [False, True]
+
+
+def test_a_failing_page_held_overnight_is_not_logged_as_recovered(drawn, caplog):
+    caplog.set_level(logging.INFO, logger="fugleramme")
+    drew = (Image.new("RGB", (1600, 1200)), ())
+    with patch.object(modes, "page", side_effect=[drew, ValueError("bad plate")]):
+        drawn([("a", 21), ("b", 21), ("b", 22)], quiet_hours=True, quiet_start=22, quiet_end=7)
+    assert "Render failed" in caplog.text
+    assert "Rendering recovered" not in caplog.text
 
 
 def test_no_floor_is_the_shipped_default(tmp_path):

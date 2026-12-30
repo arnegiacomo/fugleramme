@@ -419,10 +419,6 @@ def make_handler(
                 )
             elif route == f"{API}/detections/recent":
                 self._json(200, detections(rows, _int(query, "limit", 10) or 10))
-            elif route == f"{API}/streams/quiet-hours/status":
-                self._json(
-                    200, {"anyActive": False, "soundCardSuppressed": False, "suppressedStreams": {}}
-                )
             elif route == f"{API}/settings/locales":
                 self._json(200, locales(every_language))
             elif route == f"{API}/settings/birdnet":

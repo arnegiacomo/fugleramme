@@ -103,10 +103,6 @@ POLL_OPTIONS = (
 )
 
 
-# When the birds may not change the panel, and its label in the admin.
-QUIET_HOURS = {"off": "Off", "set": "Set hours", BIRDNET_GO: "Same as BirdNET-Go"}
-
-
 # A quarter off each edge already leaves half the page, so margin stops here.
 MARGIN_CEILING = 25
 
@@ -137,9 +133,8 @@ class Settings:
     lookback_hours: float = 24
     refresh_minutes: int = 0
     poll_seconds: int = 5
-    quiet_hours: str = "off"
-    # The hours of "set": from quiet_start up to quiet_end, crossing midnight when it
-    # ends earlier.
+    # From quiet_start up to quiet_end, crossing midnight when it ends earlier.
+    quiet_hours: bool = False
     quiet_start: int = 22
     quiet_end: int = 7
     # The collage's own default, as a percent.
@@ -237,8 +232,8 @@ class Settings:
         return max(elapsed, 1 / 3600)
 
     def quiet(self, hour: int) -> bool:
-        """Whether this hour of the day falls in the quiet hours set here."""
-        if self.quiet_hours != "set":
+        """Whether this hour of the day falls in the quiet hours."""
+        if not self.quiet_hours:
             return False
         start, end = self.quiet_start, self.quiet_end
         if start <= end:
@@ -424,7 +419,7 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
         lookback_hours=_as_hours(raw.get("lookback_hours"), d.lookback_hours),
         refresh_minutes=_as_int(raw.get("refresh_minutes"), d.refresh_minutes, 0, 24 * 60),
         poll_seconds=_as_int(raw.get("poll_seconds"), d.poll_seconds, 5, 3600),
-        quiet_hours=_one_of(str(raw.get("quiet_hours", d.quiet_hours)), QUIET_HOURS, d.quiet_hours),
+        quiet_hours=_as_bool(raw.get("quiet_hours"), d.quiet_hours),
         quiet_start=_as_int(raw.get("quiet_start"), d.quiet_start, 0, 23),
         quiet_end=_as_int(raw.get("quiet_end"), d.quiet_end, 0, 23),
         margin=_as_int(raw.get("margin"), d.margin, 0, MARGIN_CEILING),

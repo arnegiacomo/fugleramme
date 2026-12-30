@@ -44,12 +44,10 @@
   <label><span>Refresh {{ hint("How long the panel holds a page before new birds may change it") }}</span>
     <select name="refresh_minutes">{{ options(refreshes, settings.refresh_minutes) }}</select></label>
   <div class="field">
-    <span>Quiet hours {{ hint("The hours when new birds do not redraw the panel, for a frame in a bedroom. They show when the quiet hours end.\n\nSame as BirdNET-Go is quiet while any of its audio sources is. That source does not listen then, so its birds are not heard at all. A BirdWeather station has none.") }}</span>
-    <select name="quiet_hours" aria-label="Quiet hours">{{ options(quiets, settings.quiet_hours) }}</select>
-    <p class="note" id="quiet-link" hidden>Set them in <a target="_blank" rel="noopener">BirdNET-Go's audio settings</a>.</p>
-    <div class="sub" id="quiet-window"{{ flags(hidden=settings.quiet_hours != "set") }}>
-      <label><small>From</small><select name="quiet_start">{{ options(hours, settings.quiet_start) }}</select></label>
-      <label><small>Until</small><select name="quiet_end">{{ options(hours, settings.quiet_end) }}</select></label>
+    {% call checkbox("quiet_hours", settings.quiet_hours, declared=true) %}Quiet hours {{ hint("The e-ink panel doesn't redraw during these hours") }}{% endcall %}
+    <div class="sub" id="quiet-window"{{ flags(hidden=not settings.quiet_hours) }}>
+      <label><small>From</small><select name="quiet_start"{{ flags(disabled=not settings.quiet_hours) }}>{{ options(hours, settings.quiet_start) }}</select></label>
+      <label><small>Until</small><select name="quiet_end"{{ flags(disabled=not settings.quiet_hours) }}>{{ options(hours, settings.quiet_end) }}</select></label>
     </div>
   </div>
 </div>

@@ -19,11 +19,17 @@ The shortest time the panel holds a render before newly heard birds may change i
 
 ### Quiet hours
 
-The hours when new birds do not redraw the panel, for a frame in a bedroom. The birds heard then show when the quiet hours end. Default is **Off**.
+Disable redraws of the e-ink panel between the set times (e.g. to turn off flashing at night). Default is **off**. Birds are still detected, and the panel will catch up when the quiet hours are over. (With a short [lookback window](display.md#lookback-window-collage-only), birds heard early in the night might be gone by morning.)
 
-**Set hours** runs from one hour to another in the frame's local time, also past midnight. **Same as BirdNET-Go** is quiet while any of its audio sources is, and takes BirdNET-Go 20260418 or newer. That source does not listen then, so its birds are not heard at all.
+**From** and **Until** can go past midnight. Setting both to the same hour means no quiet hours.
 
-A saved setting, a button press or a restart still redraws the panel. The web view is not affected.
+The web view isn't affected by quiet hours.
+
+> [!NOTE]
+> The panel still redraws if you change a setting, press a button or restart the frame. Automatic updates however will wait until the quiet hours are over.
+
+> [!TIP]
+> Starting at the wrong time? The Pi is probably set to another time zone. Change it with e.g. `sudo timedatectl set-timezone Europe/Oslo`, then [re-run the install](operations.md#re-running-the-install). (In a container, set [`TZ`](container.md) instead)
 
 ### Resolution (web only)
 
@@ -40,9 +46,11 @@ Without a panel there is nothing to lock to, and therefore the option is disable
 How much space between whats rendered and the edges, as a percentage of the short side. Default is **4%**. Raise it if your frame's passepartout covers the edges of the panel, so the birds don't end up underneath - see
 [Passepartout](mounting.md#passepartout).
 
-The single-bird modes have a wide border, so only 8% or above affects them.
+> [!NOTE]
+> The single-bird modes have a wide border, so only 8% or above affects them.
 
-While you set the margins, the panel and the web view show them in black until you save (or for 5 minutes), so you can line up your passepartout.
+> [!TIP]
+> While you set the margins, the panel and the web view show them in black until you save (or for 5 minutes), so you can line up your passepartout.
 
 ### Uniform (panel only)
 
