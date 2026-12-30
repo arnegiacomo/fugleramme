@@ -497,6 +497,16 @@ def test_the_kiosk_shape_switches_are_declared_so_unticking_one_is_a_change(tmp_
     assert changes["web_lock"] is False and changes["web_portrait"] is False
 
 
+def test_quiet_hours_are_declared_and_offer_their_saved_hours(tmp_path, source):
+    page = _page(tmp_path, source(), quiet_hours=True, quiet_start=23, quiet_end=6)
+    form = _form(page, "settings")
+    assert 'name="quiet_hours" checked' in form
+    assert admin.form_changes({admin.CHECKBOXES: _declared(form)})["quiet_hours"] is False
+    for field, hour in (("quiet_start", 23), ("quiet_end", 6)):
+        picked = re.search(rf'<select name="{field}">.*?</select>', form, re.DOTALL).group(0)
+        assert f'<option value="{hour}" selected>{hour:02d}:00</option>' in picked
+
+
 def test_a_dimmed_portrait_box_keeps_its_saved_value(tmp_path):
     """Locked, settings.js disables the shape block, its declaration included, so
     the portrait box posts nothing and is not read as unticked."""

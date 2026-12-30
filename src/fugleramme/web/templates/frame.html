@@ -43,6 +43,13 @@
     <select name="rotation">{{ options(rotations, settings.rotation) }}</select></label>
   <label><span>Refresh {{ hint("How long the panel holds a page before new birds may change it") }}</span>
     <select name="refresh_minutes">{{ options(refreshes, settings.refresh_minutes) }}</select></label>
+  <div class="field">
+    {% call checkbox("quiet_hours", settings.quiet_hours, declared=true) %}Quiet hours {{ hint("The e-ink panel doesn't redraw during these hours") }}{% endcall %}
+    <div class="sub" id="quiet-window"{{ flags(hidden=not settings.quiet_hours) }}>
+      <label><small>From</small><select name="quiet_start"{{ flags(disabled=not settings.quiet_hours) }}>{{ options(hours, settings.quiet_start) }}</select></label>
+      <label><small>Until</small><select name="quiet_end"{{ flags(disabled=not settings.quiet_hours) }}>{{ options(hours, settings.quiet_end) }}</select></label>
+    </div>
+  </div>
 </div>
 
 <div class="card">

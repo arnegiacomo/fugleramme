@@ -783,6 +783,7 @@ def frame_tab(settings: Settings, panel_size: tuple[int, int], detected: bool) -
         panel_size=picked,
         rotations=[(r, f"{r}° {_ASPECT[r % 180]}") for r in ROTATIONS],
         refreshes=_refreshes(settings),
+        hours=[(hour, f"{hour:02d}:00") for hour in range(24)],
         resolutions=resolutions,
         aspects=[(aspect, aspect) for aspect in WEB_ASPECTS],
     )

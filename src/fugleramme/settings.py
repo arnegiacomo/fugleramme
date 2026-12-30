@@ -133,6 +133,10 @@ class Settings:
     lookback_hours: float = 24
     refresh_minutes: int = 0
     poll_seconds: int = 5
+    # From quiet_start up to quiet_end, crossing midnight when it ends earlier.
+    quiet_hours: bool = False
+    quiet_start: int = 22
+    quiet_end: int = 7
     # The collage's own default, as a percent.
     margin: int = round(DEFAULT_MARGIN * 100)
     # The panel's edges while unlocked, on the glass unrotated. None follows `margin`.
@@ -226,6 +230,15 @@ class Settings:
         elapsed = (datetime.now().astimezone() - midnight).total_seconds() / 3600
         # 0 would read as ALL_TIME in the first instant of the day.
         return max(elapsed, 1 / 3600)
+
+    def quiet(self, hour: int) -> bool:
+        """Whether this hour of the day falls in the quiet hours."""
+        if not self.quiet_hours:
+            return False
+        start, end = self.quiet_start, self.quiet_end
+        if start <= end:
+            return start <= hour < end
+        return hour >= start or hour < end
 
     def oriented(self, resolution: tuple[int, int]) -> tuple[int, int]:
         """Apply the rotation's aspect to a landscape-native (w, h)."""
@@ -406,6 +419,9 @@ def _coerce(raw: dict, base: Settings | None = None) -> Settings:
         lookback_hours=_as_hours(raw.get("lookback_hours"), d.lookback_hours),
         refresh_minutes=_as_int(raw.get("refresh_minutes"), d.refresh_minutes, 0, 24 * 60),
         poll_seconds=_as_int(raw.get("poll_seconds"), d.poll_seconds, 5, 3600),
+        quiet_hours=_as_bool(raw.get("quiet_hours"), d.quiet_hours),
+        quiet_start=_as_int(raw.get("quiet_start"), d.quiet_start, 0, 23),
+        quiet_end=_as_int(raw.get("quiet_end"), d.quiet_end, 0, 23),
         margin=_as_int(raw.get("margin"), d.margin, 0, MARGIN_CEILING),
         margin_lock=_as_bool(raw.get("margin_lock"), d.margin_lock),
         margin_top=_as_edge(raw.get("margin_top"), d.margin_top),

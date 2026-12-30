@@ -25,6 +25,7 @@ function syncMode() {
 // Without a panel there is nothing to turn or lock to.
 function syncPanel() {
   reveal(document.getElementById("panel-size"), form.external_panel.checked);
+  reveal(document.getElementById("quiet-window"), form.quiet_hours.checked);
   dim(form.rotation.closest("label"), Boolean(glass()));
   dim(document.getElementById("web-lock"), Boolean(glass()));
   const hint = document.getElementById("lock-hint");
