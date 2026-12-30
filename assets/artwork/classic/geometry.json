@@ -443,6 +443,18 @@
    593
   ]
  },
+ "birds/aegithalos-glaucogularis.webp": {
+  "box": [
+   0.29,
+   0.63,
+   0.58,
+   0.75
+  ],
+  "cut": [
+   680,
+   943
+  ]
+ },
  "birds/aegolius-acadicus-2.webp": {
   "box": [
    0.11137306541411127,
@@ -1485,6 +1497,18 @@
   "cut": [
    1200,
    787
+  ]
+ },
+ "birds/anser-indicus.webp": {
+  "box": [
+   0.08,
+   0.03,
+   0.82,
+   0.7
+  ],
+  "cut": [
+   1115,
+   1192
   ]
  },
  "birds/anser-serrirostris.webp": {
@@ -3023,6 +3047,18 @@
    1200
   ]
  },
+ "birds/bombycilla-japonica.webp": {
+  "box": [
+   0.33,
+   0.01,
+   0.84,
+   0.51
+  ],
+  "cut": [
+   939,
+   694
+  ]
+ },
  "birds/bostrychia-hagedash.webp": {
   "box": [
    0.0635113687043939,
@@ -3573,6 +3609,18 @@
   "cut": [
    442,
    1017
+  ]
+ },
+ "birds/buteo-japonicus.webp": {
+  "box": [
+   0.26,
+   0.02,
+   0.9,
+   0.66
+  ],
+  "cut": [
+   852,
+   1094
   ]
  },
  "birds/buteo-lagopus-2.webp": {
@@ -5865,6 +5913,18 @@
   "cut": [
    1200,
    792
+  ]
+ },
+ "birds/circus-melanoleucos.webp": {
+  "box": [
+   0.16,
+   0.02,
+   0.76,
+   0.64
+  ],
+  "cut": [
+   810,
+   1199
   ]
  },
  "birds/circus-pygargus-2.webp": {
@@ -9333,6 +9393,18 @@
   "cut": [
    869,
    1200
+  ]
+ },
+ "birds/falco-amurensis.webp": {
+  "box": [
+   0.03,
+   0.24,
+   0.37,
+   0.69
+  ],
+  "cut": [
+   896,
+   1199
   ]
  },
  "birds/falco-berigora.webp": {
@@ -13559,6 +13631,18 @@
    753
   ]
  },
+ "birds/mareca-falcata.webp": {
+  "box": [
+   0.13,
+   0.22,
+   0.85,
+   0.72
+  ],
+  "cut": [
+   943,
+   1198
+  ]
+ },
  "birds/mareca-penelope-2.webp": {
   "box": [
    0.047322688102722166,
@@ -15935,6 +16019,18 @@
    1077
   ]
  },
+ "birds/paradoxornis-heudei.webp": {
+  "box": [
+   0.29,
+   0.33,
+   0.64,
+   0.55
+  ],
+  "cut": [
+   817,
+   963
+  ]
+ },
  "birds/pardalotus-punctatus.webp": {
   "box": [
    0.405,
@@ -16545,6 +16641,18 @@
   "cut": [
    637,
    469
+  ]
+ },
+ "birds/periparus-venustulus.webp": {
+  "box": [
+   0.03,
+   0.5,
+   0.46,
+   0.69
+  ],
+  "cut": [
+   861,
+   1200
   ]
  },
  "birds/perisoreus-canadensis-2.webp": {
@@ -17349,6 +17457,18 @@
   "cut": [
    765,
    1200
+  ]
+ },
+ "birds/phylloscopus-schwarzi.webp": {
+  "box": [
+   0.23,
+   0.02,
+   0.93,
+   0.6
+  ],
+  "cut": [
+   1085,
+   1196
   ]
  },
  "birds/phylloscopus-sibilatrix.webp": {
@@ -19667,6 +19787,18 @@
    956
   ]
  },
+ "birds/remiz-consobrinus.webp": {
+  "box": [
+   0.43,
+   0.39,
+   0.68,
+   0.58
+  ],
+  "cut": [
+   800,
+   839
+  ]
+ },
  "birds/remiz-pendulinus.webp": {
   "box": [
    0.46286057044719825,
@@ -21441,6 +21573,18 @@
   "cut": [
    1191,
    1200
+  ]
+ },
+ "birds/spodiopsar-sericeus.webp": {
+  "box": [
+   0.16,
+   0.17,
+   0.86,
+   0.6
+  ],
+  "cut": [
+   957,
+   962
   ]
  },
  "birds/stagonopleura-bella.webp": {
@@ -23579,6 +23723,18 @@
    784
   ]
  },
+ "birds/turdus-ruficollis.webp": {
+  "box": [
+   0.26,
+   0.22,
+   0.65,
+   0.68
+  ],
+  "cut": [
+   942,
+   1197
+  ]
+ },
  "birds/turdus-smithi.webp": {
   "box": [
    0.012165453687843794,
@@ -24285,6 +24441,18 @@
   "cut": [
    1200,
    813
+  ]
+ },
+ "birds/yungipicus-canicapillus.webp": {
+  "box": [
+   0.27,
+   0.21,
+   0.56,
+   0.47
+  ],
+  "cut": [
+   982,
+   1194
   ]
  },
  "birds/zanda-funerea.webp": {
