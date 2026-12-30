@@ -288,6 +288,8 @@ CC BY 2.0.
 
 **Gosse** - *Illustrations of the Birds of Jamaica* by **Philip Henry Gosse** (London: John Van Voorst, 1849), plates drawn and lithographed by Gosse. Smithsonian Libraries scan via the [Internet Archive](https://archive.org/details/Illustrationsbi00Goss). Public domain.
 
+**Brooks** - original watercolours by **Allan Brooks** for *Birds of Massachusetts and Other New England States* by **Edward Howe Forbush** (1925-1929), Massachusetts Archives scans via [Digital Commonwealth](https://www.digitalcommonwealth.org/collections/commonwealth:k3569822c). No known copyright restrictions (published in the US before 1931; Brooks died 1946).
+
 **Mershon** - *The Passenger Pigeon*, edited by **W. B. Mershon** (1907), with a colour plate of the Band-tailed Pigeon by **Allan Brooks**, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mershon%27s_The_Passenger_Pigeon_(Band-tailed_Dove_illustration).jpg). Public domain (published in the US before 1929; Brooks died 1946).
 
 **Prêtre** - plates drawn by **Jean-Gabriel Prêtre** for the birds of the *Voyage de la corvette l'Astrolabe* (1830-1833), zoology by **Jean René Constant Quoy** and **Joseph Paul Gaimard** under **Jules Dumont d'Urville**, engraved by **Adèle Massard** and others. New York Public Library scans on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oiseaux-_1._1%27._Gobe-mouche_platyrhunque_m%C3%A2le._(Nouvelle-Hollande.);_2._Fauvette_igata._(Nouvelle-Z%C3%A9lande.);_3._M%C3%A9sange_de_la_Nouvelle-Z%C3%A9lande;_4._Pit_-_Pit_de_western._(Nouvelle-Hollande.)_(NYPL_b13624459-1267047).jpg). Public domain.

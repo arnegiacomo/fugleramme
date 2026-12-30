@@ -4655,6 +4655,18 @@
    882
   ]
  },
+ "birds/catharus-bicknelli.webp": {
+  "box": [
+   0.022,
+   0.018,
+   0.975,
+   0.796187047898569
+  ],
+  "cut": [
+   814,
+   1200
+  ]
+ },
  "birds/catharus-fuscescens.webp": {
   "box": [
    0.1926,

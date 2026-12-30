@@ -1939,6 +1939,11 @@
     "source": "Audubon",
     "url": "https://www.audubon.org/art/birds-of-america/turkey-buzzard"
   },
+  "birds/catharus-bicknelli.webp": {
+    "pose": "branch",
+    "source": "Brooks",
+    "url": "https://www.digitalcommonwealth.org/search/commonwealth:7d2797474"
+  },
   "birds/catharus-fuscescens.webp": {
     "pose": "ground",
     "source": "Audubon",
