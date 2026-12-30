@@ -1175,6 +1175,18 @@
    686
   ]
  },
+ "birds/anas-undulata-2.webp": {
+  "box": [
+   0.014,
+   0.018,
+   0.985,
+   0.982
+  ],
+  "cut": [
+   1200,
+   1022
+  ]
+ },
  "birds/anas-undulata.webp": {
   "box": [
    0.025732345278700875,
@@ -3080,6 +3092,18 @@
   ],
   "cut": [
    838,
+   1200
+  ]
+ },
+ "birds/botaurus-stellaris-3.webp": {
+  "box": [
+   0.066,
+   0.015,
+   0.984,
+   0.9110984497346373
+  ],
+  "cut": [
+   956,
    1200
   ]
  },
@@ -5469,6 +5493,18 @@
   "cut": [
    796,
    1200
+  ]
+ },
+ "birds/chrysococcyx-caprius-3.webp": {
+  "box": [
+   0.223,
+   0.058,
+   0.987,
+   0.714
+  ],
+  "cut": [
+   1200,
+   956
   ]
  },
  "birds/chrysococcyx-caprius.webp": {
@@ -9143,6 +9179,18 @@
    1200
   ]
  },
+ "birds/euplectes-orix-2.webp": {
+  "box": [
+   0.22,
+   0.098,
+   0.876,
+   0.688
+  ],
+  "cut": [
+   1200,
+   943
+  ]
+ },
  "birds/euplectes-orix.webp": {
   "box": [
    0.02080420242772154,
@@ -11829,6 +11877,18 @@
   "cut": [
    1112,
    1200
+  ]
+ },
+ "birds/laniarius-ferrugineus-2.webp": {
+  "box": [
+   0.012,
+   0.022,
+   0.987,
+   0.872
+  ],
+  "cut": [
+   1200,
+   819
   ]
  },
  "birds/laniarius-ferrugineus.webp": {
@@ -15995,6 +16055,18 @@
    1200
   ]
  },
+ "birds/passer-melanurus-2.webp": {
+  "box": [
+   0.204,
+   0.134,
+   0.984,
+   0.511
+  ],
+  "cut": [
+   916,
+   1200
+  ]
+ },
  "birds/passer-melanurus.webp": {
   "box": [
    0.5279805581777517,
@@ -18815,6 +18887,18 @@
    936
   ]
  },
+ "birds/pterocles-namaqua.webp": {
+  "box": [
+   0.083,
+   0.027,
+   0.9234426409423689,
+   0.807
+  ],
+  "cut": [
+   1200,
+   684
+  ]
+ },
  "birds/pterocles-orientalis.webp": {
   "box": [
    0.4253770065307617,
@@ -19053,6 +19137,18 @@
   "cut": [
    1200,
    1126
+  ]
+ },
+ "birds/pycnonotus-nigricans-3.webp": {
+  "box": [
+   0.014,
+   0.02,
+   0.987,
+   0.815
+  ],
+  "cut": [
+   1200,
+   981
   ]
  },
  "birds/pycnonotus-nigricans.webp": {
@@ -20577,6 +20673,18 @@
   "cut": [
    1125,
    1200
+  ]
+ },
+ "birds/sigelus-silens-2.webp": {
+  "box": [
+   0.012,
+   0.177,
+   0.985,
+   0.77
+  ],
+  "cut": [
+   1200,
+   1102
   ]
  },
  "birds/sigelus-silens.webp": {
@@ -23363,6 +23471,18 @@
    1121
   ]
  },
+ "birds/turnix-sylvaticus-2.webp": {
+  "box": [
+   0.015,
+   0.015,
+   0.984,
+   0.987
+  ],
+  "cut": [
+   1122,
+   1200
+  ]
+ },
  "birds/turnix-sylvaticus.webp": {
   "box": [
    0.10969878196716308,
@@ -23793,6 +23913,30 @@
   "cut": [
    708,
    1200
+  ]
+ },
+ "birds/vidua-macroura-2.webp": {
+  "box": [
+   0.012,
+   0.03,
+   0.38549127280280193,
+   0.5837654670639728
+  ],
+  "cut": [
+   1200,
+   643
+  ]
+ },
+ "birds/vidua-macroura-3.webp": {
+  "box": [
+   0.015,
+   0.137,
+   0.935,
+   0.858
+  ],
+  "cut": [
+   1200,
+   1098
   ]
  },
  "birds/vidua-macroura.webp": {

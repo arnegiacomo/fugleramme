@@ -489,6 +489,11 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/13128"
   },
+  "birds/anas-undulata-2.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/anas-undulata.webp": {
     "pose": "ground",
     "source": "Finch-Davies",
@@ -1283,6 +1288,11 @@
     "pose": "ground",
     "source": "von Wright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00290.jpg"
+  },
+  "birds/botaurus-stellaris-3.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/botaurus-stellaris.webp": {
     "pose": "ground",
@@ -2278,6 +2288,11 @@
     "pose": "branch",
     "source": "Levaillant",
     "url": "https://archive.org/details/histoirenaturell05leva/page/n74/mode/1up"
+  },
+  "birds/chrysococcyx-caprius-3.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/chrysococcyx-caprius.webp": {
     "pose": "branch",
@@ -3809,6 +3824,11 @@
     "source": "Lowe",
     "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
+  "birds/euplectes-orix-2.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/euplectes-orix.webp": {
     "pose": "branch",
     "source": "Hahn",
@@ -4928,6 +4948,11 @@
     "pose": "branch",
     "source": "Levaillant",
     "url": "https://commons.wikimedia.org/wiki/File:Juida_phoenicoptera_-_1796-1808_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15800133.tif"
+  },
+  "birds/laniarius-ferrugineus-2.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/laniarius-ferrugineus.webp": {
     "pose": "branch",
@@ -6664,6 +6689,11 @@
     "source": "Gould",
     "url": "https://archive.org/details/birdsEuropeIIIGoul/page/n154/mode/1up"
   },
+  "birds/passer-melanurus-2.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/passer-melanurus.webp": {
     "pose": "branch",
     "source": "Gordon",
@@ -7839,6 +7869,11 @@
     "source": "Ford",
     "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
+  "birds/pterocles-namaqua.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/pterocles-orientalis.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -7938,6 +7973,11 @@
     "pose": "branch",
     "source": "Gordon",
     "url": "https://commons.wikimedia.org/wiki/File:Pycnonotus_capensis_(Kaapse_buulbuul)_Merle_%C3%A0_but_jaune_(titel_op_object),_RP-T-1914-17-266.jpg"
+  },
+  "birds/pycnonotus-nigricans-3.webp": {
+    "pose": "branch",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/pycnonotus-nigricans.webp": {
     "pose": "branch",
@@ -8573,6 +8613,11 @@
     "pose": "flight",
     "source": "Audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-113-blue-bird.jpg"
+  },
+  "birds/sigelus-silens-2.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/sigelus-silens.webp": {
     "pose": "ground",
@@ -9734,6 +9779,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIMissel_Thrush.jpg"
   },
+  "birds/turnix-sylvaticus-2.webp": {
+    "pose": "ground",
+    "source": "Ford",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
   "birds/turnix-sylvaticus.webp": {
     "pose": "ground",
     "source": "Gould",
@@ -9913,6 +9963,16 @@
     "pose": "branch",
     "source": "Audubon",
     "url": "https://media.audubon.org/boa_illustration/plate-20-blue-winged-yellow-warbler.jpg"
+  },
+  "birds/vidua-macroura-2.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
+  },
+  "birds/vidua-macroura-3.webp": {
+    "pose": "branch",
+    "source": "Lowe",
+    "url": "https://researcharchives.wits.ac.za/index.php/informationobject/browse?topLod=0&query=A649"
   },
   "birds/vidua-macroura.webp": {
     "pose": "branch",
