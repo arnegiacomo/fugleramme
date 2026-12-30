@@ -6529,6 +6529,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIEgyptianVulture.jpg"
   },
+  "birds/neosericornis-citreogularis.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/14556"
+  },
   "birds/neotis-ludwigii.webp": {
     "pose": "ground",
     "source": "Lowe",
@@ -6773,6 +6778,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://www.biodiversitylibrary.org/page/48702814"
+  },
+  "birds/orthonyx-temminckii.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13934"
   },
   "birds/orthotomus-sutorius.webp": {
     "pose": "branch",
@@ -7634,10 +7644,20 @@
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14330"
   },
+  "birds/platalea-flavipes.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13314"
+  },
   "birds/platalea-leucorodia.webp": {
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVSpoonbill.jpg"
+  },
+  "birds/platalea-regia.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/13310"
   },
   "birds/platycercus-adscitus.webp": {
     "pose": "branch",
@@ -9358,6 +9378,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14146"
+  },
+  "birds/strepera-fuliginosa.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15002"
   },
   "birds/strepera-graculina.webp": {
     "pose": "branch",
