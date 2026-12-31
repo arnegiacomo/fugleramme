@@ -60,26 +60,30 @@ class Border:
 class KeepOut:
     """The paper the birds keep off in the page's corners. `border`'s corner pieces sit `at`
     in from the page's edges, and the birds keep `paper` from their ink on each edge's side,
-    all fractions of the short side."""
+    all fractions of the short side. `part` is for birds that have only part of the
+    page, beside a numbered key: the page's size, and where on it their part starts."""
 
     border: Border
     at: Edges
     paper: Edges
+    part: tuple[tuple[int, int], tuple[int, int]] | None = None
 
     def mask(self, size: tuple[int, int]) -> np.ndarray:
         """That paper on a page of `size`: each corner out to a quarter circle that runs on
         from the lines the birds keep to along its two sides, so with the sides' margin the
         paper they are left is one rectangle with rounded corners. A corner whose two edges
-        keep different paper is rounded for the wider of them."""
-        width, height = size
-        short = min(size)
-        x0, y0, x1, y1 = self.at.window(size)
+        keep different paper is rounded for the wider of them. With a `part`, `size` is
+        that part's, and so is the mask."""
+        page, (part_x, part_y) = self.part or (size, (0, 0))
+        width, height = page
+        short = min(page)
+        x0, y0, x1, y1 = self.at.window(page)
         side = self.border.side_share
         # Where the birds stop along each side, as `Context.birds_margin` has it.
         lines = Edges(*(a + side + p for a, p in zip(self.at, self.paper, strict=True)))
-        lx0, ly0, lx1, ly1 = lines.window(size)
+        lx0, ly0, lx1, ly1 = lines.window(page)
         top, right, bottom, left = (round(short * edge) for edge in self.paper)
-        piece = _corner(self.border, depth(self.border, size))
+        piece = _corner(self.border, depth(self.border, page))
         iy, ix = np.nonzero(np.asarray(piece.getchannel("A")) > INK_ALPHA)
         taken = np.zeros((height, width), dtype=bool)
         # Each corner from its own corner of the page, where it is the top left one again:
@@ -100,7 +104,7 @@ class KeepOut:
                 x, y = np.arange(min(width, cx))[None, :], np.arange(min(height, cy))[:, None]
                 view = taken[:: -1 if flipped else 1, :: -1 if mirrored else 1]
                 view[: y.size, : x.size] |= (x - cx) ** 2 + (y - cy) ** 2 >= radius**2
-        return taken
+        return taken[part_y : part_y + size[1], part_x : part_x + size[0]]
 
 
 def _radius(past_x: np.ndarray, past_y: np.ndarray, gap_x: int, gap_y: int) -> int:

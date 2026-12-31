@@ -18,7 +18,7 @@ from fugleramme import fake, modes
 from fugleramme.config import PANEL_SIZES, WEB_ASPECTS, WEB_HEIGHTS
 from fugleramme.languages import namer
 from fugleramme.names import BORDER_SPEC, available_borders, borders_dir
-from fugleramme.render import border, collage
+from fugleramme.render import border, collage, fonts
 from fugleramme.render.collage import _Sprite
 from fugleramme.render.packing import LAYOUTS
 from fugleramme.render.page import NO_MARGIN, Edges
@@ -488,14 +488,14 @@ def artwork(tmp_path):
     return tmp_path / "artwork"
 
 
-def _ctx(source, artwork, mode="collage", **settings):
+def _ctx(source, artwork, mode="collage", size=(400, 300), **settings):
     return modes.context(
         source,
         artwork,
         artwork,
         Settings(mode=mode, **settings),
         namer("sci", "", artwork),
-        (400, 300),
+        size,
         textured=False,
     )
 
@@ -853,12 +853,13 @@ SPECIES = [
     [
         ("collage", 12, False),
         ("collage", 12, True),
+        ("collage", 12, "first"),
         ("collage", 12, "hidden"),
         ("latest", 1, False),
         ("collage", 0, False),
         ("latest", 0, False),
     ],
-    ids=["crowded", "keyed", "numbers", "plate", "empty", "empty plate"],
+    ids=["crowded", "keyed", "keyed first", "numbers", "plate", "empty", "empty plate"],
 )
 @pytest.mark.parametrize("inside", [False, True])
 @pytest.mark.parametrize("size", [(800, 480), (480, 800)])
@@ -885,6 +886,7 @@ def test_a_whole_page_keeps_its_birds_off_the_border(
         border_inside=inside,
         margin=margin,
         name_key=bool(keyed),
+        name_key_first=keyed == "first",
         name_key_hidden=keyed == "hidden",
     )
     ctx = modes.context(
@@ -921,7 +923,7 @@ def test_a_whole_page_keeps_its_birds_off_the_border(
 
 
 def test_a_page_of_only_numbers_packs_round_the_corners(source, artwork):
-    """As a page with names does, not clear of the whole edges as a listed key needs."""
+    """As a page with names does."""
     for name in SPECIES[:4]:
         path = artwork / "classic" / "birds" / f"{name.lower().replace(' ', '-')}.png"
         Image.new("RGBA", (160, 90), (40, 40, 40, 255)).save(path)
@@ -933,3 +935,102 @@ def test_a_page_of_only_numbers_packs_round_the_corners(source, artwork):
         return (np.asarray(page) == (40, 40, 40)).all(axis=2).sum()
 
     assert inked(name_key=True, name_key_hidden=True) > 0.9 * inked()
+
+
+@pytest.mark.parametrize("first", [False, True])
+@pytest.mark.parametrize("size", [(400, 300), (300, 400)])
+def test_a_border_leaves_the_key_on_its_side_of_the_birds(source, artwork, size, first):
+    """On a 4:3 page too, where clearing two whole edges would leave room taller than wide."""
+    now = datetime.now().astimezone()
+    names = ("Turdus merula", "Parus major")
+    heard = source(rows=[fake.Detection(n, now, name, 0.9, False) for n, name in enumerate(names)])
+
+    def middle(name: str) -> np.ndarray:
+        """Where the birds' middle is, as shares of the page across and down."""
+        ctx = _ctx(heard, artwork, size=size, border=name, name_key=True, name_key_first=first)
+        ys, xs = (np.asarray(modes.render(ctx)) == (40, 40, 40)).all(axis=2).nonzero()
+        return np.array([xs.mean() / size[0], ys.mean() / size[1]])
+
+    assert middle("holly-corners") == pytest.approx(middle(""), abs=0.05)
+
+
+@pytest.mark.parametrize("first", [False, True])
+@pytest.mark.parametrize("stacked", [False, True])
+def test_a_key_moves_in_only_as_far_as_the_corners_on_its_edge_ask(stacked, first):
+    """200 deep at the start of the page and 300 at its end, and 200 along it."""
+    taken = np.zeros((2000, 1200), dtype=bool)
+    taken[:200, :200] = taken[:200, -200:] = taken[-300:, :200] = taken[-300:, -200:] = True
+    page = taken if stacked else taken.T
+    box = (50, 50, page.shape[1] - 50, page.shape[0] - 50)
+
+    def key(count: int, deep: int = 300, px: int = 30) -> collage._Key:
+        texts = [["Troglodytes troglodytes"]] * count
+        return collage._fit_key(texts, fonts.DEFAULT_FONT, px, box, None, first, page, deep)[0]
+
+    assert key(1).inset == 0, "a short key fits between the corners"
+    assert key(28).inset == (150 if first else 250)
+    assert key(28, deep=100).inset == 100, "no further than the pieces reach"
+
+    long = key(31 if stacked else 40, px=40)
+    lo = 1 if stacked else 0  # the axis the key and the birds share
+    taken = long.area[lo + 2] - long.area[lo]
+    assert taken <= (1900 - long.inset) * collage._KEY_SHARE, "its share is of what is left"
+
+
+@pytest.mark.parametrize("first", [False, True])
+@pytest.mark.parametrize("size", [(800, 480), (480, 800)])
+def test_a_key_moved_in_from_the_corners_stays_clear_of_the_birds(
+    source, artwork, monkeypatch, size, first
+):
+    """It is drawn in the strip the birds left it, with the gutter between them bare."""
+    now = datetime.now().astimezone()
+    for name in SPECIES:
+        path = artwork / "classic" / "birds" / f"{name.lower().replace(' ', '-')}.png"
+        Image.new("RGBA", (160, 90), (40, 40, 40, 255)).save(path)
+    heard = source(rows=[fake.Detection(n, now, s, 0.9, False) for n, s in enumerate(SPECIES)])
+    keys, fit = [], collage._fit_key
+    monkeypatch.setattr(collage, "_fit_key", lambda *a, **k: keys.append(fit(*a, **k)) or keys[-1])
+    ctx = _ctx(
+        heard,
+        artwork,
+        size=size,
+        border="holly-corners",
+        name_key=True,
+        name_key_first=first,
+        label_size="xlarge",
+    )
+    page = np.asarray(modes.mode_of("collage").page(ctx)[0])
+    ((key, birds),) = keys
+    assert key.inset > 40, "the corners do move this key"
+    lo = 1 if key.stacked else 0  # the axis the key and the birds share
+    ink = (page != PANEL_PAPER).any(axis=(1, 2) if key.stacked else (0, 2)).nonzero()[0]
+    scale = min(size) / collage._PACK_SHORT
+    outer = ink.min() - key.area[lo] * scale if first else ink.max() + 1 - key.area[lo + 2] * scale
+    assert abs(outer) <= 2
+    gutter = (key.area[lo + 2], birds[lo]) if first else (birds[lo + 2], key.area[lo])
+    y0, y1 = (round(at * scale) for at in gutter)
+    assert y0 < y1
+    assert not ((ink > y0) & (ink < y1 - 1)).any()
+
+
+@pytest.mark.parametrize("first", [False, True])
+def test_a_wide_margin_leaves_the_birds_their_room_beside_the_key(crowded, first):
+    """The corners are rounded for the wider of their edges, there far past their pieces."""
+    found = _loaded("holly-corners")
+    paper = Edges.even(0.03)._replace(**{"top" if first else "bottom": 0.25})
+    margin = Edges(*(edge + found.side_share for edge in paper))
+
+    def inked(keep_out: border.KeepOut | None) -> int:
+        page = collage.render_collage(
+            crowded(12),
+            (300, 400),
+            textured=False,
+            label_size="xlarge",
+            margin=margin,
+            name_key=True,
+            name_key_first=first,
+            keep_out=keep_out,
+        )
+        return (np.asarray(page) == (40, 40, 40)).all(axis=2).sum()
+
+    assert inked(border.KeepOut(found, NO_MARGIN, paper)) > inked(None) / 3

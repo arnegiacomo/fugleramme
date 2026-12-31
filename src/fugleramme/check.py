@@ -88,7 +88,7 @@ def _languages(cache_dir: Path) -> list[str]:
 
 
 def _stations(source: BirdWeatherSource) -> int:
-    """A line per station, as the admin's Detector row lists them; how many failed."""
+    """A line per station; how many failed."""
     started = time.monotonic()
     try:
         about = source.about()

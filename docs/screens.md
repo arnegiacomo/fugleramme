@@ -6,7 +6,7 @@ Fugleramme serves the rendered images over HTTP, so they can show on more than t
 
 The frame draws two pictures of the same birds:
 
-- **The panel's page** is for the e-ink panel: six colours, at the panel's size and **Rotation**. It changes at most as often as [**Panel refresh**](frame.md#panel-refresh) allows, and stays up while the detectors are unreachable.
+- **The panel's page** is for the e-ink panel: six colours, at the panel's size and **Rotation**. It changes at most as often as [**Panel refresh**](frame.md#panel-refresh) allows, but not during [**Quiet hours**](frame.md#quiet-hours), and stays up while the detectors are unreachable.
 - **The web page**, at `/collage.png`, is for everything else: full colour, textured paper, at the **Resolution** you pick. It is drawn each time a screen asks for it, so **Panel refresh** does not affect it. Its shape is its own **Aspect**, or the panel's with **Lock to panel** on.
 
 The preview on the admin page is the panel's page in full colour, with the changes you have not saved yet. Without a panel it is the web page.
@@ -218,8 +218,8 @@ under **Frame**. Fugleramme then serves the pages as
 `http://<host>.local:8080/frame.png` and `http://<host>.local:8080/frame.e6`,
 already dithered and rotated as necessary.
 
-Choose your panel size under **External panel size**. **Rotation**, **Margin** and
-**Panel refresh** all apply to it. Until you choose one, it gets the same as the Inky connected to this frame, or a 13.3" page if there is none.
+Choose your panel size under **External panel size**. **Rotation**, **Margin**,
+**Panel refresh** and **Quiet hours** all apply to it. Until you choose one, it gets the same as the Inky connected to this frame, or a 13.3" page if there is none.
 
 **External panel size** and **Rotation** are separate choices: the first is the width × height your panel takes, the second is how the frame actually hangs. If the panel refuses the image, the size is likely wrong. If it shows sideways, check the size first, then Rotation.
 

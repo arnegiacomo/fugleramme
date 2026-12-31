@@ -85,16 +85,13 @@ header nav { display: flex; align-items: baseline; gap: 1.25rem; }
         color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #menu svg { display: block; }
 #menu[aria-expanded="true"] { background: var(--accent-soft); }
-/* Several stations: the nav's link is a button opening a list of them. Without
-   anchor positioning the list opens in the middle of the page, as a popover does. */
+/* Several stations: the nav's link is a button opening a dialog that lists them. */
 header nav button.link { font: inherit; color: var(--accent); text-decoration: underline; background: none;
-                         border: 0; padding: 0; cursor: pointer; anchor-name: --stations; }
-#stations { padding: 0.35rem 0; color: var(--text); background: var(--card); border: 1px solid var(--line);
-            border-radius: 8px; box-shadow: var(--shadow); }
-#stations a { display: block; padding: 0.45rem 0.9rem; }
-@supports (position-area: bottom) {
-  #stations { position-anchor: --stations; position-area: bottom span-left; inset: auto; margin: 0.25rem 0 0; }
-}
+                         border: 0; padding: 0; cursor: pointer; }
+#stations { width: min(24rem, calc(100vw - 2rem)); outline: 0; }
+#stations header { margin: 0 0 0.5rem; padding: 0; }
+#stations a { display: block; padding: 0.75rem 0; border-top: 1px solid var(--line); text-decoration: none;
+              overflow-wrap: anywhere; }
 
 nav.tabs { display: flex; gap: 0.25rem; margin: 0 0 1.25rem; border-bottom: 1px solid var(--line); }
 nav.tabs button { font: inherit; font-size: 0.95rem; padding: 0.5rem 0.9rem; margin: 0 0 -1px; cursor: pointer;
@@ -212,9 +209,13 @@ dl.status dd.update, dl.status dd.action, dl.status dd.missing { display: flex; 
 dl.status .missing { align-self: center; }  /* the Copy button makes the row taller */
 dl.status dd.update a.host { display: none; }
 #bar { width: 7rem; height: 0.55rem; }
-/* Six columns, a cell of rows.stations each. The gap is a space's, so a line reads like BirdNET-Go's. */
-dl.status span.stations { display: grid; grid-template-columns: repeat(6, auto); justify-content: start;
-                          gap: 0.15rem 0.3em; align-items: baseline; }
+/* Two lines a station: logo, name and #ID, then what it last heard. */
+dl.status span.stations { display: grid; grid-template-columns: auto 1fr auto; gap: 0 0.5rem; align-items: baseline;
+                          max-width: 26rem; }
+span.stations .name { overflow-wrap: anywhere; }
+span.stations .id { text-align: right; }
+span.stations .heard { grid-column: 2 / -1; font-size: 0.85rem; margin-bottom: 0.5rem; }
+span.stations .heard.ok { color: var(--muted); }
 span.stations img.logo { margin: 0 0.05em 0 0; }
 span.stations a { color: inherit; }
 
@@ -297,18 +298,18 @@ form.detector .polling select { width: auto; }
 /* A row per BirdWeather station: its input and its ×, quiet beside the form's own buttons. */
 .stations .station { display: flex; align-items: center; gap: 0.5rem; max-width: 26rem; margin-bottom: 0.5rem; }
 .stations .station input { min-width: 0; }
-.stations > button, .station button, dialog.near button.close {
+.stations > button, .station button, dialog button.close {
   margin: 0; padding: 0 0.25rem; color: var(--accent); background: none; border: 0;
 }
-.station button.remove, dialog.near button.close { color: var(--muted); font-size: 1.25rem; line-height: 1; }
-.station button.remove:hover, dialog.near button.close:hover { color: var(--text); }
+.station button.remove, dialog button.close { color: var(--muted); font-size: 1.25rem; line-height: 1; }
+.station button.remove:hover, dialog button.close:hover { color: var(--text); }
 .stations button.find { margin-left: 1rem; }
 .stations button.add[hidden] + button.find { margin-left: 0; }
 /* Find stations: a field, the places it suggests, then the stations nearest the one picked. */
-dialog.near { width: min(34rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 1rem 1.25rem;
-              color: var(--text); background: var(--card);
-              border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
-dialog.near::backdrop { background: rgb(0 0 0 / 0.3); }
+dialog.near { width: min(34rem, calc(100vw - 2rem)); }
+dialog.near, #stations { box-sizing: border-box; padding: 1rem 1.25rem; color: var(--text); background: var(--card);
+                         border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+dialog.near::backdrop, #stations::backdrop { background: rgb(0 0 0 / 0.3); }
 dialog.near header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; padding: 0; }
 dialog.near ul { list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.9rem; }
 dialog.near .places button { display: block; width: 100%; text-align: left; padding: 0.35rem 0.5rem;
@@ -379,4 +380,6 @@ form.login .note { margin-top: 1.5rem; }
   dl.status { grid-template-columns: auto 1fr; gap: 0.35rem 0.9rem; }
   dl.status dd.update pre.cmd:not(.own) { display: none; }
   dl.status dd.update a.host { display: inline; }
+  /* The stations go under their label. */
+  dl.status dd:has(.stations) { grid-column: 1 / -1; }
 }

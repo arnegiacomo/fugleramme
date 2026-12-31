@@ -24,7 +24,7 @@ Press **Reboot** on the admin page's System tab to restart the Pi. (Disabled for
 ## Updates
 
 The frame checks GitHub hourly for new releases and shows it on the admin
-page's System tab. Press **Install** to update, or toggle on *Install new releases automatically* so that the frame updates itself.
+page's System tab. Press **Install** to update, or toggle on *Install new releases automatically* so that the frame updates itself (outside [**Quiet hours**](frame.md#quiet-hours)).
 
 Installing takes a minute or two, and the page shows how far it has got. The
 frame restarts itself and comes back on the new
