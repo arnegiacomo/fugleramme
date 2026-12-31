@@ -33,9 +33,9 @@ _PROBE = updates.in_container
 
 @pytest.fixture(autouse=True)
 def _clear_cache():
-    updates._next_check, updates._result = 0.0, None
+    updates._next_check, updates._result, updates._checked = 0.0, None, True
     yield
-    updates._next_check, updates._result = 0.0, None
+    updates._next_check, updates._result, updates._checked = 0.0, None, True
 
 
 @pytest.fixture(autouse=True)

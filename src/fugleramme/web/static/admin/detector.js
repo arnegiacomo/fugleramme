@@ -193,7 +193,7 @@ const suggest = async () => {
       return li;
     }), cell("li", {className: "credit", textContent: "Places © OpenStreetMap, via Photon"}));
   } catch (e) {
-    tell("the place search did not answer", "bad");
+    tell("Can't search for places. Check your internet connection.", "bad");
   }
 };
 field.addEventListener("input", () => {

@@ -2,7 +2,7 @@
    species under the preview (/species) and a test's Detector row (/detector). #}
 {% from "macros.html" import logo, stamp %}
 
-{# A word or two in the tone of what it says: ok, warn or bad. #}
+{# A word or two in the tone of what it says: ok, warn, bad or muted. #}
 {% macro state(tone, text) -%}
 <span class="{{ tone }}">{{ text }}</span>
 {%- endmacro %}

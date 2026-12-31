@@ -30,6 +30,7 @@ _OK_TTL = 3600  # unauthenticated GitHub allows 60 requests/hour per IP
 _FAIL_TTL = 300
 _next_check = 0.0
 _result: str | None = None
+_checked = True  # whether the last check got an answer
 
 CONTAINER_COMMAND = "docker compose pull && docker compose up -d"
 
@@ -64,12 +65,17 @@ def _fetch_latest() -> tuple[str | None, bool]:
 
 def available(force: bool = False) -> str | None:
     """Tag of a newer release, or None. Cached; a failed check is retried sooner."""
-    global _next_check, _result
+    global _next_check, _result, _checked
     now = time.monotonic()
     if force or now >= _next_check:
-        _result, ok = _fetch_latest()
-        _next_check = now + (_OK_TTL if ok else _FAIL_TTL)
+        _result, _checked = _fetch_latest()
+        _next_check = now + (_OK_TTL if _checked else _FAIL_TTL)
     return _result
+
+
+def checked() -> bool:
+    """Whether the last check got an answer, so that None from `available` means up to date."""
+    return _checked
 
 
 def in_container() -> bool:

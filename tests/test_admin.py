@@ -299,13 +299,16 @@ def test_every_species_name_carries_its_scientific_name_for_the_birdnet_link(tmp
     assert 'data-species="Corvus cornix"' in html
 
 
-def test_the_update_row_offers_the_install_only_once_a_release_is_known(tmp_path):
+def test_the_update_row_offers_the_install_only_once_a_release_is_known(tmp_path, monkeypatch):
     def row(status: Status) -> str:
         tab = admin.system_tab(Settings(), status, PANEL, True, tmp_path)
         return re.search(r'<dd class="update">(.*?)</dd>', tab, re.DOTALL).group(1)
 
     status = Status()
-    assert "Check" in row(status)
+    assert "Check" in row(status) and "up to date" in row(status)
+
+    monkeypatch.setattr(admin.updates, "_checked", False)
+    assert "Check" in row(status) and "up to date" not in row(status)
 
     status.update_available = "v9.9.9"
     assert "Install" in row(status)
