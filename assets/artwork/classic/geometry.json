@@ -12265,14 +12265,14 @@
  },
  "birds/larus-heermanni.webp": {
   "box": [
-   0.18,
-   0.03,
-   0.93,
-   0.63
+   0.23,
+   0.1,
+   0.72,
+   0.62
   ],
   "cut": [
-   1103,
-   705
+   1200,
+   827
   ]
  },
  "birds/larus-hyperboreus-2.webp": {
@@ -12673,26 +12673,26 @@
  },
  "birds/limnodromus-griseus-2.webp": {
   "box": [
-   0.22,
-   0.28,
+   0.25,
+   0.05,
    0.95,
-   0.78
+   0.8
   ],
   "cut": [
-   913,
-   573
+   1011,
+   689
   ]
  },
  "birds/limnodromus-griseus.webp": {
   "box": [
-   0.2,
-   0.13,
-   0.9,
-   0.66
+   0.15,
+   0.1,
+   0.95,
+   0.7
   ],
   "cut": [
-   801,
-   777
+   858,
+   870
   ]
  },
  "birds/limnodromus-scolopaceus.webp": {
@@ -15225,6 +15225,18 @@
   "cut": [
    1083,
    1200
+  ]
+ },
+ "birds/numenius-americanus-2.webp": {
+  "box": [
+   0.3,
+   0.35,
+   0.88,
+   0.88
+  ],
+  "cut": [
+   1200,
+   884
   ]
  },
  "birds/numenius-americanus.webp": {
@@ -19693,14 +19705,14 @@
  },
  "birds/salpinctes-obsoletus.webp": {
   "box": [
-   0.2,
-   0.25,
-   0.92,
-   0.82
+   0.12,
+   0.02,
+   0.7,
+   0.68
   ],
   "cut": [
    1200,
-   946
+   762
   ]
  },
  "birds/saxicola-rubetra-2.webp": {
@@ -20975,28 +20987,16 @@
    1200
   ]
  },
- "birds/sphyrapicus-ruber-2.webp": {
-  "box": [
-   0.1,
-   0.08,
-   0.8,
-   0.92
-  ],
-  "cut": [
-   886,
-   830
-  ]
- },
  "birds/sphyrapicus-ruber.webp": {
   "box": [
-   0.12,
    0.08,
-   0.95,
-   0.72
+   0.02,
+   0.82,
+   0.68
   ],
   "cut": [
-   1059,
-   622
+   1200,
+   634
   ]
  },
  "birds/sphyrapicus-thyroideus.webp": {

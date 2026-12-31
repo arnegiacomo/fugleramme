@@ -6344,6 +6344,11 @@
     "source": "Wilson",
     "url": "https://archive.org/details/Wilson5896-v3"
   },
+  "birds/numenius-americanus-2.webp": {
+    "pose": "ground",
+    "source": "Audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:231_Long-billed_Curlew.jpg"
+  },
   "birds/numenius-americanus.webp": {
     "pose": "ground",
     "source": "Audubon",
@@ -8738,11 +8743,6 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14270"
-  },
-  "birds/sphyrapicus-ruber-2.webp": {
-    "pose": "branch",
-    "source": "Audubon",
-    "url": "https://commons.wikimedia.org/wiki/File:416_I._Hairy_Woodpecker_-_2._Red-bellied_Woodpecker_-_3._Red-shafted_Woodpecker_-_4._Lewis%27_Woodpecker_-_5._Red-breasted_Woodpecker.jpg"
   },
   "birds/sphyrapicus-ruber.webp": {
     "pose": "branch",
