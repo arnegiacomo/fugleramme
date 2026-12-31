@@ -184,6 +184,11 @@
     "source": "von Wright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00249.jpg"
   },
+  "birds/aegithalos-glaucogularis.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/17108"
+  },
   "birds/aegolius-acadicus-2.webp": {
     "pose": "branch",
     "source": "Audubon",
@@ -628,6 +633,11 @@
     "pose": "water",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVBean_Goose.jpg"
+  },
+  "birds/anser-indicus.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/islandora/object/ku-gould%3A4743"
   },
   "birds/anser-serrirostris.webp": {
     "pose": "ground",
@@ -1294,6 +1304,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14565285848).jpg"
   },
+  "birds/bombycilla-japonica.webp": {
+    "pose": "branch",
+    "source": "Siebold",
+    "url": "https://commons.wikimedia.org/wiki/File:Ampelis_phoenicoptera_-_1833-1850_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16600017.tif"
+  },
   "birds/bostrychia-hagedash.webp": {
     "pose": "branch",
     "source": "Finch-Davies",
@@ -1523,6 +1538,11 @@
     "pose": "branch",
     "source": "Fuertes",
     "url": "https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18425065022).jpg"
+  },
+  "birds/buteo-japonicus.webp": {
+    "pose": "branch",
+    "source": "Siebold",
+    "url": "https://archive.org/details/faunajaponicasi4sieb/page/n166/mode/1up"
   },
   "birds/buteo-lagopus-2.webp": {
     "pose": "branch",
@@ -2503,6 +2523,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIPallid_Harrier.jpg"
+  },
+  "birds/circus-melanoleucos.webp": {
+    "pose": "branch",
+    "source": "Keulemans",
+    "url": "https://archive.org/details/ibis43brit/page/n304/mode/1up"
   },
   "birds/circus-pygargus-2.webp": {
     "pose": "ground",
@@ -4003,6 +4028,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/15106"
+  },
+  "birds/falco-amurensis.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/17702"
   },
   "birds/falco-berigora.webp": {
     "pose": "ground",
@@ -5829,6 +5859,11 @@
     "source": "Audubon",
     "url": "https://archive.org/details/birdsofamericafr06audu/page/n343/mode/1up"
   },
+  "birds/mareca-falcata.webp": {
+    "pose": "ground",
+    "source": "Keulemans",
+    "url": "https://archive.org/details/indianduckstheir00bake/page/n187/mode/1up"
+  },
   "birds/mareca-penelope-2.webp": {
     "pose": "ground",
     "source": "von Wright",
@@ -6864,6 +6899,11 @@
     "source": "Dresser",
     "url": "https://commons.wikimedia.org/wiki/File:Panurus_biarmicus_(Dresser).jpg"
   },
+  "birds/paradoxornis-heudei.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://archive.org/details/BirdsAsiaJohnGoIIIGoul/page/n303"
+  },
   "birds/pardalotus-punctatus.webp": {
     "pose": "branch",
     "source": "Gould",
@@ -7118,6 +7158,11 @@
     "pose": "branch",
     "source": "von Wright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00087.jpg"
+  },
+  "birds/periparus-venustulus.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/17192"
   },
   "birds/perisoreus-canadensis-2.webp": {
     "pose": "branch",
@@ -7463,6 +7508,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:Dalmatian_regulus_gould.jpg"
+  },
+  "birds/phylloscopus-schwarzi.webp": {
+    "pose": "branch",
+    "source": "Keulemans",
+    "url": "https://archive.org/details/ibis57brit/page/n42/mode/1up"
   },
   "birds/phylloscopus-sibilatrix.webp": {
     "pose": "branch",
@@ -8484,6 +8534,11 @@
     "source": "Audubon",
     "url": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_-_from_drawings_made_in_the_United_States_and_their_territories_(1840)_(14750095595).jpg"
   },
+  "birds/remiz-consobrinus.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/17104"
+  },
   "birds/remiz-pendulinus.webp": {
     "pose": "branch",
     "source": "Dresser",
@@ -9228,6 +9283,11 @@
     "pose": "branch",
     "source": "Siebold",
     "url": "https://commons.wikimedia.org/wiki/File:Sturnus_cineraceus_-_1833-1850_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15800089.tif"
+  },
+  "birds/spodiopsar-sericeus.webp": {
+    "pose": "branch",
+    "source": "Swainson",
+    "url": "https://archive.org/details/fasciculusbirds00gray/page/n24/mode/1up"
   },
   "birds/stagonopleura-bella.webp": {
     "pose": "branch",
@@ -10154,6 +10214,11 @@
     "source": "von Wright",
     "url": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00008.jpg"
   },
+  "birds/turdus-ruficollis.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/17061"
+  },
   "birds/turdus-smithi.webp": {
     "pose": "ground",
     "source": "Smith",
@@ -10463,6 +10528,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVTerek_Godwit.jpg"
+  },
+  "birds/yungipicus-canicapillus.webp": {
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/15977"
   },
   "birds/zanda-funerea.webp": {
     "pose": "branch",
