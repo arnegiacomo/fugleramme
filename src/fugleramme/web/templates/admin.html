@@ -56,6 +56,11 @@
     <dialog class="full" id="full" aria-label="Preview"><img alt="Preview"></dialog>
   </aside>
 </section>
+{# Outside the form, since it installs at once and nothing in it is saved. #}
+<dialog class="near" id="styles" aria-label="More styles">
+  <header><h2>More styles</h2><button type="button" class="close" aria-label="Close">×</button></header>
+  <div class="packs"></div>
+</dialog>
 {{ detector }}
 {{ security }}
 {{ system }}

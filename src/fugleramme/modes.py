@@ -41,6 +41,7 @@ from .names import (
     resolve,
     source_of,
     style_spec,
+    style_version,
 )
 from .render import fonts
 from .render.border import Border, KeepOut, draw as draw_border, load as load_border
@@ -146,6 +147,11 @@ class Context:
     def style_spec(self) -> StyleSpec:
         """What the active style's style.json says of it."""
         return style_spec(self.style_dir) if self.style_dir else StyleSpec()
+
+    @property
+    def style_version(self) -> str:
+        """Which version of an installed style this is (`names.style_version`)."""
+        return style_version(self.style_dir)
 
     def perches(self):
         return perches_for(self.style_dir, self.perch_regions)
@@ -554,6 +560,8 @@ def state_key(ctx: Context) -> tuple:
         # The plate keeps its own floor of paper, so a nudge under it must not repaint.
         ctx.margin if mode.windowed else ctx.birds_margin(PLATE_MARGIN),
         spec.spacing,
+        # An update can change a picture and nothing else about the page.
+        ctx.style_version,
         ctx.namer.key,
         # Each bird's plate is picked again overnight, so the page redraws then.
         ctx.day,

@@ -336,6 +336,30 @@ dialog.near .found button { font-size: 0.85rem; padding: 0.15rem 0; color: var(-
 dialog.near li.full { display: block; color: var(--warn); font-size: 0.85rem; }
 dialog.near > a { display: inline-block; margin-top: 1rem; font-size: 0.8rem; color: var(--muted); }
 
+/* -- the More styles window ------------------------------------------------- */
+
+button.more { display: block; margin: 0.5rem 0 1rem; padding: 0; color: var(--accent); background: none; border: 0; }
+#style-choices label { flex-wrap: wrap; row-gap: 0; }
+#style-choices small { flex-basis: 100%; padding-left: calc(13px + 0.5rem); }  /* under the name, past the radio */
+#style-choices button { font-size: 0.8rem; padding: 0.1rem 0.5rem; }
+#styles h2 { margin: 0; font-size: 1.25rem; }
+#styles .pack { margin: 0; padding: 0.9rem 0 0; border-top: 1px solid var(--line); font-size: 0.92rem; }
+#styles .pack + .pack { margin-top: 0.9rem; }
+#styles .pack p { margin: 0.3rem 0 0; }
+#styles .pack p.muted { font-size: 0.85rem; }
+#styles .top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+#styles .name { margin-right: auto; font-size: 1.05rem; }
+#styles .name a { font-weight: 600; }
+#styles .top button { font-size: 0.85rem; padding: 0.15rem 0.7rem; }
+#styles button.go { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+#styles progress { width: 7rem; height: 0.55rem; }
+#styles .phase { font-size: 0.85rem; color: var(--muted); }
+/* A dialog clips what runs out of it, unless it is fixed: with no place of its own given, the
+   bubble stays by the badge. */
+#styles .hint { justify-content: flex-start; margin-left: 0.45rem; }
+#styles .hint::before { margin: auto; }
+#styles .hint::after { position: fixed; left: auto; top: auto; margin-top: 1.2rem; }
+
 /* -- the Security tab -------------------------------------------------------- */
 
 /* The note under the password carries the gap to the switch below it. */

@@ -68,6 +68,9 @@ DOCS_URL = "https://arnegiacomo.dev/fugleramme/"
 REPO_HTTPS_URL = "https://github.com/arnegiacomo/fugleramme.git"
 RELEASES_API = "https://api.github.com/repos/arnegiacomo/fugleramme/releases/latest"
 
+# The styles the admin offers. Read from main, so one is listed without a release.
+STYLES_URL = "https://raw.githubusercontent.com/arnegiacomo/fugleramme/main/assets/styles.json"
+
 # Where the admin sends a list of birds without art.
 NEW_ISSUE_URL = "https://github.com/arnegiacomo/fugleramme/issues/new"
 

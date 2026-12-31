@@ -33,6 +33,8 @@ fugleramme-fake-detector = "fugleramme.fake:main"
 fugleramme-check = "fugleramme.check:main"
 # Ready a working frame to be given: a splash in the box, the recipient's place and timezone.
 fugleramme-gift = "fugleramme.giftform:main"
+# Install, update or remove artwork styles, as the admin does.
+fugleramme-styles = "fugleramme.packs:main"
 
 [project.optional-dependencies]
 # Pi-only hardware. Not installed on the dev loop; the frame service

@@ -122,6 +122,14 @@ def test_images_that_cannot_be_drawn_fail(pack):
     assert f"{PERCH}: This image is fully transparent" in said
 
 
+def test_an_image_a_frame_does_not_install_fails(tmp_path):
+    (tmp_path / "birds").mkdir()
+    Image.new("RGBA", (2001, 1500), (1, 1, 1, 9)).save(tmp_path / BIRD)
+    Image.new("RGBA", (20, 10), (1, 1, 1, 255)).save(tmp_path / "birds/parus-major.webp", "GIF")
+    said = _said(check_style.check(tmp_path).fails)
+    assert said.count("A frame doesn't install this image") == 2
+
+
 def test_an_image_that_may_be_a_mistake_warns(tmp_path):
     _draw(tmp_path / BIRD, margin=0)
     _draw(tmp_path / "birds" / "turdus-merula.png")

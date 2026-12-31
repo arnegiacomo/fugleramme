@@ -1,6 +1,6 @@
 // The Detector tab: the connection test, the type's own fields, and the
 // BirdWeather stations with their search.
-import {cfg, notHere, reveal, showLogos, signedOut} from "./common.js";
+import {cfg, notHere, reveal, showLogos, signedOut, wireClosing} from "./common.js";
 import {isDirty} from "./forms.js";
 
 const detectorForm = document.getElementById("detector");
@@ -101,17 +101,7 @@ const places = near.querySelector(".places");
 const said = near.querySelector(".note");
 const found = near.querySelector(".found");
 stations.querySelector("button.find").addEventListener("click", () => near.showModal());
-near.querySelector("button.close").addEventListener("click", () => near.close());
-// Not `closedby`: older iPhones lack it, and in some browsers its tap also presses what is
-// behind the dialog. The press has to start outside too, or selecting text could close it.
-const outside = (e) => {
-  const box = near.getBoundingClientRect();
-  return e.target === near &&
-    (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom);
-};
-let pressed = false;
-near.addEventListener("pointerdown", (e) => { pressed = outside(e); });
-near.addEventListener("click", (e) => { if (pressed && outside(e)) near.close(); });
+wireClosing(near);
 const tell = (text, tone = "") => {
   said.className = "note " + tone;
   said.textContent = text;

@@ -450,6 +450,31 @@ def test_an_automatic_install_waits_for_the_quiet_hours_to_end(drawn):
     assert autos == [False, True]
 
 
+@pytest.mark.parametrize("container", [False, True])
+def test_a_style_updates_itself_when_a_release_would(drawn, monkeypatch, container):
+    autos = []
+    monkeypatch.setattr(service.updates, "in_container", lambda: container)
+    monkeypatch.setattr(service.packs.Installer, "keep_up", lambda _self, auto: autos.append(auto))
+    ticks = [("a", 23), ("a", 7)]
+    drawn(ticks, auto_update=True, quiet_hours=True, quiet_start=22, quiet_end=7)
+    assert autos == [False, not container]
+    autos.clear()
+    drawn(ticks, auto_update=False)
+    assert autos == [False, False]
+
+
+def test_an_updated_style_is_drawn_inside_quiet_hours(drawn, monkeypatch):
+    """Somebody pressed Update: an automatic one waits for the quiet hours to end."""
+    version = ["old"]
+    monkeypatch.setattr(modes.Context, "style_version", property(lambda _ctx: version[0]))
+
+    def update(_tick, _store, _status):
+        version[0] = "new"
+
+    ticks = [("a", 23), ("b", 23), ("c", 23)]
+    assert drawn(ticks, update, quiet_hours=True, quiet_start=22, quiet_end=7) == [0, 1]
+
+
 def test_a_failing_page_held_overnight_is_not_logged_as_recovered(drawn, caplog):
     caplog.set_level(logging.INFO, logger="fugleramme")
     drew = (Image.new("RGB", (1600, 1200)), ())

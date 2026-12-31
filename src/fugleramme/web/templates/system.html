@@ -36,10 +36,10 @@
   {# Disabled in a container: nothing in here can pull an image, and a switch
      that does nothing is worse than no switch. #}
   {% if container %}
-  <div class="block off">{% call checkbox("auto_update", false, disabled=true) %}Install new releases automatically <small>· disabled in container mode</small>{% endcall %}</div>
+  <div class="block off">{% call checkbox("auto_update", false, disabled=true) %}Install updates automatically <small>· disabled in container mode</small>{% endcall %}</div>
   {% else %}
   <form class="block" method="post" action="admin">
-    {% call checkbox("auto_update", settings.auto_update, declared=true) %}Install new releases automatically{% endcall %}
+    {% call checkbox("auto_update", settings.auto_update, declared=true) %}Install updates automatically {{ hint("New versions of Fugleramme, and of the styles you have installed.") }}{% endcall %}
   </form>
   {% endif %}
 </div>

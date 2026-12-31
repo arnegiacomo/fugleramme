@@ -1,6 +1,7 @@
 {# The rows the server also sends on their own, for the script to put up: the
-   species under the preview (/species) and a test's Detector row (/detector). #}
-{% from "macros.html" import logo, stamp %}
+   species under the preview (/species), a test's Detector row (/detector), and the
+   styles there are and the ones to install (/styles). #}
+{% from "macros.html" import hint, logo, stamp %}
 
 {# A word or two in the tone of what it says: ok, warn, bad or muted. #}
 {% macro state(tone, text) -%}
@@ -83,4 +84,46 @@
 {%- endif %}</span>
 {% endfor -%}
 </span>
+{%- endmacro %}
+
+{# The Artwork card's styles. Update opens the More styles window, to show how far it is. #}
+{% macro styles(choices, active) -%}
+{% for style, name, by, new in choices %}
+<label class="src"><input type="radio" name="style" value="{{ style }}"{{ flags(checked=style == active) }}> {{ name }}{% if new %}<span>·</span><span class="warn">new version</span> <button type="button" data-install="{{ style }}">Update</button>{% endif %}{% if by %}<small>by {{ by }}</small>{% endif %}</label>
+{% endfor %}
+{%- endmacro %}
+
+{# The More styles window: a block per style, then why there are no more. `busy` while any
+   of them is being installed, since they take turns. #}
+{% macro packs(rows, note, busy) -%}
+{% for row in rows %}
+{% set pack = row.pack %}
+<div class="pack">
+  <div class="top">
+    <span class="name"><a href="{{ pack.url }}" target="_blank" rel="noopener">{{ pack.name }}</a>{{ hint(pack.description) }}</span>
+    {% if row.progress %}
+    {% set phase, percent = row.progress %}
+    <span class="phase">{{ phase }}{% if percent is not none %} {{ percent }}%{% endif %}</span><progress max="100" aria-label="{{ phase }}"{% if percent is not none %} value="{{ percent }}"{% endif %}></progress>
+    {% elif not row.taken %}
+    {% if row.newer or not row.installed %}
+    <button type="button" class="go" data-install="{{ pack.id }}"{{ flags(disabled=busy) }}>{{ "Update" if row.newer else "Install" }}</button>
+    {% endif %}
+    {% if row.installed %}
+    <button type="button" data-remove="{{ pack.id }}" data-name="{{ pack.name }}"{{ flags(disabled=busy) }}>Remove</button>
+    {% endif %}
+    {% endif %}
+  </div>
+  <p>{{ pack.about }}, by {{ pack.by }}</p>
+  <p class="muted">{{ pack.terms }} · {{ pack.megabytes }} MB</p>
+  {% if row.taken %}
+  <p class="muted">{{ row.taken }}</p>
+  {% endif %}
+  {% if row.error %}
+  <p class="bad" role="alert">{{ row.error }}</p>
+  {% endif %}
+</div>
+{% endfor %}
+{% if note %}
+<p class="pack muted">{{ note }}</p>
+{% endif %}
 {%- endmacro %}

@@ -1,5 +1,6 @@
 {# The Display tab: which birds the page shows, and how. #}
 {% from "macros.html" import options, radios, checkbox, hint, fix %}
+{% import "rows.html" as rows %}
 <div id="tab-display" role="tabpanel" aria-labelledby="display-tab">
 <div class="card">
   <h2>Birds</h2>
@@ -61,7 +62,10 @@
 
 <div class="card">
   <h2>Artwork</h2>
-  {{ radios("style", styles, style) }}
+  <div id="style-choices">{{ rows.styles(styles, style) }}</div>
+  {% if more_styles %}
+  <button type="button" class="more" id="more-styles" aria-haspopup="dialog">More styles…</button>
+  {% endif %}
   {% if borders %}
   <label><span>Border {{ hint("Drawn round the page.") }}</span>
     <select name="border"><option value="">None</option>{{ options(borders, settings.border) }}</select></label>

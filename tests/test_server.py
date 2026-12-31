@@ -146,6 +146,71 @@ def test_every_route_answers_with_what_it_promises(frame, route, content_type):
     assert len(body) == int(headers["Content-Length"]) > 0
 
 
+PACK = server.packs.Pack(
+    id="photo",
+    about="Photos",
+    by="quarrel",
+    description="Photos",
+    terms="Free",
+    url="https://example.com",
+    repo="quarrel/artwork-photo",
+    commit="a" * 40,
+    megabytes=1,
+)
+
+
+def _failing(*_args):
+    raise server.packs.Failed("No luck")
+
+
+def test_styles_are_installed_and_removed_over_the_admin(frame, monkeypatch):
+    done = []
+    monkeypatch.setattr(server.packs, "listed", lambda max_age=0: [PACK])
+    monkeypatch.setattr(server.packs.Installer, "start", lambda _self, pack: done.append(pack))
+    monkeypatch.setattr(server.packs.Installer, "remove", lambda _self, name: done.append(name))
+    for fields in (
+        {"action": "install", "style": "photo"},
+        {"action": "install", "style": "https://example.com/evil.zip"},  # not on the list
+        {"action": "remove", "style": "photo"},
+    ):
+        status, _headers, body = _post(frame + "/styles", fields)
+        assert status == 200
+        assert set(json.loads(body)) == {"rows", "choices", "working"}
+    assert done == [PACK, "photo"]
+
+
+def test_removing_the_style_in_use_does_not_wait_for_it_to_come_back(tmp_path, source, monkeypatch):
+    """Left in the settings, it would be on the page again the moment it is installed."""
+    monkeypatch.setattr(server.packs.Installer, "remove", lambda _self, name: name == "photo")
+    store = SettingsStore(tmp_path / SETTINGS, Settings(style="photo"))
+    for frame in _serve(tmp_path, source(count=5), store=store):
+        _post(frame + "/styles", {"action": "remove", "style": "other"})
+        assert store.get().style == "photo"
+        _post(frame + "/styles", {"action": "remove", "style": "photo"})
+        assert store.get().style == ""
+
+
+def test_a_failed_install_is_explained_once_the_window_is_opened(frame, monkeypatch):
+    """The window may have been closed when it failed."""
+    monkeypatch.setattr(server.packs, "listed", lambda max_age=0: [PACK])
+    monkeypatch.setattr(server.packs, "last_listed", lambda: [PACK])
+    monkeypatch.setattr(server.packs, "install", _failing)
+    _post(frame + "/styles", {"action": "install", "style": "photo"})
+    while json.loads(_fetch(frame + "/styles")[2])["working"]:
+        pass
+    assert b"No luck" in _fetch(frame + "/styles?fresh")[2]
+    assert b"No luck" not in _fetch(frame + "/styles?fresh")[2]
+
+
+def test_only_opening_the_window_asks_for_the_list(frame, monkeypatch):
+    asked = []
+    monkeypatch.setattr(server.packs, "listed", lambda max_age: asked.append(max_age))
+    _fetch(frame + "/styles")
+    assert asked == []
+    _fetch(frame + "/styles?fresh")
+    assert asked == [60]
+
+
 def test_an_unknown_route_is_a_404(frame):
     assert _fetch(frame + "/nope")[0] == 404
 

@@ -14,7 +14,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from fugleramme import fake, languages, service
+from fugleramme import fake, languages, packs, service
 from fugleramme.api import ApiSource
 from fugleramme.names import SUFFIXES
 from fugleramme.render import collage, page
@@ -117,6 +117,15 @@ def _no_disk_sync(monkeypatch):
 def _no_cached_layouts():
     """A module global, so one test's packing must not answer for the next."""
     collage._layouts.clear()
+
+
+@pytest.fixture(autouse=True)
+def _no_listed_styles(monkeypatch):
+    """What the list of styles last held is a module global too, and `service.run` reads the
+    list, which no test may do from GitHub."""
+    monkeypatch.setattr(packs, "_listed", None)
+    monkeypatch.setattr(packs, "_offered", False)
+    monkeypatch.setattr(packs, "STYLES_URL", "file:///nowhere/styles.json")
 
 
 @pytest.fixture(autouse=True)

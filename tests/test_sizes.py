@@ -58,6 +58,8 @@ def test_an_unreadable_box_costs_that_plate_alone(tmp_path: Path) -> None:
             "birds/text.webp": _entry(["x", 0.0, 0.75, 1.0]),
             "birds/short.webp": _entry([0.25, 0.0, 0.75]),
             "birds/inverted.webp": _entry([0.75, 0.0, 0.25, 1.0]),
+            "birds/speck.webp": _entry([0.0, 0.0, 5e-324, 5e-324]),
+            "birds/endless.webp": {"box": [0.0, 0.0, 1.0, 1.0], "cut": [float("inf"), 200]},
             "birds/outside.webp": _entry([0.25, 0.0, 1.4, 1.0]),
             "birds/nocut.webp": {"box": [0.25, 0.0, 0.75, 1.0]},
             "birds/bare.webp": [0.25, 0.0, 0.75, 1.0],
@@ -65,7 +67,17 @@ def test_an_unreadable_box_costs_that_plate_alone(tmp_path: Path) -> None:
         },
     )
     assert span_ratio(plate, WIDE) == 2.0
-    for name in ("text", "short", "inverted", "outside", "nocut", "bare", "null"):
+    for name in (
+        "text",
+        "short",
+        "inverted",
+        "speck",
+        "endless",
+        "outside",
+        "nocut",
+        "bare",
+        "null",
+    ):
         bad = plate.with_name(f"{name}.webp")
         assert geometry_of(bad) is None, f"{name} should have been dropped"
         assert span_ratio(bad, WIDE) == 1.0

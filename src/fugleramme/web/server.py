@@ -42,7 +42,7 @@ from pathlib import Path
 from typing import ClassVar
 from urllib.parse import parse_qs, urlencode, urlparse
 
-from .. import __version__, buttons, e6, modes, updates, wifi
+from .. import __version__, buttons, e6, modes, packs, updates, wifi
 from ..clients import Client, Clients, header_text
 from ..languages import namer
 from ..panel import Panel, external_turn, resolution_of, to_glass
@@ -70,6 +70,7 @@ GATED = frozenset(
         "/preview.png",
         "/species",
         "/stations",
+        "/styles",
         "/update",
         "/detector",
         "/mat-test",
@@ -274,7 +275,10 @@ def make_handler(
     status: Status,
     setup: wifi.Setup | None = None,
     home: str = "",
+    styles: packs.Installer | None = None,
 ):
+    installer = styles or packs.Installer(images_dir, store.path.parent)
+
     def glass(settings: Settings) -> tuple[int, int] | None:
         """The panel the page is laid out for, or None: nothing for the kiosk to lock to."""
         if panel or settings.external_panel:
@@ -748,6 +752,16 @@ def make_handler(
                 return
             self._send(200, json.dumps(admin.stations_near(lat, lon)).encode(), JSON)
 
+        def _styles(self):
+            # Opening the window asks for the list; following an install does not.
+            fresh = "fresh" in self._query()
+            if fresh:
+                packs.listed(max_age=60)
+            answer = admin.styles(installer, store.get())
+            if fresh:  # what failed while the window was closed is in this answer
+                installer.errors.clear()
+            self._send(200, json.dumps(answer).encode(), JSON)
+
         def _admin(self):
             settings = store.get()
             html = admin.page(
@@ -801,6 +815,7 @@ def make_handler(
             "/title.ttf": _title,
             "/species": _species,
             "/stations": _stations,
+            "/styles": _styles,
             "/admin": _admin,
             "/update": _update,
             "/status.json": _status_json,
@@ -933,6 +948,19 @@ def make_handler(
                 status.mat_test = MatTest(edited.margin, edited.glass_margins(), until)
                 self._send(204, b"", "text/plain")
                 return
+            if route == "/styles":
+                name = form.get("style", [""])[0]
+                if form.get("action") == ["remove"]:
+                    # Or it would be back on the page the moment it is installed again.
+                    if installer.remove(name) and store.get().style == name:
+                        store.update(style="")
+                elif pack := next(
+                    (p for p in packs.last_listed() or packs.listed() or () if p.id == name), None
+                ):
+                    installer.start(pack)
+                answer = admin.styles(installer, store.get())
+                self._send(200, json.dumps(answer).encode(), JSON)
+                return
             if route != "/admin":
                 self._send(404, b"not found", "text/plain")
                 return
@@ -976,12 +1004,15 @@ def serve(
     panel: Panel | None = None,
     status: Status | None = None,
     setup: wifi.Setup | None = None,
+    styles: packs.Installer | None = None,
 ) -> ThreadingHTTPServer:
     """Start the kiosk on a daemon thread. Port 0 asks the OS for one - read it
     back from `server_address[1]`."""
     # Where a phone finds the frame once the setup hotspot has put it on a network.
     home = f"http://{socket.gethostname()}.local:{port}"
-    handler = make_handler(source, images_dir, store, panel, status or Status(), setup, home)
+    handler = make_handler(
+        source, images_dir, store, panel, status or Status(), setup, home, styles
+    )
     httpd = ThreadingHTTPServer((host, port), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd

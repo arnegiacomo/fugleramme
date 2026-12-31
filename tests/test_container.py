@@ -86,10 +86,11 @@ def test_every_file_classic_keeps_beside_its_plates_lands_in_the_image():
 
 
 def test_every_file_directly_under_assets_lands_in_the_image():
-    """These are copied by name too. The v2.4 labels are only for the tools and tests."""
+    """These are copied by name too. The v2.4 labels are only for the tools and tests, and
+    a frame reads the list of styles from GitHub."""
     copied = _copied()
     kept = [p for p in (REPO / "assets").iterdir() if p.is_file() and not p.name.startswith(".")]
-    missing = {p.name for p in kept if p not in copied} - {"birdnet_labels_v2.4.txt"}
+    missing = {p.name for p in kept if p not in copied} - {"birdnet_labels_v2.4.txt", "styles.json"}
     assert not missing, f"files no COPY line reaches: {missing}"
 
 

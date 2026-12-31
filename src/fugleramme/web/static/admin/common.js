@@ -71,3 +71,18 @@ export function dim(el, on) {
   el.querySelectorAll("select, input").forEach((c) => { c.disabled = !on; });
   el.classList.toggle("off", !on);
 }
+
+// A dialog's ways to close: its button, and a tap outside it.
+export function wireClosing(dialog) {
+  dialog.querySelector("button.close").addEventListener("click", () => dialog.close());
+  // Not `closedby`: older iPhones lack it, and in some browsers its tap also presses what is
+  // behind the dialog. The press has to start outside too, or selecting text could close it.
+  const outside = (e) => {
+    const box = dialog.getBoundingClientRect();
+    return e.target === dialog &&
+      (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom);
+  };
+  let pressed = false;
+  dialog.addEventListener("pointerdown", (e) => { pressed = outside(e); });
+  dialog.addEventListener("click", (e) => { if (pressed && outside(e)) dialog.close(); });
+}

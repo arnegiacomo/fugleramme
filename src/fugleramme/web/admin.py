@@ -6,6 +6,7 @@ one shows. A function per tab renders it, so none of it needs a server to test.
 
 from __future__ import annotations
 
+from collections.abc import Collection, Mapping
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -16,7 +17,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup
 from PIL.ImageFont import FreeTypeFont
 
-from .. import __version__, birdweather, modes, updates
+from .. import __version__, birdweather, modes, packs, updates
 from ..api import probe
 from ..config import (
     BIRDNET_PORT,
@@ -45,6 +46,7 @@ from ..languages import (
 from ..modes import MODES
 from ..names import (
     available_borders,
+    available_styles,
     image_for,
     licence_of,
     manifest,
@@ -52,7 +54,9 @@ from ..names import (
     origin_of,
     perch_regions,
     perches_for,
+    resolve,
     source_of,
+    style_name,
 )
 from ..render.collage import KEY_LIMIT, NO_LIMIT, RANKINGS, by_species
 from ..render.fonts import FONTS, LABEL_SIZES, face, load, needs_shaping
@@ -105,6 +109,11 @@ _ASPECT = {0: "(landscape)", 90: "(portrait)"}
 
 ISSUE_TEMPLATE = "artwork_request.yml"
 MAX_URL = 8000  # GitHub refuses longer; past it the form opens empty
+
+
+STYLES_OFFLINE = "Connect the frame to the internet to see more styles."
+STYLES_NONE = "No styles to install right now."
+STYLES_UNAVAILABLE = "Can't load more styles right now. Try again later."
 
 
 def _flags(**on: bool) -> Markup:
@@ -283,7 +292,7 @@ def subjects(ctx: modes.Context) -> list[tuple[str, str | None, str]]:
 def _credit(ctx: modes.Context, art: Path) -> tuple[str, str]:
     """Whose work an image is and its citation. Unlisted (a hand-filled style keeps no
     manifest), it names the style itself."""
-    return source_of(art) or _style_name(ctx.style), origin_of(art)
+    return source_of(art) or style_name(ctx.style), origin_of(art)
 
 
 def perch_credit(ctx: modes.Context) -> tuple[str, str] | None:
@@ -347,6 +356,13 @@ def _artwork(ctx: modes.Context, art: Path | None) -> tuple[str, str, str, str] 
     return (*_credit(ctx, art), *licence_of(art)) if art else None
 
 
+def _terms(ctx: modes.Context) -> tuple[str, str]:
+    """The active style's terms and page: its own, or else what the list says of one installed
+    from there."""
+    spec, pack = ctx.style_spec, packs.record(ctx.style_dir)
+    return spec.terms or (pack.terms if pack else ""), spec.url or (pack.url if pack else "")
+
+
 def info(ctx: modes.Context, settings: Settings) -> str:
     """The kiosk's info panel: the birds on the page with the artwork each wears,
     how the page chose them, and who made the border, with the borders' terms beside
@@ -354,10 +370,10 @@ def info(ctx: modes.Context, settings: Settings) -> str:
     picks = [(name, image_for(name, ctx.style_dir, ctx.day)) for name in modes.subjects(ctx)]
     drawn = [(name, art) for name, art in picks if art and opens(art)]
     terms = []
-    spec = ctx.style_spec
-    if spec.terms or spec.url:
-        label = f"{_style_name(ctx.style)} artwork"
-        terms.append((f"{label}, {spec.terms}" if spec.terms else label, spec.url))
+    pack, (text, url) = packs.record(ctx.style_dir), _terms(ctx)
+    if text or url:
+        label = f"{style_name(ctx.style)} artwork" + (f" by {pack.by}" if pack else "")
+        terms.append((f"{label}, {text}" if text else label, url))
     border = border_credit(ctx)
     if border:  # only a shipped border is offered under the borders' terms
         repo = REPO_HTTPS_URL.removesuffix(".git") + "/blob/main/assets"
@@ -419,12 +435,8 @@ def missing_link(ctx: modes.Context, rows: list[tuple[str, int]]) -> tuple[str, 
     pack may sit in assets/artwork/ too."""
     if ctx.style == "classic":
         return "Create GitHub issue", issue_url(rows)
-    url = ctx.style_spec.url
-    return (f"{_style_name(ctx.style)} artwork page", url) if url else None
-
-
-def _style_name(style: str) -> str:
-    return style.replace("-", " ").title()
+    _text, url = _terms(ctx)
+    return (f"{style_name(ctx.style)} artwork page", url) if url else None
 
 
 _OUTAGES = {
@@ -709,9 +721,13 @@ def display_tab(
     languages: list[tuple[str, str]],
     names_failure: str,
     face_notes: dict[str, dict[str, str]],
+    updatable: Collection[str] = (),
+    more_styles: bool = False,
 ) -> Markup:
     """The Display tab. `names_failure` says why the language menu holds nothing
-    but the scientific name; `face_notes` is `_face_notes`'."""
+    but the scientific name; `face_notes` is `_face_notes`'; `updatable` names the
+    styles with a new version, and `more_styles` is whether there are any to install or
+    remove."""
     limited = settings.species_limit != NO_LIMIT
     count = settings.species_limit if limited else DEFAULT_LIMIT
     said = face_notes.get(settings.label_font, {})
@@ -738,7 +754,8 @@ def display_tab(
         face_note=said.get(settings.primary_language) or said.get(settings.secondary_language, ""),
         fonts=[(key, font[0]) for key, font in FONTS.items()],
         label_sizes=[(key, size[0]) for key, size in LABEL_SIZES.items()],
-        styles=[(style, _style_name(style)) for style in ctx.styles],
+        styles=_style_choices(ctx.styles, updatable),
+        more_styles=more_styles,
         style=ctx.style,
         perch_regions=regions,
         picked_regions=settings.perch_regions.split(", ") if settings.perch_regions else [],
@@ -748,6 +765,63 @@ def display_tab(
             for name in available_borders(ctx.images_dir)
         ],
     )
+
+
+def _updatable(data_dir: Path) -> list[str]:
+    return [pack.id for pack in packs.outdated(data_dir, packs.last_listed() or [])]
+
+
+def _style_choices(
+    styles: Mapping[str, Path], updatable: Collection[str]
+) -> list[tuple[str, str, str, bool]]:
+    """The Artwork card's styles: folder, name, who made one from the list, and whether it has
+    a new version."""
+    return [
+        (
+            style,
+            style_name(style),
+            pack.by if (pack := packs.record(folder)) else "",
+            style in updatable,
+        )
+        for style, folder in styles.items()
+    ]
+
+
+def styles(installer: packs.Installer, settings: Settings) -> dict[str, Any]:
+    """What `/styles` answers: the More styles window, the Artwork card's styles, which an
+    install or a removal changes, and whether one is being installed."""
+    images_dir, data_dir = installer.images_dir, installer.data_dir
+    # First, or an install that ends in between would leave the window on the old rows.
+    working = installer.working
+    offered, have, updatable = packs.last_listed(), packs.installed(data_dir), _updatable(data_dir)
+    known = {**have, **{pack.id: pack for pack in offered or ()}}
+    rows = [
+        {
+            "pack": pack,
+            "installed": name in have,
+            "newer": name in updatable,
+            "taken": packs.TAKEN.format(pack.name)
+            if packs.taken(pack, images_dir, data_dir)
+            else "",
+            "progress": working[1:] if working and working[0] == name else None,
+            "error": installer.errors.get(name, ""),
+        }
+        for name, pack in known.items()
+    ]
+    note = ""
+    if offered is None:
+        online, _iface = hostinfo.online()
+        note = STYLES_UNAVAILABLE if online else STYLES_OFFLINE
+    elif not rows:  # the last one was removed, or taken off the list
+        note = STYLES_NONE
+    found = available_styles(images_dir, data_dir)
+    return {
+        "rows": str(_ROWS.packs(rows, note, working is not None)),
+        "choices": str(
+            _ROWS.styles(_style_choices(found, updatable), resolve(settings.style, found))
+        ),
+        "working": working is not None,
+    }
 
 
 def _size_label(size: str) -> str:
@@ -895,7 +969,15 @@ def page(
         species=None if rows is None else _species_rows(rows, ctx.namer),
         perch=perch,
         outage=outage,
-        display=display_tab(ctx, settings, languages, names_failure, face_notes),
+        display=display_tab(
+            ctx,
+            settings,
+            languages,
+            names_failure,
+            face_notes,
+            _updatable(names_dir),
+            packs.any_to_show(names_dir),
+        ),
         frame=frame_tab(settings, panel_size, detected),
         detector=detector_tab(
             settings,

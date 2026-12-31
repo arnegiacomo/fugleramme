@@ -200,6 +200,20 @@ def available_styles(images_dir: Path, data_dir: Path) -> dict[str, Path]:
     return styles
 
 
+def style_name(style: str) -> str:
+    """A style's folder name as people read it."""
+    return style.replace("-", " ").title()
+
+
+def style_version(folder: Path | None) -> str:
+    """What a style's folder links to, "" for a plain folder. One installed from the list is
+    a link to its version (`packs`)."""
+    try:
+        return folder.readlink().name if folder else ""
+    except OSError:
+        return ""
+
+
 def _folders(parent: Path) -> list[Path]:
     try:
         return sorted(d for d in parent.iterdir() if d.is_dir())

@@ -41,6 +41,7 @@ from fugleramme.names import (
     origin_of,
     style_spec,
 )
+from fugleramme.packs import MAX_PIXELS, MAX_SIDE, drawable
 from fugleramme.render.page import trim
 from fugleramme.render.paper import INK_ALPHA
 from fugleramme.render.sizes import _MASS, GEOMETRY, geometry_of
@@ -166,6 +167,12 @@ def _check_images(style: Path, report: Report) -> dict[str, Look | None]:
                 where,
                 "This image can't be opened, or is far too large, so the frame leaves it out. "
                 "Save it again.",
+            )
+        elif not drawable(path):
+            report.fail(
+                where,
+                f"A frame doesn't install this image. It has to be a WebP or PNG of at most "
+                f"{MAX_SIDE} pixels on the longest side and {MAX_PIXELS:,} in all, like 2000 x 1500.",
             )
         elif look.strongest <= INK_ALPHA:
             report.fail(where, "This image is fully transparent.")

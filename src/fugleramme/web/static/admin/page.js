@@ -60,18 +60,21 @@ function closeHint() {
   if (openHint) openHint.classList.remove("open");
   openHint = null;
 }
-for (const hint of document.querySelectorAll(".hint")) {
-  hint.addEventListener("click", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const opening = hint !== openHint;
-    closeHint();
-    if (opening) {
-      hint.classList.add("open");
-      openHint = hint;
-    }
-  });
+export function wireHints(root) {
+  for (const hint of root.querySelectorAll(".hint")) {
+    hint.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const opening = hint !== openHint;
+      closeHint();
+      if (opening) {
+        hint.classList.add("open");
+        openHint = hint;
+      }
+    });
+  }
 }
+wireHints(document);
 
 const menu = document.getElementById("menu");
 const closeMenu = () => menu.setAttribute("aria-expanded", "false");

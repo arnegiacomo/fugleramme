@@ -2,6 +2,7 @@
 // imported; what has to wait for all of them is called here.
 import "./page.js";
 import "./settings.js";
+import "./styles.js";
 import "./detector.js";
 import "./security.js";
 import "./system.js";

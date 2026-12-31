@@ -54,6 +54,7 @@ from .page import (
     flat_mode,
     label_px,
     mark_room,
+    mtime,
     opens,
     second_share,
     stamp,
@@ -625,7 +626,8 @@ def _draw_birds(
     spacing = spec_of(kept[0][1]).spacing
     key = (
         spacing,
-        tuple((name, str(path)) for name, path in kept),
+        # With when it changed: an updated style has a new picture under the same name.
+        tuple((name, str(path), mtime(path)) for name, path in kept),
         width,
         height,
         font_key,

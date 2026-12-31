@@ -82,11 +82,14 @@ def _entry(value: object) -> Geometry | None:
     try:
         x0, y0, x1, y1 = (float(number) for number in box)
         width, height = (int(number) for number in cut)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
     if width <= 0 or height <= 0:
         return None
-    if 0.0 <= x0 < x1 <= 1.0 and 0.0 <= y0 < y1 <= 1.0:
+    # A bird under a hundredth of its picture is a slip, and drawn to size it has no end.
+    if x1 - x0 < 0.01 or y1 - y0 < 0.01:
+        return None
+    if 0.0 <= x0 and x1 <= 1.0 and 0.0 <= y0 and y1 <= 1.0:
         return Geometry((x0, y0, x1, y1), (width, height))
     return None
 

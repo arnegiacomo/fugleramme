@@ -92,7 +92,7 @@ def second_share(px: float, short: int, glass: int) -> float:
 _left_out: dict[Path, int] = {}
 
 
-def _mtime(path: Path) -> int:
+def mtime(path: Path) -> int:
     try:
         return path.stat().st_mtime_ns
     except OSError:
@@ -102,13 +102,13 @@ def _mtime(path: Path) -> int:
 def opens(path: Path) -> bool:
     """Whether an image can be drawn. One that cannot is left off the page, or a single
     damaged file would cost every bird on it."""
-    mtime = _mtime(path)
+    changed = mtime(path)
     try:
-        _decoded(path, mtime)
+        _decoded(path, changed)
     except Exception as exc:
         if path not in _left_out:
             log.warning("Leaving out %s, which can't be opened: %s", path, exc)
-            _left_out[path] = mtime
+            _left_out[path] = changed
         return False
     return True
 
@@ -117,7 +117,7 @@ def mended() -> tuple[tuple[str, int], ...]:
     """The images left out that have changed since, for the page's key: one may have been
     drawn while it was still being copied, and nothing else about the page changes when
     the copy is done."""
-    changed = ((str(path), _mtime(path), then) for path, then in list(_left_out.items()))
+    changed = ((str(path), mtime(path), then) for path, then in list(_left_out.items()))
     return tuple((path, now) for path, now, then in changed if now != then)
 
 

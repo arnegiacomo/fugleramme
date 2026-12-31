@@ -22,7 +22,7 @@ import threading
 import time
 from dataclasses import replace
 
-from . import __version__, buttons, languages, modes, taxa, updates, wifi
+from . import __version__, buttons, languages, modes, packs, taxa, updates, wifi
 from .api import Configured
 from .config import Config
 from .languages import namer
@@ -200,6 +200,8 @@ def run(config: Config) -> None:
     (config.config_path.parent / "artwork.json").unlink(missing_ok=True)
     status = Status()
 
+    styles = packs.Installer(config.images_dir, config.config_path.parent)
+    packs.tidy(config.config_path.parent)
     setup = _wifi_setup(config.port, store, status)
     server = serve(
         source,
@@ -210,6 +212,7 @@ def run(config: Config) -> None:
         panel,
         status,
         setup,
+        styles,
     )
 
     def _shutdown(signum: int, frame: object) -> None:
@@ -232,7 +235,7 @@ def run(config: Config) -> None:
     log.info("Reading detections from %s", source.base_url)
 
     last_key: tuple | None = None
-    last_settings: tuple[Settings, MatTest | None] | None = None
+    last_settings: tuple[Settings, MatTest | None, str] | None = None
     last_render: float | None = None
     last_artless: list[str] | None = None
     pending = None  # rendered but not yet on the glass; survives a failed push
@@ -244,6 +247,8 @@ def run(config: Config) -> None:
         # The restart redraws the panel, so an install nobody pressed waits.
         if _update(status, settings.auto_update and not quiet):
             return  # new code is checked out; systemd restarts us into it
+        # Only the button in a container, where the switch is off.
+        styles.keep_up(settings.auto_update and not quiet and not updates.in_container())
         size = settings.oriented(resolution_of(panel, settings.external_panel_size))
         hotspot = status.wifi
         if panel is not None and hotspot is not None and hotspot.up:
@@ -288,8 +293,9 @@ def run(config: Config) -> None:
                 ctx.margin if test is not None else None,
             )
             # The floor and the quiet hours pace the birds alone; a saved setting, a
-            # button press, or a test starting or ending, goes straight through.
-            paced = (_paced(settings), test)
+            # button press, an updated style, or a test starting or ending, goes
+            # straight through.
+            paced = (_paced(settings), test, ctx.style_version)
             if key == last_key:
                 # A save the page does not show is spent here, or the next bird would ride on it.
                 last_settings = paced
