@@ -41,7 +41,7 @@ public domain, a scan of volume 7 from the Biblioteca Nazionale Centrale di Fire
 [Internet Archive](https://archive.org/details/IT-F10098-TO01379364_Images) (plate public domain by age,
 scan tagged CC BY-NC-ND 4.0 by the library), and rawpixel's scan of the 1972 facsimile edition on
 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bird_illustration_by_Elizabeth_Gould_for_Birds_of_Australia,_digitally_enhanced_from_rawpixel%27s_own_facsimile_book327.jpg) (CC BY-SA 4.0); *A Century of Birds from the Himalaya Mountains* (1831-1832), drawn on stone
-by **Elizabeth Gould**, via the [Internet Archive](https://archive.org/details/centurybirdsfro00Goul); and *The Birds of Great Britain* (1862-1873), with **Henry Constantine Richter**,
+by **Elizabeth Gould**, via the [Internet Archive](https://archive.org/details/centurybirdsfro00Goul) and the [University of Kansas](https://digital.lib.ku.edu/ku-gould/root); and *The Birds of Great Britain* (1862-1873), with **Henry Constantine Richter**,
 scans via the [Internet Archive](https://archive.org/details/birdsgreatbrita3goul),
 public domain; and *A Monograph of the Odontophorinae, or Partridges of America* (1844-1850), with **Henry Constantine Richter**, via the [Internet Archive](https://archive.org/details/monographodonto00goul), public domain.
 
@@ -57,7 +57,7 @@ Scans from the Biodiversity Heritage Library, via Commons and the Internet Archi
 *Onze vogels in huis en tuin* (1869-1876), from the Commons category
 [Onze vogels in huis en tuin](https://commons.wikimedia.org/wiki/Category:Onze_vogels_in_huis_en_tuin)
 and the Internet Archive; the *Proceedings of the Zoological Society of London*
-(1871); *The Ibis* (1870, 1877, 1887 and 1891); the *Catalogue of the Birds in the British Museum*, vols. 3 (1877) and 5 (1881);
+(1871); *The Ibis* (1870, 1874, 1877, 1887, 1891 and 1899); the *Catalogue of the Birds in the British Museum*, vols. 3 (1877) and 5 (1881);
 *Lahore to Yarkand* by **George Henderson** and **Allan O. Hume** (1873); *A Monograph of the Turdidae*
 by **Henry Seebohm**, edited by **R. B. Sharpe** (1898-1902);
 *A monograph of the Capitonidæ, or scansorial barbets* by **C. H. T. Marshall** and
@@ -71,7 +71,8 @@ by **Henry Seebohm**, edited by **R. B. Sharpe** (1898-1902);
 [Internet Archive](https://archive.org/details/birdsaustralia3math); and *A History of the Birds of New Zealand* by **Walter Buller**
 (1873, 2nd edition 1888), from the rare-book copy of the 1873 edition at the
 [Museum of New Zealand Te Papa Tongarewa](https://collections.tepapa.govt.nz/) (no known copyright restrictions) and the Naturalis scan of the
-1888 edition via the [Internet Archive](https://archive.org/details/historybirdsnew1bull).
+1888 edition via the [Internet Archive](https://archive.org/details/historybirdsnew1bull); and *The Indian Ducks and their Allies* by **E. C. Stuart Baker** (1908),
+Smithsonian Libraries scan via the [Internet Archive](https://archive.org/details/indianduckstheir00bake).
 Public domain (PD-old-70-expired; Keulemans died 1912); the *Onze vogels* scans held
 by the Biodiversity Heritage Library are additionally offered under CC BY 2.0.
 
@@ -206,7 +207,7 @@ CC BY 2.0.
 
 **Prévost** - plates painted by **Florent Prévost** for *Oiseaux* (1839) by **Fortuné Eydoux** and **Paul Gervais**, from the voyage of *La Favorite*. University of Illinois Urbana-Champaign scans via the Biodiversity Heritage Library, on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oiseaux_(Plate_14)_(8202117797).jpg) and the [Internet Archive](https://archive.org/details/oiseaux00eydo). Public domain.
 
-**Siebold** - *Fauna Japonica*, Aves (1844-1850), edited by **Philipp Franz von Siebold** with text by **Coenraad Jacob Temminck** and **Hermann Schlegel**, hand-coloured lithographs. Ernst Mayr Library, Museum of Comparative Zoology, Harvard University scans via the [Internet Archive](https://archive.org/details/faunajaponicasi4sieb). Public domain.
+**Siebold** - *Fauna Japonica*, Aves (1844-1850), edited by **Philipp Franz von Siebold** with text by **Coenraad Jacob Temminck** and **Hermann Schlegel**, hand-coloured lithographs. Ernst Mayr Library, Museum of Comparative Zoology, Harvard University scans via the [Internet Archive](https://archive.org/details/faunajaponicasi4sieb), and the **Iconographia Zoologica** collection of the **University of Amsterdam** Special Collections via [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Iconographia_Zoologica). Public domain.
 
 **Arnoul** - plates drawn and lithographed by **Arnoul** for *Les oiseaux de la Chine* by **Armand David** and **Émile Oustalet** (1877). Scans of the Bibliothèque de l'Arsenal copy from [Gallica](https://gallica.bnf.fr/), Bibliothèque nationale de France, and of the Bibliothèque municipale de Lyon copy from [Numelyo](https://numelyo.bm-lyon.fr/) under the Etalab Licence Ouverte, which asks that the library be credited. Public domain.
 
