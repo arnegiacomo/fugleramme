@@ -187,7 +187,7 @@
   "birds/aegithalos-glaucogularis.webp": {
     "pose": "branch",
     "source": "Gould",
-    "url": "https://commons.wikimedia.org/wiki/File:MecisturaGlaucogularisGould.jpg"
+    "url": "https://digital.lib.ku.edu/ku-gould/17108"
   },
   "birds/aegolius-acadicus-2.webp": {
     "pose": "branch",
@@ -627,7 +627,7 @@
   "birds/anser-indicus.webp": {
     "pose": "ground",
     "source": "Gould",
-    "url": "https://commons.wikimedia.org/wiki/File:A_century_of_birds_from_the_Himalaya_Mountains_(TAB._LXXX)_(9240085888).jpg"
+    "url": "https://digital.lib.ku.edu/islandora/object/ku-gould%3A4743"
   },
   "birds/anser-serrirostris.webp": {
     "pose": "ground",
@@ -1272,7 +1272,7 @@
   "birds/bombycilla-japonica.webp": {
     "pose": "branch",
     "source": "Siebold",
-    "url": "https://commons.wikimedia.org/wiki/File:Bombycilla_phoenicoptera_Fauna_Japonica.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Ampelis_phoenicoptera_-_1833-1850_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16600017.tif"
   },
   "birds/bostrychia-hagedash.webp": {
     "pose": "branch",
@@ -1506,8 +1506,8 @@
   },
   "birds/buteo-japonicus.webp": {
     "pose": "branch",
-    "source": "Keulemans",
-    "url": "https://commons.wikimedia.org/wiki/File:ButeoPlumipesKeulemans.jpg"
+    "source": "Siebold",
+    "url": "https://archive.org/details/faunajaponicasi4sieb/page/n166/mode/1up"
   },
   "birds/buteo-lagopus-2.webp": {
     "pose": "branch",
@@ -2465,9 +2465,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIPallid_Harrier.jpg"
   },
   "birds/circus-melanoleucos.webp": {
-    "pose": "ground",
+    "pose": "branch",
     "source": "Keulemans",
-    "url": "https://commons.wikimedia.org/wiki/File:Circus_melanoleucos_juvenile_1874.jpg"
+    "url": "https://archive.org/details/ibis43brit/page/n304/mode/1up"
   },
   "birds/circus-pygargus-2.webp": {
     "pose": "ground",
@@ -3915,9 +3915,9 @@
     "url": "https://digital.lib.ku.edu/ku-gould/15106"
   },
   "birds/falco-amurensis.webp": {
-    "pose": "flight",
-    "source": "Wolf",
-    "url": "https://commons.wikimedia.org/wiki/File:Falco_amurensis_1868.jpg"
+    "pose": "branch",
+    "source": "Gould",
+    "url": "https://digital.lib.ku.edu/ku-gould/17702"
   },
   "birds/falco-berigora.webp": {
     "pose": "ground",
@@ -5680,9 +5680,9 @@
     "url": "https://archive.org/details/birdsofamericafr06audu/page/n343/mode/1up"
   },
   "birds/mareca-falcata.webp": {
-    "pose": "water",
+    "pose": "ground",
     "source": "Keulemans",
-    "url": "https://commons.wikimedia.org/wiki/File:Anas_falcata_1921.jpg"
+    "url": "https://archive.org/details/indianduckstheir00bake/page/n187/mode/1up"
   },
   "birds/mareca-penelope-2.webp": {
     "pose": "ground",
@@ -6675,9 +6675,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Panurus_biarmicus_(Dresser).jpg"
   },
   "birds/paradoxornis-heudei.webp": {
-    "pose": "branch",
+    "pose": "ground",
     "source": "Gould",
-    "url": "https://commons.wikimedia.org/wiki/File:ParadoxornisHeudeiGould.jpg"
+    "url": "https://archive.org/details/BirdsAsiaJohnGoIIIGoul/page/n303"
   },
   "birds/pardalotus-punctatus.webp": {
     "pose": "branch",
@@ -6937,7 +6937,7 @@
   "birds/periparus-venustulus.webp": {
     "pose": "branch",
     "source": "Gould",
-    "url": "https://commons.wikimedia.org/wiki/File:ParusVenustulusGould.jpg"
+    "url": "https://digital.lib.ku.edu/ku-gould/17192"
   },
   "birds/perisoreus-canadensis-2.webp": {
     "pose": "branch",
@@ -7277,7 +7277,7 @@
   "birds/phylloscopus-schwarzi.webp": {
     "pose": "branch",
     "source": "Keulemans",
-    "url": "https://commons.wikimedia.org/wiki/File:LusciniolaSchwarziKeulemans.jpg"
+    "url": "https://archive.org/details/ibis57brit/page/n42/mode/1up"
   },
   "birds/phylloscopus-sibilatrix.webp": {
     "pose": "branch",
@@ -8247,7 +8247,7 @@
   "birds/remiz-consobrinus.webp": {
     "pose": "branch",
     "source": "Gould",
-    "url": "https://commons.wikimedia.org/wiki/File:AegithalusConsobrinusGould.jpg"
+    "url": "https://digital.lib.ku.edu/ku-gould/17104"
   },
   "birds/remiz-pendulinus.webp": {
     "pose": "branch",
@@ -8992,7 +8992,7 @@
   "birds/spodiopsar-sericeus.webp": {
     "pose": "branch",
     "source": "Swainson",
-    "url": "https://commons.wikimedia.org/wiki/File:A_fasciculus_of_the_birds_of_China_(Pl._5)_(6918900116).jpg"
+    "url": "https://archive.org/details/fasciculusbirds00gray/page/n24/mode/1up"
   },
   "birds/stagonopleura-bella.webp": {
     "pose": "branch",
@@ -9887,7 +9887,7 @@
   "birds/turdus-ruficollis.webp": {
     "pose": "branch",
     "source": "Gould",
-    "url": "https://commons.wikimedia.org/wiki/File:TurdusRuficollisGould.jpg"
+    "url": "https://digital.lib.ku.edu/ku-gould/17061"
   },
   "birds/turdus-smithi.webp": {
     "pose": "ground",
@@ -10187,7 +10187,7 @@
   "birds/yungipicus-canicapillus.webp": {
     "pose": "branch",
     "source": "Gould",
-    "url": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoVIGoul_0116.jpg"
+    "url": "https://digital.lib.ku.edu/ku-gould/15977"
   },
   "birds/zanda-funerea.webp": {
     "pose": "branch",
