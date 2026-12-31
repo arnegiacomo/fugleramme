@@ -5364,6 +5364,16 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVIceland_Gull.jpg"
   },
+  "birds/larus-heermanni-2.webp": {
+    "pose": "ground",
+    "source": "Cassin",
+    "url": "https://archive.org/details/naturalhistoryof00suck/page/n432/mode/1up"
+  },
+  "birds/larus-heermanni.webp": {
+    "pose": "ground",
+    "source": "Dawson",
+    "url": "https://archive.org/details/birdsofcaliforni0003daws/page/n560/mode/1up"
+  },
   "birds/larus-hyperboreus-2.webp": {
     "pose": "ground",
     "source": "von Wright",
@@ -5533,6 +5543,21 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14206"
+  },
+  "birds/limnodromus-griseus-2.webp": {
+    "pose": "ground",
+    "source": "Gould",
+    "url": "https://archive.org/details/birdsEuropeIVGoul/page/n333/mode/1up"
+  },
+  "birds/limnodromus-griseus-3.webp": {
+    "pose": "ground",
+    "source": "Dresser",
+    "url": "https://archive.org/details/historyofbirdsof18dres/page/n255/mode/1up"
+  },
+  "birds/limnodromus-griseus.webp": {
+    "pose": "ground",
+    "source": "Vieillot",
+    "url": "https://archive.org/details/galeriedesoisea2viei/page/n205/mode/1up"
   },
   "birds/limnodromus-scolopaceus.webp": {
     "pose": "ground",
@@ -6654,6 +6679,21 @@
     "source": "Wilson",
     "url": "https://archive.org/details/Wilson5896-v3"
   },
+  "birds/numenius-americanus-2.webp": {
+    "pose": "ground",
+    "source": "Nuttall",
+    "url": "https://archive.org/details/popularhandbook00nutt/page/n712/mode/1up"
+  },
+  "birds/numenius-americanus-3.webp": {
+    "pose": "ground",
+    "source": "Audubon",
+    "url": "https://archive.org/details/birdsofamericafr06audu/page/n49/mode/1up"
+  },
+  "birds/numenius-americanus.webp": {
+    "pose": "ground",
+    "source": "DeKay",
+    "url": "https://commons.wikimedia.org/wiki/File:215._The_Jack_Curlew_(Numenius_hudsonius)._216._The_Long-billed_Curlew_(Numenius_longirostris)_(NYPL_b14505696-113638).tiff"
+  },
   "birds/numenius-arquata-2.webp": {
     "pose": "ground",
     "source": "von Wright",
@@ -7628,6 +7668,11 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIISiberian_Grosbeak.jpg"
+  },
+  "birds/pipilo-chlorurus.webp": {
+    "pose": "branch",
+    "source": "Cassin",
+    "url": "https://commons.wikimedia.org/wiki/File:Illustrations_of_the_birds_of_California,_Texas,_Oregon,_British_and_Russian_America_(Plate_12)_(6306532124).jpg"
   },
   "birds/pipilo-erythrophthalmus.webp": {
     "pose": "branch",
@@ -8619,6 +8664,21 @@
     "source": "Finch-Davies",
     "url": "https://commons.wikimedia.org/wiki/File:RostratulaCapensisDavies.jpg"
   },
+  "birds/salpinctes-obsoletus-2.webp": {
+    "pose": "ground",
+    "source": "Bonaparte",
+    "url": "https://archive.org/details/Americanornithov2atWils/page/n10/mode/1up"
+  },
+  "birds/salpinctes-obsoletus-3.webp": {
+    "pose": "ground",
+    "source": "Audubon",
+    "url": "https://archive.org/details/birdsofameri218391871audu/page/n208/mode/1up"
+  },
+  "birds/salpinctes-obsoletus.webp": {
+    "pose": "ground",
+    "source": "Dawson",
+    "url": "https://archive.org/details/birdsofcaliforni02daws/page/n256/mode/1up"
+  },
   "birds/sarothrura-affinis.webp": {
     "pose": "ground",
     "source": "Ford",
@@ -9168,6 +9228,16 @@
     "pose": "branch",
     "source": "Gould",
     "url": "https://digital.lib.ku.edu/ku-gould/14270"
+  },
+  "birds/sphyrapicus-ruber-2.webp": {
+    "pose": "branch",
+    "source": "Audubon",
+    "url": "https://archive.org/details/birdsofamericafr04audu/page/n377/mode/1up"
+  },
+  "birds/sphyrapicus-ruber.webp": {
+    "pose": "branch",
+    "source": "Dawson",
+    "url": "https://archive.org/details/birdsofcaliforni02daws/page/n724/mode/1up"
   },
   "birds/sphyrapicus-thyroideus.webp": {
     "pose": "branch",
@@ -10284,6 +10354,11 @@
     "source": "Audubon",
     "url": "https://commons.wikimedia.org/wiki/File:359_I._Arkansaw_Flycatcher_-_2._Swallow-Tailed_Flycatcher_-_3._Says_Flycatcher.jpg"
   },
+  "birds/tyrannus-savana.webp": {
+    "pose": "branch",
+    "source": "Bonaparte",
+    "url": "https://archive.org/details/Americanornithov2atWils/page/n10/mode/1up"
+  },
   "birds/tyrannus-tyrannus.webp": {
     "pose": "branch",
     "source": "Fuertes",
@@ -10433,6 +10508,11 @@
     "pose": "ground",
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVLapwing.jpg"
+  },
+  "birds/vermivora-chrysoptera.webp": {
+    "pose": "branch",
+    "source": "Bonaparte",
+    "url": "https://archive.org/details/Americanornithov2atWils/page/n10/mode/1up"
   },
   "birds/vermivora-cyanoptera.webp": {
     "pose": "branch",
