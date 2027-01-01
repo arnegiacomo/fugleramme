@@ -95,10 +95,6 @@ Species names in 40+ languages, see [Languages](docs/languages.md).
        alt="The frame showing a single Eurasian Tree Sparrow with its name and the time it was heard">
 </p>
 
-| No detections | A few visitors | A full garden |
-| :---: | :---: | :---: |
-| ![No birds detected](docs/assets/empty.png) | ![A few garden birds](docs/assets/few.png) | ![Many garden birds](docs/assets/many.png) |
-
 ## Install on a Raspberry Pi
 
 On the Pi:

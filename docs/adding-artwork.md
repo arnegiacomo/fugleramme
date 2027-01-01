@@ -1,5 +1,7 @@
 # Adding artwork
 
+How to contribute a bird to Classic, the default artwork style that comes with Fugleramme: find an illustration, cut out the bird and open a PR.
+
 ## Your first bird (introduction)
 
 1. [Find a plate](#source-an-image) of a bird that's missing.

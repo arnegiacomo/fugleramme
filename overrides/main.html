@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% if page and page.is_homepage %}
+  {% set title = config.site_name ~ " - a picture frame that draws the birds it hears" %}
+{% elif page and page.title %}
+  {% set title = page.title | striptags ~ " - " ~ config.site_name %}
+{% else %}
+  {% set title = config.site_name %}
+{% endif %}
+
+{% block htmltitle %}
+  <title>{{ title }}</title>
+{% endblock %}
+
+{# The card a link to the docs unfolds into. The image has to be an absolute URL. #}
+{% block extrahead %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ page.meta.description if page and page.meta and page.meta.description else config.site_description }}">
+  {% if page and page.canonical_url %}
+    <meta property="og:url" content="{{ page.canonical_url }}">
+  {% endif %}
+  <meta property="og:image" content="{{ config.site_url }}assets/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="A collage of bird illustrations from the 1800s around a mute swan">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}

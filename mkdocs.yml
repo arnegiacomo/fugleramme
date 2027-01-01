@@ -1,11 +1,12 @@
 site_name: Fugleramme
-site_description: E-ink bird frame for Raspberry Pi
+site_description: Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio, rendered as hand-cut 1800s bird illustrations on e-ink, a TV or any screen.
 site_url: https://arnegiacomo.dev/fugleramme/
 repo_url: https://github.com/arnegiacomo/fugleramme
 edit_uri: edit/main/docs/
 
 theme:
   name: material
+  custom_dir: overrides
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -25,6 +26,7 @@ theme:
 # share one callout syntax.
 hooks:
   - hooks/callouts.py
+  - hooks/descriptions.py
   - hooks/badges.py
   - hooks/species.py
 

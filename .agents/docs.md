@@ -8,4 +8,5 @@
 - **Only hardware the maintainer has and tests on is "officially supported".** Anything else is reported working: by whom, on which model and firmware.
 - **A diagram is an SVG** in the look of `docs/assets/screens.svg`, never Mermaid, which can draw an arrow behind a box and loads a script from another site.
 - Callouts are GitHub's `> [!NOTE]`, which `hooks/callouts.py` turns into MkDocs ones. `mkdocs build --strict` (without `-q`, which hides it) fails on a link in `docs/` to a missing heading. It does not see links from the README, `CONTRIBUTING.md`, `SECURITY.md` or the admin's templates, so search those after renaming a heading, nor a page left out of `nav` in `mkdocs.yml`, so add a new page there.
+- **A page's first paragraph is its description** in search results and link previews (`hooks/descriptions.py`), so open with a sentence saying what the page is for. The landing page's title is in `overrides/main.html`, its description in `mkdocs.yml`.
 - The Pimoroni links and the code `ARNE` pay the maintainer a commission; never call them a discount.

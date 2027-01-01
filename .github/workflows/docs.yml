@@ -6,6 +6,7 @@ on:
     paths:
       - docs/**
       - hooks/**
+      - overrides/**
       - mkdocs.yml
       - .github/workflows/docs.yml
       - assets/artwork/**  # the badge counts and the species list
@@ -16,6 +17,7 @@ on:
     paths:
       - docs/**
       - hooks/**
+      - overrides/**
       - mkdocs.yml
       - .github/workflows/docs.yml
       - assets/artwork/**  # the badge counts and the species list

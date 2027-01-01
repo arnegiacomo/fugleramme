@@ -12,9 +12,9 @@ Fugleramme can install BirdNET-Go for you, or read from one you already run - on
 same machine or elsewhere. No mic? It can use a public
 [BirdWeather station](operations.md#using-birdweather-instead-of-birdnet-go) instead.
 
-| No detections | A few visitors | A full garden |
+| A collage | With names | One bird at a time |
 | :---: | :---: | :---: |
-| ![No birds detected](assets/empty.png) | ![A few garden birds](assets/few.png) | ![Many garden birds](assets/many.png) |
+| ![The frame showing a collage of birds](assets/frame-collage.jpg) | ![The frame showing a collage with a numbered key of the names in Chinese](assets/frame-key.jpg) | ![The frame showing a single Eurasian Tree Sparrow with its name and the time it was heard](assets/frame-single.jpg) |
 
 > [!TIP]
 > Live demo: **[fugleramme.arnegiacomo.dev](https://fugleramme.arnegiacomo.dev)**
