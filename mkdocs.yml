@@ -7,6 +7,8 @@ edit_uri: edit/main/docs/
 theme:
   name: material
   custom_dir: overrides
+  favicon: assets/favicon.png
+  logo: assets/logo.png
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -21,6 +23,9 @@ theme:
   features:
     - navigation.sections
     - content.code.copy
+
+extra_css:
+  - assets/extra.css
 
 # Rewrites GitHub's `> [!NOTE]` alerts into admonitions, so docs and README
 # share one callout syntax.
