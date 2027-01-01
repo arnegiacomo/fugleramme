@@ -1,7 +1,7 @@
-"""Check a style folder: what the frame will not draw, and what may be a mistake.
+"""Verify a style folder: what the frame will not draw, and what may be a mistake.
 
-    uv run python tools/check_style.py ~/my-style
-    uv run python tools/check_style.py ~/my-style --strict
+    uv run python tools/verify_style.py ~/my-style
+    uv run python tools/verify_style.py ~/my-style --strict
 
 The frame never complains about a style. It skips what it cannot use, so this is where a
 style's author hears about it. It fails on something broken, ignored or misspelt, and warns
@@ -319,7 +319,7 @@ def _print(heading: str, found: list[tuple[str, str]]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Check a style folder.")
+    parser = argparse.ArgumentParser(description="Verify a style folder.")
     parser.add_argument("style", type=Path, help="the folder that has birds/ in it")
     parser.add_argument("--strict", action="store_true", help="fail on warnings too")
     args = parser.parse_args()

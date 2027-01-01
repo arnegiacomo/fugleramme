@@ -1,0 +1,30 @@
+# Verifies an artwork style in somebody else's repo, which calls this file by its path on main.
+# Renaming or moving it stops the verification in all of them.
+name: verify style
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      # The repo that called, not this one.
+      - uses: actions/checkout@v7
+        with:
+          path: style
+      - uses: actions/checkout@v7
+        with:
+          repository: arnegiacomo/fugleramme
+          ref: main
+          path: fugleramme
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/assets/artwork/
+      - uses: astral-sh/setup-uv@v7
+      - name: Verify the style
+        run: uv run --project fugleramme python fugleramme/tools/verify_style.py --strict style

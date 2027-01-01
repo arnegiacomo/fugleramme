@@ -1,6 +1,6 @@
 """What this repo asks of its own artwork, on top of the format.
 
-`tools/check_style.py` holds every style to the format, a pack's too, and the shipped
+`tools/verify_style.py` holds every style to the format, a pack's too, and the shipped
 ones to its warnings. The rest here is for shipped artwork alone: a bird goes by its
 current name and has a body mass, a pose and a source that ATTRIBUTION.md describes, a
 perch has a region, plates have a size, and the .json files are written one way. The
@@ -36,7 +36,7 @@ from fugleramme.render.sizes import GEOMETRY, SIZES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-import check_style
+import verify_style
 
 REPO = Path(__file__).resolve().parents[1]
 IMAGES = REPO / "assets" / "artwork"
@@ -73,7 +73,7 @@ def test_every_shipped_style_passes_the_strict_check():
         # The check accepts a style without them, and images it keeps elsewhere.
         assert (folder / MANIFEST).exists() and (folder / GEOMETRY).exists(), name
         assert _artwork(folder) == _artwork(folder / BIRDS) + _artwork(folder / PERCHES), name
-        report = check_style.check(folder)
+        report = verify_style.check(folder)
         found = [f"{where}: {message}" for where, message in report.fails + report.warns]
         wrong = [line for line in found if not line.startswith(UNHEARD)]
         assert not wrong, "\n".join(wrong)
