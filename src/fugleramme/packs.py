@@ -295,10 +295,24 @@ def install(images_dir: Path, data_dir: Path, pack: Pack, progress: Progress) ->
             progress("Installing")
             unpack(archive, folder)
             (folder / RECORD).write_text(json.dumps(asdict(pack)), encoding="utf-8")
-            os.sync()  # or a power cut could leave the link turned to files not yet written
+            _flush(folder)  # or a power cut could leave the link turned to files not yet written
             _link(data_dir, store, pack)
         finally:
             _sweep(data_dir, store)
+
+
+def _flush(folder: Path) -> None:
+    """Waits until a version is on the disk. `os.sync` waits for every disk there is, and a
+    network drive may never answer."""
+    for path in [*folder.rglob("*"), folder, folder.parent]:
+        handle = os.open(path, os.O_RDONLY)
+        try:
+            os.fsync(handle)
+        except OSError:
+            if not path.is_dir():  # not every file system can flush a folder
+                raise
+        finally:
+            os.close(handle)
 
 
 def _link(data_dir: Path, store: Path, pack: Pack) -> None:

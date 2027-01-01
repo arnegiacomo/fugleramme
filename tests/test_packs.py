@@ -7,6 +7,7 @@ import io
 import json
 import os
 import re
+import stat
 import urllib.error
 import zipfile
 from dataclasses import asdict, make_dataclass, replace
@@ -411,6 +412,38 @@ def test_leftovers_of_an_install_cut_short_are_cleared(frame, github):
     (store / "photo-half" / "birds").mkdir(parents=True)
     packs.tidy(data)
     assert _store(data) == {PHOTO.version}
+
+
+def test_a_style_is_on_the_disk_before_its_link_turns(frame, github, monkeypatch):
+    """Without waiting for the computer's other disks, which `os.sync` does."""
+    flushed: set[int] = set()
+    linked: list[set[int]] = []
+    link = packs._link
+    monkeypatch.setattr(os, "sync", lambda: pytest.fail("waits for every disk"))
+    monkeypatch.setattr(os, "fsync", lambda handle: flushed.add(os.fstat(handle).st_ino))
+    monkeypatch.setattr(packs, "_link", lambda *args: (linked.append(set(flushed)), link(*args)))
+    _install(frame)
+    store = frame[1] / "artwork" / ".installed"
+    version = store / PHOTO.version
+    written = {path.stat().st_ino for path in [*version.rglob("*"), version, store]}
+    assert len(linked) == 1 and written <= linked[0]
+
+
+@pytest.mark.parametrize(("on_folders", "installs"), [(True, True), (False, False)])
+def test_only_a_file_that_cannot_be_flushed_stops_an_install(
+    frame, github, monkeypatch, on_folders, installs
+):
+    def fsync(handle):
+        if stat.S_ISDIR(os.fstat(handle).st_mode) == on_folders:
+            raise OSError("no")
+
+    monkeypatch.setattr(os, "fsync", fsync)
+    if installs:
+        _install(frame)
+    else:
+        with pytest.raises(Failed, match="Can't write"):
+            _install(frame)
+    assert ("photo" in available_styles(*frame)) == installs
 
 
 def test_two_installs_take_turns(frame, github):
