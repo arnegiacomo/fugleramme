@@ -114,6 +114,7 @@ packages = ["src/fugleramme"]
 dev = [
     "mypy>=1.15",
     "pytest>=8.0",
+    "pytest-xdist>=3.6",
     "ruff>=0.14",
     "watchfiles>=0.24",
 ]

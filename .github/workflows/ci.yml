@@ -29,7 +29,7 @@ jobs:
       - run: uv run ruff check
       - run: uv run mypy
       # Prints a hung test's stack after 120s.
-      - run: uv run pytest -q -o faulthandler_timeout=120
+      - run: uv run pytest -q -n 4 -o faulthandler_timeout=120
         timeout-minutes: 15
       # The panel extra is Pi-only, so nothing here touches inky, gpiod or SPI.
 
