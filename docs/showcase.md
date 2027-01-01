@@ -38,13 +38,13 @@ Frames people have running around the world. Click one to open it.
 <div class="frames">
   <figure>
     <a href="https://fugleramme.arnegiacomo.dev">
-      <img src="https://fugleramme.arnegiacomo.dev/collage.png" alt="The frame in Bergen, Norway" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
+      <img src="https://fugleramme.arnegiacomo.dev/cdn-cgi/image/width=800,format=auto,onerror=redirect/collage.png" alt="The frame in Bergen, Norway" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Bergen, Norway <small>fugleramme.arnegiacomo.dev</small></figcaption>
     </a>
   </figure>
   <figure>
     <a href="https://fugleramme-bergen.arnegiacomo.dev">
-      <img src="https://fugleramme-bergen.arnegiacomo.dev/collage.png" alt="The frame reading five BirdWeather stations around Bergen, Norway" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
+      <img src="https://fugleramme-bergen.arnegiacomo.dev/cdn-cgi/image/width=800,format=auto,onerror=redirect/collage.png" alt="The frame reading five BirdWeather stations around Bergen, Norway" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()">
       <figcaption>Bergen, Norway, five BirdWeather stations <small>fugleramme-bergen.arnegiacomo.dev</small></figcaption>
     </a>
   </figure>
