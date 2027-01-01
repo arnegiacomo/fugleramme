@@ -95,44 +95,64 @@ uv run python tools/bird_box.py --style ~/my-style
 
 See [Box the bird](adding-artwork.md#box-the-bird) for more.
 
-### Check your style
+### Verify your style
 
 If something is wrong, like a misspelled bird name, the frame might ignore it. This lists any errors/mistakes:
 
 ```bash
-uv run python tools/check_style.py ~/my-style
+uv run python tools/verify_style.py ~/my-style
 ```
 
 > [!IMPORTANT]
-> The check can't tell if a licence is right, so that part relies on you.
+> It can't tell if a licence is right, so that part relies on you.
 
 <details markdown="1">
-<summary>Want to run the check as a GitHub workflow?</summary>
+<summary>Want to run it as a GitHub workflow?</summary>
 
-Is your style in its own GitHub repo? Add this as `.github/workflows/check.yml`:
+Is your style in its own GitHub repo? Add this as `.github/workflows/verify.yml`, and it's verified every time you change something:
 
 ```yaml
 on: [push, pull_request]
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          path: my-style
-      - uses: actions/checkout@v7
-        with:
-          repository: arnegiacomo/fugleramme
-          path: fugleramme
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/assets/artwork/
-      - uses: astral-sh/setup-uv@v7
-      - run: uv run --project fugleramme python fugleramme/tools/check_style.py --strict my-style
+  verify:
+    uses: arnegiacomo/fugleramme/.github/workflows/verify-style.yml@main
 ```
 
-(`--strict` makes it fail on warnings too. Remove it if you don't want that)
+It fails on warnings too.
 
 </details>
+
+## Submit your style to the official list
+
+The styles under **More styles…** on the admin page can be installed by anyone with just a couple of clicks. To get yours there, open a PR that adds it to [`assets/styles.json`](https://github.com/arnegiacomo/fugleramme/blob/main/assets/styles.json).
+
+Your style has to:
+
+- be free, and in a public GitHub repo
+- say in `terms` how others can use it, and properly credit the images in `manifest.json` if others made them
+- pass [the verification](#verify-your-style) without warnings
+- say how the images were made/acquired, in its README. If you used AI it should be properly and clearly disclosed.
+
+Add it to `styles`:
+
+```json
+{
+  "id": "8-bit",
+  "about": "8-bit artwork of Japanese birds",
+  "by": "Arne Giacomo Munthe-Kaas",
+  "description": "8-bit artwork of 256 Japanese birds. All made by hand with Aseprite in the style of classic Nintendo games.",
+  "terms": "CC BY-SA 4.0",
+  "url": "https://github.com/arnegiacomo/artwork-8-bit",
+  "repo": "arnegiacomo/artwork-8-bit",
+  "commit": "0123456789abcdef0123456789abcdef01234567"
+}
+```
+
+- `id`: the name of your style, with only lowercase a-z, numbers, and hyphens instead of spaces.
+- `about` and `description`: a few words shown under the name, and a bit more for those who want to know.
+- `commit`: the pinned version people get when installing via the admin interface. Click the relevant (usually newest) commit in your repo and copy its full ID.
+
+Updated your style? Open a new PR with the new `commit` hash.
+
+Never opened a PR before? [First Contributions](https://github.com/firstcontributions/first-contributions) walks through it step by step, or ask in [Discussions](https://github.com/arnegiacomo/fugleramme/discussions).
