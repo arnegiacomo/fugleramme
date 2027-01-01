@@ -28,7 +28,8 @@ and six of the seven are variable fonts, instantiated at weight 400 by
 
 `cormorantgaramond/CormorantGaramond-Italic-Title.ttf` is modified: it is
 Cormorant Garamond's italic subset by `tools/vendor_fonts.py` to the letters of
-the title on the admin page and the Wi-Fi setup page.
+the title on the admin page and the Wi-Fi setup page. The docs use a copy,
+`docs/assets/title.ttf`.
 
 ## Fallbacks
 

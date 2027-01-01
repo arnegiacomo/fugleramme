@@ -6,6 +6,23 @@
   height: 1.8rem;
 }
 
+/* The project's name, set as on the admin page. A copy of the title cut in
+   assets/fonts/cormorantgaramond/, which has only the letters of the name. */
+@font-face {
+  font-family: Title;
+  src: url(title.ttf);
+  font-weight: 300 700;
+  font-style: italic;
+}
+.md-header__topic:first-child .md-ellipsis {
+  font: italic 600 1.35rem/2.4rem Title, Georgia, serif;
+}
+.md-typeset h1:has(~ .home-photos) {
+  color: inherit;
+  font: italic 450 2.8rem/1 Title, Georgia, serif;
+  margin-bottom: 1.4rem;
+}
+
 /* The landing page: its table of contents makes way for the pictures. */
 .md-main:has(.home-photos) .md-sidebar--secondary {
   display: none;
