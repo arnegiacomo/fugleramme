@@ -18575,6 +18575,18 @@
    1200
   ]
  },
+ "birds/platalea-ajaja.webp": {
+  "box": [
+   0.092,
+   0.27,
+   0.953,
+   0.79
+  ],
+  "cut": [
+   1200,
+   958
+  ]
+ },
  "birds/platalea-flavipes.webp": {
   "box": [
    0.03865861102266814,
