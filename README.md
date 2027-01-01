@@ -26,10 +26,11 @@ A picture frame that listens to the birds outside and shows them as hand-drawn i
 
 Live demo: **[fugleramme.arnegiacomo.dev](https://fugleramme.arnegiacomo.dev)** shows the birds heard in my garden in Bergen, Norway, right now. More frames around the world in the [Showcase](https://arnegiacomo.dev/fugleramme/showcase/). Full docs: **[arnegiacomo.dev/fugleramme](https://arnegiacomo.dev/fugleramme/)**
 
-Like what you see? Check out the other official fugleramme projects:
+Like what you see? Check out [the other official fugleramme projects](https://github.com/fugleramme):
 
 - **[Fugle](https://fugle.arnegiacomo.dev)** - the daily bird-guessing game played on fugleramme's artwork ([source](https://github.com/fugleramme/fugle))
 - **[fugleramme/clients](https://github.com/fugleramme/clients)** - programs and setups for other devices, community-maintained
+- **[fugleramme/artwork-template](https://github.com/fugleramme/artwork-template)** - make your own artwork style
 
 ## Inspiration
 
@@ -83,6 +84,8 @@ Each bird is sized by real body mass, the larger ones toward the centre, on a te
 Coverage is best across Europe, North America, Australia and northern Asia, and good in New Zealand, North Africa and East Asia. South Africa is catching up quickly, and more birds are added all the time. Pick your
 location in [Species coverage](https://arnegiacomo.dev/fugleramme/species/) to see which of your local birds are
 covered, or [cut one yourself](docs/adding-artwork.md).
+
+Want a different look? Install [another artwork style](docs/artwork-styles.md), or use your own images.
 
 Species names in 40+ languages, see [Languages](docs/languages.md).
 

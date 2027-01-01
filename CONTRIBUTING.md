@@ -111,7 +111,7 @@ you'd rather point at a plate than cut it yourself, open a
 [Missing bird](https://github.com/arnegiacomo/fugleramme/issues/new/choose)
 issue instead.
 
-**A whole new style** goes in its own repo, as a pack people can [add to their own frame](docs/artwork-styles.md). (Not fully ready yet see [#463](https://github.com/arnegiacomo/fugleramme/issues/463))
+**A whole new style** goes in its own repo, so people can [add it to their own frame](docs/artwork-styles.md). Start from [the template](https://github.com/fugleramme/artwork-template).
 
 **Keep artwork PRs small** - around five birds each. Small PRs merge quicker and need fewer rounds of review, which is easier for both the contributor and the reviewer. If you've cut more, please split them into batches, and open the next one once the last has merged. (Not as strict once you've had a few merged - use common sense) I want to keep the bar for contributing low, and small PRs help with that.
 

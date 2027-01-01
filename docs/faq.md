@@ -86,7 +86,7 @@ Four possibilities, in the order worth checking:
 
 ## When do I get a newly added bird or feature?
 
-New birds and features land on the main branch on GitHub first, and reach your frame with the next release (with no fixed release schedule - I cut releases by hand). Once it's out, press **Install** on the admin page's System tab, or toggle on *Install new releases automatically* and the frame does it for you. See [Updates](operations.md#updates).
+New birds and features land on the main branch on GitHub first, and reach your frame with the next release (with no fixed release schedule - I cut releases by hand). Once it's out, press **Install** on the admin page's System tab, or toggle on **Install updates automatically** and the frame does it for you. See [Updates](operations.md#updates).
 
 ## I'm getting birds that can't possibly be here
 

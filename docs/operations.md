@@ -12,7 +12,7 @@ Four buttons down the back edge of the panel:
 | A, held for 5 seconds | Open or close the [Wi-Fi setup](wifi.md) |
 | B | Show species names on/off |
 | C | Rotate the display 90° clockwise |
-| D | Next artwork style |
+| D | Next [artwork style](artwork-styles.md), if you have more than one |
 
 These settings are saved and will override any settings set in the admin panel.
 Give the panel up to a minute to catch up - it redraws slowly.
@@ -24,7 +24,7 @@ Press **Reboot** on the admin page's System tab to restart the Pi. (Disabled for
 ## Updates
 
 The frame checks GitHub hourly for new releases and shows it on the admin
-page's System tab. Press **Install** to update, or toggle on *Install new releases automatically* so that the frame updates itself (outside [**Quiet hours**](frame.md#quiet-hours)).
+page's System tab. Press **Install** to update, or toggle on **Install updates automatically** so that the frame updates itself and any [styles you have installed](artwork-styles.md#install-a-style) (outside [**Quiet hours**](frame.md#quiet-hours)).
 
 Installing takes a minute or two, and the page shows how far it has got. The
 frame restarts itself and comes back on the new
