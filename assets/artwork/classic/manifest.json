@@ -9599,6 +9599,11 @@
     "source": "Gould",
     "url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVLittle_Tern.jpg"
   },
+  "birds/sternula-antillarum.webp": {
+    "pose": "flight",
+    "source": "Audubon",
+    "url": "https://commons.wikimedia.org/wiki/File:319_Lesser_Tern.jpg"
+  },
   "birds/sternula-nereis.webp": {
     "pose": "ground",
     "source": "Gould",
