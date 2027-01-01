@@ -211,7 +211,7 @@ uv run python tools/bird_pose.py assets/artwork/classic/birds/strix-aluco.webp
 
 </details>
 
-(A pose is only required in a PR. Your own `custom/` folder works without.)
+(A pose is only required in a PR. [Your own images](artwork-styles.md#use-your-own-images) work without.)
 
 ## Preview renders
 

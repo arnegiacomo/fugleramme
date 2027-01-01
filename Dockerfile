@@ -45,7 +45,6 @@ WORKDIR /app
 COPY --link assets/ATTRIBUTION.md assets/bird_sizes.csv assets/birdnet_aliases.json assets/bird_labels.txt ./assets/
 COPY --link assets/fonts ./assets/fonts
 COPY --link assets/borders ./assets/borders
-COPY --link assets/artwork/custom ./assets/artwork/custom
 COPY --link assets/artwork/classic/README.md assets/artwork/classic/ATTRIBUTION.md assets/artwork/classic/manifest.json assets/artwork/classic/geometry.json assets/artwork/classic/style.json ./assets/artwork/classic/
 COPY --link assets/artwork/classic/perches ./assets/artwork/classic/perches
 

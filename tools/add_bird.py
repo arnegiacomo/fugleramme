@@ -8,7 +8,7 @@ style's manifest - the three things that are easy to get subtly wrong by hand an
 
 Usage:
     uv run python tools/add_bird.py ~/Desktop/turtledove.png
-    uv run python tools/add_bird.py bird.png --style custom --species "Turdus merula"
+    uv run python tools/add_bird.py bird.png --style classic --species "Turdus merula"
     uv run python tools/add_bird.py bird.png --preview /tmp/check.png --dry-run
 
 Give it whatever your editor exported - PNG, WebP, anything PIL opens. It writes
@@ -170,8 +170,8 @@ def choose_species(species: list[Species], query: str) -> Species:
 
 
 def styles() -> list[str]:
-    """Every style folder, including one still empty - an empty custom/ is exactly
-    what you are filling. `names.available_styles` answers a different question."""
+    """Every style folder, including one still empty, which `names.available_styles`
+    leaves out."""
     return sorted(d.name for d in ARTWORK.iterdir() if d.is_dir())
 
 

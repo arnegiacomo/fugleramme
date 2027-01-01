@@ -9,7 +9,7 @@ Usage:
     uv run python tools/bird_pose.py --missing
     uv run python tools/bird_pose.py assets/artwork/classic/birds/strix-aluco.webp
     uv run python tools/bird_pose.py --only ~/Desktop/wrong.txt
-    uv run python tools/bird_pose.py --style custom --port 8090
+    uv run python tools/bird_pose.py --style ~/my-style --port 8090
 
 The queue is named the way `tools/bird_box.py` names it: plates on the command
 line, `--only` for a file of them, or the whole style, which comes artist by artist

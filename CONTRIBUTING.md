@@ -118,8 +118,8 @@ issue instead.
 Some things no tool can check, so they're what an artwork PR gets read for:
 whether the licensing is A-ok, the illustration looks good and fits the styles, and whether the cut-out blends nicely on the page.
 
-The rest is mechanical. `assets/artwork/custom/README.md` covers the file
-itself: a transparent WebP or PNG, named for the bird's current scientific name, with
+The rest is mechanical. The file itself
+is a transparent WebP or PNG, named for the bird's current scientific name, with
 `-2`, `-3` for more of the same bird. `add_bird` finds the name for you.
 
 See [Adding artwork](docs/adding-artwork.md) for how to do it, step by step.

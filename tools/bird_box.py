@@ -14,7 +14,7 @@ Usage:
     uv run python tools/bird_box.py
     uv run python tools/bird_box.py assets/artwork/classic/birds/strix-aluco.webp
     uv run python tools/bird_box.py --only ~/Desktop/wrong.txt
-    uv run python tools/bird_box.py --style custom --port 8090
+    uv run python tools/bird_box.py --style ~/my-style --port 8090
 
 Plates named on the command line are the review queue, or `--only` takes a file of
 them, one per line ("cyanistes-caeruleus.webp"); with neither the whole style is the
