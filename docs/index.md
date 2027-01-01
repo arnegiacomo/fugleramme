@@ -1,6 +1,6 @@
 # Fugleramme
 
-A picture frame that listens to the birds outside, and shows them as hand-drawn illustrations from the 1800s.
+A picture frame that listens to the birds outside and shows them as hand-drawn illustrations from the 1800s.
 
 <div class="home-actions" markdown>
 

@@ -1,6 +1,6 @@
 # Classic
 
-The bird illustrations for [Fugleramme](https://arnegiacomo.dev/fugleramme/), the picture frame that listens to the birds outside, and shows them as hand-drawn illustrations from the 1800s.
+The bird illustrations for [Fugleramme](https://arnegiacomo.dev/fugleramme/), the picture frame that listens to the birds outside and shows them as hand-drawn illustrations from the 1800s.
 
 They're cut out from old natural-history plates by John Gould, the von Wright brothers, John James Audubon and many others, with a lot of help from [contributors](https://github.com/arnegiacomo/fugleramme/graphs/contributors). None of the art is AI-generated.
 

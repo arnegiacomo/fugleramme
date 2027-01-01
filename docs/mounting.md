@@ -94,3 +94,7 @@ both RÖDALM sizes, in landscape or portrait.
 
 If you plan to hang it on the wall, put rubber feet or standoffs, like the ones
 you get at a hardware store, on the back corners. They hold the frame off the wall so air can flow behind it.
+
+## Next step
+
+Continue with [Install](install.md) to get Fugleramme running on the Pi.

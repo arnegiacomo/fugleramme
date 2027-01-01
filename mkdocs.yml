@@ -1,5 +1,5 @@
 site_name: Fugleramme
-site_description: A picture frame that listens to the birds outside, and shows them as hand-drawn illustrations from the 1800s. On an e-ink panel, a TV or any screen.
+site_description: A picture frame that listens to the birds outside and shows them as hand-drawn illustrations from the 1800s. Runs on your own hardware, like a Raspberry Pi or a NAS, and works with e-ink panels, TVs and any other screen.
 site_url: https://arnegiacomo.dev/fugleramme/
 repo_url: https://github.com/arnegiacomo/fugleramme
 edit_uri: edit/main/docs/

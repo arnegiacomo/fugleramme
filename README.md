@@ -1,5 +1,5 @@
 # fugleramme
-Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio, fully local AI, rendered as real, hand-cut 1800s bird illustrations. On an e-ink panel, a TV, or any screen.
+A picture frame that listens to the birds outside and shows them as hand-drawn illustrations from the 1800s. Runs on your own hardware, like a Raspberry Pi or a NAS, and works with e-ink panels, TVs and any other screen.
 
 <p align="center">
   <img src="docs/assets/hero.jpg" width="520"
@@ -68,7 +68,7 @@ No mic or few birds in your area? Point it at a public [BirdWeather](docs/operat
 
 A Raspberry Pi 5, an [Inky Impression](https://shop.pimoroni.com/discount/ARNE?redirect=/products/inky-impression)
 13.3" or 7.3" (Spectra 6), a mic and an IKEA frame. Parts list and supported alternatives in **[Hardware](docs/hardware.md)**,
-putting it together in **[Mounting](docs/mounting.md)**.
+putting it together in **[Mounting](docs/mounting.md)**. The parts cost about €170-220 for a small frame or €380-450 for a big one.
 
 I'm affiliated with Pimoroni - buying through the Pimoroni links or using the code `ARNE` at checkout supports this project.
 

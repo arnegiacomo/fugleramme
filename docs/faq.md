@@ -16,6 +16,16 @@ No. It is what makes this look like a picture frame instead of a screen, but fug
 
 No. Without one, the frame can use a public BirdWeather station instead - your own or anyone's. See [Using BirdWeather instead of BirdNET-Go](operations.md#using-birdweather-instead-of-birdnet-go). If you have a mic, BirdNET-Go is still what I recommend.
 
+## Does it record me?
+
+It can. BirdNET-Go listens all the time, but it only saves short clips (15 seconds) when it thinks it heard a bird, so you can listen to it afterwards. Voices, vehicles and other background sounds included.
+
+BirdNET-Go has a privacy filter, on by default, that discards a detection when it also hears someone talking. (Don't count on it for everything)
+
+Clips are kept on the machine BirdNET-Go runs on, and aren't uploaded anywhere unless you set that up yourself, e.g. with BirdWeather. You can turn off saving clips in BirdNET-Go's settings.
+
+Without a mic, like when using a BirdWeather station, Fugleramme doesn't listen to anything at all.
+
 ## Which Raspberry Pi?
 
 A Pi 5 for the full build, because BirdNET-Go classifies around the clock. For a frame that only draws, any 40-pin Pi does - a Pi 4, a Pi 3A+ and a Pi Zero 2 W are all officially supported. The smaller boards take a little longer to draw a collage, see [Supported hardware](hardware.md#supported-hardware).
@@ -45,6 +55,10 @@ Not from me - you source the parts yourself, and [Hardware](hardware.md) lists t
 BirdNET works basically everywhere. The artwork is the limiting factor. Coverage is best across Europe, North America, Australia and northern Asia, and good in New Zealand, North Africa and East Asia. South Africa is catching up quickly. It's thinner in the tropics and South America thus far - however, it's quickly growing! Pick your location in [Species coverage](species.md) to see which of your local birds are supported.
 
 If your local regulars never show up, open a [Missing bird](https://github.com/arnegiacomo/fugleramme/issues/new/choose) issue - that is how the list grows. Better still, [cut one yourself](adding-artwork.md) and open a PR.
+
+## Is it always right?
+
+No. It sometimes mistakes another sound for a bird, or one bird for another. Setting your location and being a bit strict about what counts as a detection helps a lot, see [Avoiding false detections](birdnetgo-config.md#avoiding-false-detections).
 
 ## Does it support my language?
 

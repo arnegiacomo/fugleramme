@@ -1,5 +1,7 @@
 # Giving it as a gift
 
+Know someone who likes birds? I don't sell the frames, so you'll have to assemble it first. It takes an afternoon, with no soldering or custom components. Start with [Hardware](hardware.md) for the parts and what they cost, and come back here when everythings up and running.
+
 E-inks keep the drawn frame without power, which makes for a great opportunity to leave a nice surprise for the recipients of the frame!
 
 Gift-wrap the frame before you give it away, and it shows a nice picture when the box is opened: birds that are common where the recipient lives (or whichever you'd like to show), and a custom title and message from you.
