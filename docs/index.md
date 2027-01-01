@@ -1,72 +1,100 @@
 # Fugleramme
 
-Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio, fully local AI, rendered as real, hand-cut 1800s bird illustrations. On an e-ink panel, a TV, or any screen.
+A picture frame that listens to the birds outside, and shows them as hand-drawn illustrations from the 1800s.
 
-A mic feeds [BirdNET-Go](https://github.com/tphakala/birdnet-go), which runs
-the BirdNET classifier and owns all detection config. Fugleramme reads its
-detections and renders the recently-seen birds as a collage on an
-[Inky Impression](https://shop.pimoroni.com/discount/ARNE?redirect=/products/inky-impression) e-ink
-panel, or on any screen.
+<div class="home-actions" markdown>
 
-Fugleramme can install BirdNET-Go for you, or read from one you already run - on the
-same machine or elsewhere. No mic? It can use a public
-[BirdWeather station](operations.md#using-birdweather-instead-of-birdnet-go) instead.
+[Live demo](https://fugleramme.arnegiacomo.dev)
+[Make your own](#make-your-own)
+[Already have a frame?](#already-have-a-frame)
 
-| A collage | With names | One bird at a time |
-| :---: | :---: | :---: |
-| ![The frame showing a collage of birds](assets/frame-collage.jpg) | ![The frame showing a collage with a numbered key of the names in Chinese](assets/frame-key.jpg) | ![The frame showing a single Eurasian Tree Sparrow with its name and the time it was heard](assets/frame-single.jpg) |
+</div>
 
-> [!TIP]
-> Live demo: **[fugleramme.arnegiacomo.dev](https://fugleramme.arnegiacomo.dev)**
-> shows the birds heard in my garden in Bergen, Norway, right now. More frames
-> around the world in the [Showcase](showcase.md).
+<div class="home-photos" markdown>
 
-The birds are cut-outs from historic, public-domain natural-history drawings,
-hand-curated for this project - over 1500 of them across over 900 species.
-Each detected species is matched to its illustration and packed onto a textured paper page - larger birds toward the centre, sized by real body mass.
+![The e-ink frame standing in the sun on a wooden cabinet, showing a collage of birds](assets/home-frame.webp)
+![The e-ink frame lying on a wooden table, showing three European Robins on a branch](assets/home-robins.webp)
+![The e-ink frame on a windowsill, with a bird feeder on the glass behind it](assets/home-window.webp)
+![The e-ink frame showing a single Eurasian Tree Sparrow, with its name and the time it was heard](assets/home-single.webp)
+![The small e-ink frame in dark wood, standing by a window](assets/home-small.webp)
+![The e-ink frame showing a collage with a numbered key of the names in Chinese](assets/home-names.webp)
 
-For more display options see [Display](display.md) and [Frame](frame.md), and for TVs, HDMI and desktops [Screens](screens.md).
+</div>
 
-Bug reports and suggestions are very welcome on
-[GitHub](https://github.com/arnegiacomo/fugleramme/issues).
+## Live from my garden
+
+<div class="home-demo" markdown>
+
+<a href="https://fugleramme.arnegiacomo.dev"><img src="https://fugleramme.arnegiacomo.dev/cdn-cgi/image/width=1200,format=auto/collage.png" alt="A collage of the birds heard in my garden" width="1200" height="750" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/home-demo.webp'"></a>
+
+<div markdown>
+
+These are birds heard in my garden in Bergen, Norway. Click the picture to see the frame live, or have a look at [frames other people are running](showcase.md).
+
+I have a [WWF poster by Axel Thorenfeldt](https://www.axelthorenfeldt.com/news/wwf-verdens-naturfonds-fugleskole) on my wall, and I wanted a version of it showing the actual birds in my garden. The idea of a live bird collage on an e-ink frame came from Teddy Warner's [AvianVisitors](https://theodore.net/projects/AvianVisitors/).
+
+</div>
+
+</div>
+
+## How it works
+
+[BirdNET-Go](https://github.com/tphakala/birdnet-go) listens to the microphone and recognises the birds. Fugleramme matches each one to an illustration from [its own collection](https://github.com/arnegiacomo/fugleramme/tree/main/assets/artwork/classic) and packs them onto a page, sized by body mass with the bigger ones toward the centre. It only redraws when the birds change.
+
+Half the point of this project is showing off some amazing natural-history illustrations. Every bird is cut out by hand from a real plate, and none of the art is AI-generated.
+
+With a mic, everything runs on your own hardware and works offline. If you don't have one, or there aren't many birds where you live, you can use a public [BirdWeather station](operations.md#using-birdweather-instead-of-birdnet-go) instead.
+
+## Will it draw my birds?
+
+So far there are over 2100 illustrations covering over 1300 species. Coverage is best across Europe, North America, Australia and northern Asia, and good in New Zealand, North Africa and East Asia. South Africa is catching up quickly, and more birds are added all the time. Pick your location in [Species coverage](species.md) to see which of your local birds are covered.
+
+## Make your own
+
+Fugleramme is free and open source, and you don't need an account or a subscription. I don't sell frames, but you can build one yourself or get a handy friend to help.
+
+<div class="home-cards" markdown>
+
+- **Just looking around**
+
+    Have a look at [my frame](https://fugleramme.arnegiacomo.dev), or the [ones other people are running around the world](showcase.md).
+
+- **Use a screen you have**
+
+    Show the birds on a TV, a tablet, an old e-reader or your desktop. Fugleramme runs on a computer that's always on, like a Raspberry Pi, a VPS, a NAS or an old laptop. [Screens](screens.md) shows you how.
+
+- **Build the frame**
+
+    Put a Raspberry Pi and an e-ink panel in an IKEA frame, and add a mic. Done in an afternoon, with no soldering, and 3D printing is optional. The parts [cost](faq.md#what-does-it-cost) about €170-220 for a small frame or €380-450 for a big one. See [Hardware](hardware.md) for the full list.
+
+</div>
 
 ## Docs
 
-- **[Showcase](showcase.md)** - public frames people are running
-- **[FAQ](faq.md)** - Frequently asked questions
+### Build the frame
+
 - **[Hardware](hardware.md)** - the parts list with alternatives
 - **[Mounting](mounting.md)** - mounting the panel and the Pi in an IKEA frame
 - **[Install](install.md)** - from a blank SD card to a running frame
-- **[Wi-Fi](wifi.md)** - connecting the frame to Wi-Fi
+- **[Configuring BirdNET-Go](birdnetgo-config.md)** - the mic, your location, and avoiding incorrect detections
 - **[Giving it as a gift](gift.md)** - a custom picture on the panel, and getting the frame ready for its new owner
-- **[Configuring BirdNET-Go](birdnetgo-config.md)** - the mic, your location, and
-  avoiding incorrect detections
-- **[Display](display.md)** - modes, settings and names
-- **[Frame](frame.md)** - panel refresh, web resolution and margin
-- **[Languages](languages.md)** - language support
-- **[Screens](screens.md)** - a browser, an HDMI screen, a TV or your desktop
-- **[Operations](operations.md)** - buttons, updates, ports and authentication
-- **[Container](container.md)** - running Fugleramme with Docker
-- **[Species coverage](species.md)** - searchable list of currently supported species
-- **[Other artwork styles](artwork-styles.md)** - using your own images
-- **[Adding artwork](adding-artwork.md)** - cutting a bird the frame can't draw yet
-- **[Troubleshooting](troubleshooting.md)** - symptom to cause
-- **[Endpoints](dev/endpoints.md)** - endpoint documentation for integrating your own or external programs with Fugleramme
-- **[Architecture and design](dev/architecture.md)** - an overview of Fugleramme's internals for curious people and developers
 
-> [!NOTE]
-> These docs are written from macOS. Everything on the Pi itself is the same
-> whatever you drive it from - it's the host-side steps, like Internet Sharing
-> over the USB cable, that differ. If you set yours up from Linux or Windows, a
-> PR extending them is very welcome.
+### Use a screen you have
+
+- **[Screens](screens.md)** - a browser, an HDMI screen, a TV or your desktop
+- **[Container](container.md)** - running Fugleramme with Docker, or on [Proxmox](proxmox.md)
+- **[fugleramme/clients](https://github.com/fugleramme/clients)** - programs and setups for other devices, made by the community
+
+### Already have a frame?
+
+- **[Display settings](display.md)** - modes, settings and names
+- **[Wi-Fi](wifi.md)** - connecting the frame to Wi-Fi
+- **[Operations](operations.md)** - buttons, updates, ports and authentication
+- **[Troubleshooting](troubleshooting.md)** - symptom to cause
+- **[FAQ](faq.md)** - frequently asked questions
 
 ## Contact
 
-Questions and ideas about the project belong in
-[Discussions](https://github.com/arnegiacomo/fugleramme/discussions). For anything
-else, you can reach me through [arnegiacomo.dev](https://arnegiacomo.dev/). I've built
-a few of these frames, but I currently don't have the capacity to build them for others.
+Questions and ideas about the project belong in [Discussions](https://github.com/arnegiacomo/fugleramme/discussions), and I'd love to see your frame there too. Bug reports are very welcome on [GitHub](https://github.com/arnegiacomo/fugleramme/issues). For anything else, you can reach me through [arnegiacomo.dev](https://arnegiacomo.dev/).
 
----
-
-Source: [github.com/arnegiacomo/fugleramme](https://github.com/arnegiacomo/fugleramme)
+I also made [Fugle](https://fugle.arnegiacomo.dev), a daily bird-guessing game played on the same artwork.

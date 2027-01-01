@@ -42,7 +42,7 @@ Not from me - you source the parts yourself, and [Hardware](hardware.md) lists t
 
 ## Will it work where I live?
 
-BirdNET works basically everywhere. The artwork is the limiting factor. Coverage is best across Europe, northern Asia and North America, good in Australia and East Asia, and thinner in the tropics and the rest of the southern hemisphere thus far - however, it's quickly growing! Pick your location in [Species coverage](species.md) to see which of your local birds are supported.
+BirdNET works basically everywhere. The artwork is the limiting factor. Coverage is best across Europe, North America, Australia and northern Asia, and good in New Zealand, North Africa and East Asia. South Africa is catching up quickly. It's thinner in the tropics and South America thus far - however, it's quickly growing! Pick your location in [Species coverage](species.md) to see which of your local birds are supported.
 
 If your local regulars never show up, open a [Missing bird](https://github.com/arnegiacomo/fugleramme/issues/new/choose) issue - that is how the list grows. Better still, [cut one yourself](adding-artwork.md) and open a PR.
 

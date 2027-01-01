@@ -1,5 +1,5 @@
 site_name: Fugleramme
-site_description: Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio, rendered as hand-cut 1800s bird illustrations on e-ink, a TV or any screen.
+site_description: A picture frame that listens to the birds outside, and shows them as hand-drawn illustrations from the 1800s. On an e-ink panel, a TV or any screen.
 site_url: https://arnegiacomo.dev/fugleramme/
 repo_url: https://github.com/arnegiacomo/fugleramme
 edit_uri: edit/main/docs/
@@ -55,14 +55,14 @@ nav:
     - Hardware: hardware.md
     - Mounting: mounting.md
     - Install: install.md
+    - Configuring BirdNET-Go: birdnetgo-config.md
     - Wi-Fi: wifi.md
     - Giving it as a gift: gift.md
     - Container: container.md
     - Proxmox: proxmox.md
-    - Configuring BirdNET-Go: birdnetgo-config.md
   - Using it:
-    - Display: display.md
-    - Frame: frame.md
+    - Display settings: display.md
+    - Frame settings: frame.md
     - Languages: languages.md
     - Screens: screens.md
     - Operations: operations.md

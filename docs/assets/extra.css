@@ -5,3 +5,66 @@
 .md-header__button.md-logo img {
   height: 1.8rem;
 }
+
+/* The landing page: its table of contents makes way for the pictures. */
+.md-main:has(.home-photos) .md-sidebar--secondary {
+  display: none;
+}
+.home-actions p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+.md-typeset .home-actions a:not(:last-child) {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--md-typeset-a-color);
+  border-radius: 0.2rem;
+  text-decoration: none;
+}
+.md-typeset .home-actions a:first-child {
+  background: var(--md-typeset-a-color);
+  color: var(--md-default-bg-color);
+}
+.home-photos p {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+.home-photos img {
+  border-radius: 0.1rem;
+}
+.home-demo {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.2rem;
+}
+.home-demo p {
+  margin-top: 0;
+}
+.home-demo img {
+  display: block;
+  border-radius: 0.1rem;
+}
+.md-typeset .home-cards > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.8rem;
+  margin: 1em 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .home-cards > ul > li {
+  margin: 0;
+  padding: 0 0.9rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+}
+@media (max-width: 44.9em) {
+  .home-photos p {
+    grid-template-columns: 1fr 1fr;
+  }
+  .home-demo {
+    grid-template-columns: 1fr;
+  }
+}

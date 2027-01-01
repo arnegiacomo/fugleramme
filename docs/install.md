@@ -5,6 +5,12 @@ From a blank SD card to a running frame.
 > [!TIP]
 > Just want the collage, without the e-ink panel and want to run it as a container (e.g. on your homelab)? See [Container](container.md).
 
+> [!NOTE]
+> These docs are written from macOS. Everything on the Pi itself is the same
+> whatever you drive it from - it's the host-side steps, like Internet Sharing
+> over the USB cable, that differ. If you set yours up from Linux or Windows, a
+> PR extending them is very welcome.
+
 ## 1. Flash the OS
 
 **Raspberry Pi OS Lite (64-bit)**, Trixie or newer (to support gadget mode).
