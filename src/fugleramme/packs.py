@@ -27,7 +27,7 @@ import threading
 import time
 import urllib.request
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, fields
 from http.client import HTTPException, HTTPResponse
@@ -38,7 +38,6 @@ from PIL import Image
 from .config import DEFAULT_CONFIG_PATH, REPO_ROOT, STYLES_URL
 from .names import BIRDS, INSTALLED, MANIFEST, PERCHES, STYLE_SPEC, SUFFIXES, style_name
 from .render.sizes import GEOMETRY
-from .updates import Progress
 
 log = logging.getLogger(__name__)
 
@@ -76,6 +75,9 @@ BROKEN = "Something is wrong with the style's files."
 TAKEN = "You already have a style called {}. Rename or delete its folder to install this one."
 
 
+Progress = Callable[[str], None]  # what is being done, as the admin shows it
+
+
 class Failed(Exception):
     """Why a style was not installed, as the admin shows it."""
 
@@ -93,7 +95,6 @@ class Pack:
     url: str
     repo: str  # "owner/name" on GitHub
     commit: str
-    megabytes: int  # of the download
 
     @property
     def name(self) -> str:
@@ -109,14 +110,11 @@ def _entry(raw: object) -> Pack | None:
     if not isinstance(raw, dict):
         return None
     values = {field.name: raw.get(field.name, field.default) for field in fields(Pack)}
-    size = values.pop("megabytes")
-    if type(size) is not int or size < 1 or size * MB > MAX_DOWNLOAD:
-        return None
     if not all(isinstance(value, str) and value.strip() for value in values.values()):
         return None
     if not all(shape.fullmatch(values[name]) for name, shape in _SHAPES.items()):
         return None
-    return Pack(**values, megabytes=size)
+    return Pack(**values)
 
 
 def parse(text: str) -> list[Pack]:
@@ -268,13 +266,15 @@ def tidy(data_dir: Path) -> None:
 
 
 def _size(count: int) -> str:
-    return f"{count / 1000 / MB:.1f} GB" if count >= 1000 * MB else f"{count // MB} MB"
+    """Rounded down, so that too little never reads as enough."""
+    return f"{count // (100 * MB) / 10:g} GB" if count >= 1000 * MB else f"{count // MB} MB"
 
 
-def _check_room(folder: Path, needed: int) -> None:
-    free = shutil.disk_usage(folder).free
-    if free < needed + SPARE:
-        raise Failed(f"Not enough free space. Needs {_size(needed + SPARE)}, has {_size(free)}.")
+def _check_room(folder: Path) -> None:
+    """For the largest style there can be, since GitHub does not say how big a zip will be."""
+    needed, free = MAX_DOWNLOAD + MAX_UNPACKED + SPARE, shutil.disk_usage(folder).free
+    if free < needed:
+        raise Failed(f"Not enough free space. Needs {_size(needed)}, has {_size(free)}.")
 
 
 def install(images_dir: Path, data_dir: Path, pack: Pack, progress: Progress) -> None:
@@ -288,12 +288,11 @@ def install(images_dir: Path, data_dir: Path, pack: Pack, progress: Progress) ->
             return
         try:
             _sweep(data_dir, store)
-            # The zip and what is in it, which is about as big: images do not compress.
-            _check_room(store, 2 * pack.megabytes * MB)
+            _check_room(store)
             archive, folder = store / "download.zip", store / pack.version
-            progress("Downloading", 0)
+            progress("Downloading")
             _download(pack, archive, progress)
-            progress("Installing", None)
+            progress("Installing")
             unpack(archive, folder)
             (folder / RECORD).write_text(json.dumps(asdict(pack)), encoding="utf-8")
             os.sync()  # or a power cut could leave the link turned to files not yet written
@@ -319,7 +318,7 @@ def remove(data_dir: Path, name: str) -> None:
 
 
 def _download(pack: Pack, to: Path, progress: Progress) -> None:
-    # GitHub's own zip of the commit. It names no size up front, so the list does.
+    # GitHub's own zip of the commit, which it makes without the author doing anything.
     url = f"https://github.com/{pack.repo}/archive/{pack.commit}.zip"
     try:
         response = urllib.request.urlopen(url, timeout=_TIMEOUT)
@@ -333,7 +332,7 @@ def _download(pack: Pack, to: Path, progress: Progress) -> None:
             if done > MAX_DOWNLOAD:
                 raise Failed("The style is too big.")
             file.write(chunk)
-            progress("Downloading", min(99, done * 100 // (pack.megabytes * MB)))
+            progress(f"Downloading {done // MB} MB")
 
 
 def _read(response: HTTPResponse) -> bytes:
@@ -440,8 +439,8 @@ class Installer:
     def __init__(self, images_dir: Path, data_dir: Path) -> None:
         self.images_dir = images_dir
         self.data_dir = data_dir
-        # The style being installed, what is being done, and how far in percent.
-        self.working: tuple[str, str, int | None] | None = None
+        # The style being installed, and what is being done.
+        self.working: tuple[str, str] | None = None
         self.errors: dict[str, str] = {}  # why what somebody pressed failed, by style
         self._failed: dict[str, float] = {}  # when the last try failed, for `keep_up`
         self._starting = threading.Lock()
@@ -452,14 +451,14 @@ class Installer:
         with self._starting:
             if self.working is not None:
                 return False
-            self.working = (pack.id, "Downloading", 0)
+            self.working = (pack.id, "Downloading")
         self.errors.pop(pack.id, None)
         threading.Thread(target=self._run, args=(pack, pressed), daemon=True).start()
         return True
 
     def _run(self, pack: Pack, pressed: bool) -> None:
-        def progress(phase: str, percent: int | None) -> None:
-            self.working = (pack.id, phase, percent)
+        def progress(phase: str) -> None:
+            self.working = (pack.id, phase)
 
         try:
             install(self.images_dir, self.data_dir, pack, progress)
@@ -517,8 +516,8 @@ class Installer:
 # -- the command --------------------------------------------------------------
 
 
-def _print_progress(phase: str, percent: int | None) -> None:
-    print(f"\r{phase}{'...' if percent is None else f' {percent}%'}   ", end="", flush=True)
+def _print_progress(phase: str) -> None:
+    print(f"\r{phase + '...':<24}", end="", flush=True)  # wide enough to cover the last one
 
 
 def _choose(images_dir: Path, data_dir: Path) -> str:
@@ -533,9 +532,9 @@ def _choose(images_dir: Path, data_dir: Path) -> str:
     choices = list(packs.values())
     for number, pack in enumerate(choices, 1):
         new = pack.id in have and have[pack.id].commit != pack.commit
-        state = " Installed, new version available." if new else " Installed."
+        state = " Installed, update available." if new else " Installed."
         print(f"{number}. {pack.name} - {pack.about}, by {pack.by}")
-        print(f"   {pack.terms}, {pack.megabytes} MB.{state if pack.id in have else ''}")
+        print(f"   {pack.terms}.{state if pack.id in have else ''}")
         print(f"   {pack.url}")
     answer = input("\nNumber of the style to install, update or remove: ").strip()
     if not answer.isdecimal() or not 1 <= int(answer) <= len(choices):

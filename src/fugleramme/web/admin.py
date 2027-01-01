@@ -803,7 +803,7 @@ def styles(installer: packs.Installer, settings: Settings) -> dict[str, Any]:
             "taken": packs.TAKEN.format(pack.name)
             if packs.taken(pack, images_dir, data_dir)
             else "",
-            "progress": working[1:] if working and working[0] == name else None,
+            "progress": working[1] if working and working[0] == name else None,
             "error": installer.errors.get(name, ""),
         }
         for name, pack in known.items()

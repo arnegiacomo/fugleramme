@@ -89,7 +89,7 @@
 {# The Artwork card's styles. Update opens the More styles window, to show how far it is. #}
 {% macro styles(choices, active) -%}
 {% for style, name, by, new in choices %}
-<label class="src"><input type="radio" name="style" value="{{ style }}"{{ flags(checked=style == active) }}> {{ name }}{% if new %}<span>·</span><span class="warn">new version</span> <button type="button" data-install="{{ style }}">Update</button>{% endif %}{% if by %}<small>by {{ by }}</small>{% endif %}</label>
+<label class="src"><input type="radio" name="style" value="{{ style }}"{{ flags(checked=style == active) }}> {{ name }}{% if new %}<span>·</span><span class="warn">update available</span> <button type="button" data-install="{{ style }}">Update</button>{% endif %}{% if by %}<small>by {{ by }}</small>{% endif %}</label>
 {% endfor %}
 {%- endmacro %}
 
@@ -102,8 +102,7 @@
   <div class="top">
     <span class="name"><a href="{{ pack.url }}" target="_blank" rel="noopener">{{ pack.name }}</a>{{ hint(pack.description) }}</span>
     {% if row.progress %}
-    {% set phase, percent = row.progress %}
-    <span class="phase">{{ phase }}{% if percent is not none %} {{ percent }}%{% endif %}</span><progress max="100" aria-label="{{ phase }}"{% if percent is not none %} value="{{ percent }}"{% endif %}></progress>
+    <span class="phase">{{ row.progress }}</span>
     {% elif not row.taken %}
     {% if row.newer or not row.installed %}
     <button type="button" class="go" data-install="{{ pack.id }}"{{ flags(disabled=busy) }}>{{ "Update" if row.newer else "Install" }}</button>
@@ -114,7 +113,7 @@
     {% endif %}
   </div>
   <p>{{ pack.about }}, by {{ pack.by }}</p>
-  <p class="muted">{{ pack.terms }} · {{ pack.megabytes }} MB</p>
+  <p class="muted">{{ pack.terms }}</p>
   {% if row.taken %}
   <p class="muted">{{ row.taken }}</p>
   {% endif %}

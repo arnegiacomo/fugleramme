@@ -36,7 +36,6 @@ PHOTO = Pack(
     url="https://example.com/photo",
     repo="quarrel/artwork-photo",
     commit=OLD,
-    megabytes=1,
 )
 BIRD = "birds/turdus-merula.webp"
 
@@ -80,8 +79,10 @@ def github(monkeypatch):
     return state
 
 
-def _install(frame, pack=PHOTO):
-    packs.install(*frame, pack, lambda _phase, _percent: None)
+def _install(frame, pack=PHOTO) -> list[str]:
+    said: list[str] = []
+    packs.install(*frame, pack, said.append)
+    return said
 
 
 def _files(folder: Path) -> set[str]:
@@ -113,9 +114,6 @@ def test_every_style_in_the_shipped_list_can_be_read():
         {"url": "javascript:alert(1)"},
         {"terms": ""},
         {"by": None},
-        {"megabytes": True},
-        {"megabytes": 0},
-        {"megabytes": 100_000},
     ],
 )
 def test_an_entry_a_frame_cannot_use_costs_itself_alone(change):
@@ -305,10 +303,16 @@ def test_a_zip_with_a_huge_list_of_files_is_refused_unread(frame, github, monkey
 
 
 def test_a_full_disk_is_refused_before_the_download(frame, github, monkeypatch):
-    monkeypatch.setattr(packs.shutil, "disk_usage", lambda _path: SimpleNamespace(free=850_000_000))
-    with pytest.raises(Failed, match=r"Needs 1\.1 GB, has 850 MB"):
-        _install(frame, replace(PHOTO, megabytes=60))
+    free = 850_000_000
+    monkeypatch.setattr(packs.shutil, "disk_usage", lambda _path: SimpleNamespace(free=free))
+    with pytest.raises(Failed, match="Needs 2 GB, has 850 MB"):
+        _install(frame)
+    free = 1_999_000_000
+    with pytest.raises(Failed, match=r"Needs 2 GB, has 1\.9 GB"):
+        _install(frame)
     assert github.asked == []
+    free = 2_000_000_000
+    _install(frame)
 
 
 def test_an_update_replaces_the_old_version(frame, github):
@@ -317,7 +321,7 @@ def test_an_update_replaces_the_old_version(frame, github):
     newer = replace(PHOTO, commit=NEW)
     assert packs.outdated(data, [newer]) == [newer]
     github.answer = _zip({"birds/parus-major.webp": _image()})
-    _install(frame, newer)
+    assert _install(frame, newer) == ["Downloading", "Downloading 0 MB", "Installing"]
     assert packs.outdated(data, [newer]) == []
     assert _files(data / "artwork" / "photo") == {"birds/parus-major.webp", "pack.json"}
     assert _store(data) == {newer.version}
@@ -465,7 +469,7 @@ def test_an_update_that_fails_by_itself_is_not_tried_again_at_once(
 
 
 def test_one_style_is_installed_at_a_time(frame, github, installer):
-    installer.working = ("other", "Downloading", 1)
+    installer.working = ("other", "Downloading")
     assert not installer.start(PHOTO)
     assert github.asked == []
 
@@ -506,7 +510,7 @@ def test_the_window_offers_what_can_be_done(frame, github, installer, monkeypatc
     window = _window(installer)
     assert "Install</button>" in window and "Remove</button>" not in window
     assert "Photos of 2 species, by quarrel" in window
-    assert "Non-commercial use only · 1 MB" in window
+    assert "Non-commercial use only" in window
 
     installer.start(PHOTO)
     window = _window(installer)
@@ -514,11 +518,11 @@ def test_the_window_offers_what_can_be_done(frame, github, installer, monkeypatc
 
     _offer(monkeypatch, replace(PHOTO, commit=NEW))
     assert "Update</button>" in _window(installer)
-    assert "new version" in admin.styles(installer, Settings())["choices"]
+    assert "update available" in admin.styles(installer, Settings())["choices"]
 
-    installer.working = ("photo", "Downloading", 42)
+    installer.working = ("photo", "Downloading 42 MB")
     window = _window(installer)
-    assert "Downloading 42%" in window and "<button" not in window.split("Photo</a>")[1]
+    assert "Downloading 42 MB" in window and "<button" not in window.split("Photo</a>")[1]
 
 
 def test_an_installed_style_says_who_made_it(frame, github, source):

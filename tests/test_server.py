@@ -155,7 +155,6 @@ PACK = server.packs.Pack(
     url="https://example.com",
     repo="quarrel/artwork-photo",
     commit="a" * 40,
-    megabytes=1,
 )
 
 
