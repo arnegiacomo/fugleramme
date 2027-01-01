@@ -47,7 +47,7 @@ e-ink panel or any screen. An admin page lets you configure what to show, and th
 updates itself.
 
 <p align="center">
-  <img src="docs/assets/redraw.gif" width="360"
+  <img src="docs/assets/redraw.webp" width="360"
        alt="The 13.3-inch e-ink panel flashing through its colours and then drawing a collage of birds">
   <br>
   <em>Full e-ink redraw (2x speed).</em>

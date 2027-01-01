@@ -149,7 +149,7 @@ A long bill, tail, legs or outstretched wings would make the bird too small, so 
 
 `add_bird` tries to spot the bird and draw a bounding box. Then it opens an editor in your browser so you can adjust any inaccuracies and compare it to other birds. (It autosaves your changes)
 
-![The box editor, with the box drawn round the upper redpoll](assets/bird-box.png)
+![The box editor, with the box drawn round the upper redpoll](assets/bird-box.webp)
 
 <details markdown="1">
 <summary>Fix the box later, or many at a time</summary>

@@ -76,7 +76,7 @@ How the birds are arranged on the page. Default is **Spiral**.
 **Spotlight mode** places the latest heard bird in the middle, with the rest
 packed around it. Default is **off**.
 
-![A large Common Kingfisher in the middle of the collage](assets/spotlight.jpg)
+![A large Common Kingfisher in the middle of the collage](assets/spotlight.webp)
 
 ### Border
 
@@ -84,7 +84,7 @@ A wooden frame or a festive/decorative border round the birds. Choose one under 
 
 | Golden oak | Holly |
 | :---: | :---: |
-| ![Summer birds in a golden oak frame](assets/border-golden-oak.jpg) | ![Winter birds with a holly border round them](assets/border-holly.jpg) |
+| ![Summer birds in a golden oak frame](assets/border-golden-oak.webp) | ![Winter birds with a holly border round them](assets/border-holly.webp) |
 
 The border goes at the edge, and the margin is between it and the
 birds. Alternatively you can put the border on the inside of the margin, e.g. if you want a decorative border on the inside of a picture mat on an e-ink display.
@@ -105,8 +105,8 @@ A bird the station has never heard before gets a star (★) after its name for i
 
 | No names | Names next to the birds | Two languages |
 | :---: | :---: | :---: |
-| ![Garden birds with no names](assets/names-off.jpg) | ![The same birds with their scientific names underneath](assets/names-beside.jpg) | ![The same birds with English and scientific names underneath](assets/names-beside-two.jpg) |
+| ![Garden birds with no names](assets/names-off.webp) | ![The same birds with their scientific names underneath](assets/names-beside.webp) | ![The same birds with English and scientific names underneath](assets/names-beside-two.webp) |
 
 | Numbered key | Numbered key, two languages | Numbered key, tall page |
 | :---: | :---: | :---: |
-| ![The same birds numbered, with the names listed on the right](assets/names-key.jpg) | ![The same birds numbered, with English and scientific names listed on the right](assets/names-key-two.jpg) | ![The same birds numbered, with the names listed below](assets/names-key-portrait.jpg) |
+| ![The same birds numbered, with the names listed on the right](assets/names-key.webp) | ![The same birds numbered, with English and scientific names listed on the right](assets/names-key-two.webp) | ![The same birds numbered, with the names listed below](assets/names-key-portrait.webp) |
